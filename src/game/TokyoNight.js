@@ -93,13 +93,41 @@ export class TokyoNight{
   refresh(){
     const l=this.log;
     this.panel.querySelector('small').textContent=l.found.length+'/8 districts · '+l.floors.length+'/8 decks · '+l.complete.length+'/'+Object.keys(jobs).length+' activities';
+    this.g?.refreshMapQuests?.();
+  }
+  questsSummary(){
+    const parkadeDone=this.log.complete.includes('parkade');
+    return {
+      title:'Tokyo Night Guide',
+      eyebrow:'TOKYO AFTER HOURS',
+      summary:`${this.log.found.length}/8 districts · ${this.log.floors.length}/8 decks · ${this.log.complete.length}/${Object.keys(jobs).length} done`,
+      items:Object.entries(jobs).map(([id,[title,detail]])=>({
+        id,
+        title,
+        detail,
+        done:this.log.complete.includes(id),
+        active:this.job===id,
+        locked:id==='rooftop'&&!parkadeDone,
+      })),
+    };
+  }
+  launchQuest(id){
+    if(!jobs[id])return;
+    if(id==='rooftop'&&!this.log.complete.includes('parkade')){this.g.hud.toast('Complete the eight lower decks first','info');return;}
+    if(!['rival','tandem','parkTandem'].includes(id)&&(this.g.state!=='running'||this.g.mode?.id!=='roam')){
+      this.g.beginRun('roam');
+    }
+    this.start(id);
+    this.g?.refreshMapQuests?.();
   }
   weather(){
     let w=this.g.mode?.id==='roam'?this.log.weather:'After rain';
     if(w==='Passing showers')w=weatherOptions[Math.floor(this.clock/65)%3];
     this.g.scenery.weather=w;
-    this.g.scenery.reflect.opacity=w==='Clear'?.19:w==='Rain'?.76:.51;
-    this.g.roads.streetMaterial.roughness=w==='Clear'?.78:w==='Rain'?.26:.44;
+    this.g.scenery.reflect.opacity=w==='Clear'?.05:w==='Rain'?.30:.16;
+    // Even in the rain the asphalt stays diffuse; the wet read comes from the
+    // puddle films and neon spill, never from a mirror-smooth carriageway.
+    this.g.roads.streetMaterial.roughness=w==='Clear'?.9:w==='Rain'?.62:.72;
   }
   start(id){
     if(id==='rooftop'&&!this.log.complete.includes('parkade')){this.g.hud.toast('Complete the eight lower decks first','info');return}

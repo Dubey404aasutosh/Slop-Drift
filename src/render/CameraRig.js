@@ -8,6 +8,7 @@ export const CAMERA_MODES = Object.freeze(['chase', 'far', 'hood', 'cockpit']);
 const MODE_LABELS = Object.freeze({ chase: 'CHASE', far: 'FAR', hood: 'HOOD', cockpit: 'COCKPIT' });
 const UP = new THREE.Vector3(0, 1, 0);
 const ROLL_AXIS = new THREE.Vector3(0, 0, 1);
+const PITCH_AXIS = new THREE.Vector3(1, 0, 0);
 
 /**
  * Chase-camera tuning. Kept together so the whole feel reads as one unit:
@@ -101,7 +102,11 @@ export class CameraRig {
     this.cockpitEye = (({ x, y, z }) => ({ x, y: y + 0.13, z }))(cockpitEye('drift'));
     this.shake = 0;
     this.shakeEnabled = true;
+    this.kick = 0; // redline-shift tilt, decays to 0
+    this.kickVel = 0;
     this.orbitAngle = 0;
+    this.lookYaw = 0;
+    this.lookPitch = 0;
     this.blendTime = 1;
     this.blendFromPosition = new THREE.Vector3();
     this.blendFromQuaternion = new THREE.Quaternion();
@@ -140,6 +145,11 @@ export class CameraRig {
     this.shake = Math.min(1.2, this.shake + amount);
   }
 
+  /** A redline upshift jolts the camera: a quick nose-up tilt that springs back. */
+  shiftKick(amount = 1) {
+    if (this.shakeEnabled) this.kickVel += 0.9 * amount;
+  }
+
   resize(width, height) {
     this.camera.aspect = width / Math.max(1, height);
     this.camera.updateProjectionMatrix();
@@ -165,6 +175,10 @@ export class CameraRig {
     const lookBack = Boolean(input?.lookBack);
     const freeLook = input?.freeLook?.active ? input.freeLook : null;
     const snap = this.needsSnap;
+    // Ease back along the orbit after release, including when looking behind the car.
+    const recenter = snap ? 0 : Math.exp(-9 * dt);
+    this.lookYaw = freeLook ? freeLook.x : this.lookYaw * recenter;
+    this.lookPitch = freeLook ? freeLook.y : this.lookPitch * recenter;
     const speedT = smoothstep(TUNING.speedFovStart, TUNING.speedFovEnd, planarSpeed);
 
     // ---- slide detection: the angle between where the nose points and where the car is going
@@ -272,16 +286,12 @@ export class CameraRig {
       position.copy(offset).applyQuaternion(state.quaternion).add(state.position);
       // In the seat the head tips a little down, so the dash, the wheel and the hands sit in view.
       const headTilt = cockpit && !lookBack ? (this.cockpitEye.pitch ?? -0.1) : 0;
-      euler.set((freeLook ? freeLook.y : 0) + headTilt, (freeLook ? freeLook.x : 0) + (lookBack ? Math.PI : 0), 0, 'YXZ');
+      euler.set(this.lookPitch + headTilt, this.lookYaw + (lookBack ? Math.PI : 0), 0, 'YXZ');
       desiredQuaternion.copy(this.interiorQuaternion).multiply(lookQuaternion.setFromEuler(euler));
       fovTarget = CONFIG.camera.fovBase + interiorSpeedFov + (cockpit ? 7 : 3) + 4.5 * this.boost;
     } else {
-      let yaw = this.yaw + (lookBack ? Math.PI : 0);
-      let pitchLift = 0;
-      if (freeLook) {
-        yaw -= freeLook.x;
-        pitchLift = -freeLook.y * this.distance;
-      }
+      const yaw = this.yaw + (lookBack ? Math.PI : 0) - this.lookYaw;
+      const pitchLift = -this.lookPitch * this.distance;
       const dirX = Math.sin(yaw);
       const dirZ = -Math.cos(yaw);
       const rightX = Math.cos(yaw);
@@ -307,6 +317,13 @@ export class CameraRig {
       desiredQuaternion.setFromRotationMatrix(lookMatrix);
       if (this.roll !== 0) {
         desiredQuaternion.multiply(lookQuaternion.setFromAxisAngle(ROLL_AXIS, this.roll));
+      }
+      // Damped spring for the shift kick (about a quarter of a second).
+      this.kickVel += (-this.kick * 220 - this.kickVel * 22) * dt;
+      this.kick += this.kickVel * dt;
+      if (Math.abs(this.kick) > 1e-4) {
+        desiredQuaternion.multiply(lookQuaternion.setFromAxisAngle(PITCH_AXIS, this.kick * 0.9));
+        desiredQuaternion.multiply(lookQuaternion.setFromAxisAngle(ROLL_AXIS, this.kick * 0.5));
       }
       fovTarget = CONFIG.camera.fovBase + speedFov
         + TUNING.driftFov * this.drift + TUNING.boostFov * this.boost;

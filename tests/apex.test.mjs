@@ -13,9 +13,13 @@ import {ApexService,boxFor} from '../src/game/apexSport.js';
 
 const t=performance.now(),world=await new World(MAPS.apex.config).build(),{main,bridge,under,pit}=world.apex;
 console.log('World build',Math.round(performance.now()-t),'ms');
-const frame=(road,s)=>road.frameAt(s,{});
-// Menu initialization reads all road outlines before the first rendered frame.
+// The game calls this for the minimap right after building the world (Game.init): it must not throw.
 const mapData = world.getMapData();
+assert(mapData.roads.length === world.roads.length && mapData.roads.every(r => r.points.length >= 4), 'minimap data for every Apex road');
+const spawn = world.getSpawn('loop', world.routes.loop.startS);
+assert(Number.isFinite(spawn.position.y) && Math.abs(Math.hypot(spawn.quaternion.x, spawn.quaternion.y, spawn.quaternion.z, spawn.quaternion.w) - 1) < 1e-3, 'Apex spawn sits on the deck with a unit rotation');
+const frame = (road, s) => road.frameAt(s, {});
+// Menu initialization reads all road outlines before the first rendered frame.
 assert.equal(mapData.roads.length, world.roads.length);
 for (const route of Object.values(world.routes)) {
   const road = mapData.roads.find(r => r.id === mapData.routeRoads[route.id]);
@@ -163,7 +167,7 @@ assert(repaired.repair);assert.equal(service.stops,1);assert.equal(service.fuel,
 const controls={throttle:1,brake:0};service.controls(controls,{speedKmh:76});assert.equal(controls.throttle,0);assert(controls.brake>0);
 for(const [routeId,route] of Object.entries(world.routes)){
 const road=world.roads[route.roadId],mode={id:routeId,route:routeId,laps:1,trackLimits:false},session=new RaceSession({world,mode});
-const car=new Vehicle({world,handling:'Balanced'});car.setHandling('Balanced',getCar('gt').tuning);car.teleport(world.getSpawn(routeId,route.startS-6));
+const car=new Vehicle({world,assists:{handling:'balanced'}});car.setTuning(getCar('gt').tuning);car.teleport(world.getSpawn(routeId,route.startS-6));
 let maxOffset=0,air=0;
 const loc={},ahead={},probe={};
 for(let i=0;i<60*840&&!session.finished;i++){
