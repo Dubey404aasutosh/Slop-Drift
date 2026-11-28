@@ -42,6 +42,24 @@ uniform sampler2D uCutRock;
 #ifdef HOLLOW_YARDS
 uniform sampler2D uYardGravel;
 #endif
+#ifdef HOLLOW_PORTALS
+uniform vec4 uCavePortalA;
+uniform vec4 uCaveDirA;
+uniform vec4 uCavePortalB;
+uniform vec4 uCaveDirB;
+bool inCavePortal(vec3 wp, vec4 portal, vec4 dir) {
+  vec3 rel = wp - portal.xyz;
+  float along = dot(rel.xz, dir.xz);
+  if (along < -3.0 || along > 26.0) return false;
+  float lat = abs(rel.x * -dir.z + rel.z * dir.x);
+  float roadY = portal.y + along * dir.y;
+  float dy = wp.y - roadY;
+  if (dy < -2.0 || dy > dir.w) return false;
+  float nx = lat / max(1.0, portal.w);
+  float ny = max(0.0, dy) / max(1.0, dir.w);
+  return (nx * nx + ny * ny) < 1.0;
+}
+#endif
 uniform float uSunShadeStrength;
 uniform vec4 uGrassBank;      // xy: centre (world x, z), z: radius (0 = none); grass holds on steeper banks inside
 varying vec3 vTerrainPos;
@@ -64,6 +82,9 @@ vec4 terrainTriplanar(vec3 p, vec3 weights, float scale) {
 const FRAGMENT_COLOR = /* glsl */ `
 {
   vec3 wp = vTerrainPos;
+  #ifdef HOLLOW_PORTALS
+  if (inCavePortal(wp, uCavePortalA, uCaveDirA) || inCavePortal(wp, uCavePortalB, uCaveDirB)) discard;
+  #endif
   vec2 controlUv = (wp.xz + uHalf) * uControlScale + uControlBias;
   vec4 control = texture2D(uControl, controlUv);
   vec2 nxz = control.rg * 2.0 - 1.0;
@@ -182,8 +203,9 @@ const FRAGMENT_COLOR = /* glsl */ `
     float grain = dot(grit, vec3(.30,.59,.11));
     float weeds = smoothstep(.38,.73, nFine.g*.45 + nMid.r*.55 - bed*.15);
     vec3 silt = mix(vec3(.057,.045,.032), vec3(.12,.135,.068),weeds);
-    albedo = silt * (.49 + 3.3 * sqrt(grain)) * (.70 + .54*nMicro.b);
-    terrainRoughness=mix(.56,.94,weeds);
+    vec3 yardAlbedo = silt * (.49 + 3.3 * sqrt(grain)) * (.70 + .54*nMicro.b);
+    albedo = mix(yardAlbedo, rock * .78, steep * .92);
+    terrainRoughness = mix(mix(.56,.94,weeds), rockSheen, steep);
   #endif
   diffuseColor.rgb = albedo * mix(0.72, 1.0, min(1.0, terrainOcclusion));
 }
@@ -230,7 +252,7 @@ export function createTerrainUniforms({ control, noise, sunShade, grid, mountain
 export function createTerrainMaterial(shared, { heightMap, lodStep, skirtDepth }) {
   const material = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, metalness: 0 });
   if(shared.uCutRock)material.defines={APEX_CUTS:1};
-  if(shared.uYardGravel)material.defines={HOLLOW_YARDS:1};
+  if(shared.uYardGravel)material.defines={HOLLOW_YARDS:1,...(shared.uCavePortalA?{HOLLOW_PORTALS:1}:{})};
   const own = {
     uHeightMap: { value: heightMap },
     uLodStep: { value: lodStep },

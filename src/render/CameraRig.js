@@ -306,6 +306,15 @@ export class CameraRig {
       );
       const floor = this.world.heightAt(position.x, position.z, state.position.y) + 0.85;
       if (position.y < floor) position.y = floor;
+      if (this.world.cave) {
+        const cave = this.world.cave;
+        const loc = this.caveLoc || (this.caveLoc = {});
+        if (this.world.roads[cave.roadId].locate(position.x, position.z, loc) && !loc.beyondEnd
+          && loc.s >= cave.s0 - 2 && loc.s <= cave.s1 + 2 && loc.distance <= cave.shellHalf + 6) {
+          const ceil = loc.y + cave.shellHeight - 1.6;
+          if (position.y > ceil) position.y = ceil;
+        }
+      }
 
       const lead = 4.2 + Math.min(8, planarSpeed * 0.12) + this.drift * 1.2;
       target.set(

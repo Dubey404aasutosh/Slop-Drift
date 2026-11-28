@@ -9,8 +9,8 @@ import { smoothstep } from '../core/math.js';
 const TAU = Math.PI * 2;
 // The old gallery is replaced by a natural massif on the Vanishing Road. The
 // road keeps its surveyed grade while the mountain is raised around it; a
-// rendered rock shell and roof strip turn the carved cutting into a cave.
-const CAVE = { s0: 3950, s1: 4550, roofHalf: 22, shellHalf: 9.5, shellHeight: 11.5, height: 168, radius: 230 };
+// watertight rock shell and monumental portals turn the bore into a cave.
+const CAVE = { s0: 3950, s1: 4550, roofHalf: 24, shellHalf: 9.8, shellHeight: 12.4, height: 176, radius: 245 };
 function elevation(x,z) {
   return 19 + 5*Math.sin(x/167) + 6*Math.cos(z/194) + 3*Math.sin((x-z)/95)
     +40*Math.exp(-(((x+850)/245)**2+((z+590)/210)**2));
@@ -67,40 +67,44 @@ export async function buildHollowCreek(world,stage) {
   }
   road(cut,false,'Mine service cutting',3.3);
   world.mineGate=world.roads[9].frameAt(28,{});
-  // Survey the cave corridor once. Every terrain sample asks which point of the
-  // corridor is nearest; the massif is then gated along the road so the tram
-  // incline before the portal and the mill beyond it stay clear.
-  const caveRoad=world.roads[2],caveSamples=[];
+  // Survey the cave corridor once. Every massif query blends smooth Gaussian
+  // capsules along the core of the bore so sharp interior bends never create a
+  // nearest-sample seam across the mountain face.
+  const caveRoad=world.roads[2],caveSamples=[],massifCapsules=[];
   let caveMinX=Infinity,caveMaxX=-Infinity,caveMinZ=Infinity,caveMaxZ=-Infinity;
-  for(let s=CAVE.s0-160;s<=CAVE.s1+160;s+=12){
+  for(let s=CAVE.s0-120;s<=CAVE.s1+120;s+=8){
     const f=caveRoad.frameAt(s,{});
     caveSamples.push({x:f.x,z:f.z,s,y:f.y});
     caveMinX=Math.min(caveMinX,f.x);caveMaxX=Math.max(caveMaxX,f.x);
     caveMinZ=Math.min(caveMinZ,f.z);caveMaxZ=Math.max(caveMaxZ,f.z);
   }
-  const caveSpan=(x,z)=>{
-    let best=Infinity,along=0,height=0;
-    for(const p of caveSamples){
-      const dx=x-p.x,dz=z-p.z,d=dx*dx+dz*dz;
-      if(d<best){best=d;along=p.s;height=p.y;}
-    }
-    return {d:Math.sqrt(best),s:along,y:height};
-  };
+  for(let s=CAVE.s0+10;s<=CAVE.s1-10;s+=16){
+    const f=caveRoad.frameAt(s,{});
+    const endTaper=smoothstep(CAVE.s0-25,CAVE.s0+125,s)*(1-smoothstep(CAVE.s1-125,CAVE.s1+25,s));
+    const peak=.86+.18*Math.sin(s*.008+1.2);
+    const rad=CAVE.radius*(.55+.45*Math.pow(endTaper,.55));
+    massifCapsules.push({x:f.x,z:f.z,endTaper,peak,rad});
+  }
   const massif=(x,z)=>{
     if(x<caveMinX-360||x>caveMaxX+360||z<caveMinZ-360||z>caveMaxZ+360)return 0;
-    const {d,s}=caveSpan(x,z);
-    if(d>340)return 0;
-    // The cliff face rises over the last sixty metres before each portal and
-    // reaches full height well inside the massif, so the entrances sit at the
-    // foot of a slope instead of under a vertical curtain of rock.
-    const gate=smoothstep(CAVE.s0-60,CAVE.s0+180,s)*(1-smoothstep(CAVE.s1-180,CAVE.s1+60,s));
-    if(gate<=0)return 0;
-    const ridge=1-smoothstep(42,CAVE.radius,d);
-    const shape=Math.pow(ridge,1.22);
-    // Peaks wander along the ridge so the skyline is a mountain, not a wall.
-    const peak=.82+.26*Math.sin(s*.0061+1.7)+.12*Math.sin(s*.0173-.4);
-    const noise=(10*Math.sin(x*.018+z*.013)+5.5*Math.sin(x*.047-z*.031)+2.2*Math.sin(x*.11+z*.073))*gate*ridge;
-    return CAVE.height*peak*gate*shape+noise;
+    let accum=0,maxDome=0,maxRidge=0;
+    for(let i=0;i<massifCapsules.length;i++){
+      const c=massifCapsules[i];
+      const dx=x-c.x,dz=z-c.z,d2=dx*dx+dz*dz;
+      if(d2>=c.rad*c.rad)continue;
+      const d=Math.sqrt(d2);
+      const ridge=1-smoothstep(34,c.rad,d);
+      const dome=CAVE.height*c.peak*c.endTaper*Math.pow(ridge,1.18);
+      if(dome>maxDome)maxDome=dome;
+      if(ridge>maxRidge)maxRidge=ridge;
+      const u=dome/CAVE.height;
+      accum+=u*u*u*u;
+    }
+    if(accum<=1e-8)return 0;
+    const smoothDome=Math.max(maxDome*.45,CAVE.height*Math.pow(accum,.25)*.78);
+    // Pure world-space ridges and crags: zero dependence on curve parameter s.
+    const ridgeNoise=(12*Math.sin(x*.016+z*.012)+6.5*Math.sin(x*.043-z*.029)+2.8*Math.cos(x*.097+z*.068))*maxRidge;
+    return Math.max(0,smoothDome+ridgeNoise);
   };
   const bank=world.roads[0].frameAt(2350,{});
   const lakeX=bank.x-110*bank.rx,lakeZ=bank.z-110*bank.rz;
@@ -120,10 +124,10 @@ export async function buildHollowCreek(world,stage) {
   world.cave={roadId:2,...CAVE,start:caveStart,end:caveEnd,massif,surface:ground};
   await world.grid.fill(ground,f=>stage(.15+.45*f,'Grading the creek valley'));
   world.grid.carve(world.roads,[],world.config.road);
-  // `carve()` must keep the carriageway open, so it cuts a trench through the
-  // massif. Raise everything outside the shell corridor back to the mountain
-  // surface. The open slot above the road is sealed by the roof strip and the
-  // two portal walls in HollowCave, so the cutting is never visible.
+  // `carve()` keeps the approach open, but cuts a trench through the massif.
+  // Restore the mountain over the bore while leaving a clean open throat at
+  // s0..s0+10 and s1-10..s1 hidden completely inside the portal cliff collar,
+  // so no 6 m terrain triangle can slice across the cave entrance.
   {
     const {size,cell,heights,half}=world.grid,c=world.cave;
     const pad=380,otherRoads=world.roads.filter(rd=>rd.id!==c.roadId),loc={};
@@ -133,23 +137,19 @@ export async function buildHollowCreek(world,stage) {
       const z=iz*cell-half;
       for(let ix=minX;ix<=maxX;ix++){
         const x=ix*cell-half;
-        // Project onto the carriageway itself, not the nearest survey sample:
-        // on a bend the sample distance overstates the lateral offset and the
-        // cut slope would poke through the shell.
-        if(!caveRoad.locate(x,z,loc)||loc.beyondEnd||loc.s<c.s0||loc.s>c.s1)continue;
-        // Close the massif over the carriageway too, not just beside it. The
-        // terrain is single-sided, so from inside the cave its underside is
-        // culled and the rock shell is all that draws; from outside the
-        // mountain reads as unbroken rock instead of a trench with a lid.
-        // Other roads keep their carved corridor even where the massif's
-        // outer skirt reaches them.
+        if(!caveRoad.locate(x,z,loc)||loc.beyondEnd||loc.s<c.s0-8||loc.s>c.s1+8)continue;
         let blocked=false;
         for(const rd of otherRoads){
           if(rd.locate(x,z,loc)&&!loc.beyondEnd&&loc.distance<26){blocked=true;break;}
         }
         if(blocked)continue;
+        const flankAlpha=smoothstep(c.shellHalf+1.5,c.shellHalf+10.5,loc.distance);
+        const spanAlpha=smoothstep(c.s0+11,c.s0+21,loc.s)*(1-smoothstep(c.s1-21,c.s1-11,loc.s));
+        const restore=Math.max(spanAlpha,flankAlpha*smoothstep(c.s0-8,c.s0+4,loc.s)*(1-smoothstep(c.s1-4,c.s1+8,loc.s)));
+        if(restore<=0)continue;
         const i=iz*size+ix,h=ground(x,z);
-        if(h>heights[i])heights[i]=h;
+        const target=heights[i]+(h-heights[i])*restore;
+        if(target>heights[i])heights[i]=target;
       }
     }
     world.grid.updateRange();

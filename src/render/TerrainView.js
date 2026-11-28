@@ -65,6 +65,13 @@ export class TerrainView {
       this.yardGravel.wrapS=this.yardGravel.wrapT=THREE.RepeatWrapping;
       this.yardGravel.anisotropy=4;
       this.uniforms.uYardGravel={value:this.yardGravel};
+      if(world.cave){
+        const c=world.cave, st=c.start, en=c.end;
+        this.uniforms.uCavePortalA={value:new THREE.Vector4(st.x,st.y,st.z,c.shellHalf*.92)};
+        this.uniforms.uCaveDirA={value:new THREE.Vector4(st.tx,st.grade||0,st.tz,c.shellHeight*.94)};
+        this.uniforms.uCavePortalB={value:new THREE.Vector4(en.x,en.y,en.z,c.shellHalf*.92)};
+        this.uniforms.uCaveDirB={value:new THREE.Vector4(-en.tx,-(en.grade||0),-en.tz,c.shellHeight*.94)};
+      }
     }
     this.levels = LOD_STEPS.map((step, index) => this.createLevel(step, index));
     this.stats.bakeMs = performance.now() - started;
@@ -104,8 +111,18 @@ export class TerrainView {
         }
       }
     };
+    const cave = this.world.cave;
     for (const current of this.world.roads) {
-      for (let i = 0; i < current.count; i += 1) stamp(current.px[i], current.pz[i], current.ribbonHalfAt(i) + road.bedMargin);
+      const isCaveRoad = cave && current.id === cave.roadId;
+      for (let i = 0; i < current.count; i += 1) {
+        if (isCaveRoad) {
+          const s = i * current.spacing;
+          // Inside the closed mountain massif, keep the terrain grid intact at
+          // coarse LODs instead of pulling the summit down onto the bore.
+          if (s > cave.s0 + 2 && s < cave.s1 - 2) continue;
+        }
+        stamp(current.px[i], current.pz[i], current.ribbonHalfAt(i) + road.bedMargin);
+      }
     }
     for (const plaza of this.world.plazas || (this.world.plaza ? [this.world.plaza] : [])) {
       // Cover the disc with stamps so the same code handles it.
@@ -142,10 +159,15 @@ export class TerrainView {
             || this.blockHasBed[Math.floor(maxZ / BLOCK) * blocks + Math.floor(minX / BLOCK)]
             || this.blockHasBed[Math.floor(maxZ / BLOCK) * blocks + Math.floor(maxX / BLOCK)];
           if (nearBed) {
-            for (let z = minZ; z <= maxZ; z += 1) {
-              const row = z * size;
-              for (let x = minX; x <= maxX; x += 1) {
-                if (this.bedMask[row + x] && heights[row + x] < height) height = heights[row + x];
+            const vx = ix * this.grid.cell - this.grid.half;
+            const vz = iz * this.grid.cell - this.grid.half;
+            const massifRoof = this.world.cave && this.world.cave.massif(vx, vz) > 14 && height > 65;
+            if (!massifRoof) {
+              for (let z = minZ; z <= maxZ; z += 1) {
+                const row = z * size;
+                for (let x = minX; x <= maxX; x += 1) {
+                  if (this.bedMask[row + x] && heights[row + x] < height) height = heights[row + x];
+                }
               }
             }
           }
