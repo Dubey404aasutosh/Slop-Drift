@@ -45,6 +45,66 @@ function gable() {
   for(let i=0;i<v.count;i++)uv.push(v.getZ(i)+.5,(v.getY(i)+.15*Math.abs(v.getX(i)))*.65);
   geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.computeVertexNormals();g.dispose();return geo;
 }
+function trainSidingTexture() {
+  const canvas=document.createElement('canvas');canvas.width=256;canvas.height=256;
+  const c=canvas.getContext('2d');
+  c.fillStyle='#525a52';c.fillRect(0,0,256,256);
+  // Weathered timber planks & rusted steel seams.
+  for(let x=0;x<256;x+=16){
+    c.fillStyle=x%32===0?'rgba(24,28,24,.46)':'rgba(78,62,48,.26)';
+    c.fillRect(x,0,2,256);
+  }
+  for(let y=0;y<256;y+=64){
+    c.fillStyle='rgba(26,20,18,.58)';c.fillRect(0,y,256,3);
+  }
+  // Rust drips and moss stains.
+  for(let i=0;i<160;i++){
+    const x=Math.abs(Math.sin(i*12.7))*256,y=Math.abs(Math.cos(i*41.3))*256;
+    c.fillStyle=i%3===0?'rgba(148,76,44,.34)':i%3===1?'rgba(66,98,52,.36)':'rgba(22,26,24,.28)';
+    c.fillRect(x,y,4+(i%14),12+(i%28));
+  }
+  const tex=new T.CanvasTexture(canvas);tex.colorSpace=T.SRGBColorSpace;
+  tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.anisotropy=4;return tex;
+}
+function crowGeometry() {
+  const p = [
+    // Sleek perched body & tail silhouette
+    0, 0, .28,  -.08, .08, -.08,   0, .14, .18,
+    0, 0, .28,   0, .14, .18,     .08, .08, -.08,
+    // Pointed beak
+    0, .13, .18,  -.03, .13, .30,  .03, .13, .30,
+    // Slightly cupped perched wings
+    -.06, .08, .06,  -.26, .16, -.12,  -.02, .05, -.24,
+     .06, .08, .06,   .02, .05, -.24,   .26, .16, -.12,
+  ];
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(p,3));
+  g.computeVertexNormals();
+  return g;
+}
+function candleFlameGeometry() {
+  const positions=[],uvs=[],indices=[];
+  for(const [x,z] of [[.5,0],[0,.5]]){
+    const b=positions.length/3;
+    positions.push(-x,-.5,-z, x,-.5,z, x,.5,z, -x,.5,-z);
+    uvs.push(0,0, 1,0, 1,1, 0,1);
+    indices.push(b,b+1,b+2,b,b+2,b+3);
+  }
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+  g.setAttribute('uv',new T.Float32BufferAttribute(uvs,2));
+  g.setIndex(indices);return g;
+}
+function candleFlameTexture() {
+  const canvas=document.createElement('canvas');canvas.width=64;canvas.height=96;
+  const c=canvas.getContext('2d');
+  const g=c.createRadialGradient(32,58,1,32,54,36);
+  g.addColorStop(0,'rgba(255,255,235,1)');g.addColorStop(.26,'rgba(255,215,120,.95)');
+  g.addColorStop(.55,'rgba(255,130,30,.65)');g.addColorStop(1,'rgba(180,40,0,0)');
+  c.fillStyle=g;c.beginPath();c.moveTo(32,6);c.bezierCurveTo(46,32,54,54,46,74);
+  c.bezierCurveTo(40,86,24,86,18,74);c.bezierCurveTo(10,54,18,32,32,6);c.fill();
+  const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;return map;
+}
 function signTexture(text) {
   const canvas=document.createElement('canvas'); canvas.width=512; canvas.height=96;
   const c=canvas.getContext('2d');
@@ -59,9 +119,9 @@ export class HollowCreekTown {
     this.world=world;
     this.lamps=[];this.clock=0;this.outage=0;this.chunks=[];this.textures=[];
     const random=createRandom(3927), cube=new T.BoxGeometry(),roof=gable();
-    const stone=new T.MeshStandardMaterial({color:0x465054,roughness:.88,side:T.DoubleSide});
-    const wood=new T.MeshStandardMaterial({color:0x3d3937,roughness:.86});
-    const iron=new T.MeshStandardMaterial({color:0x273238,roughness:.61});
+    const stone=new T.MeshStandardMaterial({color:0x626c70,roughness:.88,side:T.DoubleSide});
+    const wood=new T.MeshStandardMaterial({color:0x584d45,roughness:.86});
+    const iron=new T.MeshStandardMaterial({color:0x364249,roughness:.62});
     const amber=new T.MeshBasicMaterial({color:0xffdb91});
     const faded=new T.MeshStandardMaterial({color:0x929b94,roughness:.74});
     const texture=new T.TextureLoader().load(sheetURL);texture.colorSpace=T.SRGBColorSpace;
@@ -145,30 +205,36 @@ export class HollowCreekTown {
     const spill=new T.PlaneGeometry(1,1);spill.rotateX(-Math.PI/2);
     this.parts.spill=[spill,new T.MeshBasicMaterial({map:lightMap,color:0xd3bd8c,transparent:true,depthWrite:false,blending:T.AdditiveBlending,polygonOffset:true,polygonOffsetFactor:-1})];
     this.parts.tunnelLamp=[cube,amber];this.parts.exitLamp=[cube,amber];this.parts.trainLamp=[cube,amber];
-    // Horror dressing and the abandoned train. The candle spill reuses the
-    // lamp falloff map so every warm light has the same soft footprint.
-    const boneMat=new T.MeshStandardMaterial({color:0xd8ceb6,roughness:.93});
-    const pumpkinMat=new T.MeshStandardMaterial({color:0x9b4a17,roughness:.84});
-    const pumpkinGlow=new T.MeshBasicMaterial({color:0xffb45c});
-    const soilMat=new T.MeshStandardMaterial({color:0x2b241c,roughness:1});
-    const clothMat=new T.MeshStandardMaterial({color:0x6e6047,roughness:.96});
-    const burlapMat=new T.MeshStandardMaterial({color:0xb39a72,roughness:.95});
-    const hatMat=new T.MeshStandardMaterial({color:0x241f1a,roughness:.96});
-    const rustMat=new T.MeshStandardMaterial({color:0x5c4438,roughness:.96,metalness:.18});
-    const darkGlass=new T.MeshBasicMaterial({color:0x0a1113});
-    const vineMat=new T.MeshStandardMaterial({color:0x3a4a2c,roughness:.96});
-    const trainBodyMat=new T.MeshStandardMaterial({color:0x4a4f4c,roughness:.8,metalness:.35});
-    const trainRoofMat=new T.MeshStandardMaterial({color:0x3a3c38,roughness:.9,metalness:.2});
-    this.parts.candle=[cube,new T.MeshStandardMaterial({color:0xd8cfae,roughness:.82})];
-    this.parts.flame=[new T.ConeGeometry(.5,1,6),new T.MeshBasicMaterial({color:0xffb45a})];
-    this.parts.candleSpill=[spill,new T.MeshBasicMaterial({map:lightMap,color:0xffa45a,transparent:true,opacity:.5,depthWrite:false,blending:T.AdditiveBlending,polygonOffset:true,polygonOffsetFactor:-1})];
+    this.parts.redLamp=[cube,new T.MeshBasicMaterial({color:0xff3024})];
+    // Horror dressing and the abandoned train. The candle flame uses crossed
+    // glowing additive cards and the train carries weathered dark siding.
+    const boneMat=new T.MeshStandardMaterial({color:0xc9bfaa,roughness:.93});
+    const pumpkinMat=new T.MeshStandardMaterial({color:0x8a3d12,roughness:.86});
+    const pumpkinGlow=new T.MeshBasicMaterial({color:0xffa842});
+    const soilMat=new T.MeshStandardMaterial({color:0x221b15,roughness:1});
+    const clothMat=new T.MeshStandardMaterial({color:0x4d4332,roughness:.96});
+    const burlapMat=new T.MeshStandardMaterial({color:0x9c8460,roughness:.95});
+    const hatMat=new T.MeshStandardMaterial({color:0x1b1713,roughness:.96});
+    const rustMat=new T.MeshStandardMaterial({color:0x6c4838,roughness:.94,metalness:.2});
+    const darkGlass=new T.MeshBasicMaterial({color:0x070c0e});
+    const vineMat=new T.MeshStandardMaterial({map:leaves,alphaTest:.28,color:0x507238,roughness:.95,side:T.DoubleSide});
+    const trainTex=trainSidingTexture();this.textures.push(trainTex);
+    const trainBodyMat=new T.MeshStandardMaterial({map:trainTex,bumpMap:trainTex,bumpScale:.04,color:0xaeb6ac,roughness:.86,metalness:.18});
+    const trainRoofMat=new T.MeshStandardMaterial({color:0x525852,roughness:.88,metalness:.2});
+    const trainCoachMat=new T.MeshStandardMaterial({map:trainTex,bumpMap:trainTex,bumpScale:.035,color:0xab6c5a,roughness:.86,metalness:.12});
+    const candleFlameTex=candleFlameTexture();this.textures.push(candleFlameTex);
+    const candleFlameMat=new T.MeshBasicMaterial({map:candleFlameTex,color:0xffc26b,transparent:true,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide});
+    this.parts.candle=[new T.CylinderGeometry(.45,.56,1,8),new T.MeshStandardMaterial({color:0xded5b8,roughness:.82})];
+    this.parts.flame=[candleFlameGeometry(),candleFlameMat];
+    this.parts.candleSpill=[spill,new T.MeshBasicMaterial({map:lightMap,color:0xff9c48,transparent:true,opacity:.56,depthWrite:false,blending:T.AdditiveBlending,polygonOffset:true,polygonOffsetFactor:-1})];
     this.parts.skull=[new T.SphereGeometry(.5,8,6),boneMat];
     this.parts.bone=[cube,boneMat];
-    this.parts.pumpkin=[new T.SphereGeometry(.5,10,7),pumpkinMat];
-    this.parts.stem=[new T.CylinderGeometry(.5,.62,1,6),new T.MeshStandardMaterial({color:0x43502a,roughness:.9})];
+    this.parts.crow=[crowGeometry(),new T.MeshStandardMaterial({color:0x14171a,roughness:.84,side:T.DoubleSide})];
+    this.parts.pumpkin=[new T.SphereGeometry(.5,10,7),new T.MeshStandardMaterial({color:0xb85218,roughness:.82})];
+    this.parts.stem=[new T.CylinderGeometry(.45,.62,1,6),new T.MeshStandardMaterial({color:0x46582a,roughness:.9})];
     this.parts.pumpkinFace=[cube,pumpkinGlow];
     this.parts.mound=[new T.SphereGeometry(.5,10,6),soilMat];
-    this.parts.grave=[cube,new T.MeshStandardMaterial({color:0x6d706a,roughness:.95})];
+    this.parts.grave=[cube,new T.MeshStandardMaterial({color:0x6d746c,roughness:.94})];
     this.parts.scareBody=[cube,clothMat];
     this.parts.scareHead=[new T.SphereGeometry(.5,9,7),burlapMat];
     this.parts.scareHat=[new T.ConeGeometry(.5,1,7),hatMat];
@@ -177,12 +243,14 @@ export class HollowCreekTown {
     this.parts.carWheel=[new T.CylinderGeometry(.5,.5,1,14).rotateZ(Math.PI/2),iron];
     this.parts.vine=[cube,vineMat];
     this.parts.trainBody=[cube,trainBodyMat];
+    this.parts.trainCoach=[cube,trainCoachMat];
     this.parts.trainRoof=[cube,trainRoofMat];
     this.parts.trainWindow=[cube,darkGlass];
     this.parts.trainWheel=[new T.CylinderGeometry(.5,.5,1,14).rotateX(Math.PI/2),iron];
     this.parts.boiler=[new T.CylinderGeometry(.5,.5,1,14).rotateZ(Math.PI/2),trainBodyMat];
     this.parts.stack=[new T.CylinderGeometry(.42,.52,1,10),iron];
     this.parts.dome=[new T.SphereGeometry(.5,10,6),trainBodyMat];
+    this.parts.wreckSpill=[spill,new T.MeshBasicMaterial({map:lightMap,color:0xffc670,transparent:true,opacity:.36,depthWrite:false,blending:T.AdditiveBlending,polygonOffset:true,polygonOffsetFactor:-1})];
     this.textures.push(this.parts.candleSpill[1].map);
     for(const rd of world.roads) {
       let pole=null;
@@ -348,27 +416,46 @@ export class HollowCreekTown {
     };
     this.parts.window=[cube,new T.MeshBasicMaterial({color:0x87c6ad})];
     buildLandmarks(world,place,registerSign,obstacles,beam);
-    // A single oil lamp at the station canopy: the only warm light on this
-    // stretch of road, just enough to silhouette the rusted train.
+    // Warm flickering oil lamps at the station & graveyard silhouette the overgrown train & church without washing them out.
     const rail=world.sites.rail;
     if(rail){
       const side=Math.sign(rail.offset);
       const lx=rail.x-rail.rx*12.2*side, lz=rail.z-rail.rz*12.2*side;
-      const lamp=new T.PointLight(0xffa45a,10,26,2);
-      lamp.position.set(lx,rail.y+3.0,lz);
+      const lamp=new T.PointLight(0xff9848,36,42,1.45);
+      lamp.position.set(lx,rail.y+3.3,lz);
       this.group.add(lamp);this.stationLamp=lamp;
-      const glow=new T.Sprite(new T.SpriteMaterial({map:this.parts.spill[1].map,color:0xffb060,transparent:true,opacity:.5,blending:T.AdditiveBlending,depthWrite:false}));
-      glow.position.copy(lamp.position);glow.scale.set(2.6,2.6,1);
+      const locoLx=rail.x+rail.tx*13-rail.rx*11.5*side, locoLz=rail.z+rail.tz*13-rail.rz*11.5*side;
+      const locoLamp=new T.PointLight(0xff8438,30,36,1.45);
+      locoLamp.position.set(locoLx,rail.y+3.3,locoLz);
+      this.group.add(locoLamp);this.stationLocoLamp=locoLamp;
+      const glow=new T.Sprite(new T.SpriteMaterial({map:this.parts.spill[1].map,color:0xff9c48,transparent:true,opacity:.5,blending:T.AdditiveBlending,depthWrite:false}));
+      glow.position.copy(lamp.position);glow.scale.set(3.2,3.2,1);
       this.group.add(glow);this.stationGlow=glow;
     }
+    const church=world.sites.church;
+    if(church){
+      const cs=Math.sign(church.offset);
+      const chLamp=new T.PointLight(0xff8c3e,34,40,1.4);
+      chLamp.position.set(church.x+church.tx*7.6-church.rx*8*cs,church.y+2.8,church.z+church.tz*7.6-church.rz*8*cs);
+      this.group.add(chLamp);this.churchLamp=chLamp;
+      const spireLamp=new T.PointLight(0x9ec0d8,18,38,1.35);
+      spireLamp.position.set(church.x-church.tx*5-church.rx*10*cs,church.y+12,church.z-church.tz*5-church.rz*10*cs);
+      this.group.add(spireLamp);this.churchSpireLamp=spireLamp;
+    }
     buildCreekIndustry(world,place,beam,registerSign,obstacles);
-    // The cave replaces the old gallery. Its rock shell and roof hide the
-    // cutting, while the instanced bats and sparse roadside dressing carry the
-    // horror outside.
     const cave=buildHollowCave(world,random);
     if(cave){this.cave=cave;this.group.add(cave.group);obstacles.push(...cave.obstacles);}
     this.bats=new HollowBats(world,random);this.group.add(this.bats.group);
-    buildHorrorProps(world,place,random,clear,obstacles,world.cave);
+    this.forestEyes=buildHorrorProps(world,place,random,clear,obstacles,world.cave)||[];
+    if(this.forestEyes.length){
+      this.eyeDummy=new T.Object3D();
+      this.eyeGeo=new T.SphereGeometry(.055,6,5);
+      this.eyeMat=new T.MeshBasicMaterial({color:0xd8f5c8,fog:false});
+      this.forestEyeMesh=new T.InstancedMesh(this.eyeGeo,this.eyeMat,this.forestEyes.length*2);
+      this.forestEyeMesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+      this.forestEyeMesh.frustumCulled=false;
+      this.group.add(this.forestEyeMesh);
+    }
     // Stone foundations, collapsed fencing, evergreen silhouettes and gutters
     // keep the roadside readable as it changes from settlement into forest.
     for(let s=0;s<world.roads[2].length;s+=11){
@@ -481,7 +568,7 @@ export class HollowCreekTown {
       for(const [name,matrices] of parts){
         const mesh=new T.InstancedMesh(...this.parts[name],matrices.length);
         matrices.forEach((m,i)=>mesh.setMatrixAt(i,m));mesh.computeBoundingSphere();
-        if(['lamp','spill','window','tunnelLamp','exitLamp','trainLamp'].includes(name)){
+        if(['lamp','spill','window','tunnelLamp','exitLamp','trainLamp','redLamp','wreckSpill'].includes(name)){
           mesh.material=mesh.material.clone();
           this.lamps.push({mesh,cx:group.userData.cx,cz:group.userData.cz,kind:name});
         }
@@ -511,33 +598,57 @@ export class HollowCreekTown {
   update(position,dt=0,night=this.weather.night,carPosition=position){
     for(const group of this.chunks) group.visible=Math.abs(position.x-group.userData.cx)<this.range && Math.abs(position.z-group.userData.cz)<this.range;
     this.clock+=dt;this.windTime.value=this.clock;
-    let insideCave=false;
+    let insideCave=false,targetDark=0;
     const cave=this.world?.cave;
     if(cave && carPosition){
       const loc=this.caveLoc||(this.caveLoc={});
       if(this.world.locate(carPosition.x,carPosition.z,loc) && loc.roadId===cave.roadId && !loc.beyondEnd &&
          loc.s>=cave.s0 && loc.s<=cave.s1 && loc.distance<cave.shellHalf+2.5){
         insideCave=true;this.caveS=loc.s;
+        const depth=Math.min(this.caveS-cave.s0,cave.s1-this.caveS);
+        targetDark=Math.min(1,Math.max(.22,depth/16));
       }
     }
+    const rate=dt>0?(1-Math.exp(-dt*5)):1;
+    this.caveDarkness=(this.caveDarkness||0)+(targetDark-(this.caveDarkness||0))*rate;
     if(insideCave && !this.insideCave && this.bats){
       this.caveVisits=(this.caveVisits||0)+1;
       const road=this.world.roads[cave.roadId],mid=(cave.s0+cave.s1)*.5;
       const dir=this.caveS<mid?1:-1;
-      const f=road.frameAt(this.caveS+dir*16,{});
-      const ceiling=f.y+cave.shellHeight-1.2;
-      this.bats.burst(f.x,f.y+4.5,f.z,28,dir*f.tx,dir*f.tz,ceiling);
-      this.bats.spawnAmbient({x:f.x,y:f.y,z:f.z},10,ceiling);
+      const mouth=road.frameAt(this.caveS+dir*16,{});
+      const deep=road.frameAt(this.caveS+dir*65,{});
+      const ceiling=mouth.y+cave.shellHeight-1.2;
+      // Panicked bats erupt out of the cave archway straight past the car into the night sky.
+      this.bats.burst(mouth.x,mouth.y+5.2,mouth.z,44,-dir*mouth.tx,-dir*mouth.tz,ceiling);
+      this.bats.spawnAmbient({x:deep.x,y:deep.y,z:deep.z},18,deep.y+cave.shellHeight-1.2,true);
       this.onCaveEnter?.();
     }
     this.insideCave=insideCave;
     this.weather.update(position,dt,night,(this.weatherStrength??1)*this.effectScale,insideCave);
     this.cave?.update(dt,carPosition,insideCave);
     this.bats?.update(dt,this.clock,carPosition,insideCave,night);
+    if(this.forestEyeMesh && carPosition){
+      for(let i=0;i<this.forestEyes.length;i+=1){
+        const e=this.forestEyes[i];
+        const dist=Math.hypot(e.x-carPosition.x,e.z-carPosition.z);
+        const show=night && !insideCave && dist>22 && dist<115 && Math.sin(this.clock*.6+i*2.1)>-.78;
+        for(const s of [-1,1]){
+          const idx=i*2+(s<0?0:1);
+          if(!show){this.eyeDummy.position.set(0,-500,0);this.eyeDummy.scale.setScalar(0);}
+          else{this.eyeDummy.position.set(e.x+e.rx*s*.14,e.y,e.z+e.rz*s*.14);this.eyeDummy.scale.setScalar(1);}
+          this.eyeDummy.updateMatrix();this.forestEyeMesh.setMatrixAt(idx,this.eyeDummy.matrix);
+        }
+      }
+      this.forestEyeMesh.instanceMatrix.needsUpdate=true;
+    }
     if(this.stationLamp){
-      const flicker=.86+.1*Math.sin(this.clock*7.3)+.04*Math.sin(this.clock*19.7);
-      this.stationLamp.intensity=10*flicker;
-      this.stationGlow.material.opacity=.42+.12*flicker;
+      const flicker=.82+.12*Math.sin(this.clock*7.3)+.06*Math.sin(this.clock*19.7);
+      this.stationLamp.intensity=36*flicker;
+      if(this.stationLocoLamp)this.stationLocoLamp.intensity=30*(.75+.25*Math.sin(this.clock*9.1+1));
+      if(this.churchLamp)this.churchLamp.intensity=28*(.78+.22*Math.sin(this.clock*8.3+2));
+      this.stationGlow.material.opacity=.36+.12*flicker;
+    }else if(this.churchLamp){
+      this.churchLamp.intensity=28*(.78+.22*Math.sin(this.clock*8.3+2));
     }
     this.gate.position.y=this.gateBase+(this.exitKnown?4.25:0);
     if(this.outage>0)this.outage=Math.max(0,this.outage-dt);
@@ -550,6 +661,16 @@ export class HollowCreekTown {
       if(light.kind==='exitLamp')level=this.exitKnown?1:.012;
       if(light.kind==='trainLamp')level=this.trainUntil>this.clock ? .6+.4*Math.sin(this.clock*4) : .005;
       if(light.kind==='tunnelLamp')level*=.72+.27*Math.sin(this.clock*(1+(this.tunnelPhase||0)%3));
+      if(light.kind==='redLamp'){
+        level=.42+.52*(.5+.5*Math.sin(this.clock*2.4));
+        light.mesh.material.color.setHex(0xff3024).multiplyScalar(level);
+        continue;
+      }
+      if(light.kind==='wreckSpill'){
+        const sputter=Math.sin(this.clock*13.7)>-.35?.7:.08;
+        light.mesh.material.color.setHex(0xffb460).multiplyScalar(sputter);
+        continue;
+      }
       light.mesh.material.color.setHex(windowLight||light.kind==='exitLamp'?0x87c6ad:0xffdb91).multiplyScalar(level);
     }
   }
@@ -562,7 +683,8 @@ export class HollowCreekTown {
       resources.forEach(r=>r.dispose());
     }
     this.lake.geometry.dispose();this.lake.material.dispose();for(const light of this.lamps)light.mesh.material.dispose();
-    this.stationLamp?.dispose();this.stationGlow?.material.dispose();
+    this.stationLamp?.dispose();this.stationLocoLamp?.dispose();this.churchLamp?.dispose();this.churchSpireLamp?.dispose();this.stationGlow?.material.dispose();
+    this.eyeGeo?.dispose();this.eyeMat?.dispose();
     this.group.traverse(o=>{if(o.isInstancedMesh)o.dispose();});
     for(const item of new Set(Object.values(this.parts).flat()))item.dispose();
     for(const tex of this.textures)tex.dispose();

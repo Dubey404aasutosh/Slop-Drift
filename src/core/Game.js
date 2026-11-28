@@ -56,10 +56,25 @@ function gearRank(gear) {
   return Number.isFinite(n) ? n : 0;
 }
 
+const HOLLOW_TOD_KEY = 'slop-drift-hollow-tod';
+function readHollowTodOverride() {
+  try { return globalThis.localStorage?.getItem(HOLLOW_TOD_KEY) || null; } catch { return null; }
+}
+function writeHollowTodOverride(tod) {
+  try {
+    if (tod) globalThis.localStorage?.setItem(HOLLOW_TOD_KEY, tod);
+    else globalThis.localStorage?.removeItem(HOLLOW_TOD_KEY);
+  } catch { /* ignore storage errors */ }
+}
+
 export class Game {
   constructor(root) {
     this.root = root;
     this.settings = loadSettings();
+    if (this.settings.map === 'hollow') {
+      const override = readHollowTodOverride();
+      this.settings = { ...this.settings, timeOfDay: override || 'night' };
+    }
     this.records = loadRecords(this.settings.map); // this map's records, keyed by mode id
     this.platform = new CrazyGamesPlatform();
     this.state = 'loading';
@@ -436,8 +451,14 @@ export class Game {
   // ---------------------------------------------------------------- settings
 
   applySettings(settings, { save = true } = {}) {
+    const prevTimeOfDay = this.settings?.timeOfDay;
     this.settings = normalizeSettings(settings);
-    if (save) saveSettings(this.settings);
+    if (save) {
+      saveSettings(this.settings);
+      if (this.map?.id === 'hollow' && this.settings.timeOfDay !== prevTimeOfDay) {
+        writeHollowTodOverride(this.settings.timeOfDay);
+      }
+    }
     // A different map means a different world: rebuild by reloading the page.
     if (save && this.map && this.settings.map !== this.map.id) {
       this.hud.showLoading?.(0, `Driving to ${getMap(this.settings.map).label}`);
@@ -490,7 +511,8 @@ export class Game {
       this.hud.toast(`${map.label} unlocks at ${this.career.mapRequirementText(map.id)}`, 'warn');
       return false;
     }
-    this.applySettings({ ...this.settings, map: map.id });
+    if (map.id === 'hollow') writeHollowTodOverride(null);
+    this.applySettings({ ...this.settings, map: map.id, ...(map.id === 'hollow' ? { timeOfDay: 'night' } : {}) });
     return true;
   }
 

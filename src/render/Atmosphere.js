@@ -373,15 +373,18 @@ export class Atmosphere {
     }
     if (this.world?.config.map === 'hollow') {
       this.sky.visible=false;
-      this.fog.color.setHex(preset.moon ? 0x293f50 : 0x6f939f);
+      this.moon.visible=false;
+      this.fog.color.setHex(preset.moon ? 0x15222d : 0x6f939f);
       this.scene.background=this.fog.color.clone();
       this.fogColor.copy(this.fog.color);
-      this.fog.density=preset.moon ? .0102 : .0074;
-      this.sun.color.setHex(0xadcddc);
-      this.sun.intensity=preset.moon ? .62 : 2.4;
-      this.hemisphere.color.setHex(0xa2c2cc);
-      this.hemisphere.groundColor.setHex(0x34454a);
-      this.hemisphere.intensity=preset.moon ? .98 : 1.2;
+      this.fog.density=preset.moon ? .0030 : .0064;
+      this.sun.color.setHex(preset.moon ? 0xaacae0 : 0xadcddc);
+      this.hollowSunIntensity=preset.moon ? .98 : 2.4;
+      this.sun.intensity=this.hollowSunIntensity;
+      this.hemisphere.color.setHex(preset.moon ? 0x8ea8c2 : 0xa2c2cc);
+      this.hemisphere.groundColor.setHex(preset.moon ? 0x33414c : 0x34454a);
+      this.hollowHemiIntensity=preset.moon ? 1.12 : 1.2;
+      this.hemisphere.intensity=this.hollowHemiIntensity;
       this.stars.visible=false;
     }
     if (this.world?.bridge) {
@@ -454,12 +457,27 @@ export class Atmosphere {
     try {
       this.environmentTarget = this.cityPanorama?.image ? this.pmrem.fromEquirectangular(this.cityPanorama) : this.pmrem.fromScene(this.probeScene, 0, 1, 2000);
       this.scene.environment = this.environmentTarget.texture;
-      this.scene.environmentIntensity = this.cityPanorama ? 1.75 : this.preset.envIntensity * (this.world?.config.map === 'hollow' ? .22 : this.world?.bridge ? .48 : 1);
+      this.baseEnvIntensity = this.cityPanorama ? 1.75 : this.preset.envIntensity * (this.world?.config.map === 'hollow' ? .46 : this.world?.bridge ? .48 : 1);
+      this.scene.environmentIntensity = this.baseEnvIntensity;
     } catch {
       this.environmentTarget = null;
       this.scene.environment = null;
     }
     previous?.dispose();
+  }
+
+  /** Smoothly attenuates sky/moonlight inside deep enclosed caves (0 = open sky, 1 = pitch-dark bore). */
+  setCaveDimming(amount = 0) {
+    const k = Math.max(0, Math.min(1, amount));
+    if (this.hollowSunIntensity !== undefined) {
+      this.sun.intensity = this.hollowSunIntensity * (1 - k * 0.96);
+    }
+    if (this.hollowHemiIntensity !== undefined) {
+      this.hemisphere.intensity = this.hollowHemiIntensity * (1 - k * 0.94);
+    }
+    if (this.baseEnvIntensity !== undefined && this.scene.environment) {
+      this.scene.environmentIntensity = this.baseEnvIntensity * (1 - k * 0.92);
+    }
   }
 
   /**

@@ -725,7 +725,8 @@ export class World {
   }
 
   /** @returns {import('../core/contracts.js').GroundSample} */
-  sampleGround(x, z, out, referenceY = 0) {
+  sampleGround(x, z, out, referenceY = undefined) {
+    const layeredRef = referenceY ?? 0;
     const dock=this.dock;
     if(dock){
       const dx=x-dock.x,dz=z-dock.z,along=-(dx*dock.rx+dz*dock.rz);
@@ -750,8 +751,8 @@ export class World {
 
     for (let r = 0; r < physical.length; r += 1) {
       const current = physical[r];
-      if (!current.locate(x, z, scratchLocation, this.layered ? referenceY : undefined) || scratchLocation.beyondEnd) continue;
-      if (this.layered && scratchLocation.y + (this.apex ? scratchLocation.lateral * scratchLocation.bank : 0) > referenceY + 1.65) continue;
+      if (!current.locate(x, z, scratchLocation, this.layered ? layeredRef : undefined) || scratchLocation.beyondEnd) continue;
+      if (this.layered && scratchLocation.y + (this.apex ? scratchLocation.lateral * scratchLocation.bank : 0) > layeredRef + 1.65) continue;
       const halfWidth = scratchLocation.halfWidth;
       const a = scratchLocation.distance;
       // Tokyo's street blocks sit on a raised pavement platform. Carry wheel
@@ -806,8 +807,10 @@ export class World {
           roadSurface = wet > 0.38 ? SURFACE.MUD : SURFACE.HARDPACK;
         }
       }
-      // The verge is soft ground: where another road's bed has been cut higher, the ground wins.
-      if (surfaceClass === 2 && !this.layered) y = Math.max(y, this.grid.heightAt(x, z));
+      // The verge is soft ground: where another road's bed has been cut higher, the ground wins
+      // — except inside a covered mountain cave where the terrain heightfield sits overhead.
+      const inClosedCave = this.cave && current.id === this.cave.roadId && scratchLocation.s >= this.cave.s0 && scratchLocation.s <= this.cave.s1;
+      if (surfaceClass === 2 && !this.layered && !inClosedCave) y = Math.max(y, this.grid.heightAt(x, z));
       // A lower crossing must never take a tyre off the shoulder of an upper deck.
       const differentDeck = this.layered && bestClass < 9 && Math.abs(y-bestY) > (this.apex ? 5 : 1.65);
       // At a merge gore two carriageways overlap within a few centimetres of
@@ -822,7 +825,7 @@ export class World {
             : this.apex
               ? (surfaceClass === 0 ? current.id < bestRoad : a < bestDistance)
               : this.layered
-                ? Math.abs(y - referenceY) < Math.abs(bestY - referenceY) - 0.01
+                ? Math.abs(y - layeredRef) < Math.abs(bestY - layeredRef) - 0.01
                 : y > bestY;
       if (currentPick) {
         bestClass = surfaceClass;
@@ -909,6 +912,24 @@ export class World {
       out.roughness = props.roughness;
       out.roadId = bestRoad;
       return out;
+    }
+
+    if (this.cave && referenceY !== undefined) {
+      const caveRoad = this.roads[this.cave.roadId];
+      if (caveRoad.locate(x, z, scratchLocation) && !scratchLocation.beyondEnd
+        && scratchLocation.s >= this.cave.s0 && scratchLocation.s <= this.cave.s1
+        && scratchLocation.distance <= this.cave.shellHalf + 7
+        && referenceY < scratchLocation.y + this.cave.shellHeight + 2) {
+        const props = SURFACE_PROPS[SURFACE.ROCK];
+        out.y = scratchLocation.y - road.vergeDrop;
+        out.nx = 0; out.ny = 1; out.nz = 0;
+        out.surface = SURFACE.ROCK;
+        out.grip = props.grip;
+        out.rolling = props.rolling;
+        out.roughness = props.roughness;
+        out.roadId = this.cave.roadId;
+        return out;
+      }
     }
 
     const y = this.grid.heightAt(x, z);
