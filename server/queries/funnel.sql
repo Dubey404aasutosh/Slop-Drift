@@ -1,20 +1,22 @@
 -- Slop Drift funnel report over the last 7 days. Run: npm run funnel (remote) / npm run funnel:local.
+-- scripts/funnel.mjs runs each statement on its own with --command: `d1 execute --file` on --remote is a bulk
+-- import that makes the database unavailable while it runs, which a read-only report must never do.
 -- Counts are distinct browsers (client ids), so a reload or a second tab is not double-counted.
 
 -- 1. Onboarding funnel: how many browsers reached each step.
-WITH recent AS (SELECT * FROM events WHERE at > (unixepoch() - 7 * 86400) * 1000)
-SELECT step, browsers FROM (
-  SELECT 1 AS ord, '1 session'      AS step, COUNT(DISTINCT client) AS browsers FROM recent WHERE name = 'session'
-  UNION ALL SELECT 2, '2 boot',        COUNT(DISTINCT client) FROM recent WHERE name = 'boot'
-  UNION ALL SELECT 3, '3 title click', COUNT(DISTINCT client) FROM recent WHERE name IN ('title_start', 'title_roam')
-  UNION ALL SELECT 4, '4 name prompt', COUNT(DISTINCT client) FROM recent WHERE name = 'name_prompt'
-  UNION ALL SELECT 5, '5 name submit', COUNT(DISTINCT client) FROM recent WHERE name = 'name_submit'
-  UNION ALL SELECT 6, '6 run start',   COUNT(DISTINCT client) FROM recent WHERE name = 'run_start'
-  UNION ALL SELECT 7, '7 howto done',  COUNT(DISTINCT client) FROM recent WHERE name = 'howto_done'
-  UNION ALL SELECT 8, '8 finish',      COUNT(DISTINCT client) FROM recent WHERE name = 'finish'
-  UNION ALL SELECT 9, '9 medal',       COUNT(DISTINCT client) FROM recent WHERE name = 'finish' AND props ->> '$.medal' IS NOT NULL
-  UNION ALL SELECT 10, '10 2nd session', COUNT(DISTINCT client) FROM recent WHERE name = 'session' AND props ->> '$.returning' = 1
-) ORDER BY ord;
+-- Conditional counts instead of UNION ALL: D1 caps the number of terms in a compound SELECT.
+SELECT
+  COUNT(DISTINCT CASE WHEN name = 'session' THEN client END)                              AS "01 session",
+  COUNT(DISTINCT CASE WHEN name = 'boot' THEN client END)                                 AS "02 boot",
+  COUNT(DISTINCT CASE WHEN name IN ('title_start', 'title_roam') THEN client END)         AS "03 title click",
+  COUNT(DISTINCT CASE WHEN name = 'name_prompt' THEN client END)                          AS "04 name prompt",
+  COUNT(DISTINCT CASE WHEN name = 'name_submit' THEN client END)                          AS "05 name submit",
+  COUNT(DISTINCT CASE WHEN name = 'run_start' THEN client END)                            AS "06 run start",
+  COUNT(DISTINCT CASE WHEN name = 'howto_done' THEN client END)                           AS "07 howto done",
+  COUNT(DISTINCT CASE WHEN name = 'finish' THEN client END)                               AS "08 finish",
+  COUNT(DISTINCT CASE WHEN name = 'finish' AND props ->> '$.medal' IS NOT NULL THEN client END) AS "09 medal",
+  COUNT(DISTINCT CASE WHEN name = 'session' AND props ->> '$.returning' = 1 THEN client END)    AS "10 returning"
+FROM events WHERE at > (unixepoch() - 7 * 86400) * 1000;
 
 -- 2. Runs by map and mode: started, finished, quit (paired by run id).
 SELECT props ->> '$.map' AS map, props ->> '$.mode' AS mode, COUNT(*) AS started,
@@ -25,7 +27,7 @@ GROUP BY map, mode ORDER BY started DESC;
 
 -- 3. Daily browsers and the share that were returning.
 SELECT date(at / 1000, 'unixepoch') AS day, COUNT(DISTINCT client) AS browsers,
-  COUNT(DISTINCT CASE WHEN props ->> '$.returning' = 1 THEN client END) AS returning,
+  COUNT(DISTINCT CASE WHEN props ->> '$.returning' = 1 THEN client END) AS returning_browsers,
   build
 FROM events WHERE name = 'session' AND at > (unixepoch() - 14 * 86400) * 1000
 GROUP BY day, build ORDER BY day DESC;
