@@ -1,11 +1,11 @@
 import { Game } from './core/Game.js';
-import { installTelemetry, track } from './net/telemetry.js';
+import { installTelemetry, isProductionHost, track } from './net/telemetry.js';
 
 installTelemetry();
 const host = typeof window !== 'undefined' ? window.location.hostname : '';
 const isCrazyBuild = typeof __CRAZYGAMES_BUILD__ !== 'undefined' && __CRAZYGAMES_BUILD__;
 // Production hosts only: preview deployments (slop-drift-<hash>.vercel.app) must not count as real page views.
-if (!isCrazyBuild && /(^|\.)slopdrift\.xyz$|^slop-drift\.vercel\.app$/i.test(host)) {
+if (!isCrazyBuild && isProductionHost(host)) {
   import('@vercel/analytics').then(({ inject }) => inject()).catch(() => {});
 }
 

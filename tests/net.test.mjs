@@ -1162,6 +1162,19 @@ test('telemetry: dropped resets per batch and bad props never poison it', () => 
   globalThis.fetch = realFetch;
 });
 
+test('telemetry: only production, CrazyGames and local dev count; previews and bots never do', () => {
+  const { telemetryAllowed, isProductionHost } = telemetry;
+  assert(isProductionHost('www.slopdrift.xyz') && isProductionHost('slopdrift.xyz') && isProductionHost('slop-drift.vercel.app'), 'production');
+  assert(!isProductionHost('slop-drift-p4u3490c7-harshits-projects-d0cdba30.vercel.app'), 'preview deploy is not production');
+  assert(!isProductionHost('evilslopdrift.xyz') && !isProductionHost(''), 'lookalikes');
+  assert(telemetryAllowed('www.slopdrift.xyz', { crazyBuild: false }), 'site');
+  assert(!telemetryAllowed('slop-drift-abc123.vercel.app', { crazyBuild: false }), 'preview');
+  assert(telemetryAllowed('game-files.crazygames.com', { crazyBuild: true }), 'crazygames build on any host');
+  assert(telemetryAllowed('localhost', { crazyBuild: false }) && telemetryAllowed('127.0.0.1', { crazyBuild: false }), 'local dev');
+  assert(!telemetryAllowed('www.slopdrift.xyz', { crazyBuild: false, webdriver: true }), 'automation (Vercel checks, Lighthouse) skipped');
+  assert(!telemetryAllowed('game-files.crazygames.com', { crazyBuild: true, webdriver: true }), 'automation skipped on CrazyGames too');
+});
+
 test('telemetry: stripQuery removes tokens from URLs and stacks', () => {
   assert(telemetry.stripQuery('https://a.b/c.js?token=abc#frag:10:2') === 'https://a.b/c.js:10:2', telemetry.stripQuery('https://a.b/c.js?token=abc#frag:10:2'));
   assert(telemetry.stripQuery('at f (https://x/y.js?v=1:3:4)') === 'at f (https://x/y.js:3:4)', 'stack frames');

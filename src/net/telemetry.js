@@ -6,8 +6,29 @@ import { normalizeHost, storage } from './identity.js';
 
 const MAX_EVENTS = 40;
 const URGENT = new Set(['finish', 'boot_failed']);
+/** The live site. Preview deployments (slop-drift-<hash>.vercel.app) are not, so they stay out of the funnel. */
+const PRODUCTION_HOST = /(^|\.)slopdrift\.xyz$|^slop-drift\.vercel\.app$/i;
+/** Browser noise that is not a crash (it fires whenever layout settles over two frames). */
+const BENIGN_ERROR = /^ResizeObserver loop/;
+const build = typeof __CRAZYGAMES_BUILD__ !== 'undefined' && __CRAZYGAMES_BUILD__ ? 'crazygames' : 'web';
 
-let host = normalizeHost(import.meta.env?.VITE_API_HOST || '');
+export function isProductionHost(hostname) {
+  return PRODUCTION_HOST.test(String(hostname || ''));
+}
+
+/**
+ * Only real players count: the production site, the CrazyGames build (its hosts vary), and local dev.
+ * Automated browsers (Vercel's deployment checks, Lighthouse, crawlers) set navigator.webdriver and are skipped.
+ */
+export function telemetryAllowed(hostname, { crazyBuild = build === 'crazygames', webdriver = false } = {}) {
+  if (webdriver) return false;
+  return crazyBuild || isProductionHost(hostname) || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(String(hostname || ''));
+}
+
+const page = globalThis.location?.hostname;
+let host = page === undefined || telemetryAllowed(page, { webdriver: Boolean(globalThis.navigator?.webdriver) })
+  ? normalizeHost(import.meta.env?.VITE_API_HOST || '')
+  : '';
 const queue = [];
 let dropped = 0;
 let errorsSent = 0;
@@ -28,7 +49,6 @@ function persistedId(getStore, key) {
 const client = persistedId(storage, 'slop-drift-client');
 /** One per tab (sessionStorage): survives a reload, so map switches (which reload) stay one session. */
 const session = persistedId(() => globalThis.sessionStorage, 'slop-drift-session');
-const build = typeof __CRAZYGAMES_BUILD__ !== 'undefined' && __CRAZYGAMES_BUILD__ ? 'crazygames' : 'web';
 
 /** For tests, and a future privacy opt-out: '' turns telemetry off. */
 export function setTelemetryHost(value) {
@@ -81,7 +101,7 @@ export function installTelemetry() {
       returning, origin: location.hostname, mobile: matchMedia('(pointer: coarse)').matches, w: innerWidth, h: innerHeight,
       lang: navigator.language, referrer: document.referrer ? new URL(document.referrer).hostname : '',
     });
-    window.addEventListener('error', (e) => track('error', {
+    window.addEventListener('error', (e) => !BENIGN_ERROR.test(e.message) && track('error', {
       message: stripQuery(e.message).slice(0, 300), src: `${stripQuery(e.filename)}:${e.lineno}:${e.colno}`.slice(-200),
     }));
     window.addEventListener('unhandledrejection', (e) => track('error', {
