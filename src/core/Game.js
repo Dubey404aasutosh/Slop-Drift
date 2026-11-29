@@ -300,7 +300,9 @@ export class Game {
     const partyBooted = this.partyRace?.boot();
     if ((this.settings.startGate || this.linkedChallenge) && !partyBooted) {
       this.hud.setTitleIntent?.(this.titleIntent());
-      this.hud.showTitleReady();
+      // Show the game, not a painting: the world behind the title, except on Low quality where every frame counts.
+      const quality = this.settings.quality === 'Auto' ? this.autoQuality : this.settings.quality;
+      this.hud.showTitleReady({ live: quality !== 'Low' });
     } else {
       this.hud.hideLoading();
     }
@@ -574,6 +576,7 @@ export class Game {
     }
     endRun();
     this.lesson?.stopRun();
+    this.hud.setDriving?.(false, 'menu');
     this.platform?.gameplayStop();
     this.partyRace?.onLeaveRun();
     this.meta?.leaveRun();
@@ -616,6 +619,7 @@ export class Game {
     }
     this.platform?.gameplayStart();
     startRun();
+    this.hud.setDriving?.(true);
     track('run_start', { map: this.map.id, mode: modeId, car: this.carId });
     this.enterMobileLandscape();
     this.meta?.applyLook?.(this.car);
@@ -925,6 +929,7 @@ export class Game {
     this.hud.setCountdown('');
     this.adventure?.finishRace();
     const rewards = this.meta.finish(result);
+    this.hud.setDriving?.(false, 'finish');
     this.lesson?.stopRun();
     const versus = compareChallenge(this.challenge, { mapId: this.map.id, modeId: this.mode?.id, time: result?.time, score: result?.score });
     track('finish', {
@@ -1114,7 +1119,6 @@ export class Game {
     const clip = this.scenery.clipZone?.(state, drift) || this.checkCourseClips(state, drift);
     if (clip) {
       this.drift.score += clip.bonus;
-      this.hud.toast(`${clip.name} · clip +${clip.bonus}`, 'good');
       this.hud.flashStyleCallout?.({ kind: 'clip', label: clip.name.toUpperCase(), bonus: clip.bonus });
       this.career?.onClip?.();
       this.audio.stylePing?.('transition');
@@ -1154,8 +1158,7 @@ export class Game {
     if (boosting) this.nitro = Math.max(0, this.nitro - nitroStats.drainPerSecond * dt);
     else this.nitro = Math.min(nitroStats.capacity, this.nitro + (nitroStats.refillPerSecond + (drift.active ? nitroStats.driftRefill : 0)) * dt);
 
-    if (drift.event === 'drift_end' && drift.lastDriftScore > 0) this.hud.toast(`Drift +${drift.lastDriftScore.toLocaleString()}`, 'good');
-    else if (drift.event === 'wipeout') this.hud.toast('Drift lost', 'warn');
+    // No toast per drift: the combo meter already shows the banked points and a wipeout.
 
     const events = this.session.update(dt, state, drift);
     this.apexPractice?.update(dt,state);
@@ -1214,10 +1217,10 @@ export class Game {
     return Math.max(0, metres) / 1000;
   }
 
-  /** A BRO-style slogan board, at most every 12 s so it stays a treat rather than noise. */
+  /** A BRO-style slogan board: free roam only, at most every 45 s, so it stays a treat rather than noise. */
   slogan() {
     const now = performance.now();
-    if (!this.hud.showSlogan || now - (this.lastSlogan || -Infinity) < 12000) return false;
+    if (!this.hud.showSlogan || this.mode?.id !== 'roam' || now - (this.lastSlogan || -Infinity) < 45000) return false;
     this.lastSlogan = now;
     this.hud.showSlogan();
     return true;
@@ -1300,8 +1303,8 @@ export class Game {
       this.goTimer -= dt;
       if (this.goTimer <= 0) this.hud.setCountdown('');
     }
-    // The loading/title screen is opaque: drawing the world under it only cost frames.
-    if (this.hud.loadingActive) return;
+    // The loading screen is opaque: drawing the world under it only costs frames. The live title is the exception.
+    if (this.hud.loadingActive && !this.hud.titleLive) return;
 
     this.car.setInteriorView(this.cameraRig.mode === 'cockpit' && (this.state === 'running' || this.state === 'countdown' || paused));
     this.car.sync(state, dt);

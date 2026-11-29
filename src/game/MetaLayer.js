@@ -343,6 +343,8 @@ export class MetaLayer {
       online: this.online,
       adDoubleReady: Boolean(this.game.platform?.initialized && this.career.lastReward && !this.career.lastReward.claimed && (this.career.lastReward.xpGained > 0 || this.career.lastReward.creditsGained > 0)),
       trialCar: this.career.trialCar || null,
+      // Until the first finished race the hub shows only what a newcomer needs (Hud.renderProfile).
+      rookie: (this.career.profile.stats?.finishes || 0) === 0,
     });
     this.syncNetProfile();
   }

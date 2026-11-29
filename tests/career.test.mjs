@@ -481,6 +481,12 @@ check('one race earns well under two levels', ecoSummary.xpGained < xpForLevel(3
 check('maps open in level order', Object.entries(MAP_UNLOCKS).sort((a, b) => a[1].level - b[1].level).map(([id]) => id)[0] === 'mussoorie'
   && new Set(Object.values(MAP_UNLOCKS).map((g) => g.level)).size === Object.keys(MAP_UNLOCKS).length);
 const fresh = new Career({ storage: memoryStorage(), now, mapId: 'mussoorie' });
+{
+  const { UPGRADE_SLOTS } = await import('../src/vehicle/upgradeTuning.js');
+  const cheapestStage1 = Math.min(...UPGRADE_SLOTS.map((slot) => slot.stages[0].cost));
+  check('a new career can afford a Stage 1 upgrade before its first race', fresh.credits >= cheapestStage1, `${fresh.credits} CR vs ${cheapestStage1}`);
+  check('one ordinary race pays at least another Stage 1 upgrade', ecoSummary.creditsGained >= cheapestStage1, `${ecoSummary.creditsGained} CR`);
+}
 check('Alpine opens at level 2, not before', !fresh.isMapUnlocked('alpine') && (() => { fresh.addXp(xpForLevel(2)); return fresh.isMapUnlocked('alpine'); })());
 check('the first race already opens the second map', ecoSummary.xpGained >= xpForLevel(2) ? eco.isMapUnlocked('alpine') : true, `${ecoSummary.xpGained} XP`);
 check('map ladder opens a new map at L2, L3, L4, L6, L8, L10', ['mussoorie', 'alpine', 'fujimi', 'tokyo', 'jungle', 'hollow', 'apex'].map((id) => MAP_UNLOCKS[id].level).join() === '1,2,3,4,6,8,10');

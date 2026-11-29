@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { formatTime, formatDelta, formatInt, recordKind, formatTarget, medalFor, validateName, normalizePartyCode, isPartyCode, paintColor } from '../src/ui/Hud.js';
+import { Hud, formatTime, formatDelta, formatInt, recordKind, formatTarget, medalFor, validateName, normalizePartyCode, isPartyCode, paintColor } from '../src/ui/Hud.js';
 import { applyDeadzone, isFormField, KEY_BINDINGS, PAD_BUTTONS } from '../src/input/Input.js';
 import { normalizeTrack } from '../src/ui/Minimap.js';
 import * as THREE from 'three';
@@ -392,6 +392,35 @@ test('live ghost split table interpolation', () => {
   const table = buildGhostSplitTable(ghostData, fakeWorld, { id: 'climb', route: 'climb', laps: 1 });
   assert.ok(table && Math.abs(ghostTimeAtProgress(table, 0.5) - 5) < 0.05);
   assert.equal(buildGhostSplitTable(ghostData, fakeWorld, { id: 'drift', route: 'climb', laps: 0 }), null);
+});
+
+test('quiet driving: career pop-ups wait for the run to end, and the finish ticket is not doubled', () => {
+  // Just the notification state of a Hud: no DOM needed.
+  const hud = Object.create(Hud.prototype);
+  Object.assign(hud, { heldNotify: [], notifyQueue: [], driving: false, recentToasts: new Map(), shown: [] });
+  hud.el = { classList: { toggle() {} } };
+  hud.pumpNotify = function () { this.shown.push(...this.notifyQueue.splice(0)); };
+  const ach = (title, xp = 20) => ({ type: 'achievement', title, xp });
+
+  hud.setDriving(true);
+  hud.notify(ach('Off the Line'));
+  hud.notify({ type: 'levelUp', title: 'Level 2' });
+  hud.notify({ type: 'daily', title: 'Daily challenge done', xp: 200 });
+  assert.equal(hud.shown.length, 0, 'nothing pops while driving');
+  hud.setDriving(false, 'finish');
+  assert.deepEqual(hud.shown.map((e) => e.title), ['Daily challenge done'], 'after a finish only what the ticket does not list');
+
+  hud.shown = [];
+  hud.setDriving(true);
+  for (const name of ['Clean Sheet', 'Hill Runner', 'Night Owl']) hud.notify(ach(name, 50));
+  hud.setDriving(false, 'menu');
+  assert.equal(hud.shown.length, 1, 'quitting to the menu: one summary card, not three');
+  assert.equal(hud.shown[0].title, '3 achievements');
+  assert.equal(hud.shown[0].xp, 150);
+
+  hud.shown = [];
+  hud.notify(ach('In the garage'));
+  assert.equal(hud.shown.length, 1, 'outside a run pop-ups show straight away');
 });
 
 console.log(`\n${passed} passed`);

@@ -25,6 +25,8 @@ import { DriftBackground } from './driftBackground.js';
 
 // CrazyGames shows its own privacy policy and discourages outbound links, so the legal footer is web-only.
 const IS_CRAZY_BUILD = typeof __CRAZYGAMES_BUILD__ !== 'undefined' && __CRAZYGAMES_BUILD__;
+/** Hub tabs a newcomer does not see until their first finished race (setRookie). */
+const ROOKIE_HIDDEN_TABS = Object.freeze(['party', 'leaderboard', 'achievements']);
 
 const KMH_TO_MPH = 0.621371;
 const M_TO_FT = 3.28084;
@@ -352,6 +354,10 @@ export class Hud {
     this.players = [];
     this.ghost = null;
     this.notifyQueue = [];
+    /** Career pop-ups held while a run is on (setDriving); see releaseNotifications. */
+    this.heldNotify = [];
+    this.driving = false;
+    this.recentToasts = new Map();
     this.rivals = [];
     this.notifyBusy = false;
     this.renaming = false;
@@ -971,10 +977,10 @@ export class Hud {
           this.onToggleStartGate(next);
           break;
         }
-        case 'hub-tab': this.setHubTab(target.dataset.hubTab); break;
+        case 'hub-tab': target.classList.remove('has-new'); this.setHubTab(target.dataset.hubTab); break;
         case 'hub-prev': this.stepHubTab(-1); break;
         case 'hub-next': this.stepHubTab(1); break;
-        case 'garage-mode': this.setGarageMode(target.dataset.gmode); break;
+        case 'garage-mode': target.classList.remove('has-new'); this.setGarageMode(target.dataset.gmode); break;
         case 'garage-toggle-custom': this.setGarageMode(this.garageMode === 'customize' ? 'view' : 'customize'); break;
         case 'garage-time': this.onGaragePreviewTime(target.dataset.time); break;
         case 'garage-lights': {
@@ -1449,8 +1455,9 @@ export class Hud {
 
   stepHubTab(delta) {
     const current = this.sub && this.screen === 'menu' ? this.sub : this.hubTab;
-    const idx = Math.max(0, HUB_TABS.findIndex((t) => t.id === current));
-    const next = HUB_TABS[(idx + delta + HUB_TABS.length) % HUB_TABS.length];
+    const tabs = this.visibleHubTabs();
+    const idx = Math.max(0, tabs.findIndex((t) => t.id === current));
+    const next = tabs[(idx + delta + tabs.length) % tabs.length];
     if (next) this.setHubTab(next.id);
   }
 
@@ -2167,12 +2174,20 @@ export class Hud {
     }
   }
 
-  /** Forza-style Ready Gate: keeps the scenic title screen open with Start / Map / Free Roam actions. */
-  showTitleReady() {
+  /**
+   * Forza-style Ready Gate: keeps the title screen open with Start / Map / Free Roam actions.
+   * live: the game's own renderer draws the world behind it (a slow orbit of the car) instead of the painted
+   * backdrop; Game.js turns it off on Low quality.
+   */
+  showTitleReady({ live = false } = {}) {
     this.showLoading(1, 'Ready to drive');
     this.titleReady = true;
+    this.titleLive = Boolean(live);
     const el = this.q('.sdh-loading');
     el.classList.add('is-title-ready');
+    el.classList.toggle('is-live', this.titleLive);
+    this.el.classList.toggle('is-title-live', this.titleLive);
+    if (this.titleLive) this.driftBg?.stop();
     const actions = this.q('.sdh-title-actions');
     const hint = this.q('[data-title="readyHint"]');
     if (actions) actions.hidden = false;
@@ -2187,7 +2202,9 @@ export class Hud {
     const el = this.q('.sdh-loading');
     this.loadingActive = false;
     this.titleReady = false;
-    el.classList.remove('is-title-ready');
+    this.titleLive = false;
+    el.classList.remove('is-title-ready', 'is-live');
+    this.el.classList.remove('is-title-live');
     if (this.screen === 'menu' && !this.dialogOpen) {
       this.q('.sdh-hub-top')?.removeAttribute('inert');
     }
@@ -2273,13 +2290,48 @@ export class Hud {
 
   toast(text, kind = 'info') {
     if (!text) return;
+    const message = String(text);
+    const now = performance.now();
+    // While driving: one toast at a time, shorter, and the same line never twice in a few seconds.
+    if (this.driving) {
+      if (now - (this.recentToasts.get(message) ?? -Infinity) < 4000) return;
+      this.recentToasts.set(message, now);
+      if (this.recentToasts.size > 20) this.recentToasts.delete(this.recentToasts.keys().next().value);
+      this.toastsEl.querySelectorAll('.sdh-toast').forEach((old) => old.remove());
+    }
     const item = document.createElement('div');
     item.className = `sdh-toast is-${['good', 'warn'].includes(kind) ? kind : 'info'}`;
-    item.textContent = String(text);
+    item.textContent = message;
     this.toastsEl.appendChild(item);
     while (this.toastsEl.children.length > 3) this.toastsEl.firstElementChild.remove();
-    this.later(() => item.classList.add('is-leaving'), 2300);
-    this.later(() => item.remove(), 2700);
+    const life = this.driving ? 1700 : 2300;
+    this.later(() => item.classList.add('is-leaving'), life);
+    this.later(() => item.remove(), life + 400);
+  }
+
+  /**
+   * A run is on: career pop-ups (achievements, level up, medals, unlocks) wait instead of covering the road.
+   * Turning it off releases them: after a finish the results ticket already lists most of them; otherwise
+   * (quit, menu) they come back as at most one card.
+   * @param {boolean} on
+   * @param {'finish'|'menu'} [reason]
+   */
+  setDriving(on, reason = 'menu') {
+    const was = this.driving;
+    this.driving = Boolean(on);
+    this.el.classList.toggle('is-driving', this.driving);
+    if (was && !this.driving) this.releaseNotifications(reason);
+  }
+
+  releaseNotifications(reason) {
+    let held = this.heldNotify.splice(0);
+    // The finish ticket shows achievements, the level bar, the medal and unlocks: no second copy on top.
+    if (reason === 'finish') held = held.filter((ev) => !['achievement', 'levelUp', 'medal', 'unlock'].includes(ev.type));
+    if (held.length <= 1) { held.forEach((ev) => this.notify(ev)); return; }
+    const xp = held.reduce((sum, ev) => sum + (Number.isFinite(ev.xp) ? ev.xp : 0), 0);
+    const achievements = held.filter((ev) => ev.type === 'achievement').length;
+    const title = achievements === held.length ? `${achievements} achievements` : `${held.length} new rewards`;
+    this.notify({ type: 'achievement', title, detail: held.slice(0, 2).map((ev) => ev.title).join(' · ') + (held.length > 2 ? ' …' : ''), xp });
   }
 
   setDebugVisible(visible) {
@@ -3171,7 +3223,29 @@ export class Hud {
     }[conn];
     set('conn', (n) => { n.className = `sdh-conn is-${conn}`; n.title = text; });
     set('connText', (n) => { n.textContent = text; });
+    // An empty server is not a selling point: the online pill only shows when someone else is on.
+    this.el.classList.toggle('is-solo', !(conn === 'online' && count != null && count > 1));
+    this.setRookie(Boolean(p.rookie));
     this.renderOnlineChip();
+  }
+
+  /**
+   * Rookie hub (no finished race yet): Party, Leaderboard, Awards, the medal counter and Upgrades wait (hud.css).
+   * When a finish ends rookie mode they come back with a one-time dot until opened.
+   */
+  setRookie(on) {
+    const was = this.el.classList.contains('is-rookie');
+    this.el.classList.toggle('is-rookie', on);
+    if (was && !on) {
+      this.el.querySelectorAll('.sdh-hub-tab[data-hub-tab="party"], .sdh-hub-tab[data-hub-tab="leaderboard"], .sdh-hub-tab[data-hub-tab="achievements"], [data-gmode="upgrades"]')
+        .forEach((node) => node.classList.add('has-new'));
+    }
+  }
+
+  /** The hub tabs a player can see right now (rookie mode hides some). */
+  visibleHubTabs() {
+    const rookie = this.el.classList.contains('is-rookie');
+    return HUB_TABS.filter((t) => !rookie || !ROOKIE_HIDDEN_TABS.includes(t.id));
   }
 
   renderOnlineChip() {
@@ -3377,6 +3451,11 @@ export class Hud {
   /** @param {import('../core/contracts.js').CareerEvent} event Queued: one card at a time. */
   notify(event) {
     if (!event || !event.title) return;
+    if (this.driving) {
+      this.heldNotify.push(event);
+      if (this.heldNotify.length > 30) this.heldNotify.shift();
+      return;
+    }
     this.notifyQueue.push(event);
     if (this.notifyQueue.length > 8) this.notifyQueue.shift();
     this.pumpNotify();

@@ -97,11 +97,13 @@ export const XP = Object.freeze({
 });
 
 /** Chai Credits (CR) awarded alongside XP to buy car upgrades and early car unlocks. */
+// About twice the early pay of the first economy (starter 150, finish 30, 4/km): a Stage 1 upgrade is affordable
+// before the first race and trying things is not punished. Upgrade and car prices are unchanged.
 export const CREDITS = Object.freeze({
-  starter: 150,
-  perKm: 4,
+  starter: 400,
+  perKm: 8,
   perDriftPoints: 1 / 50,
-  finish: 30,
+  finish: 60,
   personalBest: 40,
   medal: Object.freeze({ bronze: 60, silver: 120, gold: 200, author: 400 }),
   dailyChallenge: 200,

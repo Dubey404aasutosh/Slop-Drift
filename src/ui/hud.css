@@ -1601,6 +1601,12 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
   border-bottom: clamp(8px, 1.5vh, 14px) solid rgba(20, 17, 13, 0.86);
   box-shadow: inset 0 0 72px rgba(20, 17, 13, 0.42);
 }
+/* Live title: the world itself (a slow orbit of the car) shows through; only the left-hand scrim stays. */
+.sdh-loading.is-live { background: transparent; }
+/* The hub waits underneath the title; with a see-through title it must not show through. */
+.sdh.is-title-live > :not(.sdh-loading) { visibility: hidden !important; }
+.sdh-loading.is-live .sdh-drift-bg,
+.sdh-loading.is-live .sdh-loading-canvas { display: none; }
 .sdh-loading-scrim {
   position: absolute;
   inset: 0;
@@ -3150,6 +3156,15 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
 .sdh-car-card-role { white-space: nowrap; }
 
 /* Challenges count on the Events tab and the title screen. */
+/* Rookie hub: until the first finished race, only Garage, Map & Drive, Events and Options (Hud.setRookie). */
+.sdh.is-rookie .sdh-hub-tab[data-hub-tab="party"],
+.sdh.is-rookie .sdh-hub-tab[data-hub-tab="leaderboard"],
+.sdh.is-rookie .sdh-hub-tab[data-hub-tab="achievements"],
+.sdh.is-rookie .sdh-hub-stat[data-hub-tab="achievements"],
+.sdh.is-rookie [data-gmode="upgrades"],
+.sdh.is-solo .sdh-hub-convoy { display: none !important; }
+.sdh-hub-tab.has-new, .sdh-subpill.has-new { position: relative; }
+.sdh-hub-tab.has-new::after, .sdh-subpill.has-new::after { content: ''; position: absolute; top: 0.1em; right: 0.1em; width: 0.55em; height: 0.55em; border-radius: 50%; background: var(--marigold); box-shadow: 0 0 0 2px var(--ink); }
 .sdh-tab-count { position: absolute; top: -0.45em; right: -0.45em; min-width: 1.35em; height: 1.35em; padding: 0 0.3em; display: grid; place-items: center; border-radius: 999px; background: var(--truck-red); color: var(--chalk); border: 2px solid var(--ink); font-size: 0.72em; font-style: normal; line-height: 1; }
 .sdh-title-chip.is-goals { background: var(--truck-red); color: var(--chalk); border: 0; cursor: pointer; font: inherit; text-transform: uppercase; }
 
