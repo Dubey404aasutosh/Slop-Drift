@@ -218,6 +218,24 @@ app.get('/api/ghost', async (c) => {
   });
 });
 
+/**
+ * POST {session, build, dropped, events:[{name, t, ...}]} (text/plain, from navigator.sendBeacon) -> 204.
+ * shortcut: events only go to Workers Logs (short retention); move to Analytics Engine/D1 once we need long-range funnels.
+ */
+app.post('/api/event', async (c) => {
+  const body = await readJson(c);
+  const events = Array.isArray(body?.events) ? body.events.slice(0, 40) : null;
+  if (!events || typeof body.session !== 'string' || !events.every((e) => e && /^[a-z_]{1,32}$/.test(e.name))) {
+    return c.json({ reason: 'bad-event' }, 400);
+  }
+  const cf = c.req.raw.cf || {};
+  console.log(JSON.stringify({
+    telemetry: true, session: String(body.session).slice(0, 16), build: String(body.build).slice(0, 16), dropped: Number(body.dropped) || 0,
+    country: cf.country, ua: (c.req.header('User-Agent') || '').slice(0, 160), events,
+  }));
+  return c.body(null, 204);
+});
+
 /** GET -> {total, rooms:{modeId:count}}; asks active lobby rooms, cached 60 s. */
 app.get('/api/online', (c) => cached(c, 'online', ONLINE_TTL, async () => {
   const rooms = Object.fromEntries(ROOM_MODES.map((modeId) => [modeId, 0]));

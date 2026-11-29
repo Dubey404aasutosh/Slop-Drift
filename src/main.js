@@ -1,8 +1,11 @@
 import { Game } from './core/Game.js';
+import { installTelemetry, track } from './net/telemetry.js';
 
+installTelemetry();
 const host = typeof window !== 'undefined' ? window.location.hostname : '';
 const isCrazyBuild = typeof __CRAZYGAMES_BUILD__ !== 'undefined' && __CRAZYGAMES_BUILD__;
-if (!isCrazyBuild && typeof window !== 'undefined' && !window.CrazyGames && /(^|\.)slopdrift\.xyz$|\.vercel\.app$/i.test(host)) {
+// Gate on the build only: the CrazyGames SDK tag is now injected just for CRAZYGAMES=1 builds (vite.config.js).
+if (!isCrazyBuild && /(^|\.)slopdrift\.xyz$|\.vercel\.app$/i.test(host)) {
   import('@vercel/analytics').then(({ inject }) => inject()).catch(() => {});
 }
 
@@ -13,6 +16,7 @@ globalThis.__SLOP_DRIFT__ = game;
 
 game.init().catch((error) => {
   console.error(error);
+  track('boot_failed', { message: String(error?.message || error).slice(0, 300) });
   const failure = document.createElement('section');
   failure.className = 'fatal-error';
   const title = document.createElement('h2');

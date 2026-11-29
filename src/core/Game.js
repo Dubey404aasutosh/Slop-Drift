@@ -9,6 +9,7 @@ import { World } from '../world/World.js';
 import { getMap, loadMapData, MAPS } from '../world/maps.js';
 import { RENDER_SCALE, createRenderScale, stepRenderScale } from './renderScale.js';
 import { mirroredStorage } from '../platform/progressStorage.js';
+import { track } from '../net/telemetry.js';
 import { Vehicle } from '../vehicle/Vehicle.js';
 import { DriftScorer } from '../vehicle/DriftScorer.js';
 import { RaceSession } from '../game/RaceSession.js';
@@ -233,6 +234,9 @@ export class Game {
       await stages[i][1]();
     }
     mark('Ready');
+    const gl = this.renderer.getContext();
+    const gpuInfo = gl.getExtension('WEBGL_debug_renderer_info');
+    track('boot', { map: this.map.id, quality: this.autoQuality, gpu: String(gl.getParameter(gpuInfo ? gpuInfo.UNMASKED_RENDERER_WEBGL : gl.RENDERER)).slice(0, 120), stages: this.loadTimings });
 
     this.hud.setMap(this.map.id);
     this.hud.setTrack(this.world.getMapData());
@@ -298,6 +302,7 @@ export class Game {
     this.onContextLost = (event) => {
       event.preventDefault();
       this.contextLost = true;
+      track('context_lost', { state: this.state });
       cancelAnimationFrame(this.frameHandle);
       this.audio?.silence();
       this.hud?.toast('Graphics context paused — restoring…', 'info');
@@ -565,6 +570,7 @@ export class Game {
       return false;
     }
     this.platform?.gameplayStart();
+    track('run_start', { map: this.map.id, mode: modeId });
     this.enterMobileLandscape();
     this.meta?.applyLook?.(this.car);
     this.applyActiveVehicleTuning();
@@ -831,6 +837,7 @@ export class Game {
     this.hud.setCountdown('');
     this.adventure?.finishRace();
     const rewards = this.meta.finish(result);
+    track('finish', { map: this.map.id, mode: this.mode?.id, medal: rewards?.medal?.tier || null, record: Boolean(result?.isRecord) });
     if (result?.isRecord || rewards?.medal?.tier === 'gold') {
       this.platform?.happytime();
     }
