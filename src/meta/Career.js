@@ -12,6 +12,7 @@ import {
 } from './catalog.js';
 import { LEGACY_MAP, parseTrackKey, trackKey } from './trackKey.js';
 import { MAPS } from '../world/maps.js';
+import { track } from '../net/telemetry.js';
 
 const STORAGE_KEY = 'slop-drift-profile-v1';
 const PROFILE_VERSION = 2; // 2: tougher level curve; v1 saves keep the cars and maps they had opened
@@ -629,6 +630,7 @@ export class Career {
       if (this.knownUnlocks.has(id) || !this.isMapUnlocked(map.id)) continue;
       this.knownUnlocks.add(id);
       const entry = { id, label: `${map.label} map`, slot: 'map' };
+      track('map_unlock', { map: map.id, level: this.levelInfo().level });
       fresh.push(entry);
       this.events.push({ type: 'unlock', title: map.label, detail: 'New region unlocked on Map' });
       if (this.run) this.run.unlocks.push(entry);

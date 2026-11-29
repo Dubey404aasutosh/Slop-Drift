@@ -6,6 +6,8 @@
  * and advertisements (midgame and rewarded ads) with built-in cooldowns
  * and safe fallback for non-CrazyGames environments (local, Vercel, etc.).
  */
+import { track } from '../net/telemetry.js';
+
 export class CrazyGamesPlatform {
   constructor() {
     this.sdk = null;
@@ -219,20 +221,25 @@ export class CrazyGamesPlatform {
     };
 
     try {
+      track('ad_request', { type: 'midgame' });
       await this.sdk.ad.requestAd('midgame', {
         adStarted: () => {
+          track('ad_start', { type: 'midgame' });
           onStart?.();
         },
         adFinished: () => {
+          track('ad_finish', { type: 'midgame' });
           finishOnce();
         },
         adError: (error) => {
           console.warn('[CrazyGames] Midgame ad error:', error);
+          track('ad_error', { type: 'midgame', code: String(error?.code || error).slice(0, 60) });
           finishOnce();
         },
       });
     } catch (err) {
       console.warn('[CrazyGames] Midgame ad request rejected:', err);
+      track('ad_error', { type: 'midgame', code: 'rejected' });
       finishOnce();
     }
   }
@@ -259,11 +266,14 @@ export class CrazyGamesPlatform {
     };
 
     try {
+      track('ad_request', { type: 'rewarded' });
       await this.sdk.ad.requestAd('rewarded', {
         adStarted: () => {
+          track('ad_start', { type: 'rewarded' });
           onStart?.();
         },
         adFinished: () => {
+          track('ad_finish', { type: 'rewarded' });
           try {
             onReward?.();
           } finally {
@@ -272,11 +282,13 @@ export class CrazyGamesPlatform {
         },
         adError: (error) => {
           console.warn('[CrazyGames] Rewarded ad error:', error);
+          track('ad_error', { type: 'rewarded', code: String(error?.code || error).slice(0, 60) });
           finishOnce();
         },
       });
     } catch (err) {
       console.warn('[CrazyGames] Rewarded ad request rejected:', err);
+      track('ad_error', { type: 'rewarded', code: 'rejected' });
       finishOnce();
     }
   }

@@ -19,6 +19,9 @@ import {
 } from './GarageUi.js';
 import { DriftBackground } from './driftBackground.js';
 
+// CrazyGames shows its own privacy policy and discourages outbound links, so the legal footer is web-only.
+const IS_CRAZY_BUILD = typeof __CRAZYGAMES_BUILD__ !== 'undefined' && __CRAZYGAMES_BUILD__;
+
 const KMH_TO_MPH = 0.621371;
 const M_TO_FT = 3.28084;
 
@@ -644,6 +647,7 @@ export class Hud {
             <span class="sdh-title-keyhint" data-title="readyHint" hidden>Free roam the mountain, or pick a race from Garage &amp; Events</span>
           </div>
         </div>
+        ${IS_CRAZY_BUILD ? '' : '<nav class="sdh-legal" aria-label="Legal"><a href="privacy/" target="_blank" rel="noopener">Privacy</a><a href="terms/" target="_blank" rel="noopener">Terms</a></nav>'}
       </div>`;
     this.root.appendChild(el);
     this.el = el;

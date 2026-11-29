@@ -27,3 +27,21 @@ CREATE TABLE IF NOT EXISTS scores (
 -- Leaderboard reads walk these indexes, so a top-50 read costs ~50 rows, not the whole table.
 CREATE INDEX IF NOT EXISTS scores_by_time  ON scores (mode, time);
 CREATE INDEX IF NOT EXISTS scores_by_score ON scores (mode, score DESC);
+
+-- Funnel telemetry from src/net/telemetry.js (POST /api/event). at = client wall clock (ms, sanity-checked).
+-- client = per-browser random id, session = per-tab random id, run = per-race random id. No IPs are stored;
+-- country comes from Cloudflare, ua is kept on 'session' rows only. Rows older than 90 days are pruned by the Worker.
+-- Query it with: npm run funnel (queries/funnel.sql).
+CREATE TABLE IF NOT EXISTS events (
+  at      INTEGER NOT NULL,
+  name    TEXT NOT NULL,
+  client  TEXT,
+  session TEXT NOT NULL,
+  run     TEXT,
+  build   TEXT NOT NULL,
+  country TEXT,
+  ua      TEXT,
+  props   TEXT
+);
+-- One index only: D1 bills every index write as a row written.
+CREATE INDEX IF NOT EXISTS events_by_at ON events (at);

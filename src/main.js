@@ -4,8 +4,8 @@ import { installTelemetry, track } from './net/telemetry.js';
 installTelemetry();
 const host = typeof window !== 'undefined' ? window.location.hostname : '';
 const isCrazyBuild = typeof __CRAZYGAMES_BUILD__ !== 'undefined' && __CRAZYGAMES_BUILD__;
-// Gate on the build only: the CrazyGames SDK tag is now injected just for CRAZYGAMES=1 builds (vite.config.js).
-if (!isCrazyBuild && /(^|\.)slopdrift\.xyz$|\.vercel\.app$/i.test(host)) {
+// Production hosts only: preview deployments (slop-drift-<hash>.vercel.app) must not count as real page views.
+if (!isCrazyBuild && /(^|\.)slopdrift\.xyz$|^slop-drift\.vercel\.app$/i.test(host)) {
   import('@vercel/analytics').then(({ inject }) => inject()).catch(() => {});
 }
 

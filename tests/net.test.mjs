@@ -747,6 +747,16 @@ if (LIVE) {
   let tokenA;
   let tokenB;
 
+  test('live: /api/event accepts a beacon batch and refuses junk', async () => {
+    const batch = { client: 'live0001', session: run.padEnd(8, '0').slice(-8), build: 'web', dropped: 0, events: [{ name: 'boot', ts: Date.now(), t: 1234 }] };
+    const ok = await fetch(`${LIVE}/api/event`, { method: 'POST', headers: { 'Content-Type': 'text/plain', Origin: ORIGIN }, body: JSON.stringify(batch) });
+    assert(ok.status === 204, `beacon ${ok.status}`);
+    const bad = await api('/api/event', { session: 'nope', events: [{ name: 'boot' }] });
+    assert(bad.status === 400, `junk ${bad.status}`);
+    const evil = await api('/api/event', batch, 'https://evil.example');
+    assert(evil.status === 403, `foreign origin ${evil.status}`);
+  });
+
   test('live: register, duplicate claim, CORS', async () => {
     const a = await api('/api/register', { playerId: idA, name: 'Live A' });
     assert(a.status === 200 && a.data.token, `register ${a.status}`);
@@ -1092,6 +1102,104 @@ test('RemotePlayers tracks wanted car id, swaps on change and handles missing/in
     if (prevDoc === undefined) delete globalThis.document;
     else globalThis.document = prevDoc;
   }
+});
+
+// ------------------------------------------------------------------ telemetry (src/net/telemetry.js, POST /api/event)
+
+const telemetry = await import('../src/net/telemetry.js');
+
+const realFetch = globalThis.fetch;
+/** Capture what the client would send (until the test ends); returns the parsed batches. */
+function captureTelemetry() {
+  const sent = [];
+  globalThis.fetch = async (url, init) => { sent.push({ url, body: JSON.parse(init.body) }); return new Response(null, { status: 204 }); };
+  telemetry.setTelemetryHost('localhost:9');
+  telemetry.flush(); // drain anything an earlier test left queued
+  sent.length = 0;
+  return sent;
+}
+
+test('telemetry: batches until a finish, which flushes at once with wall clock and run id', () => {
+  const sent = captureTelemetry();
+  telemetry.track('boot', { map: 'mussoorie' });
+  assert(sent.length === 0, 'boot alone must wait for the next flush');
+  const run = telemetry.startRun();
+  telemetry.track('run_start', { mode: 'drift' });
+  telemetry.track('finish', { medal: 'gold' });
+  telemetry.endRun();
+  telemetry.track('mode_pick', {});
+  assert(sent.length === 1 && sent[0].url === 'http://localhost:9/api/event', 'finish flushes immediately');
+  const { events, session, client } = sent[0].body;
+  assert(/^[a-z0-9]{8}$/.test(session) && /^[a-z0-9]{8}$/.test(client), 'ids look right');
+  assert(events.map((e) => e.name).join() === 'boot,run_start,finish', 'order kept');
+  assert(events.every((e) => Math.abs(e.ts - Date.now()) < 5000), 'wall clock on every event');
+  assert(events[0].run === undefined && events[1].run === run && events[2].run === run, 'run id only inside the run');
+  telemetry.flush();
+  assert(sent[1].body.events[0].run === undefined, 'endRun clears the run id');
+  telemetry.setTelemetryHost('');
+  globalThis.fetch = realFetch;
+});
+
+test('telemetry: dropped resets per batch and bad props never poison it', () => {
+  const sent = captureTelemetry();
+  for (let i = 0; i < 45; i++) telemetry.track('boot', { i });
+  telemetry.flush();
+  assert(sent[0].body.events.length === 40 && sent[0].body.dropped === 5, 'cap 40, count the rest');
+  const cyclic = {}; cyclic.self = cyclic;
+  telemetry.track('settings_change', cyclic);
+  telemetry.track('boot', { big: 1n });
+  telemetry.flush();
+  assert(sent[1].body.dropped === 0, 'dropped must not carry over to the next batch');
+  assert(sent[1].body.events.length === 2 && sent[1].body.events.every((e) => e.badProps), 'unserialisable props replaced');
+  telemetry.track('error', { message: 'x' });
+  assert(sent.length === 3, 'the first error goes out at once');
+  telemetry.track('error', { message: 'y' });
+  assert(sent.length === 3, 'later errors wait for the next flush');
+  telemetry.setTelemetryHost('');
+  telemetry.track('boot', {});
+  telemetry.flush();
+  assert(sent.length === 3, 'no host, no traffic');
+  globalThis.fetch = realFetch;
+});
+
+test('telemetry: stripQuery removes tokens from URLs and stacks', () => {
+  assert(telemetry.stripQuery('https://a.b/c.js?token=abc#frag:10:2') === 'https://a.b/c.js:10:2', telemetry.stripQuery('https://a.b/c.js?token=abc#frag:10:2'));
+  assert(telemetry.stripQuery('at f (https://x/y.js?v=1:3:4)') === 'at f (https://x/y.js:3:4)', 'stack frames');
+  assert(telemetry.stripQuery(undefined) === '', 'undefined is empty');
+});
+
+test('telemetry: every track() name in src is accepted by the server', async () => {
+  const { readdir, readFile } = await import('node:fs/promises');
+  const names = new Set();
+  for (const entry of await readdir(new URL('../src/', import.meta.url), { recursive: true })) {
+    if (!entry.endsWith('.js')) continue;
+    const text = await readFile(new URL(`../src/${entry}`, import.meta.url), 'utf8');
+    for (const m of text.matchAll(/\btrack\('([a-z_]+)'/g)) names.add(m[1]);
+  }
+  assert(names.size >= 20, `found ${names.size} event names`);
+  const missing = [...names].filter((n) => !validate.EVENT_NAMES.has(n));
+  assert(!missing.length, `add to EVENT_NAMES: ${missing.join(', ')}`);
+});
+
+test('validate: parseEventBatch keeps good events, skips forged ones, fixes bad clocks', () => {
+  const now = 1_800_000_000_000;
+  const good = { client: 'abcd1234', session: 'sess0001', build: 'web', dropped: 3, events: [
+    { name: 'run_start', ts: now - 1000, t: 900, run: 'run00001', map: 'alpine' },
+    { name: 'drop_table', ts: now },
+    { name: 'finish', ts: now + 3 * 86_400_000, run: '../../etc' },
+    { name: 'boot', ts: now, blob: 'x'.repeat(validate.MAX_EVENT_PROPS) },
+  ] };
+  const out = validate.parseEventBatch(good, now);
+  assert(out && out.rows.length === 2 && out.skipped === 2 && out.dropped === 3, JSON.stringify(out));
+  assert(out.rows[0].at === now - 1000 && out.rows[0].run === 'run00001' && JSON.parse(out.rows[0].props).t === 900, 'first row');
+  assert(out.rows[1].at === now && out.rows[1].run === null && out.rows[1].props === null, 'skewed clock and bad run id replaced');
+  assert(validate.parseEventBatch({ ...good, build: 'evil' }, now).rows[0].build === 'web', 'unknown build is web');
+  assert(validate.parseEventBatch({ ...good, session: 'x' }, now) === null, 'bad session');
+  assert(validate.parseEventBatch({ ...good, client: 'DROP TABLE' }, now) === null, 'bad client');
+  assert(validate.parseEventBatch({ ...good, events: [] }, now) === null, 'empty');
+  assert(validate.parseEventBatch({ ...good, events: Array(41).fill({ name: 'boot' }) }, now) === null, 'too many');
+  assert(validate.parseEventBatch(null, now) === null && validate.parseEventBatch('x', now) === null, 'not an object');
+  assert(validate.parseEventBatch({ ...good, dropped: -5 }, now).dropped === 0, 'negative dropped');
 });
 
 // ------------------------------------------------------------------ run

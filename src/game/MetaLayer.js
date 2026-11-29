@@ -10,6 +10,7 @@ import { GhostCar } from '../render/GhostCar.js';
 import { buildPaceGhost } from '../ghost/paceGhost.js';
 import { RouteProgress, formatRaceTime } from './PartyRace.js';
 import * as THREE from 'three';
+import { track } from '../net/telemetry.js';
 
 const ghostPosition = new THREE.Vector3();
 const ghostQuaternion = new THREE.Quaternion();
@@ -212,7 +213,9 @@ export class MetaLayer {
     const { hud, career } = this;
     hud.onRename = (name) => {
       const firstLaunch = career.needsName;
-      if (!career.setName(name)) career.keepName();
+      const renamed = career.setName(name);
+      if (!renamed) career.keepName();
+      if (firstLaunch) track('name_submit', { custom: Boolean(renamed) });
       this.refreshProfile();
       if (firstLaunch && this.game.state === 'menu' && this.game.pendingRoamOnName) {
         this.game.pendingRoamOnName = false;
@@ -368,7 +371,9 @@ export class MetaLayer {
   }
 
   welcome() {
-    if (this.career.needsName) this.hud.promptName(this.career.profile.name);
+    if (!this.career.needsName) return;
+    track('name_prompt');
+    this.hud.promptName(this.career.profile.name);
   }
 
   applyLook(car, overrideCarId = null) {

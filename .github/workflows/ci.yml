@@ -3,16 +3,38 @@ on:
   push:
     branches: [main]
   pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test-and-build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            server/package-lock.json
       - run: npm ci
+      - run: npm ci
+        working-directory: server
       - run: npm test
+      # A placeholder API host compiles telemetry in, so the tested bundle matches production.
       - run: npm run build
+        env:
+          VITE_API_HOST: https://api.example.invalid
       - run: npm run build:crazygames
+        env:
+          VITE_API_HOST: https://api.example.invalid
+      # Bundles the Worker and checks wrangler.jsonc bindings without deploying (no Cloudflare credentials needed).
+      - run: npm run check
+        working-directory: server

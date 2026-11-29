@@ -8,7 +8,12 @@
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "db:local": "wrangler d1 migrations apply slop-drift --local",
-    "db:remote": "wrangler d1 migrations apply slop-drift --remote"
+    "db:remote": "wrangler d1 migrations apply slop-drift --remote",
+    "schema:local": "wrangler d1 execute slop-drift --local --file=schema.sql",
+    "schema:remote": "wrangler d1 execute slop-drift --remote --file=schema.sql",
+    "funnel": "wrangler d1 execute slop-drift --remote --file=queries/funnel.sql",
+    "funnel:local": "wrangler d1 execute slop-drift --local --file=queries/funnel.sql",
+    "check": "wrangler deploy --dry-run --outdir .wrangler/dry-run"
   },
   "dependencies": {
     "hono": "^4.13.19",

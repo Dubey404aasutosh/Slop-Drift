@@ -41,7 +41,16 @@ NET_LIVE=http://127.0.0.1:8787 node tests/net.test.mjs   # includes live server 
 8. In Vercel (Project → Settings → Environment Variables) set
    `VITE_API_HOST=https://slop-drift-api.<your-subdomain>.workers.dev` and redeploy the site.
 
-Logs: `npx wrangler tail`. Schema changes: edit `schema.sql` (keep it idempotent) and run step 4 again.
+Logs: `npx wrangler tail` (client crashes show up there live too). Schema changes: edit `schema.sql` (keep it
+idempotent) and run `npm run schema:remote`.
+
+## Telemetry
+
+The game batches funnel events and errors (src/net/telemetry.js) to `POST /api/event`, which stores them in the
+D1 `events` table for 90 days. `npm run funnel` prints the 7-day report (`queries/funnel.sql`: onboarding funnel,
+runs per map/mode, daily and returning browsers, load times, ads, top crashes); `npm run funnel:local` runs it
+against `wrangler dev` data. A new event name must be added to `EVENT_NAMES` in `src/validate.js`, or the server
+drops it. `tests/net.test.mjs` fails if you forget.
 
 ## API
 
@@ -52,6 +61,7 @@ Logs: `npx wrangler tail`. Schema changes: edit `schema.sql` (keep it idempotent
 | `GET /api/top?mode=X&limit=50` | `{mode, kind, entries}` (cached 30 s) |
 | `GET /api/ghost?mode=X&player=Y` | `{ghost}` (cached 60 s) |
 | `GET /api/online` | `{total, rooms}` (cached 15 s) |
+| `POST /api/event` | telemetry batch (text/plain beacon) → 204; 30/min per IP |
 | `WS /parties/room/<modeId>?playerId&name&level&paint&rim&number&token` | realtime room, max 16 |
 | `WS /parties/room/party.<CODE>?…&instance&party=create\|join&partyMap&partyMode` | private party room, max 8 |
 

@@ -1664,6 +1664,17 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
 }
 .sdh-loading .sdh-loading-meta { color: var(--chalk); font-size: 1.05em; }
 .sdh-loading.is-title-ready .sdh-loading-progress { display: none; } /* done loading: the buttons take its place */
+.sdh-legal {
+  position: absolute;
+  bottom: max(0.6em, env(safe-area-inset-bottom));
+  right: max(1em, env(safe-area-inset-right));
+  z-index: 1;
+  display: flex;
+  gap: 1.2em;
+  font-size: 0.78em;
+}
+.sdh-legal a { color: var(--chalk); opacity: 0.6; text-decoration: none; padding: 0.4em 0; }
+.sdh-legal a:hover, .sdh-legal a:focus-visible { opacity: 1; text-decoration: underline; }
 .sdh-title-actions {
   display: flex;
   flex-wrap: wrap;

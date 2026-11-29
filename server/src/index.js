@@ -14,7 +14,7 @@ import { routePartykitRequest } from 'partyserver';
 import { Room } from './Room.js';
 import {
   PRIMARY_ROOMS, RANKED_MODES, ROOM_MODES, SUBMIT_INTERVAL_MS, isPartyRoom, isValidPlayerId, limitsFor, originAllowed,
-  parseJoinParams, sanitizeName, signToken, validateSubmission, verifyToken,
+  parseEventBatch, parseJoinParams, sanitizeName, signToken, validateSubmission, verifyToken,
 } from './validate.js';
 
 export { Room };
@@ -218,21 +218,34 @@ app.get('/api/ghost', async (c) => {
   });
 });
 
+const EVENT_RETENTION_MS = 90 * 86_400_000;
+
 /**
- * POST {session, build, dropped, events:[{name, t, ...}]} (text/plain, from navigator.sendBeacon) -> 204.
- * shortcut: events only go to Workers Logs (short retention); move to Analytics Engine/D1 once we need long-range funnels.
+ * POST {client, session, build, dropped, events:[{name, ts, t, run?, ...props}]} -> 204.
+ * Sent as text/plain by navigator.sendBeacon (src/net/telemetry.js); stored in the D1 events table.
  */
 app.post('/api/event', async (c) => {
-  const body = await readJson(c);
-  const events = Array.isArray(body?.events) ? body.events.slice(0, 40) : null;
-  if (!events || typeof body.session !== 'string' || !events.every((e) => e && /^[a-z_]{1,32}$/.test(e.name))) {
-    return c.json({ reason: 'bad-event' }, 400);
+  // Beacons carry no token, so the per-IP limit is what stops a script flooding the table.
+  const ip = c.req.header('CF-Connecting-IP') || 'unknown';
+  if (c.env.EVENT_LIMITER && !(await c.env.EVENT_LIMITER.limit({ key: ip })).success) {
+    return c.json({ reason: 'rate-limited' }, 429);
   }
-  const cf = c.req.raw.cf || {};
-  console.log(JSON.stringify({
-    telemetry: true, session: String(body.session).slice(0, 16), build: String(body.build).slice(0, 16), dropped: Number(body.dropped) || 0,
-    country: cf.country, ua: (c.req.header('User-Agent') || '').slice(0, 160), events,
-  }));
+  const batch = parseEventBatch(await readJson(c));
+  if (!batch) return c.json({ reason: 'bad-event' }, 400);
+  if (!batch.rows.length) return c.body(null, 204);
+
+  const country = typeof c.req.raw.cf?.country === 'string' ? c.req.raw.cf.country.slice(0, 2) : null;
+  const ua = (c.req.header('User-Agent') || '').slice(0, 200);
+  const insert = c.env.DB.prepare(
+    'INSERT INTO events (at, name, client, session, run, build, country, ua, props) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)',
+  );
+  const statements = batch.rows.map((r) => insert.bind(r.at, r.name, r.client, r.session, r.run, r.build, country, r.name === 'session' ? ua : null, r.props));
+  // ~1 in 200 batches prunes old rows: no cron needed, and the delete walks the events_by_at index.
+  if (Math.random() < 0.005) statements.push(c.env.DB.prepare('DELETE FROM events WHERE at < ?1').bind(Date.now() - EVENT_RETENTION_MS));
+  c.executionCtx.waitUntil(c.env.DB.batch(statements).catch((error) => console.error('event insert failed', error)));
+
+  // Crashes also go to Workers Logs, so `npx wrangler tail` shows them live.
+  for (const r of batch.rows) if (r.name === 'error' || r.name === 'boot_failed') console.warn(JSON.stringify({ clientError: true, build: r.build, country, props: r.props }));
   return c.body(null, 204);
 });
 

@@ -261,3 +261,48 @@ export function parseJoinParams(searchParams) {
     token: get('token') || '',
   };
 }
+
+// ------------------------------------------------------------------ telemetry (POST /api/event)
+
+/** Every event the client may send (src/net/telemetry.js callers). Anything else is dropped, so forged names never reach D1. */
+export const EVENT_NAMES = Object.freeze(new Set([
+  'session', 'boot', 'boot_failed', 'context_lost', 'error',
+  'title_start', 'title_roam', 'name_prompt', 'name_submit', 'howto_start', 'howto_done',
+  'mode_pick', 'run_start', 'run_quit', 'finish', 'map_select', 'map_unlock', 'settings_change',
+  'ad_request', 'ad_start', 'ad_finish', 'ad_error',
+]));
+export const MAX_EVENT_BATCH = 40;
+export const MAX_EVENT_PROPS = 2000;
+const EVENT_CLOCK_SKEW_MS = 86_400_000;
+const EVENT_ID = /^[a-z0-9]{8}$/;
+
+/**
+ * Telemetry batch -> {rows, dropped, skipped} for D1, or null when the envelope is malformed.
+ * Unknown names and oversized props skip that one event (an older server must not lose a newer client's batch).
+ * A client clock more than a day off is replaced by the server's.
+ */
+export function parseEventBatch(body, now = Date.now()) {
+  if (!body || typeof body !== 'object' || !Array.isArray(body.events)) return null;
+  if (!body.events.length || body.events.length > MAX_EVENT_BATCH) return null;
+  if (!EVENT_ID.test(body.session) || (body.client != null && !EVENT_ID.test(body.client))) return null;
+  const build = body.build === 'crazygames' ? 'crazygames' : 'web';
+  const rows = [];
+  let skipped = 0;
+  for (const event of body.events) {
+    if (!event || typeof event !== 'object' || !EVENT_NAMES.has(event.name)) { skipped += 1; continue; }
+    const { name, ts, run, ...rest } = event; // rest keeps t (ms since page load): on boot it is the load time
+    const props = JSON.stringify(rest);
+    if (props.length > MAX_EVENT_PROPS) { skipped += 1; continue; }
+    rows.push({
+      at: Number.isFinite(ts) && Math.abs(ts - now) < EVENT_CLOCK_SKEW_MS ? Math.round(ts) : now,
+      name,
+      client: body.client ?? null,
+      session: body.session,
+      run: EVENT_ID.test(run) ? run : null,
+      build,
+      props: props === '{}' ? null : props,
+    });
+  }
+  const dropped = Math.min(10_000, Math.max(0, Math.floor(Number(body.dropped) || 0)));
+  return { rows, dropped, skipped };
+}

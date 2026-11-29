@@ -9,7 +9,7 @@ import { World } from '../world/World.js';
 import { getMap, loadMapData, MAPS } from '../world/maps.js';
 import { RENDER_SCALE, createRenderScale, stepRenderScale } from './renderScale.js';
 import { mirroredStorage } from '../platform/progressStorage.js';
-import { track } from '../net/telemetry.js';
+import { endRun, startRun, track } from '../net/telemetry.js';
 import { Vehicle } from '../vehicle/Vehicle.js';
 import { DriftScorer } from '../vehicle/DriftScorer.js';
 import { RaceSession } from '../game/RaceSession.js';
@@ -234,9 +234,13 @@ export class Game {
       await stages[i][1]();
     }
     mark('Ready');
-    const gl = this.renderer.getContext();
-    const gpuInfo = gl.getExtension('WEBGL_debug_renderer_info');
-    track('boot', { map: this.map.id, quality: this.autoQuality, gpu: String(gl.getParameter(gpuInfo ? gpuInfo.UNMASKED_RENDERER_WEBGL : gl.RENDERER)).slice(0, 120), stages: this.loadTimings });
+    let gpu = '';
+    try {
+      const gl = this.renderer.getContext();
+      const info = gl.getExtension('WEBGL_debug_renderer_info');
+      gpu = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)).slice(0, 120);
+    } catch { /* telemetry only */ }
+    track('boot', { map: this.map.id, quality: this.autoQuality, gpu, stages: this.loadTimings });
 
     this.hud.setMap(this.map.id);
     this.hud.setTrack(this.world.getMapData());
@@ -354,7 +358,10 @@ export class Game {
 
   bindHud() {
     const hud = this.hud;
-    hud.onStart = (modeId) => this.maybeShowMidgameAd(() => this.beginRun(modeId));
+    hud.onStart = (modeId) => {
+      track('mode_pick', { map: this.map.id, mode: modeId, from: this.state });
+      this.maybeShowMidgameAd(() => this.beginRun(modeId));
+    };
     hud.onStartQuest = (questId) => this.startQuest(questId);
     hud.onPause = () => this.pause();
     hud.onResume = () => this.resume();
@@ -383,6 +390,7 @@ export class Game {
     // The homepage map picker: a different map means a different world, so it reloads.
     hud.onSelectMap = (mapId) => this.selectMap(mapId);
     hud.onTitleStart = (tab = 'garage') => {
+      track('title_start', { tab, needsName: this.career.needsName });
       this.audio.unlock();
       this.audio.ui();
       this.pendingRoamOnName = false;
@@ -392,6 +400,7 @@ export class Game {
       this.meta.welcome();
     };
     hud.onTitleRoam = () => {
+      track('title_roam', { needsName: this.career.needsName });
       this.audio.unlock();
       this.audio.ui();
       this.hud.hideLoading();
@@ -432,6 +441,8 @@ export class Game {
     hud.onSettingsChange = (settings) => this.applySettings(settings);
     hud.onApplySettings = (settings) => {
       const source = this.state === 'paused' ? 'pause' : 'menu';
+      const changed = Object.fromEntries(Object.entries(settings).filter(([key, value]) => this.settings[key] !== value && typeof value !== 'object'));
+      if (Object.keys(changed).length) track('settings_change', { changed, from: source });
       this.applySettings(settings);
       this.restoreAfterSettings(source);
     };
@@ -517,6 +528,7 @@ export class Game {
       return false;
     }
     if (map.id === 'hollow') writeHollowTodOverride(null);
+    track('map_select', { from: this.map?.id, map: map.id });
     this.applySettings({ ...this.settings, map: map.id, ...(map.id === 'hollow' ? { timeOfDay: 'night' } : {}) });
     return true;
   }
@@ -529,6 +541,10 @@ export class Game {
   // ---------------------------------------------------------------- state changes
 
   enterMenu() {
+    if (this.session && ['running', 'countdown', 'paused'].includes(this.state)) {
+      track('run_quit', { map: this.map.id, mode: this.mode?.id, from: this.state, elapsed: Math.round(this.session.elapsed ?? 0) });
+    }
+    endRun();
     this.platform?.gameplayStop();
     this.partyRace?.onLeaveRun();
     this.meta?.leaveRun();
@@ -570,7 +586,8 @@ export class Game {
       return false;
     }
     this.platform?.gameplayStart();
-    track('run_start', { map: this.map.id, mode: modeId });
+    startRun();
+    track('run_start', { map: this.map.id, mode: modeId, car: this.carId });
     this.enterMobileLandscape();
     this.meta?.applyLook?.(this.car);
     this.applyActiveVehicleTuning();
@@ -837,7 +854,8 @@ export class Game {
     this.hud.setCountdown('');
     this.adventure?.finishRace();
     const rewards = this.meta.finish(result);
-    track('finish', { map: this.map.id, mode: this.mode?.id, medal: rewards?.medal?.tier || null, record: Boolean(result?.isRecord) });
+    track('finish', { map: this.map.id, mode: this.mode?.id, medal: rewards?.medal?.tier || null, record: Boolean(result?.isRecord), xp: rewards?.xpGained ?? null, level: this.career.levelInfo?.().level ?? null });
+    endRun();
     if (result?.isRecord || rewards?.medal?.tier === 'gold') {
       this.platform?.happytime();
     }
@@ -1251,6 +1269,7 @@ export class Game {
     try { shown = Number(globalThis.localStorage?.getItem('slopdrift.howto')) || 0; } catch { /* storage blocked */ }
     this.howToTime = shown < 3 ? 14 : 0;
     if (this.howToTime > 0) {
+      track('howto_start', { n: shown + 1, mode: this.mode?.id });
       try { globalThis.localStorage?.setItem('slopdrift.howto', String(shown + 1)); } catch { /* storage blocked */ }
     }
     this.hud.showHowTo(this.howToTime > 0);
@@ -1261,6 +1280,7 @@ export class Game {
     this.howToTime -= dt;
     // Keep it up for a few seconds even if they floor it, then let it go once they are driving.
     if (this.howToTime <= 0 || (this.howToTime < 10 && state.speedKmh > 40)) {
+      track('howto_done', { reason: this.howToTime <= 0 ? 'timeout' : 'driving' });
       this.howToTime = 0;
       this.hud.showHowTo(false);
     }
