@@ -19,6 +19,13 @@ export class CrazyGamesPlatform {
     // finish, right where most of them decide whether to keep playing.
     this.sessionStart = Date.now();
     this.firstAdDelay = 360000;
+    // At most this many interstitials a session, whatever the cooldown allows: a fast retry loop stays playable.
+    this.maxMidgameAds = 3;
+    this.midgameAdsShown = 0;
+    // Set after a new record, medal or level-up: the very next interstitial is skipped (see suppressNextAd).
+    this.skipNextAd = false;
+    // Ad blocker found or ads disabled for this player: rewarded buttons hide instead of failing silently.
+    this.adsBlocked = false;
     this._muteListeners = new Set();
     this._settingsListener = null;
     this._loadingState = null; // 'start' | 'stop'
@@ -42,6 +49,8 @@ export class CrazyGamesPlatform {
       await this.sdk.init();
       this.initialized = true;
       console.info('[CrazyGames] Initialized. Environment:', this.sdk.environment);
+      // Detection is best effort (the docs say so); the game works either way, rewarded buttons just hide.
+      Promise.resolve(this.sdk.ad?.hasAdblock?.()).then((blocked) => { if (blocked === true) this.adsBlocked = true; }).catch(() => {});
 
       // Flush deferred lifecycle events if init completed after startup/menu calls.
       if (this._loadingState === 'start') {
@@ -169,6 +178,57 @@ export class CrazyGamesPlatform {
     return data && typeof data.getItem === 'function' && typeof data.setItem === 'function' ? data : null;
   }
 
+  /** Rewarded ads can be offered: on CrazyGames, with no ad blocker seen and ads not disabled. */
+  get rewardedAvailable() {
+    return this.initialized && !this.adsBlocked && typeof this.sdk?.ad?.requestAd === 'function';
+  }
+
+  /**
+   * The logged-in CrazyGames username, or null (logged out, no account system, or an error).
+   * CrazyGames names are 6-20 letters, digits, '.' and '_'.
+   */
+  async username() {
+    if (!this.initialized || !this.sdk?.user?.isUserAccountAvailable) return null;
+    try {
+      const user = await this.sdk.user.getUser();
+      return typeof user?.username === 'string' && user.username ? user.username : null;
+    } catch {
+      return null;
+    }
+  }
+
+  /**
+   * Show a responsive banner in the element with this id (menus only; never during a race or on results).
+   * CrazyGames allows one refresh per container every 20 s: a quick re-show waits out the rest of it.
+   */
+  showBanner(id) {
+    this.bannerWanted = id;
+    if (!this.initialized || typeof this.sdk?.banner?.requestResponsiveBanner !== 'function') return;
+    const wait = (this.bannerAt || -Infinity) + 20000 - Date.now();
+    clearTimeout(this.bannerTimer);
+    if (wait > 0) {
+      this.bannerTimer = setTimeout(() => { if (this.bannerWanted === id) this.showBanner(id); }, wait);
+      return;
+    }
+    this.bannerAt = Date.now();
+    Promise.resolve(this.sdk.banner.requestResponsiveBanner(id)).catch((error) => {
+      track('ad_error', { type: 'banner', code: String(error?.code || error).slice(0, 60) });
+    });
+    track('ad_request', { type: 'banner' });
+  }
+
+  hideBanner(id) {
+    if (this.bannerWanted === id) this.bannerWanted = null;
+    clearTimeout(this.bannerTimer);
+    if (!this.initialized) return;
+    try { this.sdk?.banner?.clearBanner?.(id); } catch { /* already gone */ }
+  }
+
+  /** A celebration moment (record, medal, level-up): don't follow it with an interstitial. */
+  suppressNextAd() {
+    this.skipNextAd = true;
+  }
+
   /** Read an invite query parameter via SDK when running inside CrazyGames. */
   getInviteParam(key) {
     if (!this.initialized) return null;
@@ -211,6 +271,11 @@ export class CrazyGamesPlatform {
       onFinish?.();
       return;
     }
+    if (this.skipNextAd || this.midgameAdsShown >= this.maxMidgameAds) {
+      this.skipNextAd = false;
+      onFinish?.();
+      return;
+    }
 
     let handled = false;
     const finishOnce = () => {
@@ -225,6 +290,7 @@ export class CrazyGamesPlatform {
       await this.sdk.ad.requestAd('midgame', {
         adStarted: () => {
           track('ad_start', { type: 'midgame' });
+          this.midgameAdsShown += 1;
           onStart?.();
         },
         adFinished: () => {
@@ -251,9 +317,11 @@ export class CrazyGamesPlatform {
    * @param {() => void} [options.onStart]
    * @param {() => void} [options.onReward] Triggered only if player watched the ad
    * @param {() => void} [options.onFinish] Triggered when ad closes (whether rewarded or not)
+   * @param {(code: string) => void} [options.onUnavailable] No ad could play (ad blocker, unfilled, cooldown...)
    */
-  async requestRewardedAd({ onStart, onReward, onFinish } = {}) {
-    if (!this.initialized || !this.sdk?.ad?.requestAd) {
+  async requestRewardedAd({ onStart, onReward, onFinish, onUnavailable } = {}) {
+    if (!this.rewardedAvailable) {
+      onUnavailable?.('unavailable');
       onFinish?.();
       return;
     }
@@ -283,12 +351,15 @@ export class CrazyGamesPlatform {
         adError: (error) => {
           console.warn('[CrazyGames] Rewarded ad error:', error);
           track('ad_error', { type: 'rewarded', code: String(error?.code || error).slice(0, 60) });
+          if (error?.code === 'adblock' || error?.code === 'adsDisabled') this.adsBlocked = true;
+          onUnavailable?.(error?.code || 'other');
           finishOnce();
         },
       });
     } catch (err) {
       console.warn('[CrazyGames] Rewarded ad request rejected:', err);
       track('ad_error', { type: 'rewarded', code: 'rejected' });
+      onUnavailable?.('rejected');
       finishOnce();
     }
   }

@@ -60,6 +60,10 @@ export function sanitizeName(name) {
 }
 
 const MODE_IDS = Object.freeze(MODES.map((mode) => mode.id));
+// Maps whose time of day the daily challenge can set (Tokyo is always night, Fujimi and APEX always day,
+// Hollow Creek is built around its night).
+const DAILY_TOD_MAPS = new Set(['mussoorie', 'alpine', 'jungle']);
+const DAILY_TOD_WORDS = Object.freeze({ dawn: 'at dawn', sunset: 'at sunset', night: 'at night' });
 // Maps whose roads carry clipping zones (Scenery/ClipZones and Fujimi's authored ones).
 const CLIP_MAPS = new Set(['mussoorie', 'alpine', 'fujimi', 'tokyo', 'hollow', 'jungle', 'apex']);
 
@@ -849,6 +853,14 @@ export class Career {
     const targets = this.targetsFor(modeId) || MEDAL_TARGETS[modeId];
     let target = template.target(targets);
     target = template.kind === 'score' ? Math.round(target / 50) * 50 : Math.round(target * 10) / 10;
+    // Daily modifier: most days on a map with a changeable sky, the challenge runs at dawn, sunset or night. A separate
+    // seed, so the event and target picked above stay exactly what they were before modifiers existed.
+    let timeOfDay = template.timeOfDay || null;
+    if (!timeOfDay && DAILY_TOD_MAPS.has(this.mapId)) {
+      timeOfDay = ['day', 'dawn', 'sunset', 'night'][Math.floor(createRandom(`daily-mod:${date}`)() * 4)];
+      if (timeOfDay === 'day') timeOfDay = null;
+    }
+    const modifier = timeOfDay && !template.timeOfDay ? ` ${DAILY_TOD_WORDS[timeOfDay]}` : '';
     const state = this.profile.daily;
     const done = state.lastDoneDate === date;
     const alive = state.lastDoneDate === date || state.lastDoneDate === previousUtcDate(date);
@@ -859,10 +871,10 @@ export class Career {
       modeId,
       trackKey: this.trackKey(modeId),
       modeLabel: getMode(modeId).label,
-      text: `${getMode(modeId).label}: ${template.text(formatTarget(template.kind, target))}`,
+      text: `${getMode(modeId).label}: ${template.text(formatTarget(template.kind, target))}${modifier}`,
       kind: template.kind,
       target,
-      timeOfDay: template.timeOfDay || null,
+      timeOfDay,
       clean: Boolean(template.clean),
       done,
       streak,

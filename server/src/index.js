@@ -14,7 +14,7 @@ import { routePartykitRequest } from 'partyserver';
 import { Room } from './Room.js';
 import {
   PRIMARY_ROOMS, RANKED_MODES, ROOM_MODES, SUBMIT_INTERVAL_MS, isPartyRoom, isValidPlayerId, limitsFor, originAllowed,
-  displayName, parseEventBatch, parseJoinParams, plausibleLevel, signToken, validateSubmission, verifyToken,
+  displayName, parseEventBatch, parseJoinParams, plausibleLevel, signToken, validateSubmission, verifyToken, weekKey,
 } from './validate.js';
 
 export { Room };
@@ -165,28 +165,67 @@ app.post('/api/score', async (c) => {
   const rank = timed
     ? 'SELECT COUNT(*) + 1 AS rank, (SELECT time FROM scores WHERE mode = ?1 AND player_id = ?2) AS best FROM scores WHERE mode = ?1 AND time < (SELECT time FROM scores WHERE mode = ?1 AND player_id = ?2)'
     : 'SELECT COUNT(*) + 1 AS rank, (SELECT score FROM scores WHERE mode = ?1 AND player_id = ?2) AS best FROM scores WHERE mode = ?1 AND score > (SELECT score FROM scores WHERE mode = ?1 AND player_id = ?2)';
-  const [written, ranked] = await c.env.DB.batch([
+  // The weekly board keeps this week's best per player, so a run that is not an all-time best can still count.
+  const week = weekKey(now);
+  const weekly = timed
+    ? `INSERT INTO weekly_scores (week, mode, player_id, name, level, time, score, at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, NULL, ?7)
+       ON CONFLICT(week, mode, player_id) DO UPDATE SET name = excluded.name, level = excluded.level, time = excluded.time,
+         at = excluded.at WHERE excluded.time < weekly_scores.time`
+    : `INSERT INTO weekly_scores (week, mode, player_id, name, level, time, score, at) VALUES (?1, ?2, ?3, ?4, ?5, NULL, ?6, ?7)
+       ON CONFLICT(week, mode, player_id) DO UPDATE SET name = excluded.name, level = excluded.level, score = excluded.score,
+         at = excluded.at WHERE excluded.score > weekly_scores.score`;
+  const statements = [
     c.env.DB.prepare(upsert).bind(entry.modeId, entry.playerId, entry.name, entry.level, timed ? entry.time : entry.score, entry.ghost, now),
     c.env.DB.prepare(rank).bind(entry.modeId, entry.playerId),
-  ]);
+    c.env.DB.prepare(weekly).bind(week, entry.modeId, entry.playerId, entry.name, entry.level, timed ? entry.time : entry.score, now),
+  ];
+  // ~1 submission in 100 drops weeks older than eight; the primary key's week prefix makes it an index walk.
+  if (Math.random() < 0.01) statements.push(c.env.DB.prepare('DELETE FROM weekly_scores WHERE week < ?1').bind(weekKey(now - 56 * 86_400_000)));
+  const [written, ranked, weeklyWritten] = await c.env.DB.batch(statements);
   const improved = Boolean(written.meta?.changes);
   const row = ranked.results?.[0] || {};
-  if (improved) await invalidate(c, topKeys(entry.modeId).concat(`ghost/${entry.modeId}/${entry.playerId}`));
+  const keys = [];
+  if (improved) keys.push(...topKeys(entry.modeId), `ghost/${entry.modeId}/${entry.playerId}`);
+  if (weeklyWritten.meta?.changes) keys.push(...topKeys(entry.modeId, week));
+  if (keys.length) await invalidate(c, keys);
   return c.json({ accepted: true, improved, rank: row.rank ?? null, best: row.best ?? null, reason: improved ? null : 'not-a-personal-best' });
 });
 
 const TOP_LIMITS = [10, 25, 50, 100];
-function topKeys(modeId) {
-  return TOP_LIMITS.map((limit) => `top/${modeId}/${limit}`);
+function topKeys(modeId, week = null) {
+  return TOP_LIMITS.map((limit) => (week ? `top/${modeId}/${limit}/week/${week}` : `top/${modeId}/${limit}`));
 }
 
-/** GET ?mode=X&limit=50 -> {mode, kind, entries:[{rank, playerId, name, level, time, score, hasGhost, at}]}. */
+/**
+ * GET ?mode=X&limit=50[&window=week] -> {mode, kind, window, entries:[{rank, playerId, name, level, time, score, hasGhost, at}]}.
+ * window=week: this week's bests (resets Monday 00:00 UTC); those entries carry no ghost.
+ */
 app.get('/api/top', async (c) => {
   const modeId = c.req.query('mode');
   const limits = limitsFor(modeId);
   if (!limits) return c.json({ reason: 'unknown-mode' }, 400);
   const asked = Number(c.req.query('limit')) || 50;
   const limit = TOP_LIMITS.find((value) => value >= asked) || 100;
+  if (c.req.query('window') === 'week') {
+    const week = weekKey();
+    return cached(c, `top/${modeId}/${limit}/week/${week}`, TOP_TTL, async () => {
+      const order = limits.kind === 'time' ? 'time ASC' : 'score DESC';
+      const { results } = await c.env.DB.prepare(
+        `SELECT player_id, name, level, time, score, at FROM weekly_scores
+         WHERE week = ?1 AND mode = ?2 AND ${limits.kind === 'time' ? 'time' : 'score'} IS NOT NULL
+           AND player_id NOT IN (SELECT player_id FROM bans) ORDER BY ${order}, at ASC LIMIT ?3`,
+      ).bind(week, modeId, limit).all();
+      return {
+        mode: modeId,
+        kind: limits.kind,
+        window: 'week',
+        week,
+        entries: (results || []).map((row, index) => ({
+          rank: index + 1, playerId: row.player_id, name: row.name, level: row.level, time: row.time, score: row.score, hasGhost: false, at: row.at,
+        })),
+      };
+    });
+  }
   return cached(c, `top/${modeId}/${limit}`, TOP_TTL, async () => {
     const order = limits.kind === 'time' ? 'time ASC' : 'score DESC';
     const { results } = await c.env.DB.prepare(

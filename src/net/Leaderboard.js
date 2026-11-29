@@ -82,16 +82,18 @@ export class Leaderboard {
   /**
    * @returns {Promise<{status:'online'|'local', entries:import('../core/contracts.js').LeaderboardEntry[]}>}
    */
-  async top(modeId, limit = 50) {
+  /** @param {'all'|'week'} [window] 'week': this week's bests (online only; local boards have no weeks). */
+  async top(modeId, limit = 50, window = 'all') {
     const kind = kindOf(modeId);
     if (!kind) return { status: this.host ? 'online' : 'local', entries: [] };
     const count = Math.max(1, Math.min(100, Math.floor(limit) || 50));
     if (this.host) {
-      const key = `${modeId}|${count}`;
+      const week = window === 'week';
+      const key = `${modeId}|${count}|${week ? 'week' : 'all'}`;
       const hit = this.cache.get(key);
       if (hit && Date.now() - hit.at < TOP_CACHE) return { status: 'online', entries: this.markMe(hit.entries) };
       try {
-        const response = await fetchWithTimeout(`${this.host}/api/top?mode=${encodeURIComponent(modeId)}&limit=${count}`);
+        const response = await fetchWithTimeout(`${this.host}/api/top?mode=${encodeURIComponent(modeId)}&limit=${count}${week ? '&window=week' : ''}`);
         if (!response.ok) throw new Error(`top ${response.status}`);
         const data = await response.json();
         const entries = (Array.isArray(data.entries) ? data.entries : []).slice(0, count).map((row, index) => ({

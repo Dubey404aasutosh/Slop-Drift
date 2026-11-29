@@ -93,6 +93,13 @@ export function plausibleLevel(claimed, registeredAt, now = Date.now()) {
   return Math.min(sanitizeLevel(claimed), levelForXp(LEVEL_XP_UPFRONT + hours * LEVEL_XP_PER_HOUR));
 }
 
+/** The week a moment falls in, as the Monday it started (UTC), 'YYYY-MM-DD': the weekly board's key. */
+export function weekKey(now = Date.now()) {
+  const d = new Date(now);
+  const monday = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+  return new Date(monday).toISOString().slice(0, 10);
+}
+
 /** Profile ids are random UUIDs; accept any 8-64 char id of letters, digits, '-' and '_'. */
 export function isValidPlayerId(id) {
   return typeof id === 'string' && /^[A-Za-z0-9_-]{8,64}$/.test(id);
@@ -299,7 +306,7 @@ export const EVENT_NAMES = Object.freeze(new Set([
   'title_start', 'title_roam', 'name_prompt', 'name_submit', 'howto_start', 'howto_done',
   'mode_pick', 'run_start', 'run_quit', 'finish', 'map_select', 'map_unlock', 'settings_change',
   'ad_request', 'ad_start', 'ad_finish', 'ad_error', 'share_click', 'share_done',
-  'lesson_show', 'lesson_step', 'lesson_done', 'challenge_open',
+  'lesson_show', 'lesson_step', 'lesson_done', 'challenge_open', 'replay_start',
 ]));
 export const MAX_EVENT_BATCH = 40;
 export const MAX_EVENT_PROPS = 2000;

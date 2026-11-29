@@ -28,6 +28,22 @@ CREATE TABLE IF NOT EXISTS scores (
 CREATE INDEX IF NOT EXISTS scores_by_time  ON scores (mode, time);
 CREATE INDEX IF NOT EXISTS scores_by_score ON scores (mode, score DESC);
 
+-- This week's best run per player and event (week = the Monday it started, UTC, 'YYYY-MM-DD'). No ghosts here:
+-- the all-time table keeps those. Weeks older than eight are pruned by the Worker.
+CREATE TABLE IF NOT EXISTS weekly_scores (
+  week      TEXT NOT NULL,
+  mode      TEXT NOT NULL,
+  player_id TEXT NOT NULL,
+  name      TEXT NOT NULL,
+  level     INTEGER NOT NULL DEFAULT 1,
+  time      REAL,
+  score     REAL,
+  at        INTEGER NOT NULL,
+  PRIMARY KEY (week, mode, player_id)
+);
+CREATE INDEX IF NOT EXISTS weekly_by_time  ON weekly_scores (week, mode, time);
+CREATE INDEX IF NOT EXISTS weekly_by_score ON weekly_scores (week, mode, score DESC);
+
 -- Shadow bans: a banned player's runs still save and rank for them, but never show on /api/top or as a
 -- downloadable ghost, so a cheater gets no signal to start over under a new id. Managed by scripts/admin.mjs.
 CREATE TABLE IF NOT EXISTS bans (

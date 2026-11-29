@@ -4,6 +4,9 @@ import { MAPS } from '../world/maps.js';
 
 export const CARD_W = 1200;
 export const CARD_H = 630;
+/** Stories and status (Instagram, WhatsApp, Snapchat): 9:16. */
+export const STORY_W = 1080;
+export const STORY_H = 1920;
 
 const INK = '#14110D';
 const CHALK = '#F4F1E8';
@@ -174,6 +177,86 @@ export function drawShareCard(ctx, image, card) {
   ctx.restore();
 }
 
+/**
+ * The 9:16 story version of the result card: the run's frame on top, the result big underneath.
+ * Same card object as drawShareCard; a link-preview card (no hero) is not drawn in this format.
+ */
+export function drawStoryCard(ctx, image, card) {
+  const W = STORY_W;
+  const H = STORY_H;
+  const photoH = 1180;
+  ctx.save();
+  ctx.fillStyle = INK;
+  ctx.fillRect(0, 0, W, H);
+  if (image) {
+    const iw = image.naturalWidth || image.width;
+    const ih = image.naturalHeight || image.height;
+    const scale = Math.max(W / iw, photoH / ih);
+    ctx.drawImage(image, (W - iw * scale) / 2, (photoH - ih * scale) / 2, iw * scale, ih * scale);
+  }
+  // The photo runs into the ink so the result reads on a calm ground.
+  const fade = ctx.createLinearGradient(0, photoH - 360, 0, photoH);
+  fade.addColorStop(0, 'rgba(20, 17, 13, 0)');
+  fade.addColorStop(1, 'rgba(20, 17, 13, 1)');
+  ctx.fillStyle = fade;
+  ctx.fillRect(0, photoH - 360, W, 360);
+  const top = ctx.createLinearGradient(0, 0, 0, 320);
+  top.addColorStop(0, 'rgba(20, 17, 13, 0.85)');
+  top.addColorStop(1, 'rgba(20, 17, 13, 0)');
+  ctx.fillStyle = top;
+  ctx.fillRect(0, 0, W, 320);
+
+  const x = 80;
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = CHALK;
+  ctx.font = `700 74px ${DISPLAY}`;
+  ctx.fillText('SLOP DRIFT', x, 170);
+  drawChai(ctx, x + ctx.measureText('SLOP DRIFT').width + 20, 96, 84);
+
+  ctx.fillStyle = MARIGOLD;
+  ctx.font = `700 40px ${UI}`;
+  spaced(ctx, card.eyebrow.toUpperCase(), x, photoH + 30, 5);
+
+  let y = photoH + 60;
+  if (card.hero) {
+    const unit = card.heroUnit ? ` ${card.heroUnit}` : '';
+    const px = fitFont(ctx, card.hero + unit, DISPLAY, 700, 250, W - 2 * x);
+    ctx.fillStyle = CHALK;
+    ctx.font = `700 ${px}px ${DISPLAY}`;
+    ctx.fillText(card.hero, x, y + px * 0.9);
+    if (unit) {
+      const heroW = ctx.measureText(card.hero).width;
+      ctx.fillStyle = MARIGOLD;
+      ctx.font = `700 ${Math.round(px * 0.34)}px ${DISPLAY}`;
+      ctx.fillText(card.heroUnit, x + heroW + 22, y + px * 0.9);
+    }
+    y += px * 0.9 + 50;
+  }
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(1.35, 1.35);
+  let bx = 0;
+  for (const badge of card.badges || []) bx += pill(ctx, badge.text, bx, 0, badge.bg, badge.fg || INK) + 14;
+  ctx.restore();
+  if (card.badges?.length) y += 62 + 70;
+  if (card.subline) {
+    ctx.fillStyle = CHALK;
+    ctx.globalAlpha = 0.86;
+    ctx.font = `600 40px ${UI}`;
+    ctx.fillText(card.subline, x, y);
+    ctx.globalAlpha = 1;
+  }
+
+  const bandY = H - 150;
+  ctx.fillStyle = INK;
+  ctx.fillRect(0, bandY, W, 150);
+  [TRUCK_RED, MARIGOLD, '#2E7D4F', '#2A6FB0'].forEach((color, i) => { ctx.fillStyle = color; ctx.fillRect((W / 4) * i, bandY, W / 4, 8); });
+  ctx.fillStyle = MARIGOLD;
+  ctx.font = `700 42px ${UI}`;
+  spaced(ctx, String(card.footer || 'slopdrift.xyz').toUpperCase(), x, bandY + 92, 4);
+  ctx.restore();
+}
+
 /** Medal tier -> badge. */
 export function medalBadge(tier) {
   if (!MEDAL_COLORS[tier]) return null;
@@ -196,7 +279,7 @@ function loadImage(src) {
  * Load the fonts and backdrop, draw, and resolve with the canvas.
  * `backdrop` (a captured game frame) wins; the map's preview image is the fallback.
  */
-export async function renderShareCard(card, { mapId, backdrop = null } = {}) {
+export async function renderShareCard(card, { mapId, backdrop = null, format = 'wide' } = {}) {
   await Promise.all([
     document.fonts?.load(`700 58px ${DISPLAY}`),
     document.fonts?.load(`700 30px ${UI}`),
@@ -205,6 +288,12 @@ export async function renderShareCard(card, { mapId, backdrop = null } = {}) {
   const frame = await backdrop;
   const image = frame || await loadImage(MAPS[mapId]?.preview);
   const canvas = document.createElement('canvas');
+  if (format === 'story' && card.hero) {
+    canvas.width = STORY_W;
+    canvas.height = STORY_H;
+    drawStoryCard(canvas.getContext('2d'), image, card);
+    return canvas;
+  }
   canvas.width = CARD_W;
   canvas.height = CARD_H;
   drawShareCard(canvas.getContext('2d'), image, { ...card, focusRight: Boolean(frame) });

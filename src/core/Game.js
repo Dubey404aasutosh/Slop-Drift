@@ -12,6 +12,8 @@ import { mirroredStorage } from '../platform/progressStorage.js';
 import { endRun, startRun, track } from '../net/telemetry.js';
 import { challengeUrl, challengeParams, compareChallenge, storeChallenge, storedChallenge, takeChallenge } from '../game/challenge.js';
 import { DriftLesson, LESSON_STEPS } from '../game/driftLesson.js';
+import { GhostPlayer } from '../ghost/GhostPlayer.js';
+import { lapWindow, planShots, shotAt, shotCamera } from '../game/replayDirector.js';
 import { storage } from '../net/identity.js';
 import { Vehicle } from '../vehicle/Vehicle.js';
 import { DriftScorer } from '../vehicle/DriftScorer.js';
@@ -185,8 +187,10 @@ export class Game {
     // The SDK has had the whole world build to start; give it a little longer, and also attach whenever init settles later.
     await Promise.race([platformReady, new Promise((resolve) => setTimeout(resolve, 2500))]);
     this.useCloudSave();
+    this.usePlatformName();
     platformReady.then(() => {
       if (!this._cloudAttached && !this.disposed) this.useCloudSave();
+      this.usePlatformName();
     });
     // Only the events this map has roads for (no Nag Tibba events on Alpine).
     this.modes = modesForWorld(this.world);
@@ -413,6 +417,8 @@ export class Game {
     hud.onCamera = () => this.cameraRig.cycle();
     // CrazyGames forbids outbound links: a shared result points at the game's CrazyGames page instead.
     hud.captureFrame = () => this.captureFrame();
+    // CrazyGames menu banner: only while the Events tab is open (Hud.syncBanner), cleared the moment it is not.
+    hud.onBannerVisible = (on) => (on ? this.platform?.showBanner?.('sd-menu-banner') : this.platform?.hideBanner?.('sd-menu-banner'));
     // A shared result links straight into the same event with the time to beat (src/game/challenge.js).
     // CrazyGames forbids outbound links, so there it is a CrazyGames invite link carrying the same params.
     hud.getShareUrl = (run) => (typeof __CRAZYGAMES_BUILD__ !== 'undefined' && __CRAZYGAMES_BUILD__
@@ -439,6 +445,8 @@ export class Game {
       this.hud.hideLoading();
       if (intent.id === 'challenge') this.startChallenge();
       else if (intent.id === 'first') this.startFirstDrive();
+      else if (intent.id === 'daily') this.hud.onStartDaily();
+      else if (intent.id === 'next') this.beginRun(intent.modeId);
       else this.beginRun('roam');
     };
     hud.onToggleStartGate = (enabled) => {
@@ -576,7 +584,13 @@ export class Game {
     }
     endRun();
     this.lesson?.stopRun();
+    this.finishReplay = null;
     this.hud.setDriving?.(false, 'menu');
+    if (this.dailyTimeRestore) {
+      const own = this.dailyTimeRestore;
+      this.dailyTimeRestore = null;
+      this.applyTimeOfDay(own);
+    }
     this.platform?.gameplayStop();
     this.partyRace?.onLeaveRun();
     this.meta?.leaveRun();
@@ -619,6 +633,7 @@ export class Game {
     }
     this.platform?.gameplayStart();
     startRun();
+    this.finishReplay = null;
     this.hud.setDriving?.(true);
     track('run_start', { map: this.map.id, mode: modeId, car: this.carId });
     this.enterMobileLandscape();
@@ -857,6 +872,133 @@ export class Game {
       : 'First challenge: one lap against the clock. Beat the bronze time to earn your first medal.', 'info');
   }
 
+  /**
+   * A logged-in CrazyGames player is already named: use it instead of asking after the first finish.
+   * Only while the profile has no chosen name, so a rename in game always wins.
+   */
+  async usePlatformName() {
+    if (this.namingFromPlatform || !this.career?.needsName) return;
+    this.namingFromPlatform = true;
+    try {
+      const username = await this.platform?.username?.();
+      // CrazyGames allows '.' and up to 20 characters; our names are 2-16 letters, digits, space, - and _.
+      const name = username ? username.replace(/\./g, '_').slice(0, 16) : null;
+      if (name && this.career.needsName && this.career.setName(name)) {
+        track('name_submit', { custom: true, from: 'platform' });
+        this.meta?.refreshProfile?.();
+      }
+    } finally {
+      this.namingFromPlatform = false;
+    }
+  }
+
+  // ---------------------------------------------------------------- replays
+
+  /**
+   * A replay player for a recorded run (a decoded ghost): it poses the car from the ghost over [start, end] and
+   * directs the camera (src/game/replayDirector.js). Nothing is simulated; the race and career are untouched.
+   * loop: start again at the end (the replay behind the results) instead of finishing (Watch replay).
+   */
+  makeReplay(ghost, { start = 0, end = null, loop = false } = {}) {
+    if (!ghost?.count) return null;
+    const player = new GhostPlayer(ghost);
+    const to = Math.min(player.duration, end ?? player.duration);
+    const from = Math.max(0, Math.min(start, to));
+    if (!(to - from > 2)) return null;
+    const pose = { position: new THREE.Vector3(), quaternion: new THREE.Quaternion() };
+    // Resting suspension (compression is metres from rest, about ±0.03 while driving); no contact, so no tyre effects.
+    const wheels = Array.from({ length: 4 }, () => ({ compression: 0, spinAngle: 0, contact: false, contactPoint: new THREE.Vector3() }));
+    return {
+      player, start: from, end: to, loop,
+      time: from,
+      shots: planShots(to - from, ghost.count).map((shot) => ({ ...shot, start: shot.start + from, end: shot.end + from })),
+      shot: null,
+      pose,
+      look: { position: new THREE.Vector3(), quaternion: new THREE.Quaternion() },
+      last: new THREE.Vector3(),
+      state: { position: pose.position, quaternion: pose.quaternion, forward: new THREE.Vector3(0, 0, -1), speed: 0, speedKmh: 0, steerAngle: 0, brake: 0, gear: 3, boosting: false, wheels },
+    };
+  }
+
+  /**
+   * Watch a recorded run full screen (this run, your best, or a leaderboard ghost). Esc or Back returns to where
+   * it was started (results or leaderboard).
+   * @param {object} ghost  GhostData from ghostCodec.decodeGhost or GhostRecorder.finish
+   * @param {{label?: string, from?: 'finish'|'leaderboard', modeId?: string}} [options]
+   */
+  startReplay(ghost, { label = '', from = 'finish', modeId = null } = {}) {
+    if (this.state !== 'finished' && this.state !== 'menu') return false;
+    const r = this.makeReplay(ghost);
+    if (!r) return false;
+    Object.assign(r, { from, modeId, label, returnState: this.state });
+    this.replay = r;
+    this.state = 'replay';
+    this.input.setDrivingEnabled(false);
+    this.audio.silence();
+    this.meta?.hideGhost?.();
+    this.hud.showReplay?.({ label, duration: r.end - r.start });
+    track('replay_start', { from, map: this.map.id, mode: modeId, seconds: Math.round(r.end - r.start) });
+    return true;
+  }
+
+  /**
+   * After a finish, the lap just driven plays behind the results instead of the camera circling a parked car:
+   * the best lap of a multi-lap event, the whole run otherwise. It waits a moment so the finish itself (and the
+   * share card's frame) shows first, and stops as soon as the results are left.
+   */
+  startFinishReplay(ghost, laps) {
+    const window = lapWindow(laps, ghost?.count ? (ghost.count - 1) / ghost.rate : 0);
+    this.finishReplay = window ? this.makeReplay(ghost, { ...window, loop: true }) : null;
+    if (this.finishReplay) this.finishReplay.delay = 1.4;
+  }
+
+  /** Advance a replay by dt and return the car state to draw. */
+  updateReplay(r, dt) {
+    r.time += dt;
+    if (r.time >= r.end + 0.8) {
+      if (!r.loop) { this.stopReplay(); return this.vehicle.getState(); }
+      r.time = r.start;
+      r.shot = null; // a hard cut back to the opening shot
+    }
+    const t = Math.min(r.time, r.end);
+    const result = r.player.poseAt(t, r.pose.position, r.pose.quaternion);
+    const s = r.state;
+    const moved = r.pose.position.distanceTo(r.last);
+    s.speed = dt > 0 && moved < 60 ? moved / dt : s.speed;
+    s.speedKmh = s.speed * 3.6;
+    s.steerAngle = result.steer;
+    s.forward.set(0, 0, -1).applyQuaternion(r.pose.quaternion);
+    for (const wheel of s.wheels) wheel.spinAngle += (s.speed * dt) / 0.33;
+    r.last.copy(r.pose.position);
+    if (r === this.replay) this.hud.setReplayClock?.(t - r.start, r.end - r.start);
+    return s;
+  }
+
+  /** Camera for a replay. shiftRight > 0 frames the car right of centre (clear of the results panel). */
+  aimReplayCamera(r, dt, shiftRight = 0) {
+    if (!r) return;
+    const shot = shotAt(r.shots, r.time);
+    const cut = shot !== r.shot;
+    r.shot = shot;
+    const poseAt = (t) => {
+      r.player.poseAt(Math.max(r.start, Math.min(t, r.end)), r.look.position, r.look.quaternion);
+      return r.look;
+    };
+    const view = shotCamera(shot, poseAt, Math.min(r.time, r.end));
+    this.cameraRig.aim(dt, view.eye, view.target, view.fov, cut, shiftRight);
+  }
+
+  stopReplay() {
+    const r = this.replay;
+    if (!r) return;
+    this.replay = null;
+    this.state = r.returnState;
+    this.cameraRig.snap();
+    this.cameraRig.startBlend();
+    if (this.finishReplay) this.finishReplay.shot = null; // pick the background replay's shot up cleanly
+    this.hud.endReplay?.(r.from, r.modeId);
+  }
+
   /** The stored challenge, if this map can run its event. */
   playableChallenge() {
     const challenge = storedChallenge();
@@ -887,6 +1029,17 @@ export class Game {
           hint: first === 'sprint' ? `One run against the clock on ${this.map.label}. Beat the bronze time for your first medal.` : `A two-minute drift challenge on ${this.map.label}.`,
         };
       }
+    }
+    // Returning players get a goal, not an empty road: today's challenge first, then the next unmedalled event.
+    const daily = this.career?.daily?.();
+    if (daily && !daily.done && this.modes?.some((mode) => mode.id === daily.modeId)) {
+      const streak = daily.streak > 0 ? `Day ${daily.streak + 1} streak · ` : '';
+      return { id: 'daily', label: 'TODAY’S CHALLENGE', hint: `${streak}${daily.text} · +${daily.xp} XP`, modeId: daily.modeId };
+    }
+    const next = this.career?.nextEvent?.(null);
+    if (next && this.modes?.some((mode) => mode.id === next) && !this.career.profile.medals[this.career.trackKey(next)]) {
+      const target = this.career.nextMedal(next);
+      return { id: 'next', label: 'NEXT EVENT', hint: `${modeLabel(next)}${target ? ` · ${target.text} for your first medal` : ''}`, modeId: next };
     }
     return { id: 'roam', label: 'FREE ROAM', hint: 'Free roam the mountain, or pick a race from Garage & Events' };
   }
@@ -952,9 +1105,14 @@ export class Game {
     if (result?.isRecord || rewards?.medal?.tier === 'gold') {
       this.platform?.happytime();
     }
-    this.hud.showFinish(result, rewards, { inParty: Boolean(this.partyRace?.inParty && this.partyRace?.state), askName: this.career.needsName });
+    // A record, a new medal or a level-up is where a player decides to keep going: no interstitial straight after.
+    if (result?.isRecord || rewards?.medal?.isNew || (rewards?.after?.level ?? 0) > (rewards?.before?.level ?? 0)) {
+      this.platform?.suppressNextAd?.();
+    }
+    this.hud.showFinish(result, rewards, { inParty: Boolean(this.partyRace?.inParty && this.partyRace?.state), askName: this.career.needsName, canReplay: Boolean(this.meta.lastRunGhost?.count) });
     this.partyRace?.onFinish(result);
     this.cameraRig.startBlend();
+    this.startFinishReplay(this.meta.lastRunGhost, result?.laps);
   }
 
   maybeShowMidgameAd(action) {
@@ -1022,7 +1180,8 @@ export class Game {
       this.hud.setDebugVisible(this.debugVisible);
     }
     if (input.pause) {
-      if (this.state === 'paused') this.resume();
+      if (this.state === 'replay') this.stopReplay();
+      else if (this.state === 'paused') this.resume();
       else this.pause();
     }
     if (this.state !== 'running' && this.state !== 'countdown') return;
@@ -1296,8 +1455,12 @@ export class Game {
       this.tickHowTo(dt, state);
     }
     else if (this.state === 'countdown') state = this.updateCountdown(dt);
+    else if (this.state === 'replay') state = this.updateReplay(this.replay, dt);
     else if (paused) state = this.vehicle.getState();
     else state = this.vehicle.step(dt, HOLD);
+    // Behind the results: the lap just driven, once the short pause after the finish is over.
+    const finishReplay = this.state === 'finished' && this.finishReplay && (this.finishReplay.delay -= dt) <= 0 ? this.finishReplay : null;
+    if (finishReplay) state = this.updateReplay(finishReplay, dt);
 
     if (this.goTimer > 0) {
       this.goTimer -= dt;
@@ -1320,7 +1483,9 @@ export class Game {
       } else {
         this.cameraRig.orbit(dt, state.position, { radius: 11, height: 3.4, speed: 0.1 });
       }
-    } else if (this.state === 'finished') this.cameraRig.orbit(dt, state.position, { radius: 8, height: 2.6, speed: 0.22 });
+    } else if (finishReplay) this.aimReplayCamera(finishReplay, dt, this.hud.screen === 'finish' ? 0.32 : 0);
+    else if (this.state === 'finished') this.cameraRig.orbit(dt, state.position, { radius: 8, height: 2.6, speed: 0.22 });
+    else if (this.state === 'replay') this.aimReplayCamera(this.replay, dt);
     else if (!paused) this.cameraRig.follow(dt, state, input);
 
     if(this.world.apex)this.renderer.toneMappingExposure=this.atmosphere.preset.exposure;
@@ -1347,7 +1512,7 @@ export class Game {
     for (const traps of this.courseTraps) traps.update(propDt);
     this.landmarks?.update?.(camera);
     this.roads.jungle?.update(camera.position);
-    this.updateHud(state);
+    if (this.state !== 'replay') this.updateHud(state);
     this.renderer.render(this.scene, camera);
     if (this.state === 'running' && this.settings.motionBlur && !photoCamera) {
       this.speedBlur.render(this.renderer, camera, state, this.cameraRig.mode === 'cockpit');

@@ -72,6 +72,7 @@ const euler = new THREE.Euler();
 const showcaseFwd = new THREE.Vector3();
 const showcaseRight = new THREE.Vector3();
 const showcaseUp = new THREE.Vector3();
+const showcaseLook = new THREE.Vector3();
 
 /**
  * Follows the car. Exterior views trail the direction of travel rather than the nose, so in a
@@ -398,6 +399,40 @@ export class CameraRig {
     lookMatrix.lookAt(position, target, UP);
     desiredQuaternion.setFromRotationMatrix(lookMatrix);
     this.shake = 0;
+    this.finish(dt, fov);
+  }
+
+  /**
+   * Replay camera: sit at `eye` looking at `target`. `cut` jumps there (a new shot); otherwise the eye eases in,
+   * so a moving chase cam stays smooth between the ghost's 10 Hz samples.
+   */
+  aim(dt, eye, target, fov, cut = false, shiftRight = 0) {
+    this.clock += dt;
+    if (cut || this.needsSnap) {
+      position.set(eye.x, eye.y, eye.z);
+      this.blendTime = 1;
+    } else {
+      const k = 1 - Math.exp(-6 * dt);
+      position.set(
+        this.camera.position.x + (eye.x - this.camera.position.x) * k,
+        this.camera.position.y + (eye.y - this.camera.position.y) * k,
+        this.camera.position.z + (eye.z - this.camera.position.z) * k,
+      );
+    }
+    const floor = this.world.heightAt(position.x, position.z, target.y) + 0.4;
+    if (position.y < floor) position.y = floor;
+    let look = target;
+    if (shiftRight) {
+      // Aim left of the car by a share of the distance, so it sits right of centre on screen.
+      showcaseFwd.set(target.x - position.x, target.y - position.y, target.z - position.z);
+      const distance = showcaseFwd.length();
+      showcaseRight.crossVectors(showcaseFwd.normalize(), UP).normalize();
+      look = showcaseLook.set(target.x, target.y, target.z).addScaledVector(showcaseRight, -shiftRight * distance);
+    }
+    lookMatrix.lookAt(position, look, UP);
+    desiredQuaternion.setFromRotationMatrix(lookMatrix);
+    this.shake = 0;
+    if (cut) this.needsSnap = true;
     this.finish(dt, fov);
   }
 

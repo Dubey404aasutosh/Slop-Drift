@@ -796,6 +796,12 @@ test('names: slurs and impersonation are kept off the boards, real names are not
   assert(join && join.name.startsWith('Driver '), 'party rooms get the same filter');
 });
 
+test('weekly board: weeks start on Monday, UTC', () => {
+  assert(validate.weekKey(Date.parse('2026-11-29T23:59:00Z')) === '2026-11-23', 'Sunday belongs to the week that began Monday');
+  assert(validate.weekKey(Date.parse('2026-11-30T00:00:00Z')) === '2026-11-30', 'Monday 00:00 starts a new week');
+  assert(validate.weekKey(Date.parse('2027-01-01T08:00:00Z')) === '2026-12-28', 'weeks cross the new year');
+});
+
 test('levels: a new account cannot show L99', () => {
   const now = 1_800_000_000_000;
   assert(validate.plausibleLevel(99, now, now) === 5, `fresh account shows at most L5 (2,500 XP up front): ${validate.plausibleLevel(99, now, now)}`);
@@ -860,6 +866,18 @@ if (LIVE) {
     assert(bad.status === 400, `junk ${bad.status}`);
     const evil = await api('/api/event', batch, 'https://evil.example');
     assert(evil.status === 403, `foreign origin ${evil.status}`);
+  });
+
+  test('live: a run lands on this week\'s board too', async () => {
+    const id = `live-week-${run}`;
+    const token = (await api('/api/register', { playerId: id, name: 'Weekly' })).data.token;
+    const time = 125.83;
+    const ghost = readFileSync(new URL('./fixtures/ghost-mussoorie-sprint.txt', import.meta.url), 'utf8').trim();
+    const sub = await api('/api/score', { modeId: 'mussoorie.sprint', playerId: id, token, name: 'Weekly', level: 3, time, ghost });
+    assert(sub.status === 200 && sub.data.accepted, `submit ${sub.status} ${JSON.stringify(sub.data)}`);
+    const week = await api('/api/top?mode=mussoorie.sprint&limit=100&window=week');
+    const mine = week.data.entries.find((e) => e.playerId === id);
+    assert(week.data.window === 'week' && mine && mine.time === time && mine.hasGhost === false, JSON.stringify(week.data).slice(0, 300));
   });
 
   test('live: register, duplicate claim, CORS', async () => {

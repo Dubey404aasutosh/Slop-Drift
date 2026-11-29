@@ -9,7 +9,7 @@ import {
 import { CARS, getCar } from '../vehicle/cars.js';
 import { UPGRADE_SLOTS, MAX_UPGRADE_STAGE, effectiveCarRatings, effectiveClassInfo, hasCarNitro } from '../vehicle/upgradeTuning.js';
 import { ElevationStrip, Minimap } from './Minimap.js';
-import { CAR_UNLOCKS, MAP_UNLOCKS, MEDAL_LABELS, MEDAL_TARGETS, MEDAL_TIERS, medalTargets } from '../meta/catalog.js';
+import { CAR_UNLOCKS, MAP_UNLOCKS, MEDAL_LABELS, MEDAL_TARGETS, MEDAL_TIERS, medalTargets, streakBoost } from '../meta/catalog.js';
 import { trackKey } from '../meta/trackKey.js';
 import { CHAI_GLASS, ICON } from './icons.js';
 import { RECORD_BADGE, medalBadge as cardMedalBadge, renderShareCard } from './shareCard.js';
@@ -349,6 +349,11 @@ export class Hud {
     this.daily = null;
     this.leaderboards = {};
     this.lbMode = null;
+    /** 'all' or 'week': which board the leaderboard panel shows (MetaLayer.loadLeaderboard reads it). */
+    this.lbWindow = 'all';
+    /** CrazyGames menu banner: Game.js shows it while the Events tab is on screen (onBannerVisible). */
+    this.onBannerVisible = () => {};
+    this.bannerVisible = false;
     this.lbRequested = { mode: null, at: 0 };
     this.achievements = [];
     this.garage = null;
@@ -404,6 +409,9 @@ export class Hud {
     this.onOpenLeaderboard = noop;
     this.onLeaderboardRequest = noop;
     this.onRaceLeaderboardGhost = noop;
+    /** Watch a run: (source, {modeId, playerId, name}) with source 'finish' (this run) or 'leaderboard'. */
+    this.onWatchReplay = noop;
+    this.onReplayExit = noop;
     this.onCosmetic = noop;
     this.onFavoriteCar = noop;
     this.onPreviewCar = noop;
@@ -594,6 +602,12 @@ export class Hud {
       <div class="sdh-checkpoints" aria-live="polite"></div>
       <div class="sdh-slogan" aria-live="polite"><span></span></div>
       <div class="sdh-toasts" aria-live="polite"></div>
+      <div class="sdh-replay" role="status" hidden>
+        <span class="sdh-replay-tag">${ICON.camera}<span>REPLAY</span></span>
+        <b class="sdh-replay-name" data-rp="name"></b>
+        <span class="sdh-num sdh-replay-clock" data-rp="clock">0:00.0</span>
+        <button type="button" class="sdh-btn" data-act="replay-exit">${ICON.back}<span>Back</span><kbd>Esc</kbd></button>
+      </div>
       <div class="sdh-touch" aria-hidden="true"></div>
       <div class="sdh-veil"></div>
       ${hubHeaderMarkup(this.uid, CHAI_GLASS)}
@@ -603,10 +617,12 @@ export class Hud {
         <div class="sdh-finish-body"></div>
         <footer class="sdh-panel-foot sdh-finish-foot">
           <button type="button" class="sdh-btn sdh-btn-bonus" data-act="double-rewards" hidden>${ICON.flame}<span>2× XP &amp; CR (Ad)</span></button>
+          <button type="button" class="sdh-btn sdh-btn-bonus" data-act="finish-test-drive" hidden>${ICON.car}<span>Test drive</span></button>
           <button type="button" class="sdh-btn sdh-btn-primary" data-act="party-back" hidden>${ICON.party}<span>Back to party</span></button>
           <button type="button" class="sdh-btn sdh-btn-primary" data-act="finish-next" hidden>${ICON.play}<span>Next event</span></button>
           <button type="button" class="sdh-btn sdh-btn-primary" data-act="restart">${ICON.restart}<span>Race again</span></button>
           <button type="button" class="sdh-btn" data-act="share-result">${ICON.share}<span>Share</span></button>
+          <button type="button" class="sdh-btn" data-act="watch-replay" hidden>${ICON.camera}<span>Watch replay</span></button>
           <button type="button" class="sdh-btn" data-act="race-ghost">${ICON.ghost}<span>Race your ghost</span></button>
           <button type="button" class="sdh-btn" data-act="finish-leaderboard">${ICON.trophy}<span>Leaderboard</span></button>
           <button type="button" class="sdh-btn" data-act="menu">${ICON.home}<span>Main menu</span></button>
@@ -806,6 +822,7 @@ export class Hud {
                   <div class="sdh-daily-top"><span class="sdh-eyebrow">Aaj ka challenge</span><span class="sdh-streak" title="Daily streak">${ICON.flame}<b class="sdh-num" data-d="streak">0</b></span></div>
                   <div class="sdh-daily-text" data-d="text">Loading today’s challenge…</div>
                   <div class="sdh-daily-meta"><span data-d="mode"></span><span class="sdh-daily-xp" data-d="xp"></span></div>
+                  <ol class="sdh-streak-week" data-d="week" aria-label="Seven-day streak: each day in a row pays more"></ol>
                   <ul class="sdh-contracts" data-d="contracts" aria-label="Daily contracts"></ul>
                 </div>
                 <button type="button" class="sdh-btn sdh-daily-go" data-act="daily">${ICON.play}<span data-d="btn">Start</span></button>
@@ -833,6 +850,7 @@ export class Hud {
                 <summary><i class="sdh-dot"></i><span data-p="playersTitle">Online players</span><span class="sdh-players-count sdh-num" data-p="playersCount"></span></summary>
                 <ul class="sdh-players-list"></ul>
               </details>
+              ${IS_CRAZY_BUILD ? '<div class="sdh-banner-slot" id="sd-menu-banner" aria-label="Advertisement"></div>' : ''}
             </div>
             <div class="sdh-events-right">
               <div class="sdh-events-board-head">
@@ -858,6 +876,7 @@ export class Hud {
           <button type="button" class="sdh-btn sdh-btn-primary" data-act="resume">${ICON.play}<span>Resume</span><kbd>Esc</kbd></button>
           <button type="button" class="sdh-btn" data-act="restart">${ICON.restart}<span>Restart event</span></button>
           <button type="button" class="sdh-btn" data-act="respawn">${ICON.respawn}<span>Reset to road</span><kbd>R</kbd></button>
+          <button type="button" class="sdh-btn sdh-touch-only" data-act="pause-steer">${ICON.wheel}<span data-p="pauseSteer">Steering: Arrows</span></button>
           <button type="button" class="sdh-btn" data-act="settings">${ICON.sliders}<span>Settings</span></button>
           <button type="button" class="sdh-btn" data-act="menu">${ICON.home}<span>Main menu</span></button>
         </div>
@@ -960,7 +979,10 @@ export class Hud {
         case 'quest-start': this.onStartQuest(target.dataset.quest); break;
         case 'goto-map': this.onSelectMap?.(target.dataset.map); break;
         case 'ghost': this.onToggleGhost(); break;
-        case 'race-ghost': this.onRaceGhost(); break;
+        case 'race-ghost':
+          if (this.ghostAhead) this.onRaceLeaderboardGhost(this.ghostAhead.modeId, this.ghostAhead.playerId);
+          else this.onRaceGhost();
+          break;
         case 'share-result': this.shareResult(); break;
         case 'finish-name':
           track('name_prompt', { from: 'finish' });
@@ -999,6 +1021,15 @@ export class Hud {
         case 'car-test-drive': this.onTestDriveCar(this.selectedCarId()); break;
         case 'buy-upgrade': this.onBuyUpgrade(this.selectedCarId(), target.dataset.slot); break;
         case 'double-rewards': this.onDoubleRewards(); break;
+        case 'finish-test-drive':
+          target.hidden = true;
+          this.onTestDriveCar(target.dataset.car);
+          break;
+        case 'lb-window':
+          this.lbWindow = target.dataset.window === 'week' ? 'week' : 'all';
+          this.syncLeaderboardWindow();
+          if (this.lbMode) this.onLeaderboardRequest(this.lbMode);
+          break;
         case 'car-favorite': this.toggleFavorite(this.selectedCarId()); break;
         case 'car-card-fav': this.toggleFavorite(target.dataset.car); break;
         case 'car-sort': this.cycleCarSort(); break;
@@ -1021,6 +1052,9 @@ export class Hud {
         }
         case 'lb-tab': this.openLeaderboard(target.dataset.tab, this.subSource); break;
         case 'lb-ghost': this.onRaceLeaderboardGhost(target.dataset.lbMode, target.dataset.player); break;
+        case 'lb-watch': this.onWatchReplay('leaderboard', { modeId: target.dataset.lbMode, playerId: target.dataset.player, name: target.dataset.name }); break;
+        case 'watch-replay': this.onWatchReplay('finish', { modeId: this.finishModeId }); break;
+        case 'replay-exit': this.onReplayExit(); break;
         case 'achievements': this.openSub('achievements', 'menu'); break;
         case 'garage': this.setHubTab('garage'); break;
         case 'cosmetic':
@@ -1049,6 +1083,14 @@ export class Hud {
         case 'fullscreen': this.onFullscreen(); break;
         case 'respawn': this.onRespawn(); break;
         case 'resume': this.onResume(); break;
+        case 'pause-steer': {
+          // Touch players will not find Settings before their first race: flip arrows/slider right here.
+          const touchSteer = this.settings.touchSteer === 'slider' ? 'arrows' : 'slider';
+          this.setSettings({ ...this.settings, touchSteer });
+          this.onSettingsChange({ ...this.settings, touchSteer });
+          this.syncPauseSteer();
+          break;
+        }
         case 'restart': this.onRestart(); break;
         case 'menu': this.onMenu(); break;
         case 'settings': {
@@ -1484,6 +1526,15 @@ export class Hud {
     for (const view of this.el.querySelectorAll('[data-hub-view]')) {
       view.hidden = view.dataset.hubView !== this.hubTab;
     }
+    this.syncBanner();
+  }
+
+  /** The CrazyGames banner lives only on the Events tab of the menu: never while driving or on results. */
+  syncBanner() {
+    const on = IS_CRAZY_BUILD && this.screen === 'menu' && this.hubTab === 'events' && !this.sub && !this.loadingActive && !this.dialogOpen;
+    if (on === this.bannerVisible) return;
+    this.bannerVisible = on;
+    this.onBannerVisible(on);
   }
 
   showMenu() {
@@ -1513,7 +1564,8 @@ export class Hud {
     const chip = this.q('[data-title="goals"]');
     if (chip) {
       chip.hidden = count === 0;
-      chip.textContent = `${count} challenge${count === 1 ? '' : 's'}`;
+      const streak = d?.streak > 0 ? `Day ${d.done ? d.streak : d.streak + 1} streak · ` : '';
+      chip.textContent = `${streak}${count} challenge${count === 1 ? '' : 's'}`;
     }
     const goals = this.q('[data-forza="goals"]');
     if (!goals) return;
@@ -1527,6 +1579,36 @@ export class Hud {
   }
 
   /** The controls card on a new player's first drives (Game decides when). */
+  /** Replay screen: everything off but a slim bar (whose run, clock, Back); remembers what to return to. */
+  showReplay({ label = '', duration = 0 } = {}) {
+    this.replayReturn = { screen: this.screen, sub: this.sub };
+    this.q('[data-rp="name"]').textContent = label;
+    this.setReplayClock(0, duration);
+    this.q('.sdh-replay').hidden = false;
+    this.screen = 'replay';
+    this.sub = null;
+    this.applyScreen();
+  }
+
+  setReplayClock(time, duration) {
+    const el = this.q('[data-rp="clock"]');
+    if (el) el.textContent = `${formatTime(time)} / ${formatTime(duration)}`;
+  }
+
+  endReplay() {
+    this.q('.sdh-replay').hidden = true;
+    const back = this.replayReturn || { screen: 'finish', sub: null };
+    this.replayReturn = null;
+    this.screen = back.screen;
+    this.sub = back.sub;
+    this.applyScreen();
+  }
+
+  syncPauseSteer() {
+    const label = this.q('[data-p="pauseSteer"]');
+    if (label) label.textContent = `Steering: ${this.settings?.touchSteer === 'slider' ? 'Slider' : 'Arrows'}`;
+  }
+
   showHowTo(on) {
     this.q('.sdh-howto')?.classList.toggle('is-on', Boolean(on));
   }
@@ -1552,7 +1634,7 @@ export class Hud {
     const hintEl = this.q('[data-title="readyHint"]');
     if (hintEl && hint) hintEl.textContent = hint;
     // The hint is normally hidden (less text); a first race or a friend's challenge needs it said.
-    hintEl?.classList.toggle('is-intent', id === 'first' || id === 'challenge');
+    hintEl?.classList.toggle('is-intent', ['first', 'challenge', 'daily', 'next'].includes(id));
   }
 
   showRace() {
@@ -1565,6 +1647,7 @@ export class Hud {
   }
 
   showPause(copyText = '') {
+    this.syncPauseSteer();
     this.screen = 'pause';
     this.sub = null;
     const calm = this.mapId === 'tokyo' ? 'The city stays lit. Your line is waiting.' : 'Take a breath. The mountain will wait.';
@@ -1598,6 +1681,16 @@ export class Hud {
         const cls = d <= 0 ? 'is-good' : 'is-warn';
         compare = `<div class="sdh-compare">Best <b class="sdh-num">${formatTime(result.bestTime)}</b>${result.isRecord ? '' : ` <span class="${cls} sdh-num">${formatDelta(d)}</span>`}</div>`;
       }
+    }
+    // How far to the next medal for this run: the reason to press Race again.
+    const targets = kind === 'none' ? null : medalTargets(trackKey(this.mapId, result.modeId));
+    const value = kind === 'score' ? Number(result.score) : Number(result.time);
+    const nextTier = targets && Number.isFinite(value)
+      ? MEDAL_TIERS.find((tier) => Number.isFinite(targets[tier]) && (kind === 'score' ? value < targets[tier] : value > targets[tier]))
+      : null;
+    if (nextTier) {
+      const gap = kind === 'score' ? `${formatInt(targets[nextTier] - value)} pts` : `${(value - targets[nextTier]).toFixed(2)} s`;
+      compare += `<div class="sdh-compare"><b class="sdh-num">${esc(gap)}</b> to ${esc(MEDAL_LABELS[nextTier] || nextTier)}</div>`;
     }
     const stats = [
       top != null ? ['Top speed', `${top} ${mph ? 'mph' : 'km/h'}`] : null,
@@ -1646,6 +1739,9 @@ export class Hud {
       restartBtn.classList.toggle('sdh-btn-primary', !this.finishNextMode && !inParty);
     }
     this.q('[data-act="race-ghost"]').hidden = kind === 'none';
+    this.q('[data-act="watch-replay"]').hidden = kind === 'none' || !options?.canReplay;
+    this.ghostAhead = null;
+    this.q('[data-act="race-ghost"] span').textContent = 'Race your ghost';
     this.prepareShare(kind === 'none' ? null : { result, rewards, kind, label, top, mph });
     this.q('[data-act="share-result"]').hidden = !this.share;
     this.q('[data-act="finish-leaderboard"]').hidden = kind === 'none';
@@ -1655,6 +1751,16 @@ export class Hud {
       dbl.hidden = !canDouble;
       dbl.disabled = false;
     }
+    // Close to the next car (two levels or less): one run in it, so players feel what they are working toward.
+    const trial = this.q('[data-act="finish-test-drive"]');
+    const offer = rewards?.upNext?.testDrive;
+    if (trial) {
+      trial.hidden = !offer || inParty || this.profile?.testDriveReady === false;
+      if (offer) {
+        trial.dataset.car = offer.carId;
+        trial.querySelector('span').textContent = `Test drive ${offer.label}${typeof __CRAZYGAMES_BUILD__ !== 'undefined' && __CRAZYGAMES_BUILD__ ? ' (Ad)' : ''}`;
+      }
+    }
     this.q('[data-panel="finish"]').classList.toggle('is-record', Boolean(result.isRecord));
     this.screen = 'finish';
     this.finishFresh = true;
@@ -1663,6 +1769,15 @@ export class Hud {
     this.applyScreen();
     this.q('[data-panel="finish"]').scrollTop = 0;
     if (rewards) this.animateRewards(rewards);
+  }
+
+  /** After a top-10 finish: the ghost button races the driver one place ahead (MetaLayer.offerGhostAhead). */
+  offerGhostAhead({ modeId, playerId, name, rank, gap, timed }) {
+    if (this.screen !== 'finish' || this.finishModeId !== modeId) return;
+    this.ghostAhead = { modeId, playerId };
+    const btn = this.q('[data-act="race-ghost"]');
+    btn.hidden = false;
+    btn.querySelector('span').textContent = `Race #${rank} ${name} (${timed ? `${gap.toFixed(2)} s` : `${formatInt(gap)} pts`} ahead)`;
   }
 
   /**
@@ -1693,7 +1808,7 @@ export class Hud {
     const text = isScore
       ? `I scored ${value} pts in ${label} on ${mapLabel} in Slop Drift. Can you beat it?`
       : `I ran ${label} on ${mapLabel} in ${value} in Slop Drift. Can you beat it?`;
-    const share = { mapId, modeId: result.modeId, medal: tier || null, text, png: null, url: null };
+    const share = { mapId, modeId: result.modeId, medal: tier || null, text, png: null, url: null, format: globalThis.matchMedia?.('(pointer: coarse)').matches ? 'story' : 'wide' };
     const run = {
       mapId, modeId: result.modeId, time: isScore ? null : result.time, score: isScore ? result.score : null,
       name: name && !/^driver\b/i.test(name) ? name : null, // a default 'Driver 1234' reads better as 'A friend'
@@ -1702,7 +1817,8 @@ export class Hud {
     // The frame behind the results right now: the player's own car on the road they just drove.
     const backdrop = Promise.resolve().then(() => this.captureFrame()).catch(() => null);
     share.start = () => {
-      share.png ||= renderShareCard(card, { mapId, backdrop }).then(canvasToPng);
+      // Phones share to stories and status: a 9:16 card there, the 1200x630 link card on desktop.
+      share.png ||= renderShareCard(card, { mapId, backdrop, format: share.format }).then(canvasToPng);
       share.png.catch(() => {});
       return share.png;
     };
@@ -1715,7 +1831,7 @@ export class Hud {
     const share = this.share;
     if (!share || this.sharing) return;
     this.sharing = true;
-    track('share_click', { map: share.mapId, mode: share.modeId, medal: share.medal });
+    track('share_click', { map: share.mapId, mode: share.modeId, medal: share.medal, format: share.format });
     try {
       const method = await shareCard({ png: share.start(), text: share.text, url: await share.url, fileName: `slop-drift-${share.mapId}-${share.modeId}.png` });
       track('share_done', { map: share.mapId, mode: share.modeId, method });
@@ -2366,6 +2482,10 @@ export class Hud {
           <h2 class="sdh-title">Leaderboard</h2>
         </header>
         <div class="sdh-tabs" role="tablist" aria-label="Event">${tabs}</div>
+        <div class="sdh-lb-window" role="group" aria-label="Period">
+          <button type="button" class="sdh-subpill is-on" data-act="lb-window" data-window="all" aria-pressed="true">ALL TIME</button>
+          <button type="button" class="sdh-subpill" data-act="lb-window" data-window="week" aria-pressed="false">THIS WEEK</button>
+        </div>
         <div class="sdh-lb-status" role="status"></div>
         <ol class="sdh-lb-list"></ol>
       </aside>`;
@@ -2447,6 +2567,7 @@ export class Hud {
     const rival = rv ? `
       <div class="sdh-rival-result ${rv.won ? 'is-won' : 'is-lost'}">
         <span><b>${rv.won ? `You beat ${esc(rv.name)}` : `${esc(rv.name)} wins`}</b><small>${rv.won ? `by ${Math.abs(rv.gap).toFixed(2)} s` : `You were ${rv.gap.toFixed(2)} s behind`}${rv.first ? ` · bounty +${formatInt(rv.xp)} XP +${formatInt(rv.credits)} CR` : ''}${rv.won && rv.next ? ` · next: ${esc(rv.next.name)} (${esc(rv.next.tierLabel)})` : ''}</small></span>
+        ${!rv.won ? `<button type="button" class="sdh-subpill" data-act="duel" data-rival="${esc(rv.id)}">${ICON.restart}<span>Rematch</span></button>` : rv.next ? `<button type="button" class="sdh-subpill" data-act="duel" data-rival="${esc(rv.next.id)}">${ICON.play}<span>Next rival</span></button>` : ''}
       </div>` : '';
     const m = r.mastery;
     const mastery = m ? `
@@ -2788,6 +2909,14 @@ export class Hud {
   }
 
   /** @param {{status:'loading'|'online'|'local'|'error', entries: import('../core/contracts.js').LeaderboardEntry[]}} data */
+  syncLeaderboardWindow() {
+    for (const btn of this.el.querySelectorAll('[data-act="lb-window"]')) {
+      const on = btn.dataset.window === this.lbWindow;
+      btn.classList.toggle('is-on', on);
+      btn.setAttribute('aria-pressed', String(on));
+    }
+  }
+
   setLeaderboard(modeId, data) {
     this.leaderboards[modeId] = data || { status: 'loading', entries: [] };
     if (modeId === this.lbMode) this.renderLeaderboard();
@@ -2803,7 +2932,7 @@ export class Hud {
     const mapLabel = MAPS[this.mapId]?.label;
     const msg = {
       loading: 'Loading…',
-      online: `${mapLabel ? `${esc(mapLabel)} · ` : ''}Global leaderboard · ${entries.length} ${entries.length === 1 ? 'driver' : 'drivers'}`,
+      online: `${mapLabel ? `${esc(mapLabel)} · ` : ''}${data.window === 'week' ? 'This week (resets Monday)' : 'Global leaderboard'} · ${entries.length} ${entries.length === 1 ? 'driver' : 'drivers'}`,
       local: '<b>Local only.</b> These are this browser’s runs. Online leaderboards are not configured.',
       error: '<b>Couldn’t reach the leaderboard.</b> Check your connection and try again.',
     }[data.status] || '';
@@ -2822,6 +2951,7 @@ export class Hud {
           <span class="sdh-lb-name"><b>${esc(e.name)}</b>${e.isMe ? '<em>you</em>' : ''}<small>Lv ${esc(e.level)}</small></span>
           ${medalBadge(medalFor(id, value, this.mapId))}
           <span class="sdh-lb-value sdh-num">${shown}</span>
+          ${e.hasGhost ? `<button type="button" class="sdh-icon sdh-icon-sm" data-act="lb-watch" data-lb-mode="${esc(id)}" data-player="${esc(e.playerId)}" data-name="${esc(e.name)}" aria-label="Watch ${esc(e.name)}’s run" title="Watch replay">${ICON.camera}</button>` : ''}
           ${e.hasGhost ? `<button type="button" class="sdh-icon sdh-icon-sm" data-act="lb-ghost" data-lb-mode="${esc(id)}" data-player="${esc(e.playerId)}" aria-label="Race ${esc(e.name)}’s ghost" title="Race ghost">${ICON.ghost}</button>` : '<span class="sdh-icon-sm" aria-hidden="true"></span>'}
         </li>`;
     }).join('');
@@ -3058,7 +3188,7 @@ export class Hud {
       buyEarlyBtn.querySelector('span').textContent = `UNLOCK EARLY · ${formatInt(cost)} CR`;
     }
     if (trialBtn) {
-      trialBtn.hidden = unlocked || isTrial;
+      trialBtn.hidden = unlocked || isTrial || this.profile?.testDriveReady === false;
     }
 
     const statsEl = this.q('[data-g="stats"]');
@@ -3409,6 +3539,13 @@ export class Hud {
     set('xp', d.done ? 'Completed' : `+${formatInt(d.xp)} XP${d.boost > 1 ? ` · x${d.boost} streak` : ''}`);
     set('streak', String(d.streak || 0));
     set('btn', d.done ? 'Replay' : 'Start');
+    // Seven days in a row, each paying more (streakBoost): ticked days, today, and what tomorrow is worth.
+    const filled = Math.min(7, d.streak);
+    const today = d.done ? -1 : Math.min(6, d.streak);
+    this.q('[data-d="week"]').innerHTML = Array.from({ length: 7 }, (_, i) => {
+      const state = i < filled ? 'is-done' : i === today ? 'is-today' : '';
+      return `<li class="${state}" title="Day ${i + 1}: x${streakBoost(i + 1)} rewards"><span>${i < filled ? ICON.check : `D${i + 1}`}</span><small class="sdh-num">x${streakBoost(i + 1)}</small></li>`;
+    }).join('');
     this.q('[data-act="daily"]').disabled = false;
     this.q('.sdh-daily .sdh-streak').classList.toggle('is-hot', (d.streak || 0) > 0);
   }

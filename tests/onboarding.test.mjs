@@ -108,5 +108,140 @@ check('storage blocked: the lesson still works for the session', (() => {
   return lesson.startRun() && lesson.update({ speedKmh: 99 }, {})?.step === 0;
 })());
 
+// --- title intent (Game.titleIntent): challenge, first race, daily, next event, free roam
+{
+  const { Game } = await import('../src/core/Game.js');
+  const intent = (over) => Game.prototype.titleIntent.call({
+    challenge: null,
+    map: { id: 'mussoorie', label: 'Mussoorie' },
+    modes: [{ id: 'sprint', label: 'Mountain Loop' }, { id: 'drift', label: 'Drift Session' }, { id: 'climb', label: 'Summit Climb' }],
+    challengeTarget: () => '2:05.80',
+    career: {
+      profile: { stats: { finishes: 4 }, medals: {} },
+      daily: () => ({ done: false, modeId: 'drift', text: 'Drift Session: score 2,000', xp: 220, streak: 3 }),
+      nextEvent: () => 'climb',
+      nextMedal: () => ({ text: 'Bronze 1:21.0' }),
+      trackKey: (id) => `mussoorie.${id}`,
+    },
+    ...over,
+  });
+  check('a friend’s challenge wins', intent({ challenge: { mode: 'sprint', by: 'Asha', time: 125.8 } }).id === 'challenge');
+  check('a new player gets the first race', intent({ career: { profile: { stats: { finishes: 0 }, medals: {} }, daily: () => null } }).id === 'first');
+  const daily = intent({});
+  check('a returning player with an open daily gets it, with the streak', daily.id === 'daily' && daily.modeId === 'drift' && daily.hint.startsWith('Day 4 streak') && daily.hint.includes('+220 XP'), JSON.stringify(daily));
+  const next = intent({ career: { profile: { stats: { finishes: 4 }, medals: {} }, daily: () => ({ done: true }), nextEvent: () => 'climb', nextMedal: () => ({ text: 'Bronze 1:21.0' }), trackKey: (id) => `mussoorie.${id}` } });
+  check('daily done: the next unmedalled event', next.id === 'next' && next.modeId === 'climb' && next.hint === 'Summit Climb · Bronze 1:21.0 for your first medal', JSON.stringify(next));
+  const roam = intent({ career: { profile: { stats: { finishes: 4 }, medals: { 'mussoorie.climb': 'gold' } }, daily: () => ({ done: true }), nextEvent: () => 'climb', nextMedal: () => null, trackKey: (id) => `mussoorie.${id}` } });
+  check('everything medalled and daily done: free roam', roam.id === 'roam', JSON.stringify(roam));
+  const otherMap = intent({ career: { profile: { stats: { finishes: 4 }, medals: {} }, daily: () => ({ done: false, modeId: 'peak', text: 'x', xp: 1, streak: 0 }), nextEvent: () => null, nextMedal: () => null, trackKey: (id) => id } });
+  check('a daily this map cannot run is skipped', otherMap.id === 'roam', JSON.stringify(otherMap));
+}
+
+// --- CrazyGames ad rules and username (src/platform/CrazyGames.js)
+{
+  const { CrazyGamesPlatform } = await import('../src/platform/CrazyGames.js');
+  const make = () => {
+    const p = new CrazyGamesPlatform();
+    const calls = [];
+    p.initialized = true;
+    p.sessionStart = 0; // past the first-ad delay
+    p.sdk = { ad: { requestAd: async (type, cb) => { calls.push(type); cb.adStarted?.(); cb.adFinished?.(); } }, user: { isUserAccountAvailable: true, getUser: async () => ({ username: 'pahadi.racer_99' }) } };
+    return { p, calls };
+  };
+  {
+    const { p, calls } = make();
+    let finished = 0;
+    for (let i = 0; i < 6; i += 1) { p.lastAdTime = 0; await p.requestMidgameAd({ onFinish: () => { finished += 1; } }); }
+    check('at most 3 interstitials a session', calls.length === 3 && finished === 6, `${calls.length} ads, ${finished} continues`);
+  }
+  {
+    const { p, calls } = make();
+    p.suppressNextAd();
+    await p.requestMidgameAd({});
+    p.lastAdTime = 0;
+    await p.requestMidgameAd({});
+    check('no interstitial right after a record, the one after that is fine', calls.length === 1);
+  }
+  {
+    const { p } = make();
+    check('rewarded ads offered when nothing blocks them', p.rewardedAvailable === true);
+    p.adsBlocked = true;
+    let unavailable = null;
+    let finished = false;
+    await p.requestRewardedAd({ onUnavailable: (code) => { unavailable = code; }, onFinish: () => { finished = true; } });
+    check('with an ad blocker the rewarded ad reports why instead of failing silently', p.rewardedAvailable === false && unavailable === 'unavailable' && finished);
+  }
+  {
+    const { p } = make();
+    check('the logged-in CrazyGames username is read', (await p.username()) === 'pahadi.racer_99');
+    p.sdk.user.getUser = async () => null;
+    check('logged out: no username', (await p.username()) === null);
+    p.initialized = false;
+    check('off CrazyGames: no username', (await p.username()) === null);
+  }
+}
+
+// --- daily modifiers (Career.daily) and the banner refresh rule
+{
+  const { Career } = await import('../src/meta/Career.js');
+  const day = (mapId, date) => new Career({ storage: memoryStorage(), now: () => new Date(`${date}T12:00:00Z`), mapId }).daily();
+  const dates = ['2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-07', '2026-12-08'];
+  const hills = dates.map((d) => day('mussoorie', d));
+  check('Mussoorie dailies get dawn, sunset or night modifiers on some days', hills.some((d) => ['dawn', 'sunset', 'night'].includes(d.timeOfDay)));
+  check('a modifier is part of the challenge text', hills.every((d) => !d.timeOfDay || / at (dawn|sunset|night)$/.test(d.text)), hills.map((d) => d.text).join(' | '));
+  check('the same day gives everyone the same daily', JSON.stringify(day('mussoorie', '2026-12-03')) === JSON.stringify(day('mussoorie', '2026-12-03')));
+  const fujimi = dates.map((d) => day('fujimi', d));
+  check('fixed-sky maps get no time-of-day modifier', fujimi.every((d) => d.timeOfDay === null || d.text.endsWith('at night')), fujimi.map((d) => d.timeOfDay).join());
+  check('only valid time-of-day settings are used', hills.every((d) => d.timeOfDay === null || ['dawn', 'sunset', 'night'].includes(d.timeOfDay)));
+}
+{
+  const { CrazyGamesPlatform } = await import('../src/platform/CrazyGames.js');
+  const p = new CrazyGamesPlatform();
+  const asked = [];
+  const cleared = [];
+  p.initialized = true;
+  p.sdk = { banner: { requestResponsiveBanner: async (id) => { asked.push(id); }, clearBanner: (id) => cleared.push(id) } };
+  p.showBanner('slot');
+  p.hideBanner('slot');
+  p.showBanner('slot');
+  check('a banner shows, clears, and a quick re-show waits out the 20 s refresh limit', asked.length === 1 && cleared.length === 1 && Boolean(p.bannerTimer));
+  p.hideBanner('slot');
+  check('hiding cancels the pending re-show', p.bannerWanted === null);
+}
+
+// --- replay camera direction (src/game/replayDirector.js)
+{
+  const { planShots, shotAt, shotCamera, headingOf, SHOT_KINDS } = await import('../src/game/replayDirector.js');
+  for (const duration of [9, 47.3, 125.8]) {
+    const shots = planShots(duration, 7);
+    const covered = shots.every((s, i) => (i === 0 ? s.start === 0 : Math.abs(s.start - shots[i - 1].end) < 1e-9)) && Math.abs(shots.at(-1).end - duration) < 1e-9;
+    check(`shots cover a ${duration} s replay with no gaps`, covered, JSON.stringify(shots));
+    check(`a ${duration} s replay opens on the chase cam and never repeats a shot back to back`, shots[0].kind === 'chase' && shots.every((s, i) => i === 0 || s.kind !== shots[i - 1].kind));
+    check(`no sliver shots in a ${duration} s replay`, shots.every((s) => s.end - s.start >= 3.5 - 1e-9 || shots.length === 1));
+  }
+  check('the same ghost always cuts the same way', JSON.stringify(planShots(60, 3)) === JSON.stringify(planShots(60, 3)));
+  check('a long replay uses more than one angle', new Set(planShots(120, 11).map((s) => s.kind)).size >= 3);
+  check('all shot kinds are known', planShots(200, 5).every((s) => SHOT_KINDS.includes(s.kind)));
+  check('shotAt finds the shot playing, and clamps past the end', (() => { const sh = planShots(30, 2); return shotAt(sh, 0) === sh[0] && shotAt(sh, 999) === sh.at(-1); })());
+  const { lapWindow } = await import('../src/game/replayDirector.js');
+  check('a one-lap run replays whole', JSON.stringify(lapWindow([125.8], 125.9)) === JSON.stringify({ start: 0, end: 125.9 }));
+  check('no lap times: the whole run', JSON.stringify(lapWindow(undefined, 60)) === JSON.stringify({ start: 0, end: 60 }));
+  check('a two-lap run replays its faster lap', (() => { const w = lapWindow([126.4, 121.2], 247.7); return Math.abs(w.start - 126.4) < 1e-9 && Math.abs(w.end - 247.6) < 1e-9; })(), JSON.stringify(lapWindow([126.4, 121.2], 247.7)));
+  check('when the first lap is best, it starts at zero', JSON.stringify(lapWindow([60, 64, 66], 190)) === JSON.stringify({ start: 0, end: 60 }));
+  check('lap times longer than the recording fall back to the whole run', JSON.stringify(lapWindow([50, 40], 30)) === JSON.stringify({ start: 0, end: 30 }));
+  check('nothing to replay without a recording', lapWindow([60], 0) === null);
+  const identity = { x: 0, y: 0, z: 0, w: 1 };
+  const h = headingOf(identity);
+  check('an unrotated car faces -Z', Math.abs(h.x) < 1e-9 && Math.abs(h.z + 1) < 1e-9);
+  // A car driving down -Z at 20 m/s.
+  const poseAt = (t) => ({ position: { x: 0, y: 5, z: -20 * t }, quaternion: identity });
+  const chase = shotCamera({ kind: 'chase', start: 0 }, poseAt, 2);
+  check('the chase cam sits behind and above the car, looking ahead of it', chase.eye.z > -40 && chase.eye.y > 5 && chase.target.z < -40, JSON.stringify(chase));
+  const side = shotCamera({ kind: 'trackside', start: 0 }, poseAt, 1);
+  check('the trackside cam is planted beside the road ahead of the car', Math.abs(side.eye.x) > 5 && side.eye.z < -20 * 1, JSON.stringify(side));
+  const sideLater = shotCamera({ kind: 'trackside', start: 0 }, poseAt, 4);
+  check('the trackside cam stays put while the car drives past', JSON.stringify(side.eye) === JSON.stringify(sideLater.eye));
+}
+
 console.log(`\n${passes} passed, ${failures} failed`);
 process.exit(failures ? 1 : 0);

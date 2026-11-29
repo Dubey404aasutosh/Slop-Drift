@@ -1,6 +1,6 @@
-import { getCar } from '../vehicle/cars.js';
+import { CARS, getCar } from '../vehicle/cars.js';
 import { getMode, getNeon, getPaint, MODES } from '../config.js';
-import { RIM_OPTIONS, medalTargets } from '../meta/catalog.js';
+import { CAR_UNLOCKS, RIM_OPTIONS, medalTargets } from '../meta/catalog.js';
 import { LEGACY_MAP, modeOfTrack, trackKey } from '../meta/trackKey.js';
 import { GhostRecorder } from '../ghost/GhostRecorder.js';
 import { GhostPlayer } from '../ghost/GhostPlayer.js';
@@ -274,7 +274,8 @@ export class MetaLayer {
         this.game.platform.requestRewardedAd({
           onStart: () => this.game.audio?.setAdMuted?.(true),
           onReward: activateTrial,
-          onFinish: () => this.game.audio?.setAdMuted?.(false),
+          onFinish: () => { this.game.audio?.setAdMuted?.(false); this.refreshProfile(); },
+          onUnavailable: () => hud.toast('No ad available right now. Try again in a bit.', 'info'),
         });
       } else {
         activateTrial();
@@ -294,7 +295,8 @@ export class MetaLayer {
         this.game.platform.requestRewardedAd({
           onStart: () => this.game.audio?.setAdMuted?.(true),
           onReward: applyDouble,
-          onFinish: () => this.game.audio?.setAdMuted?.(false),
+          onFinish: () => { this.game.audio?.setAdMuted?.(false); this.refreshProfile(); },
+          onUnavailable: () => hud.toast('No ad available right now. Try again in a bit.', 'info'),
         });
       } else {
         applyDouble();
@@ -302,7 +304,11 @@ export class MetaLayer {
     };
     hud.onStartDaily = () => {
       const daily = career.daily();
-      if (daily.timeOfDay) this.game.applyTimeOfDay(daily.timeOfDay);
+      if (daily.timeOfDay) {
+        // The modifier is for this challenge only: Game.enterMenu puts the player's own time of day back.
+        this.game.dailyTimeRestore ??= this.game.settings.timeOfDay;
+        this.game.applyTimeOfDay(daily.timeOfDay);
+      }
       this.game.beginRun(daily.modeId);
     };
     hud.onDuel = (rivalId) => this.startDuel(rivalId);
@@ -322,6 +328,8 @@ export class MetaLayer {
     hud.onOpenLeaderboard = (modeId) => this.loadLeaderboard(modeId);
     hud.onLeaderboardRequest = (modeId) => this.loadLeaderboard(modeId);
     hud.onRaceLeaderboardGhost = (modeId, playerId) => this.raceLeaderboardGhost(modeId, playerId);
+    hud.onWatchReplay = (source, info) => this.watchReplay(source, info);
+    hud.onReplayExit = () => this.game.stopReplay();
   }
 
   publicProfile() {
@@ -341,10 +349,13 @@ export class MetaLayer {
       credits: this.career.credits ?? 0,
       connection: this.connection,
       online: this.online,
-      adDoubleReady: Boolean(this.game.platform?.initialized && this.career.lastReward && !this.career.lastReward.claimed && (this.career.lastReward.xpGained > 0 || this.career.lastReward.creditsGained > 0)),
+      // Rewarded buttons only show when an ad can actually play (no blocker seen, ads enabled).
+      adDoubleReady: Boolean(this.game.platform?.rewardedAvailable && this.career.lastReward && !this.career.lastReward.claimed && (this.career.lastReward.xpGained > 0 || this.career.lastReward.creditsGained > 0)),
       trialCar: this.career.trialCar || null,
       // Until the first finished race the hub shows only what a newcomer needs (Hud.renderProfile).
       rookie: (this.career.profile.stats?.finishes || 0) === 0,
+      // Off CrazyGames a test drive is free; on CrazyGames it needs a rewarded ad that can play.
+      testDriveReady: !this.game.platform?.initialized || Boolean(this.game.platform?.rewardedAvailable),
     });
     this.syncNetProfile();
   }
@@ -396,8 +407,9 @@ export class MetaLayer {
     if (!MODES.some((mode) => mode.id === modeId) || modeId === 'roam' || !medalTargets(this.trackKey(modeId))) return;
     hud.setLeaderboard(modeId, { status: 'loading', entries: [] });
     try {
-      const response = this.leaderboard ? await this.leaderboard.top(this.trackKey(modeId), 50) : this.localBoard(modeId);
-      hud.setLeaderboard(modeId, { status: response.status, entries: response.entries });
+      const window = hud.lbWindow === 'week' ? 'week' : 'all';
+      const response = this.leaderboard ? await this.leaderboard.top(this.trackKey(modeId), 50, window) : this.localBoard(modeId);
+      hud.setLeaderboard(modeId, { status: response.status, entries: response.entries, window: response.status === 'online' ? window : 'all' });
     } catch {
       hud.setLeaderboard(modeId, { status: 'error', entries: [] });
     }
@@ -608,8 +620,11 @@ export class MetaLayer {
     const rewards = this.career.finishRun(result, { settings: this.game.settings, carId: this.game.carId });
     if (rewards) rewards.upNext = this.upNext(modeId);
     const ghost = this.recorder.active ? this.recorder.finish(result.time, result.score) : null;
-    if (ghost && result.isRecord) {
-      saveLocalGhost(this.trackKey(modeId), ghost);
+    // Kept for the results screen's Watch replay (this run, whether or not it was a record).
+    this.lastRunGhost = ghost;
+    if (ghost) {
+      if (result.isRecord) saveLocalGhost(this.trackKey(modeId), ghost);
+      // Every ranked finish goes up, not just records: it may be this week's best (the server keeps only improvements).
       this.submit(modeId, result, ghost);
     }
     if (rewards?.trialEnded || this.career.clearTrialCar()) {
@@ -632,19 +647,71 @@ export class MetaLayer {
   upNext(modeId) {
     const nextId = this.career.nextEvent(modeId);
     const mode = nextId ? this.game.modes?.find((entry) => entry.id === nextId) : null;
-    return { modeId: mode ? mode.id : null, modeLabel: mode?.label || null, daily: this.career.daily(), unlock: this.career.nextUnlock(), nextMap: this.career.nextMap?.() || null };
+    return { modeId: mode ? mode.id : null, modeLabel: mode?.label || null, daily: this.career.daily(), unlock: this.career.nextUnlock(), nextMap: this.career.nextMap?.() || null, testDrive: this.testDriveOffer() };
+  }
+
+  /** The next locked car when it is within two levels: worth a one-run test drive (rewarded ad on CrazyGames). */
+  testDriveOffer() {
+    if (this.career.trialCar) return null;
+    const level = this.career.level;
+    const next = CARS
+      .filter((car) => !this.career.isCarUnlocked(car.id) && CAR_UNLOCKS[car.id])
+      .sort((a, b) => CAR_UNLOCKS[a.id].level - CAR_UNLOCKS[b.id].level)[0];
+    if (!next || CAR_UNLOCKS[next.id].level - level > 2) return null;
+    return { carId: next.id, label: next.label, level: CAR_UNLOCKS[next.id].level };
   }
 
   async submit(modeId, result, ghost) {
     if (!this.leaderboard) return;
     try {
-      const response = await this.leaderboard.submit(this.trackKey(modeId), result, encodeGhost(ghost));
-      if (response?.accepted && response.status === 'online' && Number.isFinite(response.rank)) {
+      const key = this.trackKey(modeId);
+      const response = await this.leaderboard.submit(key, result, encodeGhost(ghost));
+      if (response?.accepted && response.improved && response.status === 'online' && Number.isFinite(response.rank)) {
         this.hud.toast(`Global rank #${response.rank} on ${getMode(modeId).label}`, 'good');
+        await this.offerGhostAhead(modeId, key, response.rank, result);
       }
     } catch {
       // Leaderboards are best effort; the local record and ghost are already saved.
     }
+  }
+
+  /** Watch a run with the replay camera: this run from the results, or a leaderboard entry's ghost. */
+  async watchReplay(source, { modeId, playerId = null, name = null } = {}) {
+    let ghost = null;
+    let label = '';
+    const mode = getMode(modeId);
+    if (source === 'finish') {
+      ghost = this.lastRunGhost;
+      label = `${this.career.profile.name} · ${mode?.label || ''}`;
+    } else {
+      const key = this.trackKey(modeId);
+      if (playerId === this.career.profile.id) ghost = loadLocalGhost(key);
+      else if (this.leaderboard) {
+        try {
+          const text = await this.leaderboard.ghost(key, playerId);
+          ghost = text ? decodeGhost(text) : null;
+        } catch {
+          ghost = null;
+        }
+      }
+      label = `${name || 'Driver'} · ${mode?.label || ''}`;
+    }
+    if (!ghost || !this.game.startReplay(ghost, { label, from: source, modeId })) {
+      this.hud.toast('No replay for this run yet', 'info');
+    }
+  }
+
+  /** Close to the top (ranks 2-10): the finish screen's ghost button races the driver one place ahead. */
+  async offerGhostAhead(modeId, key, rank, result) {
+    if (rank < 2 || rank > 10 || this.game.state !== 'finished') return;
+    if (this.career.isFeatureUnlocked && !this.career.isFeatureUnlocked('ghosts')) return;
+    const board = await this.leaderboard.top(key, 10);
+    const ahead = board?.entries?.[rank - 2];
+    if (!ahead || ahead.isMe || !ahead.hasGhost || this.game.state !== 'finished') return;
+    const timed = ahead.time != null;
+    const gap = timed ? result.time - ahead.time : ahead.score - result.score;
+    if (!Number.isFinite(gap) || gap <= 0) return;
+    this.hud.offerGhostAhead?.({ modeId, playerId: ahead.playerId, name: ahead.name, rank: rank - 1, gap, timed });
   }
 
   leaveRun() {

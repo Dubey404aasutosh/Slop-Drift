@@ -679,7 +679,19 @@
 /* ------------------------------------------------------------------ panels: the tapri chalkboard */
 
 .sdh-veil { position: absolute; inset: 0; background: rgba(20, 17, 13, 0.32); opacity: 0; transition: opacity 0.16s steps(3); }
-.sdh:not([data-screen="race"]) .sdh-veil, .sdh.is-settings .sdh-veil { opacity: 1; }
+.sdh:not([data-screen="race"]):not([data-screen="replay"]) .sdh-veil, .sdh.is-settings .sdh-veil { opacity: 1; }
+/* Replay: the world full screen, one slim bar on top (Hud.showReplay). */
+.sdh-replay { position: absolute; top: max(0.8em, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 6; display: flex; align-items: center; gap: 0.8em; padding: 0.4em 0.5em 0.4em 0.9em; background: var(--board); color: var(--chalk); border-radius: var(--r); box-shadow: var(--hard-sm); white-space: nowrap; }
+.sdh-replay[hidden] { display: none; }
+.sdh[data-screen="replay"] .sdh-checkpoints,
+.sdh[data-screen="replay"] .sdh-toasts,
+.sdh[data-screen="replay"] .sdh-slogan,
+.sdh[data-screen="replay"] .sdh-countdown { display: none; }
+.sdh-replay-tag { display: inline-flex; align-items: center; gap: 0.35em; font-weight: 800; letter-spacing: 0.16em; color: var(--marigold); }
+.sdh-replay-tag svg { width: 1.1em; height: 1.1em; }
+.sdh-replay-name { max-width: 14em; overflow: hidden; text-overflow: ellipsis; }
+.sdh-replay-clock { opacity: 0.8; }
+@media (pointer: coarse) { .sdh-replay kbd { display: none; } }
 
 .sdh-panel {
   --pad-x: 1.5em;
@@ -1727,9 +1739,11 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
 .sdh-help-keys { display: inline-flex; align-items: center; gap: 0.3em; white-space: nowrap; }
 .sdh-help-keys kbd { color: var(--marigold); }
 .sdh-help-touch { display: none; }
+.sdh-touch-only { display: none !important; }
 @media (pointer: coarse) {
   .sdh-help-keys, .sdh-title-actions kbd { display: none; }
   .sdh-help-touch { display: inline; }
+  .sdh-touch-only { display: flex !important; }
 }
 .sdh-field-hint { display: block; margin: -0.15em 0 0.45em; font-size: 0.85em; font-weight: 500; opacity: 0.8; }
 .sdh-settings-note { margin: 0 0 0.2em; font-size: 0.9em; opacity: 0.8; }
@@ -3108,8 +3122,9 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
 .sdh-rival-tier { flex: none; font-size: 0.7em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.1em 0.45em; background: var(--marigold); color: #14110d; border-radius: var(--r); }
 .sdh-rival.is-boss .sdh-rival-tier { background: var(--truck-red, #c8321e); color: #f4f1e8; }
 .sdh-rival-go { flex: none; }
-.sdh-rival-result { display: flex; padding: 0.55em 0.7em; margin-bottom: 0.5em; border: 2px solid currentColor; border-radius: var(--r); }
-.sdh-rival-result > span { display: flex; flex-direction: column; }
+.sdh-rival-result { display: flex; align-items: center; gap: 0.6em; padding: 0.55em 0.7em; margin-bottom: 0.5em; border: 2px solid currentColor; border-radius: var(--r); }
+.sdh-rival-result > span { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.sdh-rival-result > .sdh-subpill { flex: none; }
 .sdh-rival-result small { opacity: 0.85; }
 .sdh-rival-result.is-won { border-color: var(--signal-green); box-shadow: 0 6px 18px color-mix(in srgb, var(--signal-green) 25%, transparent); }
 .sdh-rival-result.is-lost { border-color: var(--truck-red, #c8321e); }
@@ -3165,6 +3180,19 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
 .sdh.is-solo .sdh-hub-convoy { display: none !important; }
 .sdh-hub-tab.has-new, .sdh-subpill.has-new { position: relative; }
 .sdh-hub-tab.has-new::after, .sdh-subpill.has-new::after { content: ''; position: absolute; top: 0.1em; right: 0.1em; width: 0.55em; height: 0.55em; border-radius: 50%; background: var(--marigold); box-shadow: 0 0 0 2px var(--ink); }
+/* Daily streak: seven days, each paying more (Hud.renderDaily). */
+.sdh-streak-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.3em; margin: 0.5em 0 0.2em; padding: 0; list-style: none; }
+.sdh-streak-week li { display: flex; flex-direction: column; align-items: center; gap: 0.1em; padding: 0.3em 0 0.25em; border: 1px solid var(--rim); border-radius: var(--r); font-size: 0.78em; font-weight: 700; opacity: 0.65; }
+.sdh-streak-week li small { font-size: 0.9em; opacity: 0.85; }
+.sdh-streak-week li svg { width: 1em; height: 1em; }
+.sdh-streak-week li.is-done { opacity: 1; background: var(--marigold); border-color: var(--marigold); color: var(--ink); }
+.sdh-streak-week li.is-today { opacity: 1; border-color: var(--marigold); box-shadow: inset 0 0 0 1px var(--marigold); }
+/* Leaderboard period switch. */
+.sdh-lb-window { display: flex; gap: 0.4em; margin: 0.2em 0 0.4em; }
+.sdh-lb-window .sdh-subpill.is-on { background: var(--marigold); color: var(--ink); }
+/* CrazyGames banner slot, Events tab only; the SDK picks a size that fits. */
+.sdh-banner-slot { width: 100%; height: 250px; margin-top: 0.8em; }
+@media (max-height: 560px) { .sdh-banner-slot { height: 100px; } }
 .sdh-tab-count { position: absolute; top: -0.45em; right: -0.45em; min-width: 1.35em; height: 1.35em; padding: 0 0.3em; display: grid; place-items: center; border-radius: 999px; background: var(--truck-red); color: var(--chalk); border: 2px solid var(--ink); font-size: 0.72em; font-style: normal; line-height: 1; }
 .sdh-title-chip.is-goals { background: var(--truck-red); color: var(--chalk); border: 0; cursor: pointer; font: inherit; text-transform: uppercase; }
 
