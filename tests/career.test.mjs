@@ -420,7 +420,7 @@ check('a rival is always quicker than your best on their event', (() => {
   const fast = rc.rivals('mussoorie', { [list[0].modeId]: { time: list[0].time * 0.8 } })[0];
   return fast.time < list[0].time * 0.8 && fast.time >= list[0].time * 0.8 * 0.95;
 })());
-check('bosses push harder against your best than rookies', RIVALS.length && rc.rivals('mussoorie', { sprint: { time: 60 }, descent: { time: 60 }, peak: { time: 60 } }).map((r) => r.time).every((t, i, a) => i === 0 || t < a[i - 1]));
+check('bosses push harder against your best than rookies', RIVALS.length && rc.rivals('mussoorie', { sprint: { time: 40 }, descent: { time: 40 }, peak: { time: 40 } }).map((r) => r.time).every((t, i, a) => i === 0 || t < a[i - 1]));
 const rk = list[0];
 rc.beginRun({ modeId: rk.modeId });
 rc.run.rivalId = rk.id;

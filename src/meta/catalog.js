@@ -23,17 +23,21 @@ export const MEDAL_TARGETS = Object.freeze({
 });
 
 /**
- * Mussoorie medal targets. PROVISIONAL: derived from the Alpine targets above by track length, not
- * driven yet. Calibrate them with the scripted driver (tests/autopilot.js) before treating them as final.
+ * Mussoorie medal targets, measured (2026-11-29): the scripted driver (tests/autopilot.js, stock Rally Hatch,
+ * default assists, traffic off) drove each event here and the matching Alpine event, and each Mussoorie gold
+ * is its run scaled by Alpine's gold / run for that event type, so both maps are equally hard. Bronze, silver
+ * and author keep Alpine's ratios to gold.
+ *   Alpine runs: loop 203.0, climb 114.4, descent 108.8 s.
+ *   Mussoorie runs: loop 116.8, climb 66.6, descent 63.0, Nag Tibba climb 134.2, Nag Tibba descent 126.7 s.
  */
 export const MUSSOORIE_MEDAL_TARGETS = Object.freeze({
-  sprint: Object.freeze({ kind: 'time', bronze: 119, silver: 104, gold: 93, author: 87 }),
-  circuit: Object.freeze({ kind: 'time', bronze: 239, silver: 208, gold: 187, author: 175 }),
-  climb: Object.freeze({ kind: 'time', bronze: 90, silver: 78, gold: 71, author: 66 }),
-  descent: Object.freeze({ kind: 'time', bronze: 82, silver: 72, gold: 65, author: 60 }),
+  sprint: Object.freeze({ kind: 'time', bronze: 124, silver: 109, gold: 97, author: 91 }),
+  circuit: Object.freeze({ kind: 'time', bronze: 248, silver: 217, gold: 194, author: 182 }),
+  climb: Object.freeze({ kind: 'time', bronze: 81, silver: 71, gold: 64, author: 60 }),
+  descent: Object.freeze({ kind: 'time', bronze: 74, silver: 64, gold: 58, author: 53 }),
   drift: MEDAL_TARGETS.drift,
-  peak: Object.freeze({ kind: 'time', bronze: 154, silver: 134, gold: 122, author: 113 }),
-  peakdown: Object.freeze({ kind: 'time', bronze: 141, silver: 124, gold: 112, author: 103 }),
+  peak: Object.freeze({ kind: 'time', bronze: 164, silver: 143, gold: 129, author: 121 }),
+  peakdown: Object.freeze({ kind: 'time', bronze: 150, silver: 131, gold: 118, author: 109 }),
 });
 
 function keyedByTrack(mapId, targets) {

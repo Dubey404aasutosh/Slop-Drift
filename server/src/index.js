@@ -117,6 +117,11 @@ app.get('/api/health', (c) => c.json({ ok: true, modes: ROOM_MODES }));
  * the holder of the token can submit under that id (409 for a second claim).
  */
 app.post('/api/register', async (c) => {
+  // 5 registrations a minute per IP: enough for a household, too few to farm player ids.
+  const ip = c.req.header('CF-Connecting-IP') || 'unknown';
+  if (c.env.REGISTER_LIMITER && !(await c.env.REGISTER_LIMITER.limit({ key: ip })).success) {
+    return c.json({ reason: 'rate-limited' }, 429);
+  }
   const body = await readJson(c);
   if (!body || !isValidPlayerId(body.playerId)) return c.json({ reason: 'bad-player' }, 400);
   const name = sanitizeName(body.name) || 'Driver';

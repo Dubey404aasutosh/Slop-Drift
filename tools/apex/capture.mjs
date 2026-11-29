@@ -6,7 +6,12 @@ import {setTimeout as delay} from 'node:timers/promises';
 
 // Capture the actual game renderer using a temporary, isolated Chromium profile.
 const profile=await mkdtemp(path.join(tmpdir(),'apex-capture-'));
-const chrome=process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+// Default Chrome location per OS; CHROME_PATH overrides it.
+const chrome=process.env.CHROME_PATH || {
+  darwin:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  linux:'google-chrome',
+  win32:'C:/Program Files/Google/Chrome/Application/chrome.exe',
+}[process.platform] || 'google-chrome';
 const {createServer,preview}=await import('vite'),production=process.argv.includes('--production');
 const server=production?await preview({preview:{host:'127.0.0.1',port:0},logLevel:'error'}):await createServer({server:{host:'127.0.0.1',port:0},logLevel:'error'});
 if(!production)await server.listen();const url=server.resolvedUrls.local[0];

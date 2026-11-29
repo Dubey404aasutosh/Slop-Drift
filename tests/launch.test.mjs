@@ -1,7 +1,7 @@
 // First-session and retention helpers: `node tests/launch.test.mjs` (exit code 1 on failure).
 // Next-event and next-unlock suggestions, the cloud/local progress merge, and the new-player ad delay.
 import { Career } from '../src/meta/Career.js';
-import { mirroredStorage, profileXp } from '../src/platform/progressStorage.js';
+import { mergeProfiles, mirroredStorage, profileXp } from '../src/platform/progressStorage.js';
 import { CrazyGamesPlatform } from '../src/platform/CrazyGames.js';
 import { ClipZones, findApexes } from '../src/render/ClipZones.js';
 import { SpeedTraps, findSpeedTraps } from '../src/render/SpeedTraps.js';
@@ -143,6 +143,20 @@ check('overlapping is a crash, far away is nothing', judgePass(0.5, 1, 30) === '
     && traps.check({ position: { x: t0.x + 45, z: 0 }, speedKmh: 90 }) === null
     && traps.check({ position: { x: t0.x, z: 0 }, speedKmh: 100 })?.speedKmh === 100);
 }
+
+// ---- merging two different saves keeps everything earned on either
+const deviceA = JSON.stringify({ xp: 900, credits: 300, unlockedCars: ['thar'], medals: { 'mussoorie.sprint': 'silver' }, achievements: { 'first-finish': 1 }, upgrades: { hatch: { engine: 2, tires: 0 } }, mastery: { hatch: 400 }, rivals: { 'mus-bunty': 95 } });
+const deviceB = JSON.stringify({ xp: 700, credits: 900, unlockedCars: ['tokyo'], medals: { 'mussoorie.sprint': 'gold', 'mussoorie.climb': 'bronze' }, achievements: { 'first-drift': 2 }, upgrades: { hatch: { engine: 1, tires: 3 } }, mastery: { hatch: 600 }, rivals: { 'mus-bunty': 99, 'mus-kavya': 60 } });
+const merged = JSON.parse(mergeProfiles(deviceA, deviceB));
+check('merge: higher-XP copy is the base (xp, credits)', merged.xp === 900 && merged.credits === 300);
+check('merge: cars from both devices stay unlocked', merged.unlockedCars.includes('thar') && merged.unlockedCars.includes('tokyo'));
+check('merge: best medal per event and medals from both', merged.medals['mussoorie.sprint'] === 'gold' && merged.medals['mussoorie.climb'] === 'bronze');
+check('merge: achievements, upgrades, mastery and rival wins combine', merged.achievements['first-drift'] && merged.achievements['first-finish']
+  && merged.upgrades.hatch.engine === 2 && merged.upgrades.hatch.tires === 3 && merged.mastery.hatch === 600
+  && merged.rivals['mus-bunty'] === 95 && merged.rivals['mus-kavya'] === 60);
+check('merge: an unreadable copy never wipes a good one', mergeProfiles('{broken', deviceA) === deviceA);
+const mergedStore = mirroredStorage(memory({ [KEY]: deviceA }), memory({ [KEY]: deviceB }));
+check('merge: the mirrored store returns and writes back the merged save', JSON.parse(mergedStore.getItem(KEY)).unlockedCars.length === 2);
 
 console.log(`\n${passes} passed, ${failures} failed`);
 if (failures > 0) process.exit(1);

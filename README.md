@@ -33,12 +33,25 @@ Laps only count when every checkpoint is passed in order. Best times, splits and
 
 ## Maps
 
-Two mountains ship with the game; pick one from the drone flyover at the top of the main menu. Switching maps saves the choice and reloads into the new world.
+Seven maps ship with the game. Mussoorie is open from the start; the others open as your driver level rises (`MAP_UNLOCKS` in `src/meta/catalog.js`). Joining a friend's party opens its map for that session. Switching maps saves the choice and reloads into the new world.
 
-- **Mussoorie.** The town loop past Library Chowk, Mall Road, Gun Hill, Landour and the Nag Tibba switchbacks: 8 events, adding Nag Tibba Hill Climb and Nag Tibba Descent to the shared list.
-- **Alpine Peak.** The original procedural mountain, with its snow cap and lakeside loop: 6 events.
+| Map | Opens at | Events | What is there |
+| --- | --- | --- | --- |
+| Mussoorie | Level 1 | 8 | The town loop past Library Chowk, Mall Road, Gun Hill and Landour, plus the Nag Tibba switchbacks. |
+| Alpine Peak | Level 3 | 6 | The original procedural mountain with its snow cap and lakeside loop. |
+| Fujimi Rally | Level 5 | 4 | A bayside drift and rally course under Mount Fuji, with glowing clipping zones. |
+| Tokyo: After Hours | Level 7 | 11 | Neon streets, bay tunnels, an expressway and a parkade, plus night jobs in free roam (photography, deliveries, tandems, gymkhana) tracked in a passport. |
+| Monsoon Run | Level 9 | 4 | A rainforest rally with a rope bridge and the Flood Cut jump. |
+| Hollow Creek | Level 11 | 6 | A fog-bound night town with dispatch missions over the garage radio, encounters and a photo mode. |
+| APEX Grand Prix | Level 13 | 6 | An international motorsport park: forest, ridge and stadium layouts with pit lane and flags. |
 
-The previews in `src/assets/maps/previews/` are captured from the live worlds, not painted art: each map has a short silent flyover (`.mp4`) and a matching poster still (`.jpg`) used for the thumbnails and when reduced motion is on.
+The previews in `src/assets/maps/previews/` are captured from the live worlds, not painted art.
+
+### On every road
+
+- **Rivals.** Three named drivers per region (rookie, challenger, boss), raced in order from the Events tab. Each one's car is a generated pace ghost (`src/ghost/paceGhost.js`) that is always a little quicker than your own best and speeds up when you lead.
+- **Traffic.** Oncoming cars and cars to overtake on every event except drift sessions (`src/game/Traffic.js`), the same on every attempt. A close pass at speed is a near miss; it can be turned off in Settings.
+- **Clipping zones.** Glowing posts on the tightest corners of the mountain roads pay a bonus for drifting through.
 
 ## Controls
 
@@ -61,13 +74,14 @@ Touch controls appear on touch devices.
 
 ## Progression
 
-- **Driver level.** XP for distance, banked drifts, checkpoints, finishes, personal bests, medals, achievements and the daily challenge. Levels come up mid-run, so free roam counts too.
-- **Medals.** Bronze, silver, gold and author targets on every event (`MEDAL_TARGETS` in `src/meta/catalog.js`; Mussoorie has its own, still provisional, `MUSSOORIE_MEDAL_TARGETS`), calibrated against scripted runs. Records, ghosts, medals, leaderboards and rooms are per map, keyed by track key (`src/meta/trackKey.js`). Each event card shows your medal and the next target.
-- **Daily challenge.** One seeded rule per UTC day (for example a time on the Touge Descent with no resets) with a streak counter.
-- **Achievements and unlocks.** 20 achievements; paints, rim colours and a custom door number unlock by level, medal count or achievement. Everything earnable is cosmetic: no event, car or handling is ever locked.
+- **Driver level.** XP for distance, banked drifts, checkpoints, finishes, personal bests, medals, achievements, contracts, rivals and the daily challenge. Levels come up mid-run, so free roam counts too. Levels open maps, cars and garage upgrade stages.
+- **Medals.** Bronze, silver, gold and author targets on every event (`MEDAL_TARGETS` in `src/meta/catalog.js`; Mussoorie's `MUSSOORIE_MEDAL_TARGETS` are measured against the same scripted driver so both maps are equally hard). Records, ghosts, medals, leaderboards and rooms are per map, keyed by track key (`src/meta/trackKey.js`). Each event card shows your medal and the next target.
+- **Daily challenge and contracts.** One seeded rule per UTC day (for example a time on the Touge Descent with no resets) whose payout grows with the streak up to day 7, plus two small daily contracts.
+- **Credits, cars and upgrades.** Chai Credits from driving buy staged engine, tyre, nitrous and chassis upgrades, or open a car before its level. Each car has five mastery stars.
+- **Achievements and unlocks.** 47 achievements in five groups; paints, rims, neon, tyre smoke and a custom door number unlock by level, medal count or achievement.
 - **Ghosts.** Your best run on each event is saved and replayed as a translucent car; you can also race any leaderboard entry's ghost.
 
-The profile lives in `localStorage` (`src/meta/Career.js`); clearing site data resets it.
+The profile lives in `localStorage` (`src/meta/Career.js`) and, on CrazyGames, also in the platform's cloud save; when the two copies differ they are merged so nothing earned on either is lost (`src/platform/progressStorage.js`).
 
 ## Multiplayer and leaderboards
 
