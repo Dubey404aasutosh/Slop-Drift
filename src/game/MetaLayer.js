@@ -217,10 +217,6 @@ export class MetaLayer {
       if (!renamed) career.keepName();
       if (firstLaunch) track('name_submit', { custom: Boolean(renamed) });
       this.refreshProfile();
-      if (firstLaunch && this.game.state === 'menu' && this.game.pendingRoamOnName) {
-        this.game.pendingRoamOnName = false;
-        this.game.startFirstDrive();
-      }
     };
     hud.onFavoriteCar = (carId) => {
       career.toggleFavoriteCar(carId);
@@ -368,12 +364,6 @@ export class MetaLayer {
     hud.setRivals?.(career.rivals(undefined, this.game.records));
     hud.setAchievements(career.achievements());
     hud.setGarage(career.garage());
-  }
-
-  welcome() {
-    if (!this.career.needsName) return;
-    track('name_prompt');
-    this.hud.promptName(this.career.profile.name);
   }
 
   applyLook(car, overrideCarId = null) {

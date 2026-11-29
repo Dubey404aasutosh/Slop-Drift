@@ -38,12 +38,12 @@ Seven maps ship with the game. Mussoorie is open from the start; the others open
 | Map | Opens at | Events | What is there |
 | --- | --- | --- | --- |
 | Mussoorie | Level 1 | 8 | The town loop past Library Chowk, Mall Road, Gun Hill and Landour, plus the Nag Tibba switchbacks. |
-| Alpine Peak | Level 3 | 6 | The original procedural mountain with its snow cap and lakeside loop. |
-| Fujimi Rally | Level 5 | 4 | A bayside drift and rally course under Mount Fuji, with glowing clipping zones. |
-| Tokyo: After Hours | Level 7 | 11 | Neon streets, bay tunnels, an expressway and a parkade, plus night jobs in free roam (photography, deliveries, tandems, gymkhana) tracked in a passport. |
-| Monsoon Run | Level 9 | 4 | A rainforest rally with a rope bridge and the Flood Cut jump. |
-| Hollow Creek | Level 11 | 6 | A fog-bound night town with dispatch missions over the garage radio, encounters and a photo mode. |
-| APEX Grand Prix | Level 13 | 6 | An international motorsport park: forest, ridge and stadium layouts with pit lane and flags. |
+| Alpine Peak | Level 2 | 6 | The original procedural mountain with its snow cap and lakeside loop. |
+| Fujimi Rally | Level 3 | 4 | A bayside drift and rally course under Mount Fuji, with glowing clipping zones. |
+| Tokyo: After Hours | Level 4 | 11 | Neon streets, bay tunnels, an expressway and a parkade, plus night jobs in free roam (photography, deliveries, tandems, gymkhana) tracked in a passport. |
+| Monsoon Run | Level 6 | 4 | A rainforest rally with a rope bridge and the Flood Cut jump. |
+| Hollow Creek | Level 8 | 6 | A fog-bound night town with dispatch missions over the garage radio, encounters and a photo mode. |
+| APEX Grand Prix | Level 10 | 6 | An international motorsport park: forest, ridge and stadium layouts with pit lane and flags. |
 
 The previews in `src/assets/maps/previews/` are captured from the live worlds, not painted art.
 

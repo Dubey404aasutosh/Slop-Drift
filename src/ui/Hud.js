@@ -15,6 +15,7 @@ import { CHAI_GLASS, ICON } from './icons.js';
 import { RECORD_BADGE, medalBadge as cardMedalBadge, renderShareCard } from './shareCard.js';
 import { canvasToPng, shareCard } from './share.js';
 import { track } from '../net/telemetry.js';
+import { LESSON_STEPS } from '../game/driftLesson.js';
 import {
   CAR_SORT_MODES, HUB_TABS, MAP_SUBTITLES, carRatingRows,
   driveUnitSvg, eventCategoryBadge, forzaMapHubMarkup, garageHubMarkup, hubHeaderMarkup,
@@ -389,7 +390,7 @@ export class Hud {
     this.onDuel = noop;
     this.onStartQuest = noop;
     this.onRaceGhost = noop;
-    /** Link that goes with a shared result; the CrazyGames build swaps in its invite link (Game.js). */
+    /** Link that goes with a shared result ({mapId, modeId, time|score, name}); Game.js makes it a challenge link. */
     this.getShareUrl = () => 'https://www.slopdrift.xyz/';
     /** Game.js: a copy of the next rendered frame, for the share card's backdrop. */
     this.captureFrame = () => null;
@@ -518,14 +519,13 @@ export class Hud {
             <span>Driving needs the width: steering on the left, pedals on the right.</span>
             <button type="button" class="sdh-btn" data-act="portrait-ok">Play in portrait</button>
           </div>
-          <div class="sdh-howto" aria-hidden="true">
-            <span class="sdh-help-keys"><kbd>W</kbd> gas</span>
-            <span class="sdh-help-keys"><kbd>S</kbd> brake</span>
-            <span class="sdh-help-keys"><kbd>A</kbd><kbd>D</kbd> steer</span>
-            <span class="sdh-help-keys"><kbd>Space</kbd> drift</span>
-            <span class="sdh-help-keys"><kbd>R</kbd> respawn</span>
-            <span class="sdh-help-keys"><kbd>Esc</kbd> menu</span>
-            <span class="sdh-help-touch">Arrows on the left steer · Gas and brake on the right · Pause top right</span>
+          <div class="sdh-howto sdh-coach" role="status">
+            <div class="sdh-coach-head"><span>DRIFT SCHOOL</span><span class="sdh-coach-count sdh-num">1 / ${LESSON_STEPS.length}</span></div>
+            <ol class="sdh-coach-steps">${LESSON_STEPS.map((step, i) => `
+              <li data-step="${i}"><span class="sdh-coach-tick" aria-hidden="true">${ICON.check}</span><span><span class="sdh-coach-keys">${step.keys}</span><span class="sdh-help-touch">${esc(step.touch)}</span></span></li>`).join('')}
+            </ol>
+            <div class="sdh-coach-done">That’s a drift. Chain them for a bigger multiplier.</div>
+            <div class="sdh-coach-foot"><span class="sdh-help-keys"><kbd>A</kbd><kbd>D</kbd> steer</span><span class="sdh-help-keys"><kbd>R</kbd> respawn</span><span class="sdh-help-keys"><kbd>Esc</kbd> menu</span><span class="sdh-help-touch">Arrows on the left steer · Pause top right</span></div>
           </div>
         </div>
         <div class="sdh-tr">
@@ -955,6 +955,10 @@ export class Hud {
         case 'ghost': this.onToggleGhost(); break;
         case 'race-ghost': this.onRaceGhost(); break;
         case 'share-result': this.shareResult(); break;
+        case 'finish-name':
+          track('name_prompt', { from: 'finish' });
+          this.promptName(this.profile?.name || '');
+          break;
         case 'finish-next': if (this.finishNextMode) this.onStart(this.finishNextMode); break;
         case 'title-start': this.onTitleStart('garage'); break;
         case 'title-maps': this.onTitleStart('map'); break;
@@ -1519,6 +1523,30 @@ export class Hud {
     this.q('.sdh-howto')?.classList.toggle('is-on', Boolean(on));
   }
 
+  /** Drift school: steps before `index` are ticked, `index` is current; past the last step shows the wrap-up. */
+  setCoachStep(index) {
+    const coach = this.q('.sdh-coach');
+    if (!coach) return;
+    const total = LESSON_STEPS.length;
+    coach.querySelectorAll('[data-step]').forEach((li) => {
+      const i = Number(li.dataset.step);
+      li.classList.toggle('is-done', i < index);
+      li.classList.toggle('is-current', i === index);
+    });
+    coach.classList.toggle('is-complete', index >= total);
+    this.q('.sdh-coach-count').textContent = index >= total ? 'DONE' : `${index + 1} / ${total}`;
+  }
+
+  /** The title screen's main button: label and hint come from Game.titleIntent(). */
+  setTitleIntent({ id, label, hint } = {}) {
+    const span = this.q('.sdh-title-roam span');
+    if (span && label) span.textContent = label;
+    const hintEl = this.q('[data-title="readyHint"]');
+    if (hintEl && hint) hintEl.textContent = hint;
+    // The hint is normally hidden (less text); a first race or a friend's challenge needs it said.
+    hintEl?.classList.toggle('is-intent', id === 'first' || id === 'challenge');
+  }
+
   showRace() {
     if (this.loadingActive) this.hideLoading();
     this.finishFresh = false;
@@ -1588,6 +1616,7 @@ export class Hud {
         </header>
         <div class="sdh-stamp sdh-result-stamp ${stamp.cls}" lang="${stamp.lang}">${stamp.text}</div>
         ${hero}${compare}
+        ${options?.askName ? `<button type="button" class="sdh-name-cta" data-act="finish-name">${ICON.pencil}<span><b>Pick a name for the leaderboard</b><small>You’re racing as ${esc(this.profile?.name || 'Driver')}</small></span></button>` : ''}
         ${stats.length ? `<dl class="sdh-stats">${stats.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd class="sdh-num">${esc(v)}</dd></div>`).join('')}</dl>` : ''}
         ${this.rewardsMarkup(rewards, result.modeId)}
         ${this.upNextMarkup(rewards?.upNext)}
@@ -1657,7 +1686,11 @@ export class Hud {
       ? `I scored ${value} pts in ${label} on ${mapLabel} in Slop Drift. Can you beat it?`
       : `I ran ${label} on ${mapLabel} in ${value} in Slop Drift. Can you beat it?`;
     const share = { mapId, modeId: result.modeId, medal: tier || null, text, png: null, url: null };
-    share.url = Promise.resolve().then(() => this.getShareUrl()).catch(() => null);
+    const run = {
+      mapId, modeId: result.modeId, time: isScore ? null : result.time, score: isScore ? result.score : null,
+      name: name && !/^driver\b/i.test(name) ? name : null, // a default 'Driver 1234' reads better as 'A friend'
+    };
+    share.url = Promise.resolve().then(() => this.getShareUrl(run)).catch(() => null);
     // The frame behind the results right now: the player's own car on the road they just drove.
     const backdrop = Promise.resolve().then(() => this.captureFrame()).catch(() => null);
     share.start = () => {
@@ -3215,6 +3248,7 @@ export class Hud {
     this.closeDialog();
     this.setProfile({ name });
     this.onRename(name);
+    this.q('.sdh-name-cta')?.remove();
   }
 
   skipName() {
@@ -3222,6 +3256,7 @@ export class Hud {
     this.closeDialog();
     this.setProfile({ name });
     this.onRename(name);
+    this.q('.sdh-name-cta')?.remove();
   }
 
   // ---------------------------------------------------------------- daily, players, ghost, notifications

@@ -10,6 +10,9 @@ import { getMap, loadMapData, MAPS } from '../world/maps.js';
 import { RENDER_SCALE, createRenderScale, stepRenderScale } from './renderScale.js';
 import { mirroredStorage } from '../platform/progressStorage.js';
 import { endRun, startRun, track } from '../net/telemetry.js';
+import { challengeUrl, challengeParams, compareChallenge, storeChallenge, storedChallenge, takeChallenge } from '../game/challenge.js';
+import { DriftLesson, LESSON_STEPS } from '../game/driftLesson.js';
+import { storage } from '../net/identity.js';
 import { Vehicle } from '../vehicle/Vehicle.js';
 import { DriftScorer } from '../vehicle/DriftScorer.js';
 import { RaceSession } from '../game/RaceSession.js';
@@ -72,6 +75,12 @@ export class Game {
   constructor(root) {
     this.root = root;
     this.settings = loadSettings();
+    // A "beat this run" link picks its map before the world loads (src/game/challenge.js).
+    this.linkedChallenge = takeChallenge();
+    if (this.linkedChallenge && this.linkedChallenge.map !== this.settings.map) {
+      this.settings = { ...this.settings, map: this.linkedChallenge.map };
+      saveSettings(this.settings);
+    }
     if (this.settings.map === 'hollow') {
       const override = readHollowTodOverride();
       this.settings = { ...this.settings, timeOfDay: override || 'night' };
@@ -89,7 +98,6 @@ export class Game {
     this.headlightsWanted = 0; // 0 off, 1 low beam, 2 high beam (H)
     this.debugVisible = false;
     this.garageOrbit = { yaw: 0, pitch: 0.08, dragging: false };
-    this.pendingRoamOnName = false;
     this.lastTime = 0;
     this.fps = 60;
     this.pose = { position: { x: 0, y: 0, z: 0 }, quaternion: { x: 0, y: 0, z: 0, w: 1 } };
@@ -183,6 +191,21 @@ export class Game {
     // Only the events this map has roads for (no Nag Tibba events on Alpine).
     this.modes = modesForWorld(this.world);
     this.hud.setModes(this.modes);
+    // CrazyGames delivers challenge links as invite params, which exist only once its SDK is up.
+    const invited = takeChallenge(this.platform);
+    if (invited && invited.map !== this.map.id) {
+      saveSettings({ ...this.settings, map: invited.map });
+      this.hud.showLoading?.(0, `Driving to ${getMap(invited.map).label}`);
+      window.location.reload();
+      return this;
+    }
+    this.linkedChallenge = invited || this.linkedChallenge;
+    if (this.linkedChallenge) {
+      this.career.grantMapAccess(this.linkedChallenge.map); // like a party link: a friend's challenge opens their map
+      track('challenge_open', { map: this.linkedChallenge.map, mode: this.linkedChallenge.mode, named: Boolean(this.linkedChallenge.by) });
+    }
+    this.challenge = this.playableChallenge();
+    this.lesson = new DriftLesson(storage(), { experienced: (this.career.profile.stats?.finishes || 0) >= 3 });
 
     // Views are built one per frame so the progress bar keeps moving.
     const activeQuality = getQualityPreset(this.settings.quality, this.autoQuality);
@@ -275,11 +298,11 @@ export class Game {
     await nextFrame();
     this.platform.loadingStop();
     const partyBooted = this.partyRace?.boot();
-    if (this.settings.startGate && !partyBooted) {
+    if ((this.settings.startGate || this.linkedChallenge) && !partyBooted) {
+      this.hud.setTitleIntent?.(this.titleIntent());
       this.hud.showTitleReady();
     } else {
       this.hud.hideLoading();
-      this.meta.welcome();
     }
     this.prewarmShaders();
     this.lastTime = performance.now();
@@ -388,31 +411,33 @@ export class Game {
     hud.onCamera = () => this.cameraRig.cycle();
     // CrazyGames forbids outbound links: a shared result points at the game's CrazyGames page instead.
     hud.captureFrame = () => this.captureFrame();
-    if (typeof __CRAZYGAMES_BUILD__ !== 'undefined' && __CRAZYGAMES_BUILD__) hud.getShareUrl = () => this.platform?.inviteLink?.({ from: 'share' }) ?? null;
+    // A shared result links straight into the same event with the time to beat (src/game/challenge.js).
+    // CrazyGames forbids outbound links, so there it is a CrazyGames invite link carrying the same params.
+    hud.getShareUrl = (run) => (typeof __CRAZYGAMES_BUILD__ !== 'undefined' && __CRAZYGAMES_BUILD__
+      ? this.platform?.inviteLink?.(challengeParams(run)) ?? null
+      : challengeUrl('https://www.slopdrift.xyz/', run));
     hud.onFullscreen = () => this.toggleFullscreen();
     // The homepage map picker: a different map means a different world, so it reloads.
     hud.onSelectMap = (mapId) => this.selectMap(mapId);
     hud.onTitleStart = (tab = 'garage') => {
-      track('title_start', { tab, needsName: this.career.needsName });
+      track('title_start', { tab, intent: this.titleIntent().id });
       this.audio.unlock();
       this.audio.ui();
-      this.pendingRoamOnName = false;
       this.hud.hideLoading();
       this.hud.setHubTab?.(tab);
       this.cameraRig?.startBlend();
-      this.meta.welcome();
     };
+    // The big title button does what its label says (titleIntent): the friend's challenge, a new player's
+    // first race, or free roam. No name dialog first: players get 'Driver 1234' and name themselves after a finish.
     hud.onTitleRoam = () => {
-      track('title_roam', { needsName: this.career.needsName });
+      const intent = this.titleIntent();
+      track('title_roam', { intent: intent.id });
       this.audio.unlock();
       this.audio.ui();
       this.hud.hideLoading();
-      if (this.career.needsName) {
-        this.pendingRoamOnName = true;
-        this.meta.welcome();
-      } else {
-        this.beginRun('roam');
-      }
+      if (intent.id === 'challenge') this.startChallenge();
+      else if (intent.id === 'first') this.startFirstDrive();
+      else this.beginRun('roam');
     };
     hud.onToggleStartGate = (enabled) => {
       this.applySettings({ ...this.settings, startGate: Boolean(enabled) });
@@ -548,6 +573,7 @@ export class Game {
       track('run_quit', { map: this.map.id, mode: this.mode?.id, from: this.state, elapsed: Math.round(this.session.elapsed ?? 0) });
     }
     endRun();
+    this.lesson?.stopRun();
     this.platform?.gameplayStop();
     this.partyRace?.onLeaveRun();
     this.meta?.leaveRun();
@@ -813,7 +839,8 @@ export class Game {
    */
   startFirstDrive() {
     if(this.map.id==='hollow'){this.beginRun('roam');this.hud.toast('Garage radio opens the Hollow Creek dispatch board.', 'info');return;}
-    const first = ['drift', 'sprint'].find((id) => this.modes.some((mode) => mode.id === id));
+    // A sprint first: speed and scenery with a low skill floor. Drift comes once the handling has clicked.
+    const first = ['sprint', 'drift'].find((id) => this.modes.some((mode) => mode.id === id));
     if (!first) {
       this.beginRun('roam');
       this.hud.toast('Explore the mountain. Esc opens the events board.', 'info');
@@ -824,6 +851,47 @@ export class Game {
     this.hud.toast(first === 'drift'
       ? `First challenge: slide through the corners with the handbrake. ${bronze ? `Score ${bronze.toLocaleString('en-US')} for bronze.` : ''}`
       : 'First challenge: one lap against the clock. Beat the bronze time to earn your first medal.', 'info');
+  }
+
+  /** The stored challenge, if this map can run its event. */
+  playableChallenge() {
+    const challenge = storedChallenge();
+    return challenge && challenge.map === this.map.id && this.modes?.some((mode) => mode.id === challenge.mode) ? challenge : null;
+  }
+
+  challengeTarget(challenge = this.challenge) {
+    if (!challenge) return '';
+    return challenge.time != null ? formatTime(challenge.time) : `${Math.round(challenge.score).toLocaleString('en-US')} pts`;
+  }
+
+  /** What the title screen's main button does now, with its label and hint. */
+  titleIntent() {
+    const modeLabel = (id) => this.modes?.find((mode) => mode.id === id)?.label || getMode(id)?.label || id;
+    if (this.challenge) {
+      const who = this.challenge.by || 'A friend';
+      const target = this.challengeTarget();
+      return {
+        id: 'challenge', label: 'TAKE THE CHALLENGE',
+        hint: target ? `${who} set ${target} in ${modeLabel(this.challenge.mode)} on ${this.map.label}. Beat it.` : `${who} sent you ${modeLabel(this.challenge.mode)} on ${this.map.label}.`,
+      };
+    }
+    if ((this.career?.profile.stats?.finishes || 0) === 0 && this.map.id !== 'hollow') {
+      const first = ['sprint', 'drift'].find((id) => this.modes?.some((mode) => mode.id === id));
+      if (first) {
+        return {
+          id: 'first', label: 'FIRST RACE',
+          hint: first === 'sprint' ? `One run against the clock on ${this.map.label}. Beat the bronze time for your first medal.` : `A two-minute drift challenge on ${this.map.label}.`,
+        };
+      }
+    }
+    return { id: 'roam', label: 'FREE ROAM', hint: 'Free roam the mountain, or pick a race from Garage & Events' };
+  }
+
+  startChallenge() {
+    const challenge = this.challenge;
+    if (!challenge || !this.beginRun(challenge.mode)) { this.beginRun('roam'); return; }
+    const target = this.challengeTarget(challenge);
+    if (target) this.hud.toast(`Beat ${challenge.by ? `${challenge.by}’s` : 'the'} ${target}`, 'info');
   }
 
   pause() {
@@ -857,12 +925,29 @@ export class Game {
     this.hud.setCountdown('');
     this.adventure?.finishRace();
     const rewards = this.meta.finish(result);
-    track('finish', { map: this.map.id, mode: this.mode?.id, medal: rewards?.medal?.tier || null, record: Boolean(result?.isRecord), xp: rewards?.xpGained ?? null, level: this.career.levelInfo?.().level ?? null });
+    this.lesson?.stopRun();
+    const versus = compareChallenge(this.challenge, { mapId: this.map.id, modeId: this.mode?.id, time: result?.time, score: result?.score });
+    track('finish', {
+      map: this.map.id, mode: this.mode?.id, medal: rewards?.medal?.tier || null, record: Boolean(result?.isRecord),
+      xp: rewards?.xpGained ?? null, level: this.career.levelInfo?.().level ?? null, ...(versus ? { challenge: versus.beat ? 'beat' : 'missed' } : {}),
+    });
     endRun();
+    if (versus) {
+      const who = this.challenge.by ? `${this.challenge.by}’s` : 'the';
+      const target = this.challengeTarget();
+      if (versus.beat) {
+        this.hud.toast(`You beat ${who} ${target}. Share it back.`, 'good');
+        storeChallenge(null);
+        this.challenge = null;
+      } else {
+        const gap = this.challenge.time != null ? `${Math.abs(versus.gap).toFixed(2)} s` : `${Math.round(Math.abs(versus.gap)).toLocaleString('en-US')} pts`;
+        this.hud.toast(`${who[0].toUpperCase()}${who.slice(1)} ${target} still stands: ${gap} to find`, 'info');
+      }
+    }
     if (result?.isRecord || rewards?.medal?.tier === 'gold') {
       this.platform?.happytime();
     }
-    this.hud.showFinish(result, rewards, { inParty: Boolean(this.partyRace?.inParty && this.partyRace?.state) });
+    this.hud.showFinish(result, rewards, { inParty: Boolean(this.partyRace?.inParty && this.partyRace?.state), askName: this.career.needsName });
     this.partyRace?.onFinish(result);
     this.cameraRig.startBlend();
   }
@@ -1298,26 +1383,26 @@ export class Game {
     }
   }
 
-  /** On a player's first three drives, show the controls until they get moving. */
+  /** The drift-school coach (src/game/driftLesson.js) on a new player's first runs. */
   startHowTo() {
-    let shown = 0;
-    try { shown = Number(globalThis.localStorage?.getItem('slopdrift.howto')) || 0; } catch { /* storage blocked */ }
-    this.howToTime = shown < 3 ? 14 : 0;
-    if (this.howToTime > 0) {
-      track('howto_start', { n: shown + 1, mode: this.mode?.id });
-      try { globalThis.localStorage?.setItem('slopdrift.howto', String(shown + 1)); } catch { /* storage blocked */ }
+    const on = Boolean(this.lesson?.startRun());
+    if (on) {
+      this.hud.setCoachStep?.(this.lesson.step);
+      track('lesson_show', { step: LESSON_STEPS[this.lesson.step]?.id, runs: this.lesson.runs, mode: this.mode?.id });
     }
-    this.hud.showHowTo(this.howToTime > 0);
+    this.hud.showHowTo(on);
   }
 
   tickHowTo(dt, state) {
-    if (!(this.howToTime > 0)) return;
-    this.howToTime -= dt;
-    // Keep it up for a few seconds even if they floor it, then let it go once they are driving.
-    if (this.howToTime <= 0 || (this.howToTime < 10 && state.speedKmh > 40)) {
-      track('howto_done', { reason: this.howToTime <= 0 ? 'timeout' : 'driving' });
-      this.howToTime = 0;
-      this.hud.showHowTo(false);
+    if (!this.lesson?.showing) return;
+    const change = this.lesson.update(state, this.drift.snapshot());
+    if (!change) return;
+    track(change.done ? 'lesson_done' : 'lesson_step', { step: LESSON_STEPS[change.step].id, runs: this.lesson.runs });
+    this.audio.ui?.();
+    this.hud.setCoachStep?.(this.lesson.step);
+    if (change.done) {
+      this.lesson.stopRun();
+      setTimeout(() => { if (!this.disposed && !this.lesson.showing) this.hud.showHowTo(false); }, 2600);
     }
   }
 

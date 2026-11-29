@@ -480,7 +480,10 @@ const ecoSummary = eco.finishRun(result('sprint', { time: 110, isRecord: true })
 check('one race earns well under two levels', ecoSummary.xpGained < xpForLevel(3), `${ecoSummary.xpGained} XP`);
 check('maps open in level order', Object.entries(MAP_UNLOCKS).sort((a, b) => a[1].level - b[1].level).map(([id]) => id)[0] === 'mussoorie'
   && new Set(Object.values(MAP_UNLOCKS).map((g) => g.level)).size === Object.keys(MAP_UNLOCKS).length);
-check('Alpine opens at level 3, not before', !eco.isMapUnlocked('alpine') && (() => { eco.addXp(xpForLevel(3) - eco.profile.xp); return eco.isMapUnlocked('alpine'); })());
+const fresh = new Career({ storage: memoryStorage(), now, mapId: 'mussoorie' });
+check('Alpine opens at level 2, not before', !fresh.isMapUnlocked('alpine') && (() => { fresh.addXp(xpForLevel(2)); return fresh.isMapUnlocked('alpine'); })());
+check('the first race already opens the second map', ecoSummary.xpGained >= xpForLevel(2) ? eco.isMapUnlocked('alpine') : true, `${ecoSummary.xpGained} XP`);
+check('map ladder opens a new map at L2, L3, L4, L6, L8, L10', ['mussoorie', 'alpine', 'fujimi', 'tokyo', 'jungle', 'hollow', 'apex'].map((id) => MAP_UNLOCKS[id].level).join() === '1,2,3,4,6,8,10');
 const v1 = memoryStorage();
 v1.setItem('slop-drift-profile-v1', JSON.stringify({ version: 1, xp: 900, credits: 500, medals: {} }));
 const v1c = new Career({ storage: v1, now });

@@ -9,13 +9,15 @@ SELECT
   COUNT(DISTINCT CASE WHEN name = 'session' THEN client END)                              AS "01 session",
   COUNT(DISTINCT CASE WHEN name = 'boot' THEN client END)                                 AS "02 boot",
   COUNT(DISTINCT CASE WHEN name IN ('title_start', 'title_roam') THEN client END)         AS "03 title click",
-  COUNT(DISTINCT CASE WHEN name = 'name_prompt' THEN client END)                          AS "04 name prompt",
-  COUNT(DISTINCT CASE WHEN name = 'name_submit' THEN client END)                          AS "05 name submit",
-  COUNT(DISTINCT CASE WHEN name = 'run_start' THEN client END)                            AS "06 run start",
-  COUNT(DISTINCT CASE WHEN name = 'howto_done' THEN client END)                           AS "07 howto done",
-  COUNT(DISTINCT CASE WHEN name = 'finish' THEN client END)                               AS "08 finish",
-  COUNT(DISTINCT CASE WHEN name = 'finish' AND props ->> '$.medal' IS NOT NULL THEN client END) AS "09 medal",
-  COUNT(DISTINCT CASE WHEN name = 'session' AND props ->> '$.returning' = 1 THEN client END)    AS "10 returning"
+  COUNT(DISTINCT CASE WHEN name = 'run_start' THEN client END)                            AS "04 run start",
+  COUNT(DISTINCT CASE WHEN name = 'lesson_done' THEN client END)                          AS "05 drift lesson done",
+  COUNT(DISTINCT CASE WHEN name = 'finish' THEN client END)                               AS "06 finish",
+  COUNT(DISTINCT CASE WHEN name = 'finish' AND props ->> '$.medal' IS NOT NULL THEN client END) AS "07 medal",
+  COUNT(DISTINCT CASE WHEN name = 'name_prompt' THEN client END)                          AS "08 name prompt",
+  COUNT(DISTINCT CASE WHEN name = 'name_submit' THEN client END)                          AS "09 name submit",
+  COUNT(DISTINCT CASE WHEN name = 'session' AND props ->> '$.returning' = 1 THEN client END)    AS "10 returning",
+  COUNT(DISTINCT CASE WHEN name = 'share_done' AND props ->> '$.method' != 'cancel' THEN client END) AS "11 shared a result",
+  COUNT(DISTINCT CASE WHEN name = 'challenge_open' THEN client END)                       AS "12 opened a challenge"
 FROM events WHERE at > (unixepoch() - 7 * 86400) * 1000;
 
 -- 2. Runs by map and mode: started, finished, quit (paired by run id).

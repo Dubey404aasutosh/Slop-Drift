@@ -117,8 +117,8 @@ export const PRO_BONUS = Object.freeze({
 
 /**
  * Total XP needed to reach `level` (level 1 needs 0). A race pays roughly 80-150 XP, so level 2 comes in
- * the first couple of races, a new map about every session after that, and the last maps take days.
- *   L2 180, L3 607, L5 2,037, L7 4,064, L9 6,668, L11 9,820, L13 13,500
+ * the first couple of races (and opens the second map), Tokyo inside the first session, and Apex in days.
+ *   L2 180, L3 607, L4 1,231, L6 3,010, L8 5,422, L10 8,420
  */
 export function xpForLevel(level) {
   if (level <= 1) return 0;
@@ -151,14 +151,15 @@ export const CAR_UNLOCKS = Object.freeze({
  * Progression gates for world maps: each one opens with a driver level, never with credits
  * (joining a friend's Party on any map always bypasses the lock).
  */
+// Fast early cadence: a second map after a race or two, Tokyo in the first session (was L3/5/7/9/11/13).
 export const MAP_UNLOCKS = Object.freeze({
   mussoorie: Object.freeze({ level: 1 }),
-  alpine: Object.freeze({ level: 3 }),
-  fujimi: Object.freeze({ level: 5 }),
-  tokyo: Object.freeze({ level: 7 }),
-  jungle: Object.freeze({ level: 9 }),
-  hollow: Object.freeze({ level: 11 }),
-  apex: Object.freeze({ level: 13 }),
+  alpine: Object.freeze({ level: 2 }),
+  fujimi: Object.freeze({ level: 3 }),
+  tokyo: Object.freeze({ level: 4 }),
+  jungle: Object.freeze({ level: 6 }),
+  hollow: Object.freeze({ level: 8 }),
+  apex: Object.freeze({ level: 10 }),
 });
 
 /** Gates before the economy was tightened; older saves keep what these had already opened. */

@@ -2785,6 +2785,30 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
   transition: opacity 0.4s ease, visibility 0s linear 0.4s;
 }
 .sdh-howto.is-on { opacity: 1; visibility: visible; transition: opacity 0.25s ease; }
+/* Drift school: three steps that tick off as the player does them (src/game/driftLesson.js). */
+.sdh-coach { flex-direction: column; align-items: stretch; gap: 0.4em; max-width: 30em; text-align: left; font-size: 1.05em; }
+.sdh-coach-head { display: flex; justify-content: space-between; gap: 1em; font-size: 0.72em; font-weight: 700; letter-spacing: 0.16em; color: var(--marigold); }
+.sdh-coach-steps { display: grid; gap: 0.35em; margin: 0; padding: 0; list-style: none; }
+.sdh-coach-steps li { display: flex; align-items: flex-start; gap: 0.55em; line-height: 1.25; opacity: 0.45; transition: opacity 0.25s ease; }
+.sdh-coach-steps li.is-current { opacity: 1; }
+.sdh-coach-steps li.is-done { opacity: 0.7; }
+.sdh-coach-tick { flex: none; display: grid; place-items: center; width: 1.15em; height: 1.15em; margin-top: 0.05em; border: 2px solid currentColor; border-radius: 50%; }
+.sdh-coach-tick svg { width: 0.75em; height: 0.75em; opacity: 0; }
+.sdh-coach-steps li.is-done .sdh-coach-tick { border-color: var(--hud-green, #5BE08A); background: var(--hud-green, #5BE08A); color: var(--ink); }
+.sdh-coach-steps li.is-done .sdh-coach-tick svg { opacity: 1; }
+.sdh-coach-keys kbd { color: var(--marigold); }
+.sdh-coach-done { display: none; font-weight: 700; color: var(--hud-green, #5BE08A); }
+.sdh-coach.is-complete .sdh-coach-done { display: block; }
+.sdh-coach-foot { display: flex; flex-wrap: wrap; gap: 0.3em 1em; font-size: 0.78em; opacity: 0.7; }
+@media (pointer: coarse) { .sdh-coach-keys { display: none; } }
+@media (prefers-reduced-motion: reduce) { .sdh-coach-steps li { transition: none; } }
+
+/* Results: one gentle ask for a leaderboard name, after the first finish instead of before the first drive. */
+.sdh-name-cta { display: flex; align-items: center; gap: 0.7em; width: 100%; margin: 0.7em 0 0.2em; padding: 0.6em 0.8em; border: 2px dashed var(--marigold); border-radius: var(--r); background: rgba(242, 176, 30, 0.14); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.sdh-name-cta:hover, .sdh-name-cta:focus-visible { background: rgba(242, 176, 30, 0.26); }
+.sdh-name-cta svg { flex: none; width: 1.4em; height: 1.4em; }
+.sdh-name-cta b { display: block; }
+.sdh-name-cta small { display: block; opacity: 0.75; }
 
 /* ------------------------------------------------------------------ Phones */
 /* No hover on touch: the calm free-roam HUD keeps Pause / Camera / Fullscreen visible, thumb-sized. */
@@ -3104,6 +3128,7 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
 .sdh-daily-meta [data-d="mode"],
 .sdh-ach-compact .sdh-ach-main small,
 .sdh-xp-lines { display: none !important; }
+.sdh-title-keyhint[data-title="readyHint"].is-intent { display: block !important; max-width: 36em; font-size: 1em; color: var(--chalk); opacity: 1; }
 
 /* Owned vs locked, at a glance: owned cars and maps first, a divider, then locked ones greyed with a padlock. */
 .sdh-lock-divider { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3em; padding: 0 0.4em; color: var(--chalk); opacity: 0.7; font-size: 0.72em; font-weight: 800; letter-spacing: 0.14em; writing-mode: vertical-rl; border-left: 2px dashed currentColor; }

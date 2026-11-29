@@ -1,0 +1,71 @@
+// The first-drives coach: three steps that tick off as the player does them (build speed, kick the back out,
+// hold the slide and bank it). Finished once, it never shows again; after a few runs without finishing it
+// stops too, so it never nags someone who simply drives clean. Progress lives in localStorage.
+
+export const LESSON_STEPS = Object.freeze([
+  Object.freeze({ id: 'speed', keys: 'Hold <kbd>W</kbd> to build speed', touch: 'Hold the gas pedal on the right to build speed' }),
+  Object.freeze({ id: 'slide', keys: 'Turning into a corner, tap <kbd>Space</kbd> to kick the back out', touch: 'Turning into a corner, tap DRIFT to kick the back out' }),
+  Object.freeze({ id: 'hold', keys: 'Steer into the slide and hold it, then straighten up to bank the points', touch: 'Steer into the slide and hold it, then straighten up to bank the points' }),
+]);
+export const LESSON_MAX_RUNS = 6;
+const KEY = 'slopdrift.lesson';
+const SPEED_KMH = 45;
+
+export class DriftLesson {
+  /**
+   * @param {Storage|null} [store]
+   * @param {{experienced?: boolean}} [options] experienced: a save from before the lesson existed with races
+   *   already finished; those players skip it.
+   */
+  constructor(store = null, { experienced = false } = {}) {
+    this.store = store;
+    let saved = null;
+    try { saved = JSON.parse(store?.getItem(KEY) || 'null'); } catch { saved = null; }
+    this.step = Math.min(LESSON_STEPS.length, Math.max(0, Math.floor(Number(saved?.step) || 0)));
+    this.runs = Math.max(0, Math.floor(Number(saved?.runs) || 0));
+    this.done = Boolean(saved?.done) || this.step >= LESSON_STEPS.length || (!saved && experienced);
+    this.showing = false;
+  }
+
+  save() {
+    try { this.store?.setItem(KEY, JSON.stringify({ step: this.step, runs: this.runs, done: this.done })); } catch { /* storage blocked */ }
+  }
+
+  /** A run starts (not free roam's menu idle). Returns whether the coach shows on this run. */
+  startRun() {
+    if (this.done) { this.showing = false; return false; }
+    this.runs += 1;
+    if (this.runs > LESSON_MAX_RUNS) {
+      this.done = true;
+      this.save();
+      this.showing = false;
+      return false;
+    }
+    this.save();
+    this.showing = true;
+    return true;
+  }
+
+  stopRun() {
+    this.showing = false;
+  }
+
+  /**
+   * Per frame while driving. Returns null (nothing changed), {step} when a step completes, or {step, done}
+   * when it was the last one.
+   * @param {{speedKmh?: number}} state
+   * @param {{active?: boolean, event?: string|null, lastDriftScore?: number}} drift
+   */
+  update(state, drift) {
+    if (!this.showing || this.done) return null;
+    const passed = (this.step === 0 && (state?.speedKmh || 0) >= SPEED_KMH)
+      || (this.step === 1 && Boolean(drift?.active))
+      || (this.step === 2 && drift?.event === 'drift_end' && (drift.lastDriftScore || 0) > 0);
+    if (!passed) return null;
+    const step = this.step;
+    this.step += 1;
+    if (this.step >= LESSON_STEPS.length) this.done = true;
+    this.save();
+    return { step, done: this.done };
+  }
+}
