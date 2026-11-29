@@ -67,6 +67,15 @@ for(const s of [w.cave.s0+20,(w.cave.s0+w.cave.s1)/2,w.cave.s1-20]){
 }
 const approach=w.roads[w.cave.roadId].frameAt(w.cave.s0-45,{});
 assert.ok(w.grid.heightAt(approach.x,approach.z)-approach.y<8,'cave approach stays open');
+for(const mouthS of [w.cave.s0,w.cave.s1]){
+  const mf=w.roads[w.cave.roadId].frameAt(mouthS,{});
+  assert.ok(w.grid.heightAt(mf.x,mf.z)-mf.y<2,'portal mouth threshold stays open at '+mouthS);
+}
+for(const s of [w.cave.s0+25,4100,(w.cave.s0+w.cave.s1)/2,w.cave.s1-25]){
+  const f=w.roads[w.cave.roadId].frameAt(s,{});
+  const shoulderFloor=w.heightAt(f.x+8*f.rx,f.z+8*f.rz,f.y);
+  assert.ok(Math.abs(shoulderFloor-f.y)<1.5,'cave floor query stays inside cave at '+Math.round(s));
+}
 assert.ok(w.cave.shellHalf>=9&&w.cave.shellHeight>=11,'cave bore clears the carriageway');
 const defs=hollowMissions(w);assert.equal(new Set(defs.map(d=>d.id)).size,14);
 assert.equal(Object.keys(w.sites).length,8);assert.equal(defs.find(d=>d.id==='transmission').goals.length,5);

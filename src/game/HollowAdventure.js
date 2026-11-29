@@ -110,12 +110,13 @@ export class HollowAdventure {
     const g=this.game,roam=g.mode.id==='roam',pos=state.position;
     this.clock+=dt;g.scenery.weatherStrength=this.journal.settings.weather;
     this.sound.insideCave=!!g.scenery.insideCave;
+    g.atmosphere.setCaveDimming?.(g.scenery.caveDarkness||0);
     let nearest=this.sites[0],near=Infinity;
     for(const s of this.sites){const d=distance(s,pos);if(d<near){near=d;nearest=s;}}
     this.sound.update(dt,nearest,near,state);
     const def=this.def;
     const mist=this.racing && def?.id==='mist' ? Math.min(1,(g.session.nextGate||0)/Math.max(1,g.session.cpCount)) : 0;
-    const base=g.atmosphere.isNight?.0095:.0074;
+    const base=g.atmosphere.isNight?.0076:.0074;
     const target=base+.0009*Math.sin(this.clock*.047)+.0025*Math.max(0,1-near/110)+.008*mist;
     g.atmosphere.fog.density+=(target-g.atmosphere.fog.density)*(1-Math.exp(-dt*.65));
     if(!roam)return;
