@@ -12,6 +12,9 @@ import { ElevationStrip, Minimap } from './Minimap.js';
 import { CAR_UNLOCKS, MAP_UNLOCKS, MEDAL_LABELS, MEDAL_TARGETS, MEDAL_TIERS, medalTargets } from '../meta/catalog.js';
 import { trackKey } from '../meta/trackKey.js';
 import { CHAI_GLASS, ICON } from './icons.js';
+import { RECORD_BADGE, medalBadge as cardMedalBadge, renderShareCard } from './shareCard.js';
+import { canvasToPng, shareCard } from './share.js';
+import { track } from '../net/telemetry.js';
 import {
   CAR_SORT_MODES, HUB_TABS, MAP_SUBTITLES, carRatingRows,
   driveUnitSvg, eventCategoryBadge, forzaMapHubMarkup, garageHubMarkup, hubHeaderMarkup,
@@ -386,6 +389,10 @@ export class Hud {
     this.onDuel = noop;
     this.onStartQuest = noop;
     this.onRaceGhost = noop;
+    /** Link that goes with a shared result; the CrazyGames build swaps in its invite link (Game.js). */
+    this.getShareUrl = () => 'https://www.slopdrift.xyz/';
+    /** Game.js: a copy of the next rendered frame, for the share card's backdrop. */
+    this.captureFrame = () => null;
     this.onOpenLeaderboard = noop;
     this.onLeaderboardRequest = noop;
     this.onRaceLeaderboardGhost = noop;
@@ -592,6 +599,7 @@ export class Hud {
           <button type="button" class="sdh-btn sdh-btn-primary" data-act="party-back" hidden>${ICON.party}<span>Back to party</span></button>
           <button type="button" class="sdh-btn sdh-btn-primary" data-act="finish-next" hidden>${ICON.play}<span>Next event</span></button>
           <button type="button" class="sdh-btn sdh-btn-primary" data-act="restart">${ICON.restart}<span>Race again</span></button>
+          <button type="button" class="sdh-btn" data-act="share-result">${ICON.share}<span>Share</span></button>
           <button type="button" class="sdh-btn" data-act="race-ghost">${ICON.ghost}<span>Race your ghost</span></button>
           <button type="button" class="sdh-btn" data-act="finish-leaderboard">${ICON.trophy}<span>Leaderboard</span></button>
           <button type="button" class="sdh-btn" data-act="menu">${ICON.home}<span>Main menu</span></button>
@@ -946,6 +954,7 @@ export class Hud {
         case 'goto-map': this.onSelectMap?.(target.dataset.map); break;
         case 'ghost': this.onToggleGhost(); break;
         case 'race-ghost': this.onRaceGhost(); break;
+        case 'share-result': this.shareResult(); break;
         case 'finish-next': if (this.finishNextMode) this.onStart(this.finishNextMode); break;
         case 'title-start': this.onTitleStart('garage'); break;
         case 'title-maps': this.onTitleStart('map'); break;
@@ -1600,6 +1609,8 @@ export class Hud {
       restartBtn.classList.toggle('sdh-btn-primary', !this.finishNextMode && !inParty);
     }
     this.q('[data-act="race-ghost"]').hidden = kind === 'none';
+    this.prepareShare(kind === 'none' ? null : { result, rewards, kind, label, top, mph });
+    this.q('[data-act="share-result"]').hidden = !this.share;
     this.q('[data-act="finish-leaderboard"]').hidden = kind === 'none';
     const dbl = this.q('[data-act="double-rewards"]');
     if (dbl) {
@@ -1615,6 +1626,64 @@ export class Hud {
     this.applyScreen();
     this.q('[data-panel="finish"]').scrollTop = 0;
     if (rewards) this.animateRewards(rewards);
+  }
+
+  /**
+   * Build the share card for this result in the background, so the Share click can hand the browser a ready
+   * PNG (share sheets and clipboard writes are only allowed right after a click).
+   */
+  prepareShare(info) {
+    this.share = null;
+    if (!info) return;
+    const { result, rewards, kind, label, top, mph } = info;
+    const mapId = this.mapId;
+    const mapLabel = MAPS[mapId]?.label || 'Mussoorie';
+    const isScore = kind === 'score';
+    const value = isScore ? formatInt(result.score) : formatTime(result.time);
+    if (!value || value.startsWith('--')) return;
+    const tier = rewards?.medal?.tier;
+    const name = this.profile?.name;
+    const subline = [top != null ? `Top speed ${top} ${mph ? 'mph' : 'km/h'}` : null, name ? (/^driver\b/i.test(name) ? name : `Driver ${name}`) : null].filter(Boolean).join('   ·   ');
+    const crazy = typeof __CRAZYGAMES_BUILD__ !== 'undefined' && __CRAZYGAMES_BUILD__;
+    const card = {
+      eyebrow: `${mapLabel}  ·  ${label}`,
+      hero: value,
+      heroUnit: isScore ? 'PTS' : '',
+      badges: [result.isRecord ? RECORD_BADGE : null, cardMedalBadge(tier)].filter(Boolean),
+      subline,
+      footer: crazy ? 'Play Slop Drift free on CrazyGames' : 'Can you beat it?   ·   slopdrift.xyz',
+    };
+    const text = isScore
+      ? `I scored ${value} pts in ${label} on ${mapLabel} in Slop Drift. Can you beat it?`
+      : `I ran ${label} on ${mapLabel} in ${value} in Slop Drift. Can you beat it?`;
+    const share = { mapId, modeId: result.modeId, medal: tier || null, text, png: null, url: null };
+    share.url = Promise.resolve().then(() => this.getShareUrl()).catch(() => null);
+    // The frame behind the results right now: the player's own car on the road they just drove.
+    const backdrop = Promise.resolve().then(() => this.captureFrame()).catch(() => null);
+    share.start = () => {
+      share.png ||= renderShareCard(card, { mapId, backdrop }).then(canvasToPng);
+      share.png.catch(() => {});
+      return share.png;
+    };
+    this.share = share;
+    // After the finish animation's first frames, not during them.
+    setTimeout(() => { if (this.share === share) share.start(); }, 600);
+  }
+
+  async shareResult() {
+    const share = this.share;
+    if (!share || this.sharing) return;
+    this.sharing = true;
+    track('share_click', { map: share.mapId, mode: share.modeId, medal: share.medal });
+    try {
+      const method = await shareCard({ png: share.start(), text: share.text, url: await share.url, fileName: `slop-drift-${share.mapId}-${share.modeId}.png` });
+      track('share_done', { map: share.mapId, mode: share.modeId, method });
+      if (method === 'clipboard') this.toast('Result card copied. Paste it into Discord, X or WhatsApp.', 'good');
+      else if (method === 'download') this.toast('Result card saved to your downloads.', 'good');
+      else if (method === 'failed') this.toast('Could not share from this browser.', 'warn');
+    } finally {
+      this.sharing = false;
+    }
   }
 
   // ---------------------------------------------------------------- party (race with friends)

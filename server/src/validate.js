@@ -269,7 +269,7 @@ export const EVENT_NAMES = Object.freeze(new Set([
   'session', 'boot', 'boot_failed', 'context_lost', 'error',
   'title_start', 'title_roam', 'name_prompt', 'name_submit', 'howto_start', 'howto_done',
   'mode_pick', 'run_start', 'run_quit', 'finish', 'map_select', 'map_unlock', 'settings_change',
-  'ad_request', 'ad_start', 'ad_finish', 'ad_error',
+  'ad_request', 'ad_start', 'ad_finish', 'ad_error', 'share_click', 'share_done',
 ]));
 export const MAX_EVENT_BATCH = 40;
 export const MAX_EVENT_PROPS = 2000;

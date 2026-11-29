@@ -386,6 +386,9 @@ export class Game {
       this.respawn();
     };
     hud.onCamera = () => this.cameraRig.cycle();
+    // CrazyGames forbids outbound links: a shared result points at the game's CrazyGames page instead.
+    hud.captureFrame = () => this.captureFrame();
+    if (typeof __CRAZYGAMES_BUILD__ !== 'undefined' && __CRAZYGAMES_BUILD__) hud.getShareUrl = () => this.platform?.inviteLink?.({ from: 'share' }) ?? null;
     hud.onFullscreen = () => this.toggleFullscreen();
     // The homepage map picker: a different map means a different world, so it reloads.
     hud.onSelectMap = (mapId) => this.selectMap(mapId);
@@ -1260,6 +1263,38 @@ export class Game {
     this.renderer.render(this.scene, camera);
     if (this.state === 'running' && this.settings.motionBlur && !photoCamera) {
       this.speedBlur.render(this.renderer, camera, state, this.cameraRig.mode === 'cockpit');
+    }
+    if (this.frameCaptures?.length) this.flushFrameCaptures();
+  }
+
+  /**
+   * Resolve with a 2D copy of the next rendered frame (the share card's backdrop), or null if no frame comes
+   * (hidden tab, lost context). The copy must happen right after render: WebGL clears the buffer once shown.
+   */
+  captureFrame(maxWidth = 1600) {
+    return new Promise((resolve) => {
+      const entry = { resolve, maxWidth };
+      (this.frameCaptures ||= []).push(entry);
+      setTimeout(() => {
+        const i = this.frameCaptures.indexOf(entry);
+        if (i >= 0) { this.frameCaptures.splice(i, 1); resolve(null); }
+      }, 1500);
+    });
+  }
+
+  flushFrameCaptures() {
+    const source = this.renderer.domElement;
+    for (const { resolve, maxWidth } of this.frameCaptures.splice(0)) {
+      try {
+        const scale = Math.min(1, maxWidth / source.width);
+        const copy = document.createElement('canvas');
+        copy.width = Math.round(source.width * scale);
+        copy.height = Math.round(source.height * scale);
+        copy.getContext('2d').drawImage(source, 0, 0, copy.width, copy.height);
+        resolve(copy);
+      } catch {
+        resolve(null);
+      }
     }
   }
 

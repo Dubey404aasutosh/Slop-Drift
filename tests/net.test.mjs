@@ -740,6 +740,17 @@ function openSocket(modeId, params, origin = ORIGIN) {
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 if (LIVE) {
+  // wrangler dev sees every local request as the same client IP, so the 5/min register limit would block the
+  // dozens of test players. A fresh CF-Connecting-IP per request keeps each one its own client. (Cloudflare
+  // overwrites this header in production, so it cannot be used to dodge the real limit.)
+  const liveFetch = globalThis.fetch;
+  let fakeIp = 0;
+  globalThis.fetch = (url, init = {}) => {
+    const headers = new Headers(init.headers);
+    fakeIp += 1;
+    headers.set('CF-Connecting-IP', `10.${(fakeIp >> 16) & 255}.${(fakeIp >> 8) & 255}.${fakeIp & 255}`);
+    return liveFetch(url, { ...init, headers });
+  };
   const run = Date.now().toString(36);
   const idA = `live-a-${run}`;
   const idB = `live-b-${run}`;
