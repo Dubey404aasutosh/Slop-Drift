@@ -44,6 +44,27 @@ NET_LIVE=http://127.0.0.1:8787 node tests/net.test.mjs   # includes live server 
 Logs: `npx wrangler tail` (client crashes show up there live too). Schema changes: edit `schema.sql` (keep it
 idempotent) and run `npm run schema:remote`.
 
+## Leaderboard integrity
+
+Every ranked submission, drift included, must carry its ghost. `src/runCheck.js` decodes it (checksum
+included) and rejects runs a car could not have driven: speeds over 396 km/h, more than 5 g of acceleration,
+long or frequent respawn jumps, the wrong run length, and drift scores with too little sliding to earn
+them. Levels are capped by account age (`plausibleLevel`). Names go through `src/meta/nameFilter.js`. A
+blocked name is stored as `Driver ####`, not rejected.
+
+Moderation runs through your own wrangler login (add `--local` for `wrangler dev`):
+
+```bash
+npm run admin -- audit mussoorie.drift 25   # re-check the top runs' ghosts
+npm run admin -- ban <playerId> "reason"     # shadow ban: hidden from boards and ghost downloads
+npm run admin -- unban <playerId>
+npm run admin -- remove mussoorie.drift <playerId>
+npm run admin -- top mussoorie.drift
+npm run admin -- bans
+```
+
+The checks are kinematic, not a full replay: a forger who simulates believable physics still gets through.
+
 ## Telemetry
 
 The game batches funnel events and errors (src/net/telemetry.js) to `POST /api/event`, which stores them in the

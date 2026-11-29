@@ -697,8 +697,8 @@ test('validate: submissions', () => {
   }
   const inside = validate.validateSubmission({ ...base, time: 160, ghost: makeGhost('sprint', 161.4) });
   assert(inside.ok, 'within 1.5 s tolerance');
-  const drift = validate.validateSubmission({ ...base, modeId: 'drift', score: 8123.6 });
-  assert(drift.ok && drift.entry.score === 8124 && drift.entry.time === null, 'drift without ghost');
+  const noGhost = validate.validateSubmission({ ...base, modeId: 'drift', score: 8123.6 });
+  assert(!noGhost.ok && noGhost.reason === 'ghost-required', `a drift score needs its ghost: ${JSON.stringify(noGhost)}`);
 
   // Namespaced map tracks: the ghost must carry the same track key.
   const hills = { ...base, modeId: 'mussoorie.climb' };
@@ -709,6 +709,100 @@ test('validate: submissions', () => {
   // 72 s is a Mussoorie silver but impossibly fast on the Alpine climb.
   const crossMap = validate.validateSubmission({ ...base, modeId: 'climb', time: 72.3, ghost: makeGhost('climb', 72.3) });
   assert(!crossMap.ok && crossMap.reason === 'implausible-time', 'limits are per track');
+});
+
+// ------------------------------------------------------------------ anti-cheat (server/src/runCheck.js)
+
+const { checkRun, MAX_SPEED } = await import('../server/src/runCheck.js');
+const { readFileSync } = await import('node:fs');
+// Real runs recorded by the autopilot (tests/autopilot.js) in the browser: a 2:05.8 sprint and a 120 s drift
+// session with handbrake slides. Honest runs must always pass.
+const realSprint = readFileSync(new URL('./fixtures/ghost-mussoorie-sprint.txt', import.meta.url), 'utf8').trim();
+const realDrift = readFileSync(new URL('./fixtures/ghost-mussoorie-drift.txt', import.meta.url), 'utf8').trim();
+
+/** A forged ghost: positions from fn(i, t) -> [x, y, z], car facing -Z unless yaw(i) says otherwise. */
+function forge(modeId, seconds, fn, { rate = 10, yaw = () => 0, steer = () => 0 } = {}) {
+  const count = Math.round(seconds * rate) + 1;
+  const positions = new Float32Array(count * 3);
+  const rotations = new Int16Array(count * 4);
+  const steerBytes = new Int8Array(count);
+  for (let i = 0; i < count; i += 1) {
+    const [x, y, z] = fn(i, i / rate);
+    positions.set([x, y, z], i * 3);
+    const a = yaw(i) / 2; // rotation about +Y
+    rotations.set([0, Math.round(Math.sin(a) * 32767), 0, Math.round(Math.cos(a) * 32767)], i * 4);
+    steerBytes[i] = steer(i);
+  }
+  return encodeGhost({ version: 1, modeId, name: 'Forger', time: seconds, score: 0, rate, count, positions, rotations, steer: steerBytes, paint: 'pearl' });
+}
+// Driving straight down -Z at 30 m/s, facing the way it goes: physically fine, never sideways.
+const straight = (i, t) => [0, 0, -30 * t];
+
+test('anti-cheat: real autopilot runs pass', () => {
+  const sprint = checkRun(realSprint, { modeId: 'mussoorie.sprint', kind: 'time', time: 125.83 });
+  assert(sprint.ok, `real sprint: ${JSON.stringify(sprint)}`);
+  const drift = checkRun(realDrift, { modeId: 'mussoorie.drift', kind: 'score', score: 237 });
+  assert(drift.ok && drift.stats.driftSeconds > 5, `real drift slides are seen: ${JSON.stringify(drift)}`);
+  const sprintSubmit = validate.validateSubmission({ modeId: 'mussoorie.sprint', playerId: 'player-12345678', name: 'Auto', level: 3, time: 125.83, ghost: realSprint });
+  assert(sprintSubmit.ok, `the real sprint goes through the whole submission check: ${JSON.stringify(sprintSubmit)}`);
+});
+
+test('anti-cheat: forged ghosts are caught', () => {
+  const cases = [
+    ['too fast', forge('mussoorie.sprint', 60, (i, t) => [0, 0, -(MAX_SPEED + 20) * t]), 'time', 60, 'ghost-too-fast'],
+    ['teleport without a respawn flag', forge('mussoorie.sprint', 60, (i, t) => [0, 0, i === 300 ? -9000 : -30 * t]), 'time', 60, 'ghost-too-fast'],
+    ['respawn that jumps across the map', forge('mussoorie.sprint', 60, (i, t) => [0, 0, i >= 300 ? -30 * t - 5000 : -30 * t], { steer: (i) => (i === 300 ? -128 : 0) }), 'time', 60, 'ghost-teleport'],
+    ['standing start to 200 km/h in half a second', forge('mussoorie.sprint', 60, (i, t) => [0, 0, t < 10 ? 0 : -55 * (t - 10)]), 'time', 60, 'ghost-acceleration'],
+    ['respawn spam', forge('mussoorie.sprint', 60, straight, { steer: (i) => (i % 20 === 10 ? -128 : 0) }), 'time', 60, 'ghost-teleports'],
+    ['respawns that skip the track', forge('mussoorie.sprint', 60, (i, t) => [0, 0, -10 * t - 550 * Math.floor(i / 100)], { steer: (i) => (i % 100 === 0 && i ? -128 : 0) }), 'time', 60, 'ghost-teleports'],
+    ['sustained impossible speed after a hitch-proof window', forge('mussoorie.sprint', 60, (i, t) => [0, 0, -(t < 30 ? 30 * t : 900 + 130 * (t - 30))]), 'time', 60, 'ghost-too-fast'],
+    ['a drift score without ever sliding', forge('mussoorie.drift', 120, straight), 'score', 9000, 'ghost-drift-mismatch'],
+    ['a drift session that is too short', forge('mussoorie.drift', 40, straight), 'score', 500, 'ghost-duration-mismatch'],
+    ['a stub ghost', forge('mussoorie.sprint', 2, straight), 'time', 2, 'ghost-too-short'],
+  ];
+  for (const [label, ghost, kind, value, reason] of cases) {
+    const verdict = checkRun(ghost, { modeId: ghost && (kind === 'score' ? 'mussoorie.drift' : 'mussoorie.sprint'), kind, time: value, score: value });
+    assert(!verdict.ok && verdict.reason === reason, `${label}: expected ${reason}, got ${JSON.stringify(verdict)}`);
+  }
+  // A forged sideways car does earn a believable drift ceiling: the check is about evidence, not perfection.
+  const sideways = forge('mussoorie.drift', 120, straight, { yaw: () => 0.6 });
+  const verdict = checkRun(sideways, { modeId: 'mussoorie.drift', kind: 'score', score: 9000 });
+  assert(verdict.ok && verdict.stats.driftSeconds > 100, `sliding the whole session: ${JSON.stringify(verdict)}`);
+  // A single recorder hitch (one sample jumps, the next catches up) is not speed or acceleration.
+  const hitch = forge('mussoorie.sprint', 60, (i, t) => [0, 0, -22 * t - (i === 300 ? 3.2 : 0)]);
+  assert(checkRun(hitch, { modeId: 'mussoorie.sprint', kind: 'time', time: 60 }).ok, 'one-sample hitch passes');
+  // Monsoon Run-style honest respawns: many, short.
+  const respawny = forge('mussoorie.sprint', 240, (i, t) => [0, 0, -20 * t - 40 * Math.floor(i / 120)], { steer: (i) => (i % 120 === 0 && i ? -128 : 0) });
+  assert(checkRun(respawny, { modeId: 'mussoorie.sprint', kind: 'time', time: 240 }).ok, '20 short respawns in four minutes pass');
+  const tampered = realSprint.slice(0, 200) + (realSprint[200] === 'A' ? 'B' : 'A') + realSprint.slice(201);
+  assert(checkRun(tampered, { modeId: 'mussoorie.sprint', kind: 'time', time: 125.83 }).reason === 'bad-ghost', 'checksum catches an edited ghost');
+});
+
+test('names: slurs and impersonation are kept off the boards, real names are not', async () => {
+  const { isNameAllowed } = await import('../src/meta/nameFilter.js');
+  for (const bad of ['fuck', 'FuCk3r', 'f u c k', 'fuuuuck', 'Sh1t', 'nazi boy', 'Chutiya', 'bh3nch0d', 'BC madarchod', 'Admin', 'Official Mod', 'slop drift', 'CrazyGames', 'n1gg3r', 'big ass']) {
+    assert(!isNameAllowed(bad), `should block ${bad}`);
+  }
+  for (const good of ['Kshitij', 'Nazia', 'Niki Lauda', 'Torpedo', 'Swanky', 'Classic', 'Bassist', 'Grandi', 'Asha', 'Driver 5576', 'Pahadi', 'Scott', 'Model T', 'Devika']) {
+    assert(isNameAllowed(good), `should allow ${good}`);
+  }
+  assert(validate.displayName('Admin', 'player-12345678').startsWith('Driver '), 'blocked name becomes Driver ####');
+  assert(validate.displayName('Admin', 'player-12345678') === validate.displayName('Moderator', 'player-12345678'), 'stable per player');
+  assert(validate.displayName('Asha', 'player-12345678') === 'Asha', 'fine names pass through');
+  assert(validate.displayName('x', 'player-12345678') === null, 'malformed names are still rejected');
+  const sub = validate.validateSubmission({ modeId: 'mussoorie.sprint', playerId: 'player-12345678', name: 'fuck off', level: 3, time: 125.83, ghost: realSprint });
+  assert(sub.ok && /^Driver \d{4}$/.test(sub.entry.name), `a run with a blocked name still counts, renamed: ${JSON.stringify(sub.entry?.name)}`);
+  const join = validate.parseJoinParams(new URLSearchParams({ playerId: 'player-12345678', name: 'Admin' }));
+  assert(join && join.name.startsWith('Driver '), 'party rooms get the same filter');
+});
+
+test('levels: a new account cannot show L99', () => {
+  const now = 1_800_000_000_000;
+  assert(validate.plausibleLevel(99, now, now) === 5, `fresh account shows at most L5 (2,500 XP up front): ${validate.plausibleLevel(99, now, now)}`);
+  assert(validate.plausibleLevel(3, now, now) === 3, 'honest low levels are untouched');
+  assert(validate.plausibleLevel(10, now - 2 * 3_600_000, now) === 10, 'L10 is believable after two hours');
+  assert(validate.plausibleLevel(99, now - 365 * 86_400_000, now) === 99, 'old accounts are not capped');
+  assert(validate.plausibleLevel('junk', null, now) === 1, 'garbage is level 1');
 });
 
 // ------------------------------------------------------------------ live server (optional)

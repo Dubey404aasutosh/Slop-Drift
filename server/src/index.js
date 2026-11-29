@@ -14,7 +14,7 @@ import { routePartykitRequest } from 'partyserver';
 import { Room } from './Room.js';
 import {
   PRIMARY_ROOMS, RANKED_MODES, ROOM_MODES, SUBMIT_INTERVAL_MS, isPartyRoom, isValidPlayerId, limitsFor, originAllowed,
-  parseEventBatch, parseJoinParams, sanitizeName, signToken, validateSubmission, verifyToken,
+  displayName, parseEventBatch, parseJoinParams, plausibleLevel, signToken, validateSubmission, verifyToken,
 } from './validate.js';
 
 export { Room };
@@ -124,7 +124,7 @@ app.post('/api/register', async (c) => {
   }
   const body = await readJson(c);
   if (!body || !isValidPlayerId(body.playerId)) return c.json({ reason: 'bad-player' }, 400);
-  const name = sanitizeName(body.name) || 'Driver';
+  const name = displayName(body.name, body.playerId) || 'Driver';
   const result = await c.env.DB.prepare('INSERT INTO players (id, name, created_at) VALUES (?1, ?2, ?3) ON CONFLICT(id) DO NOTHING')
     .bind(body.playerId, name, Date.now()).run();
   if (!result.meta?.changes) return c.json({ reason: 'already-registered' }, 409);
@@ -142,15 +142,18 @@ app.post('/api/score', async (c) => {
   }
 
   const now = Date.now();
-  const gate = await c.env.DB.prepare('UPDATE players SET last_submit_at = ?1, name = ?2 WHERE id = ?3 AND last_submit_at <= ?4')
-    .bind(now, entry.name, entry.playerId, now - SUBMIT_INTERVAL_MS).run();
-  if (!gate.meta?.changes) {
+  const gate = await c.env.DB.prepare('UPDATE players SET last_submit_at = ?1, name = ?2 WHERE id = ?3 AND last_submit_at <= ?4 RETURNING created_at')
+    .bind(now, entry.name, entry.playerId, now - SUBMIT_INTERVAL_MS).all();
+  const player = gate.results?.[0];
+  if (!player) {
     const known = await c.env.DB.prepare('SELECT 1 FROM players WHERE id = ?1').bind(entry.playerId).first();
     return known
       ? c.json({ accepted: false, rank: null, reason: 'rate-limited' }, 429)
       : c.json({ accepted: false, rank: null, reason: 'unregistered' }, 401);
   }
 
+  // Levels come from the client: show no more than an account this old could have earned.
+  entry.level = plausibleLevel(entry.level, player.created_at, now);
   const timed = limitsFor(entry.modeId).kind === 'time';
   const upsert = timed
     ? `INSERT INTO scores (mode, player_id, name, level, time, score, ghost, at) VALUES (?1, ?2, ?3, ?4, ?5, NULL, ?6, ?7)
@@ -188,7 +191,8 @@ app.get('/api/top', async (c) => {
     const order = limits.kind === 'time' ? 'time ASC' : 'score DESC';
     const { results } = await c.env.DB.prepare(
       `SELECT player_id, name, level, time, score, ghost IS NOT NULL AS has_ghost, at FROM scores
-       WHERE mode = ?1 AND ${limits.kind === 'time' ? 'time' : 'score'} IS NOT NULL ORDER BY ${order}, at ASC LIMIT ?2`,
+       WHERE mode = ?1 AND ${limits.kind === 'time' ? 'time' : 'score'} IS NOT NULL
+         AND player_id NOT IN (SELECT player_id FROM bans) ORDER BY ${order}, at ASC LIMIT ?2`,
     ).bind(modeId, limit).all();
     return {
       mode: modeId,
@@ -213,7 +217,7 @@ app.get('/api/ghost', async (c) => {
   const playerId = c.req.query('player');
   if (!RANKED_MODES.includes(modeId) || !isValidPlayerId(playerId)) return c.json({ reason: 'bad-request' }, 400);
   return cached(c, `ghost/${modeId}/${playerId}`, GHOST_TTL, async () => {
-    const row = await c.env.DB.prepare('SELECT ghost FROM scores WHERE mode = ?1 AND player_id = ?2').bind(modeId, playerId).first();
+    const row = await c.env.DB.prepare('SELECT ghost FROM scores WHERE mode = ?1 AND player_id = ?2 AND player_id NOT IN (SELECT player_id FROM bans)').bind(modeId, playerId).first();
     return { ghost: row?.ghost ?? null };
   });
 });

@@ -28,6 +28,14 @@ CREATE TABLE IF NOT EXISTS scores (
 CREATE INDEX IF NOT EXISTS scores_by_time  ON scores (mode, time);
 CREATE INDEX IF NOT EXISTS scores_by_score ON scores (mode, score DESC);
 
+-- Shadow bans: a banned player's runs still save and rank for them, but never show on /api/top or as a
+-- downloadable ghost, so a cheater gets no signal to start over under a new id. Managed by scripts/admin.mjs.
+CREATE TABLE IF NOT EXISTS bans (
+  player_id TEXT PRIMARY KEY,
+  reason    TEXT,
+  at        INTEGER NOT NULL
+);
+
 -- Funnel telemetry from src/net/telemetry.js (POST /api/event). at = client wall clock (ms, sanity-checked).
 -- client = per-browser random id, session = per-tab random id, run = per-race random id. No IPs are stored;
 -- country comes from Cloudflare, ua is kept on 'session' rows only. Rows older than 90 days are pruned by the Worker.

@@ -16,6 +16,7 @@ import { RECORD_BADGE, medalBadge as cardMedalBadge, renderShareCard } from './s
 import { canvasToPng, shareCard } from './share.js';
 import { track } from '../net/telemetry.js';
 import { LESSON_STEPS } from '../game/driftLesson.js';
+import { isNameAllowed } from '../meta/nameFilter.js';
 import {
   CAR_SORT_MODES, HUB_TABS, MAP_SUBTITLES, carRatingRows,
   driveUnitSvg, eventCategoryBadge, forzaMapHubMarkup, garageHubMarkup, hubHeaderMarkup,
@@ -139,7 +140,7 @@ export function medalFor(modeId, value, mapId) {
 /** Driver names: 2-16 characters of letters, digits, space, - and _. Returns the cleaned name or null. */
 export function validateName(raw) {
   const name = String(raw ?? '').replace(/\s+/g, ' ').trim();
-  return /^[A-Za-z0-9 _-]{2,16}$/.test(name) ? name : null;
+  return /^[A-Za-z0-9 _-]{2,16}$/.test(name) && isNameAllowed(name) ? name : null;
 }
 
 const medalBadge = (tier, extra = '') => (tier
@@ -3315,7 +3316,10 @@ export class Hud {
     const input = this.q('.sdh-name-input');
     const name = validateName(input.value);
     if (!name) {
-      this.q('.sdh-name-error').textContent = 'Use 2–16 characters: letters, digits, space, - or _.';
+      const shapeOk = /^[A-Za-z0-9 _-]{2,16}$/.test(String(input.value ?? '').replace(/\s+/g, ' ').trim());
+      this.q('.sdh-name-error').textContent = shapeOk
+        ? 'That name is not allowed on public leaderboards. Pick another.'
+        : 'Use 2–16 characters: letters, digits, space, - or _.';
       input.focus();
       return;
     }

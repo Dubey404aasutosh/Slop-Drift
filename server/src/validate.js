@@ -7,9 +7,11 @@
 // on the others. The `modeId` fields and `mode` query parameters below are track keys.
 
 import { MODES } from '../../src/config.js';
-import { TRACK_MEDAL_TARGETS, medalTargets } from '../../src/meta/catalog.js';
+import { TRACK_MEDAL_TARGETS, levelForXp, medalTargets } from '../../src/meta/catalog.js';
 import { MAPS } from '../../src/world/maps.js';
 import { trackKey } from '../../src/meta/trackKey.js';
+import { isNameAllowed } from '../../src/meta/nameFilter.js';
+import { checkRun } from './runCheck.js';
 
 /** Party room names: 'party.' + a 5-character code (src/net/party.js; kept inline to avoid an import cycle). */
 const PARTY_ROOM_RE = /^party\.[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{5}$/;
@@ -64,6 +66,31 @@ export function sanitizeName(name) {
   if ([...trimmed].length < 2 || [...trimmed].length > 16) return null;
   if (!NAME_RE.test(trimmed) || /\s{2,}/.test(trimmed)) return null;
   return trimmed;
+}
+
+/**
+ * The name to store or show: the cleaned name when it passes the filter (src/meta/nameFilter.js), else a stable
+ * 'Driver ####' from the player id. Null only when the name is not even well-formed (callers reject those).
+ */
+export function displayName(name, playerId = '') {
+  const clean = sanitizeName(name);
+  if (!clean) return null;
+  if (isNameAllowed(clean)) return clean;
+  let hash = 0;
+  for (const ch of String(playerId)) hash = (hash * 31 + ch.charCodeAt(0)) % 10000;
+  return `Driver ${String(hash).padStart(4, '0')}`;
+}
+
+/**
+ * Highest level an account this old can believably show. Levels are client-side, so the server bounds them by
+ * time since registration (generous: 2,500 XP up front, then 6,000 XP an hour, about 25 races).
+ * shortcut: a time bound, not an XP ledger; upgrade to a server-side ledger if levels ever gate rewards online.
+ */
+export const LEVEL_XP_UPFRONT = 2500;
+export const LEVEL_XP_PER_HOUR = 6000;
+export function plausibleLevel(claimed, registeredAt, now = Date.now()) {
+  const hours = Math.max(0, (now - (Number(registeredAt) || now)) / 3_600_000);
+  return Math.min(sanitizeLevel(claimed), levelForXp(LEVEL_XP_UPFRONT + hours * LEVEL_XP_PER_HOUR));
 }
 
 /** Profile ids are random UUIDs; accept any 8-64 char id of letters, digits, '-' and '_'. */
@@ -212,7 +239,7 @@ export function validateSubmission(body) {
   if (!isValidPlayerId(playerId)) return { ok: false, reason: 'bad-player' };
   const limits = limitsFor(modeId);
   if (!limits) return { ok: false, reason: 'unknown-mode' };
-  const name = sanitizeName(body.name);
+  const name = displayName(body.name, playerId);
   if (!name) return { ok: false, reason: 'bad-name' };
   const level = sanitizeLevel(body.level);
   const ghost = body.ghost == null || body.ghost === '' ? null : body.ghost;
@@ -228,16 +255,18 @@ export function validateSubmission(body) {
     if (!header) return { ok: false, reason: 'bad-ghost' };
     if (header.modeId !== modeId) return { ok: false, reason: 'ghost-mode-mismatch' };
     if (Math.abs(header.duration - time) > GHOST_TIME_TOLERANCE) return { ok: false, reason: 'ghost-time-mismatch' };
+    const run = checkRun(ghost, { modeId, kind: 'time', time });
+    if (!run.ok) return { ok: false, reason: run.reason };
     return { ok: true, entry: { modeId, playerId, name, level, time, score: null, ghost } };
   }
 
   const score = Number(body.score);
   if (typeof body.score !== 'number' || !Number.isFinite(score) || score < 0) return { ok: false, reason: 'bad-score' };
   if (score > limits.maxScore) return { ok: false, reason: 'implausible-score' };
-  if (ghost) {
-    const header = decodeGhostHeader(ghost);
-    if (!header || header.modeId !== modeId) return { ok: false, reason: 'bad-ghost' };
-  }
+  // A drift score needs its replay too: without one, any number up to the cap would stick.
+  if (!ghost) return { ok: false, reason: 'ghost-required' };
+  const run = checkRun(ghost, { modeId, kind: 'score', score });
+  if (!run.ok) return { ok: false, reason: run.reason };
   return { ok: true, entry: { modeId, playerId, name, level, time: null, score: Math.round(score), ghost } };
 }
 
@@ -246,7 +275,7 @@ export function parseJoinParams(searchParams) {
   const get = (key) => searchParams.get(key);
   const playerId = get('playerId');
   if (!isValidPlayerId(playerId)) return null;
-  const name = sanitizeName(get('name'));
+  const name = displayName(get('name'), playerId);
   if (!name) return null;
   return {
     playerId,

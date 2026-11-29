@@ -29,7 +29,7 @@
 
 import { Server } from 'partyserver';
 import { PACKET_SIZE, MAX_BINARY, MAX_TEXT } from '../../src/net/protocol.js';
-import { MAX_ROOM_SIZE, isPartyRoom, parseJoinParams, sanitizeCosmetic, sanitizeLevel, sanitizeName } from './validate.js';
+import { MAX_ROOM_SIZE, displayName, isPartyRoom, parseJoinParams, sanitizeCosmetic, sanitizeLevel } from './validate.js';
 import { PARTY_MAX_MEMBERS } from '../../src/net/party.js';
 import { PartyHost } from './partyHost.js';
 
@@ -212,7 +212,7 @@ export class Room extends Server {
       if (data && data.t === 'profile') {
         const next = {
           ...state,
-          name: sanitizeName(data.name) || state.name,
+          name: displayName(data.name, state.id) || state.name,
           level: data.level == null ? state.level : sanitizeLevel(data.level),
           paint: data.paint == null ? state.paint : sanitizeCosmetic(data.paint) || state.paint,
           rim: data.rim == null ? state.rim : sanitizeCosmetic(data.rim) || state.rim,

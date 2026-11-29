@@ -13,6 +13,7 @@ import {
 import { LEGACY_MAP, parseTrackKey, trackKey } from './trackKey.js';
 import { MAPS } from '../world/maps.js';
 import { track } from '../net/telemetry.js';
+import { isNameAllowed } from './nameFilter.js';
 
 const STORAGE_KEY = 'slop-drift-profile-v1';
 const PROFILE_VERSION = 2; // 2: tougher level curve; v1 saves keep the cars and maps they had opened
@@ -55,7 +56,7 @@ export function formatTarget(kind, value) {
 /** Clean a requested display name; returns null when nothing usable is left. */
 export function sanitizeName(name) {
   const trimmed = String(name ?? '').replace(/\s+/g, ' ').trim().slice(0, 16);
-  return NAME_PATTERN.test(trimmed) ? trimmed : null;
+  return NAME_PATTERN.test(trimmed) && isNameAllowed(trimmed) ? trimmed : null;
 }
 
 const MODE_IDS = Object.freeze(MODES.map((mode) => mode.id));
