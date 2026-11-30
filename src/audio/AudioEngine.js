@@ -225,6 +225,7 @@ export class AudioEngine {
         this.ctx = ctx;
         try {
           this._build();
+          this._applyMix();
           this._applyProfile();
           this._loadSamples();
         } catch {
@@ -286,6 +287,21 @@ export class AudioEngine {
     if (!Number.isFinite(v)) return;
     this._volume = saturate(v);
     this._applyOutput();
+  }
+
+  /** Engine / tyres / ambience levels (0..1) under the master volume, from the Settings sliders. */
+  setMix({ engineVolume = 1, tyreVolume = 1, ambientVolume = 1 } = {}) {
+    this._mix = { engine: saturate(finite(engineVolume, 1)), tyres: saturate(finite(tyreVolume, 1)), ambient: saturate(finite(ambientVolume, 1)) };
+    this._applyMix();
+  }
+
+  _applyMix() {
+    if (!this._live() || !this._mix) return;
+    const { engineBus, tireBus, envBus } = this._g;
+    const now = this.ctx.currentTime;
+    engineBus.gain.setTargetAtTime(0.85 * this._mix.engine, now, 0.05);
+    tireBus.gain.setTargetAtTime(0.7 * this._mix.tyres, now, 0.05);
+    envBus.gain.setTargetAtTime(0.55 * this._mix.ambient, now, 0.05);
   }
 
   setMuted(value) {

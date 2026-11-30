@@ -254,7 +254,10 @@ function sweepShell(world, random) {
       let lat = Math.cos(a) * rx;
       let clamped = false;
       if (curveSign !== 0 && Math.sign(lat) === curveSign && maxIn < cave.shellHalf * 1.15) {
+        // Never pull rock inside the 5.85 m guardrail (+0.25 m margin); arch rows (small |lat|) are left alone.
+        const full = Math.abs(lat);
         lat *= maxIn / (cave.shellHalf * 1.15);
+        if (Math.abs(lat) < Math.min(full, 6.1)) lat = curveSign * Math.min(full, 6.1);
         clamped = true;
       }
       let y = sinA * ry;

@@ -4,7 +4,7 @@ import { TokyoLife } from './TokyoLife.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { createRandom } from '../world/noise.js';
 import { FLOOR_NAMES, FLOOR_RISE } from '../world/Tokyo.js';
-import { CityBatch, cityColors, reflectionTexture, signTexture } from './tokyoKit.js';
+import { CityBatch, cityColors, reflectionTexture, signAtlas, drawSign, useSignRect } from './tokyoKit.js';
 import { nextTask } from '../core/yield.js';
 
 const towerUrl=new URL('../assets/maps/tokyo-tower.glb',import.meta.url).href;
@@ -184,6 +184,8 @@ export class TokyoCity {
     this.paint=this.material({color:0xffffff,roughness:.72,metalness:.02,envMapIntensity:.45,
       polygonOffset:true,polygonOffsetFactor:-1});
     this.signs=new Map();this.skin={};
+    this.signAtlas=signAtlas();
+    this.signMaterial=useSignRect(this.material({map:this.texture(this.signAtlas.tex)},true));
     for(const [key,url] of Object.entries(facades)){
       const tex=this.texture(new T.TextureLoader().load(url));
       tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;
@@ -236,7 +238,7 @@ export class TokyoCity {
   texture(t){this.textures.push(t);return t;}
   sign(id,vertical=false,custom=null,bg){
     const key=(custom?.join('|')||id)+'/'+vertical;
-    if(!this.signs.has(key))this.signs.set(key,this.material({map:this.texture(signTexture(id,bg||shopColors[id%8],vertical,custom))},true));
+    if(!this.signs.has(key))this.signs.set(key,{atlas:this.signMaterial,rect:drawSign(this.signAtlas,id,bg||shopColors[id%8],vertical,custom)});
     return this.signs.get(key);
   }
   part(f,along,side,up,w,h,d,mat=this.concrete,tint=0xffffff,shape='box',turn=0){

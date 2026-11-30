@@ -602,10 +602,12 @@ export class Hud {
       <div class="sdh-checkpoints" aria-live="polite"></div>
       <div class="sdh-slogan" aria-live="polite"><span></span></div>
       <div class="sdh-toasts" aria-live="polite"></div>
+      <div class="sdh-clip-frame" aria-hidden="true"></div>
       <div class="sdh-replay" role="status" hidden>
         <span class="sdh-replay-tag">${ICON.camera}<span>REPLAY</span></span>
         <b class="sdh-replay-name" data-rp="name"></b>
         <span class="sdh-num sdh-replay-clock" data-rp="clock">0:00.0</span>
+        <button type="button" class="sdh-btn" data-act="replay-clip" title="Clip mode: no interface, then a 9:16 frame for vertical video">${ICON.camera}<span>Clip</span></button>
         <button type="button" class="sdh-btn" data-act="replay-exit">${ICON.back}<span>Back</span><kbd>Esc</kbd></button>
       </div>
       <div class="sdh-touch" aria-hidden="true"></div>
@@ -925,6 +927,9 @@ export class Hud {
           ${this.mapId === 'apex' ? '' : seg('timeOfDay', 'Time of day', TIME_OF_DAY.map((k) => ({ value: k, label: cap(k) })))}
           <div class="sdh-group-label">Sound &amp; display</div>
           ${slider('volume', 'Volume')}
+          ${slider('engineVolume', 'Engine')}
+          ${slider('tyreVolume', 'Tyres')}
+          ${slider('ambientVolume', 'Ambience')}
           ${seg('units', 'Units', [{ value: 'kmh', label: 'km/h · m' }, { value: 'mph', label: 'mph · ft' }])}
           <fieldset class="sdh-field">
             <legend>Accent colour</legend>${hint('Buttons, highlights and HUD accents.')}
@@ -1057,6 +1062,7 @@ export class Hud {
         case 'lb-watch': this.onWatchReplay('leaderboard', { modeId: target.dataset.lbMode, playerId: target.dataset.player, name: target.dataset.name }); break;
         case 'watch-replay': this.onWatchReplay('finish', { modeId: this.finishModeId }); break;
         case 'replay-exit': this.onReplayExit(); break;
+        case 'replay-clip': this.cycleClipMode(); break;
         case 'achievements': this.openSub('achievements', 'menu'); break;
         case 'garage': this.setHubTab('garage'); break;
         case 'cosmetic':
@@ -1591,7 +1597,35 @@ export class Hud {
     if (el) el.textContent = `${formatTime(time)} / ${formatTime(duration)}`;
   }
 
+  /**
+   * Replay clip mode for screen-recorded shorts: normal -> no interface at all -> no interface plus a 9:16 frame.
+   * Any tap or key (Esc still leaves the replay) brings the bar back.
+   */
+  cycleClipMode() {
+    const next = { '': 'clean', clean: 'vertical' }[this.el.dataset.clip || ''] || '';
+    this.setClipMode(next);
+  }
+
+  setClipMode(mode) {
+    if (mode) this.el.dataset.clip = mode;
+    else delete this.el.dataset.clip;
+    globalThis.removeEventListener?.('pointerdown', this.onClipWake, true);
+    globalThis.removeEventListener?.('keydown', this.onClipWake, true);
+    if (!mode) return;
+    this.onClipWake ??= (event) => {
+      if (event.key === 'Escape') return; // Esc keeps doing what it does: leave the replay
+      this.setClipMode('');
+    };
+    // Armed after this click finishes, so the tap that turned it on does not turn it off.
+    setTimeout(() => {
+      if (!this.el.dataset.clip) return;
+      globalThis.addEventListener?.('pointerdown', this.onClipWake, true);
+      globalThis.addEventListener?.('keydown', this.onClipWake, true);
+    }, 0);
+  }
+
   endReplay() {
+    this.setClipMode('');
     this.q('.sdh-replay').hidden = true;
     const back = this.replayReturn || { screen: 'finish', sub: null };
     this.replayReturn = null;
@@ -2121,6 +2155,7 @@ export class Hud {
     }
     n('driftAssist').checked = s.driftAssist;
     n('volume').value = String(Math.round(s.volume * 100));
+    for (const key of ['engineVolume', 'tyreVolume', 'ambientVolume']) n(key).value = String(Math.round(s[key] * 100));
     n('abs').checked = s.abs;
     n('motionBlur').checked = s.motionBlur;
     n('cameraShake').checked = s.cameraShake;
@@ -2150,6 +2185,7 @@ export class Hud {
     }
     out.driftAssist = n('driftAssist').checked;
     out.volume = Number(n('volume').value) / 100;
+    for (const key of ['engineVolume', 'tyreVolume', 'ambientVolume']) out[key] = Number(n(key).value) / 100;
     out.abs = n('abs').checked;
     out.motionBlur = n('motionBlur').checked;
     out.cameraShake = n('cameraShake').checked;
@@ -2882,11 +2918,15 @@ export class Hud {
     if (roamBtn) roamBtn.hidden = !here;
     if (startLbl && picked) startLbl.textContent = `START · ${picked.label.toUpperCase()}`;
     if (go) {
+      // A locked map can still be visited once on a test drive (a rewarded ad on CrazyGames), like a locked car.
+      const loan = !mapUnlocked && this.profile?.testDriveReady !== false;
       go.hidden = here;
-      go.disabled = !mapUnlocked;
+      go.disabled = !mapUnlocked && !loan;
       go.innerHTML = mapUnlocked
         ? `${ICON.car}<span>TRAVEL &amp; LOAD ${esc(map.label.toUpperCase())}</span>`
-        : `${ICON.lock}<span>UNLOCKS AT LEVEL ${esc(mapGate?.level || MAP_UNLOCKS[map.id]?.level || 2)}</span>`;
+        : loan
+          ? `${ICON.play}<span>TEST DRIVE · 1 VISIT · LV ${esc(mapGate?.level || MAP_UNLOCKS[map.id]?.level || 2)} TO UNLOCK</span>`
+          : `${ICON.lock}<span>UNLOCKS AT LEVEL ${esc(mapGate?.level || MAP_UNLOCKS[map.id]?.level || 2)}</span>`;
     }
   }
 

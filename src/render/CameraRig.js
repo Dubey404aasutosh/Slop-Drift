@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { cockpitEye } from './Cockpit.js';
+import { cockpitEye, COCKPIT_REAR_LAYER } from './Cockpit.js';
 import { CONFIG } from '../config.js';
 import { clamp, damp, dampFactor, smoothstep, wrapAngle } from '../core/math.js';
 
@@ -355,22 +355,33 @@ export class CameraRig {
         + TUNING.driftFov * this.drift + TUNING.boostFov * this.boost;
     }
 
+    // Looking back from the seat: the headrest, seat and cage would fill the view, so drop their layer.
+    if (this.mode === 'cockpit' && lookBack) this.camera.layers.disable(COCKPIT_REAR_LAYER);
+    else this.camera.layers.enable(COCKPIT_REAR_LAYER);
     this.applyShake(dt, state);
     this.finish(dt, fovTarget);
     // Shorten the blended chase arm when reversing along a wall or drifting
     // around a shop corner. Start at cabin height to ignore the road deck.
-    if(this.world.tokyoObstacleHash && (this.mode==='far'||this.mode==='chase')){
-      const focus=state.position,eye=this.camera.position;
+    if(this.mode==='far'||this.mode==='chase'){
+      const w=this.world,focus=state.position,eye=this.camera.position;
       const dx=eye.x-focus.x,dy=eye.y-focus.y-.9,dz=eye.z-focus.z;
       const steps=Math.ceil(Math.hypot(dx,dy,dz)/.45);
       const hit=this.wallContact||={};
-      for(let i=1;i<=steps;i++){
+      let safe=1;
+      // Static obstacles (every map; Tokyo solids are height-aware, trees and rocks elsewhere are 2D).
+      if(w.collideObstacle)for(let i=1;i<=steps;i++){
         const t=i/steps;
-        if(this.world.collideObstacle(focus.x+dx*t,focus.y+.9+dy*t,focus.z+dz*t,.24,hit).hit){
-          const safe=(i-1)/steps;
-          eye.set(focus.x+dx*safe,focus.y+.9+dy*safe,focus.z+dz*safe);break;
-        }
+        if(w.collideObstacle(focus.x+dx*t,focus.y+.9+dy*t,focus.z+dz*t,.24,hit).hit){safe=(i-1)/steps;break;}
       }
+      // Terrain: a few samples along the arm, so a hillside or cave wall never swallows the camera.
+      // (Skipped when the car itself reads as under the terrain, e.g. a tunnel or bad height data.)
+      const open=focus.y+.9>=w.heightAt(focus.x,focus.z,focus.y)+.2;
+      for(let k=1;open&&k<=5;k++){
+        const t=k/5;if(t>=safe)break;
+        const x=focus.x+dx*t,z=focus.z+dz*t;
+        if(focus.y+.9+dy*t<w.heightAt(x,z,focus.y)+.2){safe=(k-1)/5;break;}
+      }
+      if(safe<1)eye.set(focus.x+dx*safe,focus.y+.9+dy*safe,focus.z+dz*safe);
     }
   }
 

@@ -14,7 +14,7 @@ import { challengeUrl, challengeParams, compareChallenge, storeChallenge, stored
 import { DriftLesson, LESSON_STEPS } from '../game/driftLesson.js';
 import { GhostPlayer } from '../ghost/GhostPlayer.js';
 import { lapWindow, planShots, shotAt, shotCamera } from '../game/replayDirector.js';
-import { storage } from '../net/identity.js';
+import { setTokenMirror, storage } from '../net/identity.js';
 import { Vehicle } from '../vehicle/Vehicle.js';
 import { DriftScorer } from '../vehicle/DriftScorer.js';
 import { RaceSession } from '../game/RaceSession.js';
@@ -416,6 +416,8 @@ export class Game {
         const progress = (fraction, label) => this.hud.showLoading(fraction, label);
         await this.loadWorld(map.id, progress);
         this.challenge = this.playableChallenge();
+        // A test-drive visit ends when you drive somewhere else.
+        if (this.career.trialMap && this.career.trialMap !== map.id) this.career.trialMap = null;
         await this.buildMapViews(progress);
         await this.finishMap();
         this.enterMenu();
@@ -543,7 +545,7 @@ export class Game {
           return;
         }
       }
-      this.maybeShowMidgameAd(() => this.beginRun(this.mode.id));
+      this.maybeShowMidgameAd(() => this.beginRun(this.mode.id, { retry: true }));
     };
     // CrazyGames forbids midgame ads on navigation buttons: ads only on Retry / Next.
     hud.onMenu = () => this.enterMenu();
@@ -682,6 +684,7 @@ export class Game {
     this.input.setManualShift(this.settings.transmission === 'manual');
     this.input.setTouchSteer?.(this.settings.touchSteer);
     this.audio.setVolume(this.settings.volume);
+    this.audio.setMix(this.settings);
     this.audio.setMuted(this.settings.muted);
     this.cameraRig.shakeEnabled = this.settings.cameraShake;
     this.hud.setSettings(this.settings);
@@ -700,7 +703,23 @@ export class Game {
       return false;
     }
     if (this.career && !this.career.isMapUnlocked(map.id)) {
-      this.hud.toast(`${map.label} unlocks at ${this.career.mapRequirementText(map.id)}`, 'warn');
+      // Test drive: one visit to a locked map, for a rewarded ad on CrazyGames (free elsewhere, like the car test drive).
+      const loan = () => {
+        this.career.trialMap = map.id;
+        track('map_test_drive', { map: map.id });
+        this.selectMap(map.id);
+      };
+      if (!this.platform?.initialized) loan();
+      else if (!this.platform.rewardedAvailable) this.hud.toast(`${map.label} unlocks at ${this.career.mapRequirementText(map.id)}`, 'warn');
+      else {
+        this.audio?.silence?.();
+        this.platform.requestRewardedAd({
+          onStart: () => this.audio?.setAdMuted?.(true),
+          onReward: loan,
+          onFinish: () => this.audio?.setAdMuted?.(false),
+          onUnavailable: () => this.hud.toast('No ad available right now. Try again in a bit.', 'info'),
+        });
+      }
       return false;
     }
     if (map.id === 'hollow') writeHollowTodOverride(null);
@@ -757,9 +776,10 @@ export class Game {
    * Start an event. A mode whose route this map lacks (e.g. a Nag Tibba event on Alpine, from an old
    * link or daily) is refused with a toast and nothing changes. Returns whether the run started.
    * @param {string} modeId
-   * @param {{startAt?: number, party?: boolean}} [options]
+   * @param {{startAt?: number, party?: boolean, retry?: boolean}} [options]
    *   startAt: epoch ms (local clock) the green light must show at; the countdown runs until then
    *   instead of the usual 3 s (party races start everyone together). party: this is a party round.
+   *   retry: a restart of the same event, with the short CONFIG.race.retrySeconds countdown.
    */
   beginRun(modeId, options = {}) {
     const meeting = modeId === 'apex-meeting' ? this.apexMeeting : null;
@@ -848,7 +868,7 @@ export class Game {
     this.state = 'countdown';
     this.countdownStartAt = Number.isFinite(options?.startAt) ? options.startAt : null;
     this.countdown = this.countdownStartAt === null
-      ? CONFIG.race.countdownSeconds
+      ? (options.retry ? CONFIG.race.retrySeconds : CONFIG.race.countdownSeconds)
       : Math.max(0, (this.countdownStartAt - Date.now()) / 1000);
     return true;
   }
@@ -947,6 +967,7 @@ export class Game {
     const cloud = this.platform.dataStorage;
     if (!cloud) return;
     this._cloudAttached = true;
+    setTokenMirror(cloud); // leaderboard/online tokens follow the account to other devices too
     // Flush in-memory progress to the device copy first, then load the cloud+device merge. This also runs
     // when a slow SDK attaches mid-race: skipping the load there let the next save overwrite the cloud save.
     this.career.save();

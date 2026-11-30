@@ -375,6 +375,7 @@ export class Career {
   }
 
   isMapUnlocked(mapId) {
+    if (this.trialMap === mapId) return true; // one visit on a test drive (Game.selectMap)
     const gate = MAP_UNLOCKS[mapId];
     if (!gate) return Boolean(MAPS[mapId]);
     if (this.level >= gate.level) return true;

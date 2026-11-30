@@ -9,6 +9,8 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 // the shifter and the hydraulic handbrake move every frame, and the gauge cluster is a live canvas.
 
 const DRIVER_X = -0.37;
+/** Seat, seat shell and cage meshes live on this layer so the camera can hide them while looking back. */
+export const COCKPIT_REAR_LAYER = 5;
 export const COCKPIT_EYE = Object.freeze({ x: DRIVER_X, y: 1.03, z: 0.31 });
 
 const WHEEL_RADIUS = 0.172;
@@ -220,6 +222,7 @@ export class Cockpit extends THREE.Group {
       textureRallySurface(red, 'Webbing');
     }
     this.cageMaterial = cage;
+    this.rearHidden = new Set([seat, seatShell, cage]);
 
     // ---- bonnet seen through the windscreen (body paint), wipers at its base
     if (this.paint) {
@@ -713,7 +716,10 @@ export class Cockpit extends THREE.Group {
       });
       const merged = mergeGeometries(prepared, false);
       geometries.forEach((g) => g.dispose());
-      if (merged) this.mesh(merged, material, this, { cast: material !== this.paint });
+      if (merged) {
+        const m = this.mesh(merged, material, this, { cast: material !== this.paint });
+        if (this.rearHidden.has(material)) m.layers.set(COCKPIT_REAR_LAYER);
+      }
     }
     this.statics.clear();
   }
@@ -820,7 +826,13 @@ export class Cockpit extends THREE.Group {
     this.shiftStick.updateMatrix();
     this.handbrake.updateMatrix();
     this.handbrakeLever.updateMatrix();
-    this.updateMatrixWorld(true);
+    // Only the lever poses read world matrices (localToWorld / worldToLocal): refresh this group
+    // and the two lever subtrees instead of walking every static mesh, arm and gauge (the render
+    // pass refreshes the rest, as the car's transform changes every frame).
+    this.matrixWorld.copy(this.matrix);
+    if (this.parent) this.matrixWorld.premultiply(this.parent.matrixWorld);
+    this.shifter.updateMatrixWorld(true);
+    this.handbrake.updateMatrixWorld(true);
   }
 
   /** Position and orientation (cockpit space) of a fist gripping the rim at `angle` clockwise from 12. */

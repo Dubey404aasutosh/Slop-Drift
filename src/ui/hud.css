@@ -683,6 +683,10 @@
 /* Replay: the world full screen, one slim bar on top (Hud.showReplay). */
 .sdh-replay { position: absolute; top: max(0.8em, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 6; display: flex; align-items: center; gap: 0.8em; padding: 0.4em 0.5em 0.4em 0.9em; background: var(--board); color: var(--chalk); border-radius: var(--r); box-shadow: var(--hard-sm); white-space: nowrap; }
 .sdh-replay[hidden] { display: none; }
+/* Replay clip mode: nothing over the picture; 'vertical' also masks the sides to a centred 9:16 frame. */
+.sdh[data-clip] .sdh-replay { display: none; }
+.sdh-clip-frame { display: none; }
+.sdh[data-clip="vertical"] .sdh-clip-frame { display: block; position: fixed; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); height: 100%; aspect-ratio: 9 / 16; max-width: 100%; box-shadow: 0 0 0 100vmax #000; pointer-events: none; z-index: 5; }
 .sdh[data-screen="replay"] .sdh-checkpoints,
 .sdh[data-screen="replay"] .sdh-toasts,
 .sdh[data-screen="replay"] .sdh-slogan,
