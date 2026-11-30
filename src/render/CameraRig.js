@@ -281,7 +281,9 @@ export class CameraRig {
       const cockpit = this.mode === 'cockpit';
       const interiorSpeedFov = speedFov * (cockpit ? 0.55 : 0.8);
       this.interiorQuaternion.slerp(state.quaternion, 1 - Math.exp(-22 * dt));
-      if (this.mode === 'hood') offset.set(0, 1.3, -0.6);
+      // Bonnet camera follows each car's own seat height (a fixed point floated over the GT3 R's roof
+      // and sat inside the 4x4's cowl); for the hatch this is the old (0, 1.3, -0.6).
+      if (this.mode === 'hood') offset.set(0, this.cockpitEye.y + 0.09, this.cockpitEye.z - 0.84);
       // Driver's eye in the seat (chassis space plus the chassis' 0.13 m ride height).
       else offset.set(this.cockpitEye.x, this.cockpitEye.y, this.cockpitEye.z);
       position.copy(offset).applyQuaternion(state.quaternion).add(state.position);
@@ -315,6 +317,20 @@ export class CameraRig {
           const ceil = loc.y + cave.shellHeight - 1.6;
           if (position.y > ceil) position.y = ceil;
         }
+      }
+      // Tokyo: keep the chase camera under the Parkade deck above (beams ~4.2 m) and tunnel trusses (4.24 m).
+      if (this.world.tokyoObstacleHash) {
+        const ground = state.position.y - 0.45;
+        const pk = this.world.parkade;
+        let roof = null;
+        if (pk?.rise) {
+          const px = state.position.x - pk.cx;
+          const pz = state.position.z - pk.cz;
+          const inside = ((px * pk.ax + pz * pk.az) / 67) ** 2 + ((px * pk.bx + pz * pk.bz) / 41) ** 2 < 1;
+          if (inside && ground < 6 * pk.rise - 0.8) roof = ground + 3.9; // the top deck (7F) is open sky
+        }
+        if (roof === null && ground < -2) roof = ground + 3.7; // below the city fill: a tunnel
+        if (roof !== null && position.y > roof) position.y = roof;
       }
 
       const lead = 4.2 + Math.min(8, planarSpeed * 0.12) + this.drift * 1.2;

@@ -5,6 +5,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { createRandom } from '../world/noise.js';
 import { FLOOR_NAMES, FLOOR_RISE } from '../world/Tokyo.js';
 import { CityBatch, cityColors, reflectionTexture, signTexture } from './tokyoKit.js';
+import { nextTask } from '../core/yield.js';
 
 const towerUrl=new URL('../assets/maps/tokyo-tower.glb',import.meta.url).href;
 const facades={
@@ -198,21 +199,28 @@ export class TokyoCity {
     this.horizon.renderOrder=-10;this.group.add(this.horizon);
     this.parked=new T.Group();this.group.add(this.parked);
     this.setQuality(quality);
-    this.buildSky();
-    this.buildGround();
-    this.buildStreets();
-    this.kit.layered=true;
-    this.buildParkade();
-    this.kit.layered=false;
-    this.buildLandmarks();
-    this.stops=buildStreetStops(this);
-    this.driftSectors=buildDriftSectors(this);
-    this.buildStreetDetail();
-    this.buildLampHalos();
-    this.life=new TokyoLife(this);
-    this.kit.flush();
-    this.setParking(false);
-    this.world.setObstacles([]);
+    // ~600 ms of city building, spread over tasks so the loading screen keeps painting; Game awaits `ready`.
+    this.ready=(async()=>{
+      this.buildSky();
+      this.buildGround();
+      await nextTask();
+      this.buildStreets();
+      await nextTask();
+      this.kit.layered=true;
+      this.buildParkade();
+      this.kit.layered=false;
+      await nextTask();
+      this.buildLandmarks();
+      this.stops=buildStreetStops(this);
+      this.driftSectors=buildDriftSectors(this);
+      await nextTask();
+      this.buildStreetDetail();
+      this.buildLampHalos();
+      this.life=new TokyoLife(this);
+      this.kit.flush();
+      this.setParking(false);
+      this.world.setObstacles([]);
+    })();
     this.lights=Array.from({length:3},()=>{
       const l=new T.PointLight(0xffffff,0,38,2);this.group.add(l);return l;
     });
@@ -1379,12 +1387,12 @@ export class TokyoCity {
         this.part(f,0,side,4.4,.54,4.7,.54,this.lit,color);
       }
       this.part(f,0,0,7.5,.75,.48,span*2+.6,this.steel,0x747b84);
-      this.part(f,0,0,7.92,9.2,1.65,.58,this.sign(0,false,[label,english],'#5a263c'),'box',Math.PI/2);
+      this.part(f,0,0,7.92,9.2,1.65,.58,this.sign(0,false,[label,english],'#5a263c'),0xffffff,'box',Math.PI/2);
       for(let v=-span+1;v<span;v+=2)this.part(f,0,v,7,.3,.23,.3,this.lit,color,'lamp');
     }
     const trap=roads[2].frameAt(1520,{});
     this.part(trap,0,-10.7,3.5,.28,7,.28,this.steel,0x7c8493);
-    this.part(trap,0,-10.7,7.2,3.8,1.3,.35,this.sign(0,false,['速度計測','SPEED CAMERA'],'#684122'),'box',Math.PI/2);
+    this.part(trap,0,-10.7,7.2,3.8,1.3,.35,this.sign(0,false,['速度計測','SPEED CAMERA'],'#684122'),0xffffff,'box',Math.PI/2);
     this.part(trap,0,-9.9,5.9,.82,.38,.42,this.concrete,0x747880);
     this.part(trap,-.43,-9.9,5.91,.06,.18,.18,this.lit,0xf14c44);
     const overlook=roads[2].frameAt(180,{});
@@ -1626,7 +1634,9 @@ export class TokyoCity {
       // head become one of the three recycled point lights floods the whole
       // junction (and its zebra bars) in a single saturated colour. Reserve
       // the dynamic lights for actual lamps and shopfronts.
-      const near=this.sources.filter(s=>s.kind!=='signal'&&s.p.distanceToSquared(pos)<55**2).sort((a,b)=>a.p.distanceToSquared(pos)-b.p.distanceToSquared(pos));
+      const near=this.nearScratch||(this.nearScratch=[]);near.length=0;
+      for(const s of this.sources)if(s.kind!=='signal'&&s.p.distanceToSquared(pos)<55**2)near.push(s);
+      near.sort((a,b)=>a.p.distanceToSquared(pos)-b.p.distanceToSquared(pos));
       this.lights.forEach((light,i)=>{
         const s=near[i];light.intensity=s?s.power:0;
         if(s){light.position.copy(s.p);light.color.setHex(s.color)}

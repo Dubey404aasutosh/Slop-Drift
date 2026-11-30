@@ -611,6 +611,31 @@ function testDriftScorer() {
   for (let i = 0; i < 240; i++) scorer.update(DT, v.getState(), controls());
   const snap = scorer.snapshot();
   check('drift is detected and banked', started && snap.bank > 0, `bank ${snap.bank}`);
+
+  // Synthetic slides: speed 25 m/s at +/-30 deg of slip, held for `hold` seconds per side.
+  const slide = (deg, surface = SURFACE.ASPHALT) => {
+    const a = deg * DEG;
+    return { velocity: { x: 25 * Math.sin(a), y: 0, z: -25 * Math.cos(a) }, forward: { x: 0, y: 0, z: -1 }, right: { x: 1, y: 0, z: 0 }, surface, handbrake: true };
+  };
+  const chain = (hold, sides, surface) => {
+    const sc = new DriftScorer();
+    let maxMult = 1;
+    let transitions = 0;
+    for (let k = 0; k < sides; k++) {
+      for (let t = 0; t < hold; t += DT) {
+        const out = sc.update(DT, slide(k % 2 ? -30 : 30, surface), controls({ handbrake: true }));
+        maxMult = Math.max(maxMult, out.multiplierExact);
+        if (sc.styleEvent?.kind === 'transition') transitions++;
+      }
+    }
+    return { sc, maxMult, transitions };
+  };
+  const held = chain(1.2, 2);
+  check('held transition scores once and adds at most +0.5x on the flip', held.transitions === 1 && held.maxMult < 2.0, `transitions ${held.transitions}, mult ${held.maxMult.toFixed(2)}`);
+  const wiggle = chain(0.5, 12);
+  check('quick wiggles earn no transition bonus', wiggle.transitions === 0, `transitions ${wiggle.transitions}`);
+  const grass = chain(1.5, 1, SURFACE.GRASS);
+  check('grass donuts do not start a scored drift', grass.sc.snapshot().bank === 0 && !grass.sc.snapshot().active, `bank ${grass.sc.snapshot().bank}`);
 }
 
 

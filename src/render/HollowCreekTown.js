@@ -593,6 +593,10 @@ export class HollowCreekTown {
       for(const mesh of group.children)mesh.receiveShadow=shadows;
     }
     this.cave?.group.traverse(o=>{if(o.isMesh)o.receiveShadow=shadows;});
+    // Torch lights in the cave by tier (8 / 4 / 2): each one is evaluated per pixel by every lit material.
+    // Set once per quality change (a light-count change recompiles shaders, so never per frame).
+    const caveLights=!q||q.shadowMapSize>=2048?8:q.shadowMapSize>0?4:2;
+    this.cave?.lights?.forEach((light,i)=>{light.visible=i<caveLights;});
     this.weather?.setQuality?.(q);
   }
   update(position,dt=0,night=this.weather.night,carPosition=position){
@@ -627,7 +631,10 @@ export class HollowCreekTown {
     this.weather.update(position,dt,night,(this.weatherStrength??1)*this.effectScale,insideCave);
     this.cave?.update(dt,carPosition,insideCave);
     this.bats?.update(dt,this.clock,carPosition,insideCave,night);
-    if(this.forestEyeMesh && carPosition){
+    // Eyes only show at night outside the cave; hide them once on the way out, then skip the loop.
+    const eyesOn=night && !insideCave;
+    if(this.forestEyeMesh && carPosition && (eyesOn || this.eyesLive!==false)){
+      this.eyesLive=eyesOn;
       for(let i=0;i<this.forestEyes.length;i+=1){
         const e=this.forestEyes[i];
         const dist=Math.hypot(e.x-carPosition.x,e.z-carPosition.z);

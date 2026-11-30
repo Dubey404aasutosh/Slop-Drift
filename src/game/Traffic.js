@@ -8,8 +8,8 @@ import { createCarModel } from '../render/ModelCar.js';
 import { getPaint } from '../config.js';
 import { createRandom } from '../world/noise.js';
 
-/** Events that stay clear of traffic: scored drifting and the track-day meeting. */
-export const NO_TRAFFIC_MODES = new Set(['drift', 'apex-meeting']);
+/** Events that stay clear of traffic: scored drifting, the track-day meeting and the indoor Parkade climbs. */
+export const NO_TRAFFIC_MODES = new Set(['drift', 'apex-meeting', 'parkade', 'parkdown']);
 
 const SPACING = 130; // metres of road per traffic car
 const MAX_CARS = 16;
@@ -93,7 +93,8 @@ export function flattenCar(model) {
   model.traverseVisible((node) => {
     if (!node.isMesh || node.isInstancedMesh || Array.isArray(node.material)) return;
     const geometry = node.geometry.clone().applyMatrix4(new THREE.Matrix4().multiplyMatrices(inverse, node.matrixWorld));
-    for (const name of Object.keys(geometry.attributes)) if (!['position', 'normal', 'uv'].includes(name)) geometry.deleteAttribute(name);
+    // Keep vertex colour: the Hill 4x4's baked AO lives in COLOR_0.
+    for (const name of Object.keys(geometry.attributes)) if (!['position', 'normal', 'uv', 'color'].includes(name)) geometry.deleteAttribute(name);
     if (!geometry.index) geometry.setIndex([...Array(geometry.attributes.position.count).keys()]);
     if (!byMaterial.has(node.material)) byMaterial.set(node.material, []);
     byMaterial.get(node.material).push(geometry);
@@ -101,8 +102,9 @@ export function flattenCar(model) {
   const flat = new THREE.Group();
   flat.name = 'TrafficCar';
   for (const [material, parts] of byMaterial) {
-    const withUv = parts.every((g) => g.attributes.uv);
-    if (!withUv) for (const g of parts) g.deleteAttribute('uv');
+    for (const attr of ['uv', 'color']) {
+      if (!parts.every((g) => g.attributes[attr])) for (const g of parts) g.deleteAttribute(attr);
+    }
     const merged = parts.length > 1 ? mergeGeometries(parts, false) : parts[0];
     if (!merged) continue;
     const mesh = new THREE.Mesh(merged, material);
@@ -146,7 +148,8 @@ export class Traffic {
   clear() {
     for (const car of this.cars) {
       this.group.remove(car.model);
-      car.model.traverse((node) => node.geometry?.dispose());
+      // Each traffic car owns its material copies (number canvases, tyre coats): free them with the geometry.
+      car.model.traverse((node) => { node.geometry?.dispose(); node.material?.dispose?.(); });
     }
     this.cars = [];
     this.road = null;
@@ -171,7 +174,8 @@ export class Traffic {
         car.armed = true;
         continue;
       }
-      car.model.position.set(x, frame.y + frame.ry * side, z);
+      const y = frame.y + frame.ry * side;
+      car.model.position.set(x, y, z);
       up.set(frame.nx, frame.ny, frame.nz);
       back.set(-frame.tx * travel, -frame.ty * travel, -frame.tz * travel);
       right.crossVectors(up, back).normalize();
@@ -183,13 +187,17 @@ export class Traffic {
       const dz = state.position.z - z;
       const along = -(dx * back.x + dz * back.z);
       const across = dx * right.x + dz * right.z;
-      if (Math.hypot(dx, dz) > 20) {
+      // Different deck (viaduct above or below): no contact.
+      if (Math.hypot(dx, dz) > 20 || Math.abs(state.position.y - y) > 2.2) {
         car.armed = true;
         continue;
       }
       const verdict = judgePass(along, across, state.speed);
       if (verdict === 'crash') {
-        if (car.armed) outcome = 'crash';
+        if (car.armed) {
+          outcome = 'crash';
+          this.lastHit = { x, y, z };
+        }
         car.armed = false;
       } else if (verdict === 'nearMiss' && car.armed && outcome !== 'crash') {
         car.armed = false;
