@@ -102,6 +102,8 @@ check('takeChallenge prefers CrazyGames invite params', (() => {
 }
 check('players with finished races before the lesson skip it', new DriftLesson(memoryStorage(), { experienced: true }).startRun() === false);
 check('three steps, each with keyboard and touch copy', LESSON_STEPS.length === 3 && LESSON_STEPS.every((s) => s.keys && s.touch));
+const { COACH_SCENES, COACH_TITLES } = await import('../src/ui/coachScenes.js');
+check('every Drift School step has an animated scene and a title', COACH_SCENES.length === LESSON_STEPS.length && COACH_TITLES.length === LESSON_STEPS.length && COACH_SCENES.every((svg) => svg.startsWith('<svg') && svg.includes('<animate')));
 check('storage blocked: the lesson still works for the session', (() => {
   const broken = { getItem: () => { throw new Error('blocked'); }, setItem: () => { throw new Error('blocked'); } };
   const lesson = new DriftLesson(broken);
@@ -129,6 +131,8 @@ check('storage blocked: the lesson still works for the session', (() => {
   check('a new player gets the first race', intent({ career: { profile: { stats: { finishes: 0 }, medals: {} }, daily: () => null } }).id === 'first');
   const daily = intent({});
   check('a returning player with an open daily gets it, with the streak', daily.id === 'daily' && daily.modeId === 'drift' && daily.hint.startsWith('Day 4 streak') && daily.hint.includes('+220 XP'), JSON.stringify(daily));
+  const chips = intent({ career: { profile: { stats: { finishes: 4 }, medals: {} }, daily: () => ({ done: false, modeId: 'climb', modeLabel: 'Summit Climb', text: 'long text', kind: 'time', target: 60.3, clean: true, timeOfDay: 'sunset', xp: 200, streak: 0 }), nextEvent: () => null, nextMedal: () => null, trackKey: (id) => id } });
+  check('the daily card gets a short title, goal chips and the reward instead of a sentence', chips.title === 'SUMMIT CLIMB' && chips.goals.join('|') === 'UNDER 1:00.3|NO RESETS|DUSK' && chips.reward === '+200 XP' && chips.streak === 1, JSON.stringify(chips));
   const next = intent({ career: { profile: { stats: { finishes: 4 }, medals: {} }, daily: () => ({ done: true }), nextEvent: () => 'climb', nextMedal: () => ({ text: 'Bronze 1:21.0' }), trackKey: (id) => `mussoorie.${id}` } });
   check('daily done: the next unmedalled event', next.id === 'next' && next.modeId === 'climb' && next.hint === 'Summit Climb · Bronze 1:21.0 for your first medal', JSON.stringify(next));
   const roam = intent({ career: { profile: { stats: { finishes: 4 }, medals: { 'mussoorie.climb': 'gold' } }, daily: () => ({ done: true }), nextEvent: () => 'climb', nextMedal: () => null, trackKey: (id) => `mussoorie.${id}` } });
@@ -151,8 +155,50 @@ check('storage blocked: the lesson still works for the session', (() => {
   {
     const { p, calls } = make();
     let finished = 0;
-    for (let i = 0; i < 6; i += 1) { p.lastAdTime = 0; await p.requestMidgameAd({ onFinish: () => { finished += 1; } }); }
-    check('at most 3 interstitials a session', calls.length === 3 && finished === 6, `${calls.length} ads, ${finished} continues`);
+    for (let i = 0; i < 10; i += 1) { p.lastAdTime = 0; await p.requestMidgameAd({ onFinish: () => { finished += 1; } }); }
+    check('at most 8 interstitials a session', calls.length === 8 && finished === 10, `${calls.length} ads, ${finished} continues`);
+  }
+  {
+    const { p } = make();
+    let before = 0;
+    let cleared = 0;
+    p.sdk.banner = { clearAllBanners: () => { cleared += 1; } };
+    await p.requestMidgameAd({ onBeforeRequest: () => { before += 1; } });
+    check('onBeforeRequest and clearAllBanners run before ad dispatch', before === 1 && cleared === 1 && !p.adActive);
+  }
+  {
+    const prevWindow = globalThis.window;
+    let authCb = null;
+    globalThis.window = {
+      CrazyGames: {
+        SDK: {
+          environment: 'crazygames',
+          init: async () => {},
+          user: {
+            isUserAccountAvailable: true,
+            getUser: async () => ({ username: 'cg_driver', profilePictureUrl: 'https://img.example/u.png' }),
+            addAuthListener: (cb) => { authCb = cb; },
+            showAuthPrompt: async () => ({ username: 'cg_login', profilePictureUrl: 'https://img.example/login.png' }),
+          },
+        },
+      },
+    };
+    const p = new CrazyGamesPlatform();
+    const seenAuth = [];
+    p.addAuthListener((u) => seenAuth.push(u));
+    await p.init();
+    const details = await p.getUserDetails();
+    authCb?.({ username: 'cg_mid_login', profilePictureUrl: 'https://img.example/mid.png' });
+    const prompted = await p.showAuthPrompt();
+    check('SDK user details, auth listener and showAuthPrompt work cleanly',
+      details?.username === 'cg_driver' && details?.profilePictureUrl === 'https://img.example/u.png'
+      && seenAuth.length === 2 && seenAuth[0].username === 'cg_mid_login' && prompted?.username === 'cg_login');
+    globalThis.window.CrazyGames.SDK.environment = 'disabled';
+    const disabledPlatform = new CrazyGamesPlatform();
+    await disabledPlatform.init();
+    check('disabled SDK environment isolates safely', !disabledPlatform.initialized && disabledPlatform.adsBlocked && !disabledPlatform.rewardedAvailable);
+    if (prevWindow === undefined) delete globalThis.window;
+    else globalThis.window = prevWindow;
   }
   {
     const { p, calls } = make();

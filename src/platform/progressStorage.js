@@ -70,8 +70,62 @@ export function mergeProfiles(aText, bText) {
   const db = other.daily || {};
   if (String(db.lastDoneDate || '') > String(da.lastDoneDate || '')) out.daily = { ...db };
   else if (db.lastDoneDate === da.lastDoneDate && (Number(db.streak) || 0) > (Number(da.streak) || 0)) out.daily = { ...da, streak: db.streak };
+  // Daily check-in streak: keep whichever save claimed most recently (or higher day/grandClaims).
+  const ca = base.checkIn || {};
+  const cb = other.checkIn || {};
+  if (String(cb.lastClaimDate || '') > String(ca.lastClaimDate || '')) out.checkIn = { ...cb };
+  else if (cb.lastClaimDate === ca.lastClaimDate && (Number(cb.day) || 0) > (Number(ca.day) || 0)) out.checkIn = { ...cb };
+  if (out.checkIn) out.checkIn.grandClaims = Math.max(Number(ca.grandClaims) || 0, Number(cb.grandClaims) || 0);
   // shortcut: credits stay with the higher-XP copy (no spend log to reconcile two wallets); add a delta log if duping shows up.
   return JSON.stringify(out);
+}
+
+/** Merge two per-track record maps: keep the fastest time / highest score for every track key. */
+export function mergeRecords(aText, bText) {
+  let a; let b;
+  try { a = JSON.parse(aText); } catch { return bText; }
+  try { b = JSON.parse(bText); } catch { return aText; }
+  if (!a || typeof a !== 'object' || Array.isArray(a)) return bText;
+  if (!b || typeof b !== 'object' || Array.isArray(b)) return aText;
+  const out = { ...a };
+  for (const [track, rb] of Object.entries(b)) {
+    if (!rb || typeof rb !== 'object') continue;
+    const ra = out[track];
+    if (!ra || typeof ra !== 'object') {
+      out[track] = rb;
+      continue;
+    }
+    const merged = { ...ra, ...rb };
+    if (Number.isFinite(ra.time) && Number.isFinite(rb.time)) merged.time = Math.min(ra.time, rb.time);
+    else if (Number.isFinite(ra.time)) merged.time = ra.time;
+    if (Number.isFinite(ra.score) && Number.isFinite(rb.score)) merged.score = Math.max(ra.score, rb.score);
+    else if (Number.isFinite(ra.score)) merged.score = ra.score;
+    out[track] = merged;
+  }
+  return JSON.stringify(out);
+}
+
+/** Merge two settings objects, preserving readable valid settings JSON. */
+export function mergeSettings(aText, bText) {
+  let a; let b;
+  try { a = JSON.parse(aText); } catch { return bText; }
+  try { b = JSON.parse(bText); } catch { return aText; }
+  if (!a || typeof a !== 'object' || Array.isArray(a)) return bText;
+  if (!b || typeof b !== 'object' || Array.isArray(b)) return aText;
+  return JSON.stringify({ ...b, ...a });
+}
+
+/** Merge drift lesson state so progress or completion on either device is never lost. */
+export function mergeLesson(aText, bText) {
+  let a; let b;
+  try { a = JSON.parse(aText); } catch { return bText; }
+  try { b = JSON.parse(bText); } catch { return aText; }
+  if (!a || typeof a !== 'object') return bText;
+  if (!b || typeof b !== 'object') return aText;
+  const step = Math.max(Number(a.step) || 0, Number(b.step) || 0);
+  const runs = Math.max(Number(a.runs) || 0, Number(b.runs) || 0);
+  const done = Boolean(a.done || b.done);
+  return JSON.stringify({ step, runs, done });
 }
 
 /**

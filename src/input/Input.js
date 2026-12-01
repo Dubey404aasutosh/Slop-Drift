@@ -21,7 +21,7 @@ export const KEY_BINDINGS = Object.freeze({
   headlights: ['KeyH'],
   neon: ['KeyG'],
   mute: ['KeyM'],
-  pause: ['KeyP', 'Escape'],
+  pause: ['KeyP'],
   debug: ['F1'],
   lookBack: ['KeyB'],
   fullscreen: ['KeyF'],

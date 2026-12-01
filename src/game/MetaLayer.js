@@ -12,6 +12,9 @@ import { RouteProgress, formatRaceTime } from './PartyRace.js';
 import * as THREE from 'three';
 import { track } from '../net/telemetry.js';
 
+/** Garage look of a car you have not unlocked yet. */
+const LOCKED_PAINT = Object.freeze({ color: 0x2b2c2f, metalness: 0.15, roughness: 0.72, clearcoat: 0.1 });
+
 const ghostPosition = new THREE.Vector3();
 const ghostQuaternion = new THREE.Quaternion();
 const SPLIT_BUCKETS = 100;
@@ -282,22 +285,16 @@ export class MetaLayer {
     hud.onTestDriveCar = (carId) => {
       const activateTrial = () => {
         if (!career.startTrialCar(carId)) return;
+        hud.applyTestDrive?.(carId);
         this.applyLook(this.game.car);
         this.refreshAll();
         this.game.partyRace?.pushView?.();
         hud.toast(`Test Drive active: ${getCar(carId).label} for 1 run!`, 'good');
       };
-      if (this.game.platform?.initialized) {
-        this.game.audio?.silence?.();
-        this.game.platform.requestRewardedAd({
-          onStart: () => this.game.audio?.setAdMuted?.(true),
-          onReward: activateTrial,
-          onFinish: () => { this.game.audio?.setAdMuted?.(false); this.refreshProfile(); },
-          onUnavailable: () => hud.toast('No ad available right now. Try again in a bit.', 'info'),
-        });
-      } else {
-        activateTrial();
-      }
+      this.game.runRewardedAd({
+        onReward: activateTrial,
+        onFinish: () => this.refreshProfile(),
+      });
     };
     hud.onDoubleRewards = () => {
       const applyDouble = () => {
@@ -309,17 +306,10 @@ export class MetaLayer {
         hud.applyAdDoubleBonus?.(bonus);
         hud.toast(`2x Bonus! +${bonus.xpBonus} XP · +${bonus.crBonus} CR`, 'good');
       };
-      if (this.game.platform?.initialized) {
-        this.game.audio?.silence?.();
-        this.game.platform.requestRewardedAd({
-          onStart: () => this.game.audio?.setAdMuted?.(true),
-          onReward: applyDouble,
-          onFinish: () => { this.game.audio?.setAdMuted?.(false); this.refreshProfile(); },
-          onUnavailable: () => hud.toast('No ad available right now. Try again in a bit.', 'info'),
-        });
-      } else {
-        applyDouble();
-      }
+      this.game.runRewardedAd({
+        onReward: applyDouble,
+        onFinish: () => this.refreshProfile(),
+      });
     };
     hud.onStartDaily = () => {
       const daily = career.daily();
@@ -349,6 +339,60 @@ export class MetaLayer {
     hud.onRaceLeaderboardGhost = (modeId, playerId) => this.raceLeaderboardGhost(modeId, playerId);
     hud.onWatchReplay = (source, info) => this.watchReplay(source, info);
     hud.onReplayExit = () => this.game.stopReplay();
+    hud.onCheckInClaim = (doubled = false) => {
+      const claim = () => {
+        const res = career.claimCheckIn({ doubled });
+        if (!res) return;
+        this.game.audio?.purchase?.();
+        this.refreshAll();
+        this.flushEvents();
+        const extra = res.carUnlocked ? ` · ${res.carUnlocked.label} unlocked!` : '';
+        hud.toast(`Day ${res.day} claimed! +${res.creditsGained} CR${res.xpGained ? ` · +${res.xpGained} XP` : ''}${extra}`, 'good');
+      };
+      if (doubled) this.game.runRewardedAd({ onReward: claim, onFinish: () => this.refreshProfile() });
+      else claim();
+    };
+    hud.onCheckInRescue = () => {
+      this.game.runRewardedAd({
+        onReward: () => {
+          const status = career.rescueCheckInStreak();
+          if (status) {
+            this.refreshAll();
+            hud.toast(`Streak restored! Ready for Day ${status.currentDay}`, 'good');
+          }
+        },
+        onFinish: () => this.refreshProfile(),
+      });
+    };
+    hud.onGarageAdCredits = () => {
+      const offer = career.adCreditOffer();
+      if (!offer.ready) {
+        hud.toast('Daily ad credit limit reached. Come back tomorrow!', 'info');
+        return;
+      }
+      this.game.runRewardedAd({
+        onReward: () => {
+          const res = career.claimAdCredits();
+          if (!res) return;
+          this.game.audio?.purchase?.();
+          this.refreshAll();
+          hud.toast(`+${res.amount} CR added! (${res.remaining} left today)`, 'good');
+        },
+        onFinish: () => this.refreshProfile(),
+      });
+    };
+    hud.onTryPaint = (paintId) => {
+      if (!paintId) return;
+      this.game.runRewardedAd({
+        onReward: () => {
+          if (!career.startTrialPaint(paintId)) return;
+          this.applyLook(this.game.car);
+          this.refreshAll();
+          hud.toast(`Wrap trial active for 1 run!`, 'good');
+        },
+        onFinish: () => this.refreshProfile(),
+      });
+    };
   }
 
   publicProfile() {
@@ -375,6 +419,11 @@ export class MetaLayer {
       rookie: (this.career.profile.stats?.finishes || 0) === 0,
       // Off CrazyGames a test drive is free; on CrazyGames it needs a rewarded ad that can play.
       testDriveReady: !this.game.platform?.initialized || Boolean(this.game.platform?.rewardedAvailable),
+      avatarUrl: this.game.platformUser?.profilePictureUrl || null,
+      loggedIn: Boolean(this.game.platformUser),
+      canLogin: Boolean(this.game.platform?.userAvailable && !this.game.platformUser),
+      weekendActive: Boolean(this.career.isWeekendEvent?.()),
+      freeRoamUsed: { ...(this.career.profile.freeRoamUsed || {}) },
     });
     this.syncNetProfile();
   }
@@ -395,7 +444,15 @@ export class MetaLayer {
     hud.setDaily(career.daily());
     hud.setRivals?.(career.rivals(undefined, this.game.records));
     hud.setAchievements(career.achievements());
-    hud.setGarage(career.garage());
+    hud.setGarage({
+      ...career.garage(),
+      adCredits: career.adCreditOffer(),
+      rewardedReady: !this.game.platform?.initialized || Boolean(this.game.platform?.rewardedAvailable),
+    });
+    hud.setCheckIn?.(career.checkInStatus(), {
+      rewardedReady: !this.game.platform?.initialized || Boolean(this.game.platform?.rewardedAvailable),
+      canAutoOpen: (career.profile.stats?.finishes || 0) >= 1,
+    });
   }
 
   applyLook(car, overrideCarId = null) {
@@ -405,8 +462,13 @@ export class MetaLayer {
       this.game.setCar(activeCarId);
       car = this.game.car;
     }
+    // A locked car previewed in the garage stays matte grey-black (no rims colour, no neon) until it is yours.
+    if (overrideCarId && !this.career.isCarUnlocked?.(overrideCarId) && this.career.trialCar !== overrideCarId) {
+      car.setLook({ paint: LOCKED_PAINT, rimColor: 0x1b1c1e, number: cosmetics.number, neon: getNeon('off') });
+      return;
+    }
     car.setLook({
-      paint: getPaint(cosmetics.paint),
+      paint: getPaint(this.career.activePaintId?.() || cosmetics.paint),
       rimColor: (RIM_OPTIONS.find((rim) => rim.id === cosmetics.rim) || RIM_OPTIONS[0]).color,
       number: cosmetics.number,
       neon: getNeon(cosmetics.neon && cosmetics.neon !== 'off' ? cosmetics.neon : getCar(activeCarId).neon || cosmetics.neon),
@@ -427,7 +489,17 @@ export class MetaLayer {
     hud.setLeaderboard(modeId, { status: 'loading', entries: [] });
     try {
       const window = hud.lbWindow === 'week' ? 'week' : 'all';
-      const response = this.leaderboard ? await this.leaderboard.top(this.trackKey(modeId), 50, window) : this.localBoard(modeId);
+      const key = this.trackKey(modeId);
+      const response = this.leaderboard ? await this.leaderboard.top(key, 50, window) : this.localBoard(modeId);
+      if (response?.status === 'online' && window === 'all') {
+        const me = (response.entries || []).find((e) => e.isMe);
+        if (me && Number.isFinite(me.rank)) {
+          const { prevRank, dropped } = this.career.recordLeaderboardRank?.(key, me.rank) || {};
+          if (dropped) {
+            hud.toast(`Overtaken on ${getMode(modeId).label}! Dropped #${prevRank} → #${me.rank}`, 'warn');
+          }
+        }
+      }
       hud.setLeaderboard(modeId, { status: response.status, entries: response.entries, window: response.status === 'online' ? window : 'all' });
     } catch {
       hud.setLeaderboard(modeId, { status: 'error', entries: [] });
@@ -505,7 +577,19 @@ export class MetaLayer {
       const data = loadLocalGhost(key);
       if (data) choice = { data, kind: 'pb', playerId: profile.id };
     }
-    if (!ghostsUnlocked) choice = null;
+    if (!choice && modeId !== 'roam' && !this.duel) {
+      const mode = getMode(modeId);
+      const route = this.game.world?.routes?.[mode.route];
+      const targets = medalTargets(key);
+      if (route && targets?.kind === 'time' && Number.isFinite(targets.bronze)) {
+        const pace = buildPaceGhost(this.game.world, route, mode.laps || 1, targets.bronze, {
+          name: 'Bronze Pace',
+          paint: 'arctic-splinter',
+          modeId: key,
+        });
+        if (pace) choice = { data: pace, kind: 'pace' };
+      }
+    }
     // A duel always shows the rival's car, whatever the ghost unlock or toggle says.
     if (this.duel) {
       choice = { data: this.duel.ghost, kind: 'rival' };
@@ -634,20 +718,23 @@ export class MetaLayer {
 
   finish(result) {
     const modeId = result.modeId;
-    const beatGhost = this.ghost?.kind === 'leaderboard' && (modeId === 'drift' ? result.score > this.ghost.data.score : result.time < this.ghost.data.time);
+    const extended = Boolean(result.timeExtended);
+    const beatGhost = !extended && this.ghost?.kind === 'leaderboard' && (modeId === 'drift' ? result.score > this.ghost.data.score : result.time < this.ghost.data.time);
     if (beatGhost) this.career.onBeatGhost();
-    if (this.duel && this.career.run?.rivalId) this.career.run.rivalFinish = this.rivalFinishTime(result.time);
+    if (this.duel && this.career.run?.rivalId && !extended) this.career.run.rivalFinish = this.rivalFinishTime(result.time);
     const rewards = this.career.finishRun(result, { settings: this.game.settings, carId: this.game.carId });
     if (rewards) rewards.upNext = this.upNext(modeId);
     const ghost = this.recorder.active ? this.recorder.finish(result.time, result.score) : null;
     // Kept for the results screen's Watch replay (this run, whether or not it was a record).
     this.lastRunGhost = ghost;
-    if (ghost) {
+    if (ghost && !extended) {
       if (result.isRecord) saveLocalGhost(this.trackKey(modeId), ghost);
       // Every ranked finish goes up, not just records: it may be this week's best (the server keeps only improvements).
       this.submit(modeId, result, ghost);
     }
-    if (rewards?.trialEnded || this.career.clearTrialCar()) {
+    const trialCarEnded = rewards?.trialEnded || this.career.clearTrialCar();
+    const trialPaintEnded = rewards?.trialPaintEnded || this.career.clearTrialPaint?.();
+    if (trialCarEnded || trialPaintEnded) {
       this.applyLook(this.game.car);
       this.syncNetProfile();
     }
@@ -670,15 +757,14 @@ export class MetaLayer {
     return { modeId: mode ? mode.id : null, modeLabel: mode?.label || null, daily: this.career.daily(), unlock: this.career.nextUnlock(), nextMap: this.career.nextMap?.() || null, testDrive: this.testDriveOffer() };
   }
 
-  /** The next locked car when it is within two levels: worth a one-run test drive (rewarded ad on CrazyGames). */
+  /** The cheapest locked car once the player has half its price: worth a one-run test drive (rewarded ad on CrazyGames). */
   testDriveOffer() {
     if (this.career.trialCar) return null;
-    const level = this.career.level;
     const next = CARS
-      .filter((car) => !this.career.isCarUnlocked(car.id) && CAR_UNLOCKS[car.id])
-      .sort((a, b) => CAR_UNLOCKS[a.id].level - CAR_UNLOCKS[b.id].level)[0];
-    if (!next || CAR_UNLOCKS[next.id].level - level > 2) return null;
-    return { carId: next.id, label: next.label, level: CAR_UNLOCKS[next.id].level };
+      .filter((car) => !this.career.isCarUnlocked(car.id) && CAR_UNLOCKS[car.id]?.earlyCost)
+      .sort((a, b) => CAR_UNLOCKS[a.id].earlyCost - CAR_UNLOCKS[b.id].earlyCost)[0];
+    if (!next || (this.career.credits ?? 0) < CAR_UNLOCKS[next.id].earlyCost / 2) return null;
+    return { carId: next.id, label: next.label, cost: CAR_UNLOCKS[next.id].earlyCost };
   }
 
   async submit(modeId, result, ghost) {
@@ -687,6 +773,7 @@ export class MetaLayer {
       const key = this.trackKey(modeId);
       const response = await this.leaderboard.submit(key, result, encodeGhost(ghost));
       if (response?.accepted && response.improved && response.status === 'online' && Number.isFinite(response.rank)) {
+        this.career.recordLeaderboardRank?.(key, response.rank);
         this.hud.toast(`Global rank #${response.rank} on ${getMode(modeId).label}`, 'good');
         await this.offerGhostAhead(modeId, key, response.rank, result);
       }

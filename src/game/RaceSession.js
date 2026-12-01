@@ -13,6 +13,8 @@ const START_BEHIND = 6; // metres behind the start line for the start pose
 const WRONG_WAY_SPEED = 5; // m/s
 const WRONG_WAY_COS = -0.3; // velocity vs route direction, cos of the angle (about 107 degrees)
 const DEBOUNCE = 1; // seconds a condition must hold before wrong-way / off-road raises
+/** Off the road this long in a race and the car is put back on track (Game.checkStuck): no shortcuts. */
+export const OFF_TRACK_RESET = 5;
 const OFFROAD_MARGIN = 4; // metres beyond halfWidth
 const VALID_MARGIN = 0.75; // metres beyond halfWidth still accepted as a respawn position
 const TELEPORT_FACTOR = 2.5; // travel budget multiplier on speed * dt (s runs faster than speed on the inside of bends)
@@ -29,7 +31,7 @@ function wrapSigned(value, length) {
 }
 
 export class RaceSession {
-  constructor({ world, mode, records = {} }) {
+  constructor({ world, mode, records = {}, raceTimeLimit = null }) {
     if (!world || !mode) throw new Error('RaceSession: world and mode are required');
     const route = world.routes?.[mode.route];
     if (!route) throw new Error(`RaceSession: unknown route '${mode.route}'`);
@@ -63,6 +65,10 @@ export class RaceSession {
     this.totalLaps = this.kind === 'laps' ? laps : this.kind === 'p2p' ? 1 : 0;
     this.timeLimit = this.kind === 'score' ? mode.timeLimit : null;
     this.isRace = this.kind === 'laps' || this.kind === 'p2p';
+    this.raceTimeLimit = this.isRace && !mode.practice && Number(raceTimeLimit) > 0 ? Number(raceTimeLimit) : null;
+    this.timeExtensions = 0;
+    this.maxTimeExtensions = 2;
+    this.timedOut = false;
 
     // Checkpoints as d values, strictly inside (0, finishD), in driving order.
     const cps = [];
@@ -123,9 +129,12 @@ export class RaceSession {
       bestLap: record && typeof record.bestLap === 'number' ? record.bestLap : null,
       lastLap: null,
       progress: 0,
-      timeLeft: this.timeLimit,
+      timeLeft: this.timeLimit ?? this.raceTimeLimit,
+      timeExtended: false,
+      hasRaceLimit: this.raceTimeLimit !== null,
       wrongWay: false,
       offRoad: false,
+      offRoadFor: 0,
     };
   }
 
@@ -154,6 +163,9 @@ export class RaceSession {
     this.respawns += 1;
     if (this.world.apex && this.mode.trackLimits !== false && this.isRace) this.hadInvalidLap = this.lapInvalid = true;
     this._respawnPending = true;
+    // Back on the road: the off-track clock starts over (Game.checkStuck resets at OFF_TRACK_RESET).
+    this._offTimer = 0;
+    this.hud.offRoadFor = 0;
   }
 
   update(dt, state, drift) {
@@ -294,14 +306,36 @@ export class RaceSession {
       this._lastValidD = this.closed ? this._curD : clamp(this._curD, this._minD(), this.finishD);
     }
 
-    // Score attack ends on time.
+    // Score attack ends on time; solo timed races pause on cutoff with optional rewarded extension.
     if (this.kind === 'score' && this.elapsed >= this.timeLimit) {
       this.elapsed = this.timeLimit;
       this._finish(this.timeLimit, events);
+    } else if (!this.finished && this.raceTimeLimit !== null && this.elapsed >= this.raceTimeLimit) {
+      this.elapsed = this.raceTimeLimit;
+      if (!this.timedOut) {
+        this.timedOut = true;
+        events.push({
+          type: 'timeOut',
+          elapsed: this.elapsed,
+          limit: this.raceTimeLimit,
+          canExtend: this.timeExtensions < this.maxTimeExtensions,
+          used: this.timeExtensions,
+        });
+      }
     }
 
     this._writeHud();
     return events;
+  }
+
+  /** Add extra seconds after watching a rewarded ad when a solo race hits its time limit. */
+  extendTime(seconds) {
+    if (this.finished || this.raceTimeLimit === null || !(Number(seconds) > 0)) return false;
+    this.raceTimeLimit += Number(seconds);
+    this.timeExtensions += 1;
+    this.timedOut = false;
+    this._writeHud();
+    return true;
   }
 
   // ---------------------------------------------------------------- internals
@@ -438,7 +472,7 @@ export class RaceSession {
         bestScore = score;
       }
     } else {
-      isRecord = !this.hadInvalidLap && (bestTime === null || time < bestTime);
+      isRecord = !this.hadInvalidLap && this.timeExtensions === 0 && (bestTime === null || time < bestTime);
       if (isRecord) {
         const record = this._record(true);
         record.time = time;
@@ -457,6 +491,8 @@ export class RaceSession {
       topSpeedKmh: this.topSpeed * 3.6,
       respawns: this.respawns,
       laps: this.lapTimes.slice(),
+      timeExtended: this.timeExtensions > 0,
+      timeExtensions: this.timeExtensions,
     };
     events.push({ type: 'finish', result: this.result });
   }
@@ -486,8 +522,12 @@ export class RaceSession {
     hud.bestLap = best;
     hud.lastLap = this.lastLap;
     hud.progress = this.finished && this.isRace ? 1 : this._progress();
-    hud.timeLeft = this.timeLimit === null ? null : Math.max(0, this.timeLimit - this.elapsed);
+    const limit = this.timeLimit ?? this.raceTimeLimit;
+    hud.timeLeft = limit === null ? null : Math.max(0, limit - this.elapsed);
+    hud.timeExtended = this.timeExtensions > 0;
+    hud.hasRaceLimit = this.raceTimeLimit !== null;
     hud.wrongWay = this.wrongWay;
     hud.offRoad = this.offRoad;
+    hud.offRoadFor = this.offRoad ? this._offTimer : 0;
   }
 }

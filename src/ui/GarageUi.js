@@ -9,13 +9,16 @@ const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;
 export const escHtml = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ESC[c]);
 
 export const HUB_TABS = Object.freeze([
-  Object.freeze({ id: 'garage', label: 'GARAGE', crumb: '01 · GARAGE SECTION', heading: 'GARAGE - VIEW CARS' }),
-  Object.freeze({ id: 'map', label: 'MAP & DRIVE', crumb: '02 · MOUNTAIN ATLAS', heading: 'WORLD MAP - CHOOSE ROUTE' }),
-  Object.freeze({ id: 'events', label: 'EVENTS', crumb: '03 · HILL TRIALS', heading: 'CAREER - EVENTS & DAILY' }),
-  Object.freeze({ id: 'party', label: 'PARTY', crumb: '04 · CONVOY LOBBY', heading: 'PARTY - RACE WITH FRIENDS' }),
-  Object.freeze({ id: 'leaderboard', label: 'LEADERBOARD', crumb: '05 · TIME SHEETS', heading: 'LEADERBOARD - RECORDS' }),
-  Object.freeze({ id: 'achievements', label: 'AWARDS', crumb: '06 · DRIVER LOG', heading: 'AWARDS - ACHIEVEMENTS' }),
-  Object.freeze({ id: 'settings', label: 'OPTIONS', crumb: '07 · TUNING & SETUP', heading: 'OPTIONS - SETTINGS' }),
+  Object.freeze({ id: 'home', label: 'HOME', crumb: 'WELCOME BACK', heading: 'HOME' }),
+  Object.freeze({ id: 'map', label: 'DRIVE NOW', crumb: 'SELECT REGION', heading: 'DRIVE NOW' }),
+  Object.freeze({ id: 'garage', label: 'MY GARAGE', crumb: 'VIEW CARS', heading: 'MY GARAGE' }),
+  // Off the bar too: the daily / contracts / rivals board, opened from the challenge rows on Drive Now.
+  Object.freeze({ id: 'events', label: 'EVENTS', crumb: 'EVENTS & DAILY', heading: 'EVENTS', bar: false }),
+  Object.freeze({ id: 'achievements', label: 'CHALLENGES', crumb: 'DRIVER LOG', heading: 'CHALLENGES' }),
+  Object.freeze({ id: 'party', label: 'DRIVER CLUB', crumb: 'CONVOY LOBBY', heading: 'DRIVER CLUB' }),
+  // Off the tab bar (bar: false): Leaderboard opens from World Tour and results, Options from the gear.
+  Object.freeze({ id: 'leaderboard', label: 'LEADERBOARD', crumb: 'TIME SHEETS', heading: 'LEADERBOARD', bar: false }),
+  Object.freeze({ id: 'settings', label: 'OPTIONS', crumb: 'TUNING & SETUP', heading: 'OPTIONS', bar: false }),
 ]);
 
 export const CAR_SORT_MODES = Object.freeze([
@@ -98,9 +101,9 @@ export function eventCategoryBadge(mode) {
   return { tag: 'CIRCUIT', cls: 'is-road' };
 }
 
-/** Top header bar shared across the entire Starting Hub (Wreckfest 2 structure, Slop-Drift palette). */
+/** Top bar shared by every hub screen: back, logo, section tabs, credits, XP and driver. */
 export function hubHeaderMarkup(uid, chaiGlass) {
-  const tabs = HUB_TABS.map((t) => `
+  const tabs = HUB_TABS.filter((t) => t.bar !== false).map((t) => `
     <button type="button" class="sdh-hub-tab" data-act="hub-tab" data-hub-tab="${escHtml(t.id)}" aria-selected="false">
       <span>${escHtml(t.label)}</span>
       <i class="sdh-tab-count sdh-num" data-tab-count="${escHtml(t.id)}" hidden></i>
@@ -108,174 +111,220 @@ export function hubHeaderMarkup(uid, chaiGlass) {
   return `
     <header class="sdh-hub-top" aria-label="Starting navigation">
       <div class="sdh-hub-crumb">
-        <span class="sdh-hub-eyebrow" data-hub="crumb">01 · GARAGE SECTION</span>
-        <h1 class="sdh-hub-heading" data-hub="heading">GARAGE - VIEW CARS</h1>
+        <span class="sdh-hub-eyebrow" data-hub="crumb">WELCOME BACK</span>
+        <h1 class="sdh-hub-heading" data-hub="heading">HOME</h1>
       </div>
       <div class="sdh-hub-bar">
+        <button type="button" class="sdh-hub-back" data-act="hub-tab" data-hub-tab="home" aria-label="Back to home" title="Home">${ICON.chevronLeft}</button>
         <div class="sdh-hub-brand">
-          <div class="sdh-brand sdh-brand-hub"><span>SLOP DRIFT</span><small lang="hi">मसूरी</small>${chaiGlass}</div>
-          <span class="sdh-hub-tagline">DRIVE HARD. CHAI WAITS.</span>
+          <div class="sdh-brand sdh-brand-hub"><span>SLOP <em>DRIFT</em></span><i class="sdh-slashes" aria-hidden="true"></i>${chaiGlass}</div>
+          <span class="sdh-hub-tagline">ASPHALT CULTURE</span>
         </div>
+        <nav class="sdh-hub-nav" aria-label="Main sections">
+          <button type="button" class="sdh-hub-bumper" data-act="hub-prev" aria-label="Previous section" title="Previous tab (Q)"><kbd>Q</kbd></button>
+          <div class="sdh-hub-tabs" role="tablist">${tabs}</div>
+          <button type="button" class="sdh-hub-bumper" data-act="hub-next" aria-label="Next section" title="Next tab (E)"><kbd>E</kbd></button>
+        </nav>
         <button type="button" class="sdh-hub-convoy" data-act="hub-tab" data-hub-tab="party" title="Online drivers & Party">
           <span class="sdh-hub-convoy-dots" data-hub="convoyDots"></span>
           <span class="sdh-hub-convoy-plus">+</span>
           <span class="sdh-hub-convoy-txt"><i class="sdh-dot"></i><span data-p="connText">Offline</span></span>
         </button>
         <div class="sdh-hub-pills">
-          <button type="button" class="sdh-hub-stat" data-act="hub-tab" data-hub-tab="map" title="Current mountain map">
+          <button type="button" class="sdh-hub-stat sdh-hub-mapstat" data-act="hub-tab" data-hub-tab="map" title="Current region">
             ${ICON.map}<span class="sdh-num" data-hub="mapName">MUSSOORIE</span>
           </button>
           <button type="button" class="sdh-hub-stat" data-act="hub-tab" data-hub-tab="achievements" title="Medals earned">
             ${ICON.trophy}<span class="sdh-num" data-hub="medalCount">0</span>
           </button>
           <button type="button" class="sdh-hub-stat sdh-hub-credits" data-act="hub-tab" data-hub-tab="garage" title="Chai Credits — spend in Garage Upgrades">
-            ${ICON.chai}<span class="sdh-num" data-p="credits">150</span><small>CR</small>
+            ${ICON.chai}<span class="sdh-hub-statcol"><small>CHAI CREDITS</small><span class="sdh-num" data-p="credits">150</span></span>
           </button>
+          <button type="button" class="sdh-checkin-chip" data-act="open-checkin" title="7-Day Daily Check-In Rewards" hidden>
+            <span data-checkin="chipText">DAY 1</span>
+            <em class="sdh-checkin-dot" data-checkin="dot" hidden></em>
+          </button>
+          <span class="sdh-weekend-pill" data-p="weekend" title="Weekend Flash: +25% XP & CR (Fri-Sun UTC)" hidden>+25% WKND</span>
           <div class="sdh-hub-xpbox" title="Driver XP progress">
             <div class="sdh-hub-xprow">
+              <b class="sdh-hub-xplv">XP LV <span class="sdh-num" data-p="level">1</span></b>
               <span class="sdh-num" data-hub="xpFraction">0 / 150 XP</span>
             </div>
             <div class="sdh-xp sdh-hub-xpbar"><i data-p="xp"></i></div>
           </div>
           <div class="sdh-hub-driver">
+            <img class="sdh-driver-avatar" data-p="avatar" alt="" hidden>
             <div class="sdh-hub-driver-meta">
-              <button type="button" class="sdh-pb-name" data-act="rename" title="Rename driver">
-                <span data-p="name">Driver</span>${ICON.pencil}
-              </button>
+              <div class="sdh-hub-driver-row">
+                <button type="button" class="sdh-pb-name" data-act="rename" title="Rename driver">
+                  <span data-p="name">Driver</span>${ICON.pencil}
+                </button>
+                <button type="button" class="sdh-guest-save" data-act="cg-login" title="Log in to save progress across devices" hidden>Log in</button>
+              </div>
               <input class="sdh-pb-input" type="text" maxlength="16" autocomplete="off" spellcheck="false" aria-label="Driver name" hidden>
               <span class="sdh-hub-level">LEVEL <b class="sdh-num" data-p="level">1</b></span>
             </div>
             <span class="sdh-lv-badge sdh-num" data-p="level">1</span>
           </div>
+          <button type="button" class="sdh-hub-settings" data-act="hub-tab" data-hub-tab="settings" title="Settings">${ICON.sliders}<span>SETTINGS</span></button>
           <button type="button" class="sdh-icon sdh-icon-plain sdh-fs" data-act="fullscreen" aria-label="Fullscreen" title="Fullscreen (F)">${ICON.expand}${ICON.shrink}</button>
         </div>
       </div>
-      <nav class="sdh-hub-nav" aria-label="Main sections">
-        <button type="button" class="sdh-hub-bumper" data-act="hub-prev" aria-label="Previous section" title="Previous tab (Q)"><kbd>Q</kbd></button>
-        <div class="sdh-hub-tabs" role="tablist">${tabs}</div>
-        <button type="button" class="sdh-hub-bumper" data-act="hub-next" aria-label="Next section" title="Next tab (E)"><kbd>E</kbd></button>
-      </nav>
     </header>`;
 }
 
-/** Wreckfest 2-inspired full-screen Garage showcase inside Slop-Drift's theme. */
+/** Home: the big slanted menu on the left, your car turning in place on the right (Game.js spins it). */
+export function homeHubMarkup() {
+  const btn = (tab, icon, label, extra = '') => `
+        <button type="button" class="sdh-home-btn${extra}" data-act="hub-tab" data-hub-tab="${tab}">
+          <span class="sdh-home-ico">${icon}</span><span class="sdh-home-label">${label}</span>
+        </button>`;
+  return `
+    <section class="sdh-hub-view sdh-home-view" data-hub-view="home" aria-label="Home">
+      <div class="sdh-home-left">
+        <p class="sdh-home-hello">WELCOME BACK, <b data-p="name">DRIVER</b></p>
+        <h2 class="sdh-home-logo"><span>SLOP</span><em>DRIFT</em></h2>
+        <p class="sdh-home-tag">DRIFT <i>/</i> RALLY <i>/</i> ASCEND <span class="sdh-slashes" aria-hidden="true"></span></p>
+        <nav class="sdh-home-menu" aria-label="Main menu">
+          <button type="button" class="sdh-home-btn is-primary" data-act="hub-tab" data-hub-tab="map">
+            <span class="sdh-home-label">DRIVE NOW</span><span class="sdh-home-chev" aria-hidden="true">&raquo;</span><kbd>ENTER</kbd>
+          </button>
+          ${btn('garage', ICON.spanner, 'MY GARAGE')}
+          ${btn('achievements', ICON.flag || ICON.trophy, 'CHALLENGES', ' is-veteran')}
+          ${btn('party', ICON.party, 'DRIVER CLUB', ' is-veteran')}
+          ${btn('settings', ICON.sliders, 'SETTINGS', ' is-minor')}
+        </nav>
+      </div>
+      <div class="sdh-home-stage" data-home-stage aria-label="Your car: drag to spin it">
+        <span class="sdh-stage-hint">DRAG TO SPIN 360°</span>
+      </div>
+      <footer class="sdh-home-foot">
+        <button type="button" class="sdh-home-region" data-act="hub-tab" data-hub-tab="map">
+          <span class="sdh-home-k">FEATURED REGION</span>
+          <b data-home="region">MUSSOORIE</b>
+          <svg class="sdh-home-peak" viewBox="0 0 64 28" aria-hidden="true"><path d="M2 26 22 6l8 9 7-6 25 17" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M18 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          <small data-home="regionSub">HIMALAYAN HILL DRIFT</small>
+        </button>
+        <button type="button" class="sdh-home-car" data-act="hub-tab" data-hub-tab="garage">
+          <span class="sdh-home-k">CURRENT CAR</span>
+          <b data-home="car">RALLY HATCH</b>
+          <em class="sdh-num" data-home="carClass">B185</em>
+        </button>
+        <button type="button" class="sdh-home-next" data-act="title-roam" data-kind="roam">
+          <span class="sdh-hn-top">
+            <span class="sdh-hn-pulse" aria-hidden="true"></span>
+            <span class="sdh-home-k" data-home="nextKind">QUICK DRIVE</span>
+            <em class="sdh-hn-streak" data-home="streak" hidden></em>
+          </span>
+          <b class="sdh-hn-title" data-home="nextLabel">FREE ROAM</b>
+          <span class="sdh-hn-goals" data-home="goals"></span>
+          <span class="sdh-hn-reward sdh-num" data-home="reward" hidden></span>
+          <span class="sdh-home-chev" aria-hidden="true">&raquo;</span>
+        </button>
+      </footer>
+    </section>`;
+}
+
+/**
+ * Garage: one car at a time (‹ › to change), its name, tier and four stat bars on the left, then
+ * PAINT / RIMS / NEON / UPGRADES tabs over a tray. Locked cars show in grey-black (MetaLayer.applyLook).
+ */
 export function garageHubMarkup() {
-  const mapCount = Object.keys(MAPS).length;
+  const tab = (id, icon, label) => `
+          <button type="button" class="sdh-gtab" data-act="garage-mode" data-gmode="${id}" role="tab" aria-selected="false">
+            <span class="sdh-gtab-ico">${icon}</span><span>${label}</span>
+          </button>`;
   return `
     <section class="sdh-hub-view sdh-garage-view" data-hub-view="garage" aria-label="Garage">
-      <div class="sdh-garage-subhead">
-        <div class="sdh-garage-subleft">
-          <button type="button" class="sdh-pill-back" data-act="hub-tab" data-hub-tab="map" title="Go to World Map">
-            ${ICON.back}<span>GARAGE</span>
-          </button>
-          <span class="sdh-pill-count">${CARS.length} CARS AVAILABLE</span>
-          <div class="sdh-garage-subtabs" role="group" aria-label="Garage mode">
-            <button type="button" class="sdh-subpill is-on" data-act="garage-mode" data-gmode="view">VIEW CARS</button>
-            <button type="button" class="sdh-subpill" data-act="garage-mode" data-gmode="upgrades">${ICON.spanner}<span>UPGRADES</span></button>
-            <button type="button" class="sdh-subpill" data-act="garage-mode" data-gmode="customize">${ICON.paint}<span>SKINS &amp; LOOK</span></button>
-          </div>
-        </div>
-        <div class="sdh-garage-lighting" role="group" aria-label="Preview lighting">
-          <span class="sdh-light-label">${ICON.sun}<span>LIGHT</span></span>
-          <button type="button" class="sdh-light-btn" data-act="garage-time" data-time="dawn">DAWN</button>
-          <button type="button" class="sdh-light-btn" data-act="garage-time" data-time="day">DAY</button>
-          <button type="button" class="sdh-light-btn" data-act="garage-time" data-time="sunset">DUSK</button>
-          <button type="button" class="sdh-light-btn" data-act="garage-time" data-time="night">NIGHT</button>
-          <button type="button" class="sdh-light-btn sdh-light-lamps" data-act="garage-lights" aria-pressed="false" title="Toggle headlights (H)">LAMPS</button>
-        </div>
-      </div>
-
       <div class="sdh-garage-main">
         <div class="sdh-garage-left">
           <div class="sdh-garage-inspect" data-gpanel="view">
-            <button type="button" class="sdh-fav-btn" data-act="car-favorite" aria-pressed="false">
-              <span class="sdh-fav-ico">${ICON.star}</span>
-              <span data-g="favLabel">ADD TO FAVORITES</span>
-            </button>
-            <h2 class="sdh-car-hero" data-g="title">RALLY<br>HATCH</h2>
-            <div class="sdh-car-badges">
-              <span class="sdh-class-badge sdh-num" data-g="classBadge">B185</span>
-              <span class="sdh-origin-badge" data-g="origin">IND</span>
-              <span class="sdh-cat-badge" data-g="category">DRIFT SPEC</span>
+            <div class="sdh-car-titlerow">
+              <h2 class="sdh-car-hero" data-g="title">RALLY HATCH</h2>
+              <span class="sdh-tier" title="Performance class"><span>TIER</span><b data-g="tier">B</b></span>
             </div>
-            <p class="sdh-car-blurb" data-g="blurb"></p>
+            <p class="sdh-car-sub"><span data-g="category">DRIFT SPEC</span> · <span data-g="drivetrain">RWD</span> · <span data-g="gearbox">6-SPD</span></p>
             <div class="sdh-car-lock-note" data-g="lockNote" hidden></div>
             <div class="sdh-stat-list" data-g="stats"></div>
-            <div class="sdh-car-specs" data-g="specs" hidden></div>
-          </div>
-
-          <div class="sdh-garage-upgrades" data-gpanel="upgrades" hidden>
-            <div class="sdh-custom-head">
-              <span class="sdh-eyebrow" data-g="upgradesTitle">TUNING · RALLY HATCH</span>
-              <span class="sdh-upgrades-cr"><b class="sdh-num" data-p="credits">150</b> CR</span>
-            </div>
-            <div class="sdh-upgrades-list" data-g="upgradesList"></div>
-          </div>
-
-          <div class="sdh-garage-custom" data-gpanel="customize" hidden>
-            <div class="sdh-custom-head">
-              <span class="sdh-eyebrow" data-g="customTitle">CUSTOMIZING · RALLY HATCH</span>
-              <button type="button" class="sdh-subpill" data-act="garage-mode" data-gmode="view">DONE</button>
-            </div>
-            <div class="sdh-custom-scroll">
-              <div class="sdh-group-label">PPF studio wraps <small class="sdh-group-hint">custom-fitted per body</small></div>
-              <div class="sdh-cos-grid" data-slot-grid="paint"></div>
-              <div class="sdh-group-label">Rims</div>
-              <div class="sdh-cos-grid" data-slot-grid="rim"></div>
-              <div class="sdh-group-label">Neon underglow <small class="sdh-group-hint">shines at night · G toggles</small></div>
-              <div class="sdh-cos-grid" data-slot-grid="neon"></div>
-              <div class="sdh-group-label">Door number</div>
-              <label class="sdh-number-field">
-                <input class="sdh-number-input sdh-num" type="text" inputmode="numeric" maxlength="2" pattern="[0-9]{1,2}" aria-label="Door number">
-                <span class="sdh-number-note"></span>
-              </label>
-              <p class="sdh-credit">Hill 4x4 model: "Mahindra - Thar Roxx" by ansari_studios, CC BY 4.0.</p>
+            <div class="sdh-garage-cta-stack">
+              <button type="button" class="sdh-btn sdh-btn-primary sdh-garage-go" data-act="goto-map">
+                <span>DRIVE THIS CAR</span><span class="sdh-home-chev" aria-hidden="true">&raquo;</span>
+              </button>
+              <button type="button" class="sdh-btn sdh-btn-primary sdh-garage-buy-car" data-act="car-buy-early" hidden>
+                ${ICON.lock}<span>UNLOCK</span>
+              </button>
+              <button type="button" class="sdh-btn sdh-garage-trial" data-act="car-test-drive" hidden>
+                ${ICON.play}<span>TEST DRIVE (1 RUN)</span>
+              </button>
             </div>
           </div>
         </div>
 
         <div class="sdh-garage-stage" data-garage-stage aria-label="3D vehicle showcase — drag to rotate">
           <img class="sdh-garage-fallback-img" alt="" decoding="async">
+          <button type="button" class="sdh-stage-arrow is-prev" data-act="car-prev" aria-label="Previous car" title="Previous car (←)">${ICON.chevronLeft}</button>
+          <button type="button" class="sdh-stage-arrow is-next" data-act="car-next" aria-label="Next car" title="Next car (→)">${ICON.chevronRight}</button>
+          <div class="sdh-garage-lockmark" data-g="lockMark" hidden>${ICON.lock}<b data-g="lockLevel">LEVEL 6</b></div>
+          <div class="sdh-garage-lighting" role="group" aria-label="Preview lighting">
+            <button type="button" class="sdh-light-btn" data-act="garage-time" data-time="dawn">DAWN</button>
+            <button type="button" class="sdh-light-btn" data-act="garage-time" data-time="day">DAY</button>
+            <button type="button" class="sdh-light-btn" data-act="garage-time" data-time="sunset">DUSK</button>
+            <button type="button" class="sdh-light-btn" data-act="garage-time" data-time="night">NIGHT</button>
+            <button type="button" class="sdh-light-btn sdh-light-lamps" data-act="garage-lights" aria-pressed="false" title="Toggle headlights (H)">LAMPS</button>
+          </div>
+          <div class="sdh-garage-count sdh-num" data-g="carCount">1 / 8</div>
           <div class="sdh-stage-hint">DRAG TO ROTATE 360°</div>
-        </div>
-
-        <div class="sdh-garage-right">
-          <div class="sdh-garage-cta-stack">
-            <button type="button" class="sdh-btn sdh-btn-primary sdh-garage-go" data-act="goto-map">
-              ${ICON.map}<span>CHOOSE MAP &amp; DRIVE</span>
-            </button>
-            <button type="button" class="sdh-btn sdh-garage-quick" data-act="garage-quick-drive">
-              ${ICON.play}<span>QUICK FREE ROAM</span>
-            </button>
-            <button type="button" class="sdh-btn sdh-btn-primary sdh-garage-buy-car" data-act="car-buy-early" hidden>
-              ${ICON.lock}<span>UNLOCK EARLY</span>
-            </button>
-            <button type="button" class="sdh-btn sdh-garage-trial" data-act="car-test-drive" hidden>
-              ${ICON.play}<span>TEST DRIVE (1 RUN)</span>
-            </button>
-          </div>
-          <div class="sdh-drive-unit">
-            <div class="sdh-du-title">DRIVE UNIT</div>
-            <div class="sdh-du-body" data-g="driveUnit"></div>
-            <div class="sdh-du-meta"><span data-g="drivetrain">RWD</span> · <span data-g="gearbox">6-SPD</span></div>
-          </div>
         </div>
       </div>
 
       <div class="sdh-garage-bottom">
-        <div class="sdh-garage-carousel">
-          <button type="button" class="sdh-car-arrow" data-act="car-prev" aria-label="Previous car">${ICON.chevronLeft}</button>
-          <div class="sdh-car-cards" role="listbox" aria-label="Select vehicle" data-g="cards"></div>
-          <button type="button" class="sdh-car-arrow" data-act="car-next" aria-label="Next car">${ICON.chevronRight}</button>
+        <div class="sdh-gtabs" role="tablist" aria-label="Customise">
+          ${tab('paint', ICON.paint, 'PAINT')}
+          ${tab('rim', ICON.wheel, 'RIMS')}
+          ${tab('neon', ICON.flame, 'NEON')}
+          ${tab('upgrades', ICON.spanner, 'UPGRADES')}
         </div>
-        <footer class="sdh-garage-footer">
-          <button type="button" class="sdh-hint-btn" data-act="goto-map"><kbd>ENTER</kbd><span>CHOOSE MAP (${mapCount})</span></button>
-          <button type="button" class="sdh-hint-btn" data-act="car-favorite"><kbd>C</kbd><span>TO FAVORITES</span></button>
-          <button type="button" class="sdh-hint-btn" data-act="car-sort"><kbd>X</kbd><span>SORTING <b data-g="sortLabel">DEFAULT</b></span></button>
-          <button type="button" class="sdh-hint-btn" data-act="garage-toggle-custom"><kbd>V</kbd><span>CUSTOMIZE LOOK</span></button>
-          <button type="button" class="sdh-hint-btn" data-act="car-specs"><kbd>BACKSPACE</kbd><span>DISPLAY INFORMATION</span></button>
-        </footer>
+        <div class="sdh-gtray">
+          <div class="sdh-gtray-pane" data-gtray="paint">
+            <div class="sdh-gtray-head">
+              <span class="sdh-gtray-k">PAINT</span>
+              <div class="sdh-wrap-filters" role="group" aria-label="Filter wraps">
+                <button type="button" class="sdh-subpill is-on" data-act="wrap-filter" data-wrap-cat="all">ALL</button>
+                <button type="button" class="sdh-subpill" data-act="wrap-filter" data-wrap-cat="GLOSS">GLOSS</button>
+                <button type="button" class="sdh-subpill" data-act="wrap-filter" data-wrap-cat="SATIN">SATIN</button>
+                <button type="button" class="sdh-subpill" data-act="wrap-filter" data-wrap-cat="FLIP">FLIP</button>
+                <button type="button" class="sdh-subpill" data-act="wrap-filter" data-wrap-cat="CARBON">CARBON</button>
+                <button type="button" class="sdh-subpill" data-act="wrap-filter" data-wrap-cat="METAL">METAL</button>
+              </div>
+              <button type="button" class="sdh-btn sdh-btn-bonus sdh-try-wrap-btn" data-act="paint-try-ad" hidden>
+                ${ICON.paint}<span>Try Locked Wrap (Ad)</span>
+              </button>
+            </div>
+            <div class="sdh-gtray-row">
+              <div class="sdh-cos-grid" data-slot-grid="paint"></div>
+            </div>
+          </div>
+          <div class="sdh-gtray-pane" data-gtray="rim" hidden>
+            <div class="sdh-gtray-head"><span class="sdh-gtray-k">RIMS</span></div>
+            <div class="sdh-gtray-row"><div class="sdh-cos-grid" data-slot-grid="rim"></div></div>
+          </div>
+          <div class="sdh-gtray-pane" data-gtray="neon" hidden>
+            <div class="sdh-gtray-head"><span class="sdh-gtray-k">NEON UNDERGLOW</span><small class="sdh-group-hint">shines at night · G toggles</small></div>
+            <div class="sdh-gtray-row"><div class="sdh-cos-grid" data-slot-grid="neon"></div></div>
+          </div>
+          <div class="sdh-gtray-pane sdh-garage-upgrades" data-gtray="upgrades" data-gpanel="upgrades" hidden>
+            <div class="sdh-gtray-head">
+              <span class="sdh-gtray-k" data-g="upgradesTitle">TUNING · RALLY HATCH</span>
+              <span class="sdh-upgrades-cr"><b class="sdh-num" data-p="credits">150</b> CR</span>
+              <button type="button" class="sdh-btn sdh-btn-bonus sdh-ad-cr-btn" data-act="garage-ad-credits" hidden>
+                ${ICON.chai}<span>+150 CR (AD)</span>
+              </button>
+            </div>
+            <div class="sdh-upgrades-list" data-g="upgradesList"></div>
+          </div>
+        </div>
       </div>
+      <p class="sdh-credit">Hill 4x4 model: "Mahindra - Thar Roxx" by ansari_studios, CC BY 4.0.</p>
     </section>`;
 }
 
@@ -293,27 +342,42 @@ export function forzaMapHubMarkup() {
       </span>
     </button>`).join('');
 
+  const count = Object.keys(MAPS).length;
   return `
-    <section class="sdh-hub-view sdh-forza-view" data-hub-view="map" aria-label="Choose mountain and event" hidden>
-      <div class="sdh-forza-regions" role="group" aria-label="Mountains">
-        <div class="sdh-region-group" data-group="open">Unlocked</div>
-        ${regions}
-        <div class="sdh-region-group" data-group="locked">Locked · level up to open</div>
-      </div>
+    <section class="sdh-hub-view sdh-forza-view" data-hub-view="map" aria-label="Choose region and stage" hidden>
+      <div class="sdh-forza-backdrop" aria-hidden="true"><img class="sdh-forza-bgimg" alt="" decoding="async"></div>
+      <aside class="sdh-forza-side">
+        <header class="sdh-tour-head">
+          <h2 class="sdh-tour-title">SELECT<br>REGION <span class="sdh-slashes" aria-hidden="true"></span></h2>
+          <p class="sdh-tour-sub">A DRIFT JOURNEY ACROSS ${count} REGIONS</p>
+        </header>
+        <div class="sdh-forza-regions" role="group" aria-label="Regions">
+          <div class="sdh-region-group" data-group="open">Unlocked</div>
+          ${regions}
+          <div class="sdh-region-group" data-group="locked">Locked · level up to open</div>
+        </div>
+      </aside>
 
       <div class="sdh-forza-grid">
-        <div class="sdh-forza-stage">
-          <div class="sdh-forza-stage-head">
-            <div class="sdh-forza-stage-title">
-              <span class="sdh-map-stage-status">Driving now</span>
-              <h2 class="sdh-map-stage-name">Mussoorie</h2>
-            </div>
-            <div class="sdh-forza-stage-tools">
-              <button type="button" class="sdh-subpill is-on" data-act="forza-view" data-fview="map">ROUTE MAP</button>
-              <button type="button" class="sdh-subpill" data-act="forza-view" data-fview="drone">DRONE PREVIEW</button>
-            </div>
+        <div class="sdh-forza-info">
+          <header class="sdh-forza-title">
+            <span class="sdh-map-stage-status">Driving now</span>
+            <h2 class="sdh-map-stage-name">Mussoorie</h2>
+            <p class="sdh-map-stage-tag"></p>
+          </header>
+          <div class="sdh-track-head">
+            <span class="sdh-section-label" data-forza="eventsTitle">SELECT TRACK</span>
           </div>
+          <div class="sdh-forza-events" data-forza="events" role="group" aria-label="Tracks"></div>
+          <div class="sdh-track-detail" data-forza="info"></div>
+          <div class="sdh-forza-meta" data-forza="meta" hidden></div>
+        </div>
 
+        <div class="sdh-forza-stage">
+          <div class="sdh-forza-stage-tools">
+            <button type="button" class="sdh-subpill is-on" data-act="forza-view" data-fview="map">ROUTE MAP</button>
+            <button type="button" class="sdh-subpill" data-act="forza-view" data-fview="drone">DRONE PREVIEW</button>
+          </div>
           <div class="sdh-forza-canvas-wrap">
             <canvas class="sdh-overview sdh-overview-forza" aria-label="Interactive route map"></canvas>
             <div class="sdh-forza-pins" data-forza="pins"></div>
@@ -322,46 +386,31 @@ export function forzaMapHubMarkup() {
               <video class="sdh-map-clip" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
             </div>
           </div>
-
-          <div class="sdh-forza-stage-foot">
-            <p class="sdh-map-stage-tag"></p>
-            <ul class="sdh-map-stage-chips"></ul>
-          </div>
-        </div>
-
-        <aside class="sdh-forza-inspector" aria-label="Event launcher">
-          <section class="sdh-forza-goals" data-forza="goals" aria-label="Challenges on this map" hidden></section>
-          <div class="sdh-forza-car-pill">
-            <span>ACTIVE CAR</span>
-            <b data-forza="activeCar">RALLY HATCH · B185</b>
-            <button type="button" class="sdh-subpill" data-act="hub-tab" data-hub-tab="garage">CHANGE</button>
-          </div>
-
-          <div class="sdh-forza-tod" role="group" aria-label="Time of day">
-            <span class="sdh-section-label">TIME OF DAY</span>
-            <div class="sdh-forza-tod-btns">
+          <ul class="sdh-map-stage-chips"></ul>
+          <div class="sdh-forza-row">
+            <div class="sdh-forza-car-pill">
+              <span>CAR</span>
+              <b data-forza="activeCar">RALLY HATCH · B185</b>
+              <button type="button" class="sdh-subpill" data-act="hub-tab" data-hub-tab="garage">CHANGE</button>
+            </div>
+            <div class="sdh-forza-tod" role="group" aria-label="Time of day">
               <button type="button" class="sdh-light-btn" data-act="garage-time" data-time="dawn">DAWN</button>
               <button type="button" class="sdh-light-btn" data-act="garage-time" data-time="day">DAY</button>
-              <button type="button" class="sdh-light-btn" data-act="garage-time" data-time="sunset">SUNSET</button>
+              <button type="button" class="sdh-light-btn" data-act="garage-time" data-time="sunset">DUSK</button>
               <button type="button" class="sdh-light-btn" data-act="garage-time" data-time="night">NIGHT</button>
             </div>
           </div>
-
-          <div class="sdh-forza-events-head">
-            <span class="sdh-section-label" data-forza="eventsTitle">SELECT EVENT ROUTE</span>
-          </div>
-          <div class="sdh-forza-events" data-forza="events"></div>
-
+          ${typeof __CRAZYGAMES_BUILD__ !== 'undefined' && __CRAZYGAMES_BUILD__ ? '<div class="sdh-banner-slot sdh-banner-slot-wide" id="sd-banner-map" aria-label="Advertisement"></div>' : ''}
           <div class="sdh-forza-launch">
-            <button type="button" class="sdh-btn sdh-btn-primary sdh-forza-start" data-act="forza-start">
-              ${ICON.play}<span data-forza="startLabel">START EVENT</span>
-            </button>
-            <button type="button" class="sdh-btn sdh-btn-primary sdh-map-go" data-act="map-go" hidden></button>
             <button type="button" class="sdh-btn sdh-forza-roam" data-act="forza-roam">
               ${ICON.compass || ICON.map}<span>FREE ROAM</span>
             </button>
+            <button type="button" class="sdh-btn sdh-btn-primary sdh-forza-start" data-act="forza-start">
+              <span data-forza="startLabel">DRIVE STAGE</span><span class="sdh-home-chev" aria-hidden="true">&raquo;</span>
+            </button>
+            <button type="button" class="sdh-btn sdh-btn-primary sdh-map-go" data-act="map-go" hidden></button>
           </div>
-        </aside>
+        </div>
       </div>
     </section>`;
 }

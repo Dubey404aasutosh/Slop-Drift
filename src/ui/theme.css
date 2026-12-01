@@ -123,14 +123,14 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* "SD Display": Chakra Petch bold italic for every weight and style, so titles get the slanted racing
-   look wherever --font-display is used, without touching each rule. */
+/* "SD Display": Saira Condensed ExtraBold for every weight, so titles get the heavy condensed racing look
+   wherever --font-display is used. The slant comes from font-style: italic (synthesised) in hud.css. */
 @font-face {
   font-family: "SD Display";
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url("./fonts/chakra-petch-latin-700-italic.woff2") format("woff2");
+  src: url("./fonts/saira-condensed-latin-800-normal.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
@@ -176,6 +176,7 @@
   --rim: rgba(255, 255, 255, 0.08);   /* faint edge instead of a black outline */
   --hard: 0 12px 32px rgba(0, 0, 0, 0.42);   /* soft lift */
   --hard-sm: 0 4px 14px rgba(0, 0, 0, 0.32);
-  --r: 14px;
+  --r: 3px;               /* sharp, cut-metal corners */
+  --slant: -11deg;         /* the racing lean used by buttons, tags and readouts */
   --snap: cubic-bezier(.2, .9, .25, 1);    /* quick, soft settle */
 }

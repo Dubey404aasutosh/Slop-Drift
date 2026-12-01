@@ -408,14 +408,17 @@ export class PartyRace {
   }
 
   async copyLink() {
+    const isCrazy = typeof __CRAZYGAMES_BUILD__ !== 'undefined' && __CRAZYGAMES_BUILD__;
     const cgUrl = this.code
       ? await this.game.platform?.inviteLink?.({ party: this.code, map: this.mapId })
       : null;
-    const url = cgUrl || this.shareUrl;
+    const url = cgUrl || (isCrazy ? this.code : this.shareUrl);
     if (!url) return false;
+    const copiedMsg = cgUrl || !isCrazy ? 'Party link copied' : `Room code copied: ${this.code}`;
+    const fallbackMsg = cgUrl || !isCrazy ? `Share this link: ${url}` : `Share room code: ${this.code}`;
     try {
       await globalThis.navigator.clipboard.writeText(url);
-      this.hud.toast?.('Party link copied', 'good');
+      this.hud.toast?.(copiedMsg, 'good');
       return true;
     } catch {
       // Clipboard API unavailable (http, permissions): the old way.
@@ -431,13 +434,13 @@ export class PartyRace {
       const ok = document.execCommand('copy');
       area.remove();
       if (ok) {
-        this.hud.toast?.('Party link copied', 'good');
+        this.hud.toast?.(copiedMsg, 'good');
         return true;
       }
     } catch {
       // fall through
     }
-    this.hud.toast?.(`Share this link: ${url}`, 'info');
+    this.hud.toast?.(fallbackMsg, 'info');
     return false;
   }
 

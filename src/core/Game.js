@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import {
   CONFIG, MODES, SURFACE_PROPS, detectInitialQuality, getMode, getQualityPreset, modesForWorld, neonLevel, nextAutoQuality,
-  loadRecords, loadSettings, normalizeSettings, saveRecords, saveSettings,
+  attachCloudStores, loadRecords, loadSettings, normalizeSettings, saveRecords, saveSettings,
 } from '../config.js';
 import { clamp } from './math.js';
 import { nextFrame } from './yield.js';
@@ -17,7 +17,7 @@ import { lapWindow, planShots, shotAt, shotCamera } from '../game/replayDirector
 import { setTokenMirror, storage } from '../net/identity.js';
 import { Vehicle } from '../vehicle/Vehicle.js';
 import { DriftScorer } from '../vehicle/DriftScorer.js';
-import { RaceSession } from '../game/RaceSession.js';
+import { OFF_TRACK_RESET, RaceSession } from '../game/RaceSession.js';
 import { AudioEngine } from '../audio/AudioEngine.js';
 import { Input } from '../input/Input.js';
 import { Hud, formatDelta, formatTime } from '../ui/Hud.js';
@@ -34,15 +34,18 @@ import { CameraRig } from '../render/CameraRig.js';
 import { Effects } from '../render/Effects.js';
 import { SpeedBlur } from '../render/SpeedBlur.js';
 import { CarDamage } from '../render/CarDamage.js';
-import { Career } from '../meta/Career.js';
+import { Career, formatTarget } from '../meta/Career.js';
+import { extraTimeSecondsFor, raceTimeLimitFor } from '../meta/catalog.js';
+import { trackKey } from '../meta/trackKey.js';
 import { MetaLayer } from '../game/MetaLayer.js';
 import { NetClient } from '../net/NetClient.js';
 import { Leaderboard } from '../net/Leaderboard.js';
 import { RemotePlayers } from '../render/RemotePlayers.js';
 import { patchUnderglowTree, underglowFrame } from '../render/underglowLight.js';
 import { loadCarModels, hasCarModel, trimCarModels } from '../render/ModelCar.js';
-import { getCar } from '../vehicle/cars.js';
-import { applyCarUpgrades, effectiveNitroStats, hasCarNitro } from '../vehicle/upgradeTuning.js';
+import { CARS, getCar } from '../vehicle/cars.js';
+import { applyCarUpgrades, effectiveClassInfo, effectiveNitroStats, hasCarNitro } from '../vehicle/upgradeTuning.js';
+import { allTracksFinished, isRoamOpen, isTrackFinished, isTrackOpen, trackBefore, trackLadder } from '../meta/trackLock.js';
 import { PartyRace } from '../game/PartyRace.js';
 import { Traffic, NEAR_MISS_BONUS } from '../game/Traffic.js';
 import { CrazyGamesPlatform } from '../platform/CrazyGames.js';
@@ -73,10 +76,21 @@ function writeHollowTodOverride(tod) {
   } catch { /* ignore storage errors */ }
 }
 
+/** Cache key for a built car: the same car on a different wheel layout (upgrades) is a different build. */
+function carVisualKey(carId, layout) {
+  return `${carId}|${layout.map((w) => `${w.x.toFixed(3)},${w.y.toFixed(3)},${w.z.toFixed(3)}`).join(';')}`;
+}
+
 export class Game {
   constructor(root) {
     this.root = root;
+    const hadSavedSettings = (() => {
+      try { return Boolean(globalThis.localStorage?.getItem('slop-drift-settings-v2')); } catch { return true; }
+    })();
     this.settings = loadSettings();
+    if (!hadSavedSettings && typeof __CRAZYGAMES_BUILD__ !== 'undefined' && __CRAZYGAMES_BUILD__) {
+      this.settings = { ...this.settings, startGate: false };
+    }
     // A "beat this run" link picks its map before the world loads (src/game/challenge.js).
     this.linkedChallenge = takeChallenge();
     if (this.linkedChallenge && this.linkedChallenge.map !== this.settings.map) {
@@ -94,7 +108,7 @@ export class Game {
     this.state = 'loading';
     this.mode = MODES[0];
     this.session = null;
-    this.nitro = CONFIG.nitro.capacity;
+    this.nitro = 0; // earned by drifting
     this.countdown = 0;
     this.countdownShown = '';
     this.goTimer = 0;
@@ -102,6 +116,8 @@ export class Game {
     this.headlightsWanted = 0; // 0 off, 1 low beam, 2 high beam (H)
     this.debugVisible = false;
     this.garageOrbit = { yaw: 0, pitch: 0.08, dragging: false };
+    /** Home: the car turns in place under a fixed camera; drag adds to the spin. */
+    this.homeSpin = { yaw: 0, dragging: false };
     this.lastTime = 0;
     this.fps = 60;
     this.pose = { position: { x: 0, y: 0, z: 0 }, quaternion: { x: 0, y: 0, z: 0, w: 1 } };
@@ -116,6 +132,9 @@ export class Game {
     this.onFrame = this.onFrame.bind(this);
     this.onResize = this.onResize.bind(this);
     this._cloudAttached = false;
+    this.platformUser = null;
+    this.adBlocking = false;
+    this.sessionFinishes = 0;
     this.disposed = false;
     this.courseClips = [];
     this.courseTraps = [];
@@ -144,6 +163,7 @@ export class Game {
     this.input.onMouseLookUnavailable = () => this.hud.toast('Mouse capture unavailable. Hold the right mouse button to look around.', 'info');
     this.audio = new AudioEngine({ volume: this.settings.volume });
     this.platform.addMuteListener((muted) => this.audio.setPlatformMuted(muted));
+    this.platform.addAuthListener?.((user) => this.applyPlatformIdentity(user));
     this.bindHud();
     this.bindAudioUnlock();
     await nextFrame();
@@ -196,6 +216,7 @@ export class Game {
     }
     this.challenge = this.playableChallenge();
     this.lesson = new DriftLesson(storage(), { experienced: (this.career.profile.stats?.finishes || 0) >= 3 });
+    if (this._cloudAttached && this.platform?.dataStorage) this.lesson.attachStore(this.platform.dataStorage);
 
     await this.buildMapViews(progress);
     mark('Ready');
@@ -218,13 +239,15 @@ export class Game {
     await nextFrame();
     this.platform.loadingStop();
     const partyBooted = this.partyRace?.boot();
-    if ((this.settings.startGate || this.linkedChallenge) && !partyBooted) {
-      this.hud.setTitleIntent?.(this.titleIntent());
-      // Show the game, not a painting: the world behind the title, except on Low quality where every frame counts.
-      const quality = this.settings.quality === 'Auto' ? this.autoQuality : this.settings.quality;
-      this.hud.showTitleReady({ live: quality !== 'Low' });
-    } else {
-      this.hud.hideLoading();
+    // After loading: Home, the car turning in place behind the main menu. Its "next" card carries the title
+    // intent (a friend's challenge, a new player's first race, today's challenge or the next event).
+    this.hud.setTitleIntent?.(this.titleIntent());
+    this.hud.hideLoading();
+    if (!partyBooted) {
+      this.hud.setHubTab?.('home');
+      // Cut straight to the home shot: blending from the camera's loading-time spot flies through the hillside.
+      this.cameraRig.blendTime = 1;
+      this.cameraRig.snap();
     }
     this.prewarmShaders();
     this.lastTime = performance.now();
@@ -354,6 +377,7 @@ export class Game {
     for (const traps of this.courseTraps) safely(() => traps.dispose?.());
     this.courseClips = [];
     this.courseTraps = [];
+    safely(() => this.dropCarVisuals());
     for (const key of ['apexMeeting', 'adventure', 'traffic', 'damage', 'effects', 'car', 'scenery', 'landmarks', 'roads', 'water', 'terrain', 'atmosphere']) {
       const system = this[key];
       if (!system) continue;
@@ -526,12 +550,19 @@ export class Game {
   bindHud() {
     const hud = this.hud;
     hud.onStart = (modeId) => {
+      // Picked tracks open in order: the map's first track has to be finished once before the rest.
+      if (!this.world?.apex && !isTrackOpen(this.modes || [], this.records, modeId)) {
+        this.hud.toast(`Finish ${trackBefore(this.modes || [], modeId)?.label || 'the track before'} first to open this track`, 'warn');
+        return;
+      }
+      if (modeId === 'roam' && !this.takeFreeRoam()) return;
       track('mode_pick', { map: this.map.id, mode: modeId, from: this.state });
-      this.maybeShowMidgameAd(() => this.beginRun(modeId));
+      this.maybeShowMidgameAd(() => this.beginRun(modeId), { allowFromMenu: true });
     };
     hud.onStartQuest = (questId) => this.startQuest(questId);
     hud.onPause = () => this.pause();
     hud.onResume = () => this.resume();
+    hud.onExtendTime = () => this.extendRunTime();
     hud.onRestart = () => {
       if (this.partyRace?.inParty && this.partyRace?.state) {
         if (this.partyRace.state.phase === 'results') {
@@ -556,8 +587,15 @@ export class Game {
     hud.onCamera = () => this.cameraRig.cycle();
     // CrazyGames forbids outbound links: a shared result points at the game's CrazyGames page instead.
     hud.captureFrame = () => this.captureFrame();
-    // CrazyGames menu banner: only while the Events tab is open (Hud.syncBanner), cleared the moment it is not.
-    hud.onBannerVisible = (on) => (on ? this.platform?.showBanner?.('sd-menu-banner') : this.platform?.hideBanner?.('sd-menu-banner'));
+    // CrazyGames menu banner: shown on eligible menus (Hud.activeBannerId) and cleared before races/ads.
+    hud.onBannerVisible = (nextId, prevId) => {
+      if (prevId) this.platform?.hideBanner?.(prevId);
+      if (nextId) this.platform?.showBanner?.(nextId);
+    };
+    hud.onPlatformLogin = async () => {
+      const user = await this.platform?.showAuthPrompt?.();
+      if (user) this.applyPlatformIdentity(user);
+    };
     // A shared result links straight into the same event with the time to beat (src/game/challenge.js).
     // CrazyGames forbids outbound links, so there it is a CrazyGames invite link carrying the same params.
     hud.getShareUrl = (run) => (typeof __CRAZYGAMES_BUILD__ !== 'undefined' && __CRAZYGAMES_BUILD__
@@ -586,12 +624,13 @@ export class Game {
       else if (intent.id === 'first') this.startFirstDrive();
       else if (intent.id === 'daily') this.hud.onStartDaily();
       else if (intent.id === 'next') this.beginRun(intent.modeId);
-      else this.beginRun('roam');
+      else if (this.takeFreeRoam()) this.beginRun('roam');
     };
     hud.onToggleStartGate = (enabled) => {
       this.applySettings({ ...this.settings, startGate: Boolean(enabled) });
     };
     hud.onHubTabChange = (tab) => {
+      if (tab === 'garage') this.warmGarageCars();
       if (tab !== 'garage') this.meta?.applyLook?.(this.car);
       this.cameraRig?.startBlend();
     };
@@ -601,6 +640,10 @@ export class Game {
         this.garageOrbit.yaw -= dx * 0.008;
         this.garageOrbit.pitch = clamp(this.garageOrbit.pitch + dy * 0.005, -0.08, 0.45);
       }
+    };
+    hud.onHomeSpin = (dx, dragging) => {
+      this.homeSpin.dragging = Boolean(dragging);
+      this.homeSpin.yaw += dx * 0.012;
     };
     hud.onGaragePreviewTime = (timeOfDay) => {
       this.applyTimeOfDay(timeOfDay);
@@ -709,22 +752,19 @@ export class Game {
         track('map_test_drive', { map: map.id });
         this.selectMap(map.id);
       };
-      if (!this.platform?.initialized) loan();
-      else if (!this.platform.rewardedAvailable) this.hud.toast(`${map.label} unlocks at ${this.career.mapRequirementText(map.id)}`, 'warn');
-      else {
-        this.audio?.silence?.();
-        this.platform.requestRewardedAd({
-          onStart: () => this.audio?.setAdMuted?.(true),
-          onReward: loan,
-          onFinish: () => this.audio?.setAdMuted?.(false),
-          onUnavailable: () => this.hud.toast('No ad available right now. Try again in a bit.', 'info'),
-        });
+      if (this.platform?.initialized && !this.platform.rewardedAvailable) {
+        this.hud.toast(`${map.label} unlocks at ${this.career.mapRequirementText(map.id)}`, 'warn');
+      } else {
+        this.runRewardedAd({ onReward: loan });
       }
       return false;
     }
-    if (map.id === 'hollow') writeHollowTodOverride(null);
-    track('map_select', { from: this.map?.id, map: map.id });
-    this.applySettings({ ...this.settings, map: map.id, ...(map.id === 'hollow' ? { timeOfDay: 'night' } : {}) });
+    const finishSwitch = () => {
+      if (map.id === 'hollow') writeHollowTodOverride(null);
+      track('map_select', { from: this.map?.id, map: map.id });
+      this.applySettings({ ...this.settings, map: map.id, ...(map.id === 'hollow' ? { timeOfDay: 'night' } : {}) });
+    };
+    this.maybeShowMidgameAd(finishSwitch, { allowFromMenu: true });
     return true;
   }
 
@@ -770,6 +810,7 @@ export class Game {
     this.effects.clear();
     this.damage.reset();
     this.cameraRig.startBlend();
+    this.hud.setTitleIntent?.(this.titleIntent()); // the Home card follows progress (unlocks, free roam)
   }
 
   /**
@@ -807,8 +848,14 @@ export class Game {
     this.partyRace?.onRunStart(modeId, options);
     this.audio.unlock();
     this.mode = mode;
-    this.session = new RaceSession({ world: this.world, mode: this.mode,
-      records: meeting ? (meeting.sessionType === 'timeTrial' ? meeting.trialRecords(mode.route) : {}) : this.records });
+    const soloTimed = !meeting && !options.party && !mode.practice;
+    const raceTimeLimit = soloTimed ? raceTimeLimitFor(trackKey(this.map.id, mode.id), this.carRank()) : null;
+    this.session = new RaceSession({
+      world: this.world,
+      mode: this.mode,
+      records: meeting ? (meeting.sessionType === 'timeTrial' ? meeting.trialRecords(mode.route) : {}) : this.records,
+      raceTimeLimit,
+    });
     const spawn=this.session.getStartPose(this.pose);
     if(mode.id==='roam' && this.world.sites){
       const p=this.world.sites.garage;
@@ -834,7 +881,7 @@ export class Game {
     const nitroStats = effectiveNitroStats(CONFIG.nitro, upgrades);
     this.vehicle.nitroForceMult = nitroStats.forceMultiplier;
     this.nitroCapacity = nitroStats.capacity;
-    this.nitro = nitroStats.capacity;
+    this.nitro = 0; // earned by drifting (CONFIG.nitro)
     this.fujimiClipsHit = new Set();
     if (this.traffic && this.settings.traffic) {
       this.traffic.start(this.world, mode, `${this.map.id}:${mode.id}`);
@@ -924,19 +971,104 @@ export class Game {
     }
   }
 
-  /** Replace the visible car with a fresh CarVisual for this.carId, keeping lights and neon. */
+  /**
+   * Show the CarVisual for this.carId, keeping lights and neon. Built cars are kept (carVisuals) and swapped
+   * back in: rebuilding a model car and re-uploading its textures stalled the garage 0.3-0.6 s per switch.
+   */
   buildCarVisual() {
     const old = this.car;
-    this.car = new CarVisual({ wheelLayout: this.vehicle.wheelLayout, carId: this.carId });
-    this.scene.add(this.car.group);
-    this.car.setHeadlights(old.headlightMode);
-    this.car.setNight(old.night);
-    this.car.setNeon({ level: old.neonLevel, on: old.neonWanted });
-    old.dispose();
-    this.damage?.attach(this.car);
-    this.cameraRig.cockpitEye = this.car.cockpitEye;
+    this.carVisuals ??= new Map();
+    const layout = this.vehicle.wheelLayout.map((w) => ({ ...w }));
+    const key = carVisualKey(this.carId, layout);
+    let next = this.carVisuals.get(key);
+    const fresh = !next;
+    if (fresh) {
+      next = new CarVisual({ wheelLayout: layout, carId: this.carId });
+      // Low quality keeps memory down (see trimCarModels); a stand-in hatch shown while a model downloads is not kept.
+      if (!this.isLowQuality() && next.model.userData.visualReady !== false) this.carVisuals.set(key, next);
+    }
+    this.car = next;
+    this.scene.add(next.group);
+    next.setHeadlights(old.headlightMode);
+    next.setNight(old.night);
+    next.setNeon({ level: old.neonLevel, on: old.neonWanted });
+    if (old !== next) {
+      old.group.removeFromParent();
+      if (![...this.carVisuals.values()].includes(old)) old.dispose();
+    }
+    this.damage?.attach(next);
+    this.cameraRig.cockpitEye = next.cockpitEye;
     this.effects?.setExhaustTips?.(getCar(this.carId).exhaustTips || null);
-    this.prewarmShaders(this.car.group); // only the new car: the world is already compiled
+    if (fresh) this.prewarmShaders(next.group); // only the new car: the world is already compiled
+  }
+
+  /** Free every kept car except the one on screen (teardownMap disposes that one with the scene). */
+  dropCarVisuals() {
+    for (const visual of this.carVisuals?.values() || []) if (visual !== this.car) visual.dispose();
+    this.carVisuals?.clear();
+    this.garageWarm = false;
+  }
+
+  /**
+   * Free roam from the menus: one free run per map, then open for good once every track there is finished.
+   * Returns false (with a toast) when it is locked; story missions start roam directly and do not use the run.
+   */
+  takeFreeRoam() {
+    if (this.world?.apex) return true;
+    const modes = this.modes || [];
+    if (!isRoamOpen(modes, this.records, this.career?.profile.freeRoamUsed?.[this.map.id])) {
+      this.hud.toast(`Free roam opens for good once you finish every track on ${this.map.label}`, 'warn');
+      return false;
+    }
+    if (!allTracksFinished(modes, this.records)) {
+      this.career?.useFreeRoam?.(this.map.id);
+      this.meta?.refreshProfile?.();
+    }
+    return true;
+  }
+
+  /** Class rank of the car being driven, upgrades included: race time limits scale with it (carTimeFactor). */
+  carRank() {
+    return effectiveClassInfo(getCar(this.carId), this.career?.carUpgrades?.(this.carId)).rank;
+  }
+
+  isLowQuality() {
+    return (this.settings.quality === 'Auto' ? this.autoQuality : this.settings.quality) === 'Low';
+  }
+
+  /**
+   * Garage opened: download every car model, then build the cars not kept yet one per idle slot, so the
+   * ‹ › arrows swap instantly instead of downloading, building and compiling on the click.
+   */
+  warmGarageCars() {
+    if (this.garageWarm || this.isLowQuality()) return;
+    this.garageWarm = true;
+    this.carVisuals ??= new Map();
+    const idle = (fn) => (typeof requestIdleCallback === 'function' ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 250));
+    const world = this.world;
+    loadCarModels().then(() => {
+      const scratch = new Vehicle({ world, assists: this.settings });
+      const queue = CARS.map((car) => car.id);
+      const step = () => {
+        // Stop if the map changed or the player left for a race: building mid-drive would stutter.
+        if (this.disposed || this.world !== world || !this.garageWarm || this.state !== 'menu') return;
+        const id = queue.shift();
+        if (!id) return;
+        if (hasCarModel(id)) {
+          const car = getCar(id);
+          scratch.setTuning(applyCarUpgrades(car, this.career?.carUpgrades?.(car.id)));
+          const layout = scratch.wheelLayout.map((w) => ({ ...w }));
+          const key = carVisualKey(car.id, layout);
+          if (!this.carVisuals.has(key)) {
+            const visual = new CarVisual({ wheelLayout: layout, carId: car.id });
+            this.carVisuals.set(key, visual);
+            this.prewarmShaders(visual.group);
+          }
+        }
+        idle(step);
+      };
+      idle(step);
+    }).catch(() => { this.garageWarm = false; });
   }
 
   /**
@@ -961,18 +1093,30 @@ export class Game {
     return done;
   }
 
-  /** Keep the career in the CrazyGames data module (follows the player's account) as well as localStorage. */
-  useCloudSave() {
-    if (this._cloudAttached || this.disposed) return;
+  /** Keep career, settings, records and tutorial state in CrazyGames cloud storage as well as localStorage. */
+  useCloudSave({ forceResync = false } = {}) {
+    if ((this._cloudAttached && !forceResync) || this.disposed) return;
     const cloud = this.platform.dataStorage;
     if (!cloud) return;
-    this._cloudAttached = true;
-    setTokenMirror(cloud); // leaderboard/online tokens follow the account to other devices too
-    // Flush in-memory progress to the device copy first, then load the cloud+device merge. This also runs
-    // when a slow SDK attaches mid-race: skipping the load there let the next save overwrite the cloud save.
-    this.career.save();
-    this.career.storage = mirroredStorage(cloud, this.career.storage);
+    if (!this._cloudAttached) {
+      this._cloudAttached = true;
+      setTokenMirror(cloud); // leaderboard/online tokens follow the account to other devices too
+      // Flush in-memory progress to the device copy first, then load the cloud+device merge.
+      this.career.save();
+      this.career.storage = mirroredStorage(cloud, this.career.storage);
+    }
     this.career.load();
+    attachCloudStores(cloud);
+    if (this.map?.id) {
+      this.records = loadRecords(this.map.id);
+      this.hud?.setRecords?.(this.records);
+    }
+    const syncedSettings = loadSettings();
+    if (syncedSettings) {
+      this.applySettings({ ...syncedSettings, map: this.map?.id || syncedSettings.map }, { save: false });
+      this.hud?.setSettings?.(this.settings);
+    }
+    this.lesson?.attachStore?.(cloud);
     this.meta?.refreshProfile?.();
     if (!this.career.run) {
       this.career.knownUnlocks = this.career.progressionUnlockedIds();
@@ -1043,7 +1187,7 @@ export class Game {
     const first = ['sprint', 'drift'].find((id) => this.modes.some((mode) => mode.id === id));
     if (!first) {
       this.beginRun('roam');
-      this.hud.toast('Explore the mountain. Esc opens the events board.', 'info');
+      this.hud.toast('Explore the mountain. P opens the events board.', 'info');
       return;
     }
     this.beginRun(first);
@@ -1054,21 +1198,32 @@ export class Game {
   }
 
   /**
-   * A logged-in CrazyGames player is already named: use it instead of asking after the first finish.
-   * Only while the profile has no chosen name, so a rename in game always wins.
+   * Sync the CrazyGames player account (username + avatar), set driver name if still default,
+   * and trigger a cloud-save merge if logging in mid-session.
    */
+  applyPlatformIdentity(user, { fromPrompt = false } = {}) {
+    if (this.disposed) return;
+    const prev = this.platformUser;
+    this.platformUser = user || null;
+    if (user && !prev && this.platform?.dataStorage) {
+      this.useCloudSave({ forceResync: true });
+    }
+    const rawName = user?.username;
+    // CrazyGames allows '.' and up to 20 characters; our names are 2-16 letters, digits, space, - and _.
+    const name = rawName ? rawName.replace(/^[\s._-]+/, '').replace(/\./g, '_').slice(0, 16).trim() : null;
+    if (name && this.career?.needsName && this.career.setName(name)) {
+      track('name_submit', { custom: true, from: fromPrompt ? 'platform_prompt' : 'platform' });
+      if (this.hud?.dialogOpen) this.hud.skipName?.();
+    }
+    this.meta?.refreshProfile?.();
+  }
+
   async usePlatformName() {
-    if (this.namingFromPlatform || !this.career?.needsName) return;
+    if (this.namingFromPlatform) return;
     this.namingFromPlatform = true;
     try {
-      const username = await this.platform?.username?.();
-      // CrazyGames allows '.' and up to 20 characters; our names are 2-16 letters, digits, space, - and _.
-      // The server wants a letter or digit first, so drop leading _ - . and spaces.
-      const name = username ? username.replace(/^[\s._-]+/, '').replace(/\./g, '_').slice(0, 16).trim() : null;
-      if (name && this.career.needsName && this.career.setName(name)) {
-        track('name_submit', { custom: true, from: 'platform' });
-        this.meta?.refreshProfile?.();
-      }
+      const user = await (this.platform?.getUserDetails?.() ?? this.platform?.username?.().then((username) => (username ? { username, profilePictureUrl: null } : null)));
+      if (user) this.applyPlatformIdentity(user);
     } finally {
       this.namingFromPlatform = false;
     }
@@ -1103,7 +1258,7 @@ export class Game {
   }
 
   /**
-   * Watch a recorded run full screen (this run, your best, or a leaderboard ghost). Esc or Back returns to where
+   * Watch a recorded run full screen (this run, your best, or a leaderboard ghost). P or Back returns to where
    * it was started (results or leaderboard).
    * @param {object} ghost  GhostData from ghostCodec.decodeGhost or GhostRecorder.finish
    * @param {{label?: string, from?: 'finish'|'leaderboard', modeId?: string}} [options]
@@ -1193,14 +1348,20 @@ export class Game {
   }
 
   /** What the title screen's main button does now, with its label and hint. */
+  /**
+   * What the Home "next" card offers. label/hint are the long form; title, goals (two or three short chips),
+   * reward and streak are what the card actually shows.
+   */
   titleIntent() {
     const modeLabel = (id) => this.modes?.find((mode) => mode.id === id)?.label || getMode(id)?.label || id;
+    const up = (text) => String(text || '').toUpperCase();
     if (this.challenge) {
       const who = this.challenge.by || 'A friend';
       const target = this.challengeTarget();
       return {
         id: 'challenge', label: 'TAKE THE CHALLENGE',
         hint: target ? `${who} set ${target} in ${modeLabel(this.challenge.mode)} on ${this.map.label}. Beat it.` : `${who} sent you ${modeLabel(this.challenge.mode)} on ${this.map.label}.`,
+        title: up(modeLabel(this.challenge.mode)), goals: [target ? `BEAT ${target}` : 'BEAT THEIR RUN', `FROM ${up(who).slice(0, 14)}`],
       };
     }
     if ((this.career?.profile.stats?.finishes || 0) === 0 && this.map.id !== 'hollow') {
@@ -1209,6 +1370,7 @@ export class Game {
         return {
           id: 'first', label: 'FIRST RACE',
           hint: first === 'sprint' ? `One run against the clock on ${this.map.label}. Beat the bronze time for your first medal.` : `A two-minute drift challenge on ${this.map.label}.`,
+          title: up(modeLabel(first)), goals: first === 'sprint' ? ['1 LAP', 'BEAT BRONZE'] : ['2 MIN', 'DRIFT FOR POINTS'],
         };
       }
     }
@@ -1216,14 +1378,29 @@ export class Game {
     const daily = this.career?.daily?.();
     if (daily && !daily.done && this.modes?.some((mode) => mode.id === daily.modeId)) {
       const streak = daily.streak > 0 ? `Day ${daily.streak + 1} streak · ` : '';
-      return { id: 'daily', label: 'TODAY’S CHALLENGE', hint: `${streak}${daily.text} · +${daily.xp} XP`, modeId: daily.modeId };
+      const goals = [];
+      if (Number.isFinite(daily.target)) goals.push(daily.kind === 'score' ? `${formatTarget('score', daily.target)} PTS` : `UNDER ${formatTarget('time', daily.target)}`);
+      if (daily.clean) goals.push('NO RESETS');
+      if (daily.timeOfDay) goals.push(up(daily.timeOfDay === 'sunset' ? 'dusk' : daily.timeOfDay));
+      return {
+        id: 'daily', label: 'TODAY’S CHALLENGE', hint: `${streak}${daily.text} · +${daily.xp} XP`, modeId: daily.modeId,
+        title: up(daily.modeLabel || modeLabel(daily.modeId)), goals, reward: `+${daily.xp} XP`, streak: (daily.streak || 0) + 1,
+      };
     }
     const next = this.career?.nextEvent?.(null);
     if (next && this.modes?.some((mode) => mode.id === next) && !this.career.profile.medals[this.career.trackKey(next)]) {
       const target = this.career.nextMedal(next);
-      return { id: 'next', label: 'NEXT EVENT', hint: `${modeLabel(next)}${target ? ` · ${target.text} for your first medal` : ''}`, modeId: next };
+      return {
+        id: 'next', label: 'NEXT EVENT', hint: `${modeLabel(next)}${target ? ` · ${target.text} for your first medal` : ''}`, modeId: next,
+        title: up(modeLabel(next)), goals: target ? [up(target.text)] : ['FIRST MEDAL'],
+      };
     }
-    return { id: 'roam', label: 'FREE ROAM', hint: 'Free roam the mountain, or pick a race from Garage & Events' };
+    // Free roam spent and tracks still to finish: point at the next unfinished track instead.
+    if (!isRoamOpen(this.modes || [], this.records, this.career?.profile?.freeRoamUsed?.[this.map.id])) {
+      const track = trackLadder(this.modes || []).find((mode) => isTrackOpen(this.modes, this.records, mode.id) && !isTrackFinished(this.records?.[mode.id]));
+      if (track) return { id: 'next', label: 'NEXT EVENT', hint: `${track.label} · finish every track to open free roam`, modeId: track.id, title: up(track.label), goals: ['NEXT TRACK'] };
+    }
+    return { id: 'roam', label: 'FREE ROAM', hint: 'Free roam the mountain, or pick a race from Garage & Events', title: 'FREE ROAM', goals: ['NO CLOCK', up(this.map.label)] };
   }
 
   startChallenge() {
@@ -1244,8 +1421,36 @@ export class Game {
     this.hud.showPause(this.mode.id === 'drift' ? 'The clock and your combo are frozen.' : '');
   }
 
+  onTimeExpired(event) {
+    if (this.state !== 'running') return;
+    this.platform?.gameplayStop();
+    this.pausedFrom = 'running';
+    this.state = 'paused';
+    this.input.setTouchStaged?.(false);
+    this.input.setDrivingEnabled(false);
+    this.audio.silence();
+    const key = trackKey(this.map.id, this.mode.id);
+    const extraSeconds = extraTimeSecondsFor(key);
+    const canExtend = Boolean(event?.canExtend) && (!this.platform?.initialized || Boolean(this.platform?.rewardedAvailable));
+    track('race_timeout', { map: this.map.id, mode: this.mode.id, used: event?.used || 0, canExtend });
+    this.hud.showTimeoutPause?.({ extraSeconds, canExtend, used: event?.used || 0 });
+  }
+
+  extendRunTime() {
+    if (this.state !== 'paused' || !this.session?.timedOut) return;
+    const extraSeconds = extraTimeSecondsFor(trackKey(this.map.id, this.mode.id));
+    this.runRewardedAd({
+      onReward: () => {
+        if (!this.session?.extendTime?.(extraSeconds)) return;
+        track('race_time_extend', { map: this.map.id, mode: this.mode.id, extraSeconds, extensions: this.session.timeExtensions });
+        this.hud.toast?.(`+${extraSeconds}s added! Push to the finish!`, 'good');
+        this.resume();
+      },
+    });
+  }
+
   resume() {
-    if (this.state !== 'paused') return;
+    if (this.state !== 'paused' || this.session?.timedOut) return;
     // An ad or an iOS interruption can leave the AudioContext suspended; this click is a fresh gesture.
     this.audio.unlock();
     this.state = this.pausedFrom || 'running';
@@ -1258,6 +1463,7 @@ export class Game {
 
   finish(result) {
     this.state = 'finished';
+    this.sessionFinishes += 1;
     this.platform?.gameplayStop();
     this.input.setDrivingEnabled(false);
     this.audio.finish();
@@ -1302,21 +1508,62 @@ export class Game {
     this.startFinishReplay(this.meta.lastRunGhost, result?.laps);
   }
 
-  maybeShowMidgameAd(action) {
-    if (this.state === 'finished') {
-      this.audio.silence();
+  setAdBlocking(on) {
+    const flag = Boolean(on);
+    if (this.adBlocking === flag) return;
+    this.adBlocking = flag;
+    this.hud?.setAdBlocking?.(flag);
+    this.input?.setDrivingEnabled?.(!flag && this.state === 'running');
+    this.audio?.setAdMuted?.(flag);
+    if (flag) {
+      this.audio?.silence?.();
+      this.platform?.clearAllBanners?.();
+      if (this.state === 'running' || this.state === 'countdown') this.platform?.gameplayStop?.();
+    } else {
+      this.lastTime = performance.now();
+      if (this.state === 'running' || this.state === 'countdown') this.platform?.gameplayStart?.();
+    }
+  }
+
+  maybeShowMidgameAd(action, { allowFromMenu = false } = {}) {
+    const eligible = this.state === 'finished' || (allowFromMenu && this.state === 'menu' && this.sessionFinishes >= 1);
+    if (eligible && this.platform?.requestMidgameAd) {
       this.platform.requestMidgameAd({
-        onStart: () => {
-          this.audio.setAdMuted(true);
-        },
+        onBeforeRequest: () => this.setAdBlocking(true),
+        onStart: () => this.setAdBlocking(true),
         onFinish: () => {
-          this.audio.setAdMuted(false);
+          this.setAdBlocking(false);
           action();
         },
       });
       return;
     }
     action();
+  }
+
+  runRewardedAd({ onReward, onUnavailable, onFinish } = {}) {
+    if (!this.platform?.initialized) {
+      onReward?.();
+      onFinish?.();
+      return;
+    }
+    this.platform.requestRewardedAd({
+      onBeforeRequest: () => this.setAdBlocking(true),
+      onStart: () => this.setAdBlocking(true),
+      onReward: () => {
+        this.setAdBlocking(false);
+        onReward?.();
+      },
+      onFinish: () => {
+        this.setAdBlocking(false);
+        onFinish?.();
+      },
+      onUnavailable: (code) => {
+        this.setAdBlocking(false);
+        if (onUnavailable) onUnavailable(code);
+        else this.hud?.toast?.('No ad available right now. Try again in a bit.', 'info');
+      },
+    });
   }
 
   respawn() {
@@ -1575,6 +1822,8 @@ export class Game {
     } else if (event.type === 'lap') {
       this.audio.checkpoint();
       this.hud.toast(`Lap ${event.lap}  ${formatTime(event.time)}${event.isBest ? '  best lap' : ''}`, 'good');
+    } else if (event.type === 'timeOut') {
+      this.onTimeExpired(event);
     } else if (event.type === 'finish') {
       this.finish(event.result);
     }
@@ -1609,6 +1858,13 @@ export class Game {
     if (drowned || flipped) this.stuckTimer += dt;
     else this.stuckTimer = 0;
     if (this.stuckTimer > (drowned ? 1.2 : 2.2) && this.state === 'running') this.respawn();
+    // Races (not free roam or practice): five seconds off the road and the car goes back on track,
+    // so a cut across the hillside never pays.
+    else if (this.state === 'running' && this.mode?.id !== 'roam' && !this.mode?.practice
+      && (this.session?.hud?.offRoadFor || 0) >= OFF_TRACK_RESET) {
+      this.respawn();
+      this.hud.toast('Off track too long · back on the road', 'warn');
+    }
   }
 
   updateHud(state) {
@@ -1659,6 +1915,10 @@ export class Game {
       return;
     }
     this.frameHandle = requestAnimationFrame(this.onFrame);
+    if (this.adBlocking) {
+      this.lastTime = now;
+      return;
+    }
     const rawMs = now - this.lastTime;
     const dt = clamp(rawMs / 1000, 0, 0.1);
     this.lastTime = now;
@@ -1695,7 +1955,21 @@ export class Game {
     this.car.setInteriorView(this.cameraRig.mode === 'cockpit' && (this.state === 'running' || this.state === 'countdown' || paused));
     this.car.sync(state, dt);
     if (this.state === 'menu') {
-      if (this.hud.isGarageShowcaseActive?.()) {
+      if (this.hud.isHomeActive?.()) {
+        // Home: camera fixed straight up the road (always clear of roadside buildings), car framed right of
+        // the menu and turning a slow 360 in place.
+        if (!this.homeSpin.dragging) this.homeSpin.yaw += dt * 0.35;
+        this.car.spinInPlace?.(this.homeSpin.yaw);
+        this.cameraRig.showcase(dt, state.position, {
+          baseYaw: Math.atan2(state.forward.x, -state.forward.z),
+          yawOffset: -0.68,
+          pitchOffset: 0.05,
+          radius: 9.2,
+          shiftRight: 2.6,
+          shiftUp: 0.1,
+          fov: 38,
+        });
+      } else if (this.hud.isGarageShowcaseActive?.()) {
         if (!this.garageOrbit.dragging) this.garageOrbit.yaw += dt * 0.09;
         const baseYaw = Math.atan2(state.forward.x, -state.forward.z);
         this.cameraRig.showcase(dt, state.position, {
@@ -1706,7 +1980,7 @@ export class Game {
       } else {
         this.cameraRig.orbit(dt, state.position, { radius: 11, height: 3.4, speed: 0.1 });
       }
-    } else if (finishReplay) this.aimReplayCamera(finishReplay, dt, this.hud.screen === 'finish' ? 0.32 : 0);
+    } else if (finishReplay) this.aimReplayCamera(finishReplay, dt, this.hud.screen === 'finish' ? -0.3 : 0); // results sit on the right: keep the car left of centre
     else if (this.state === 'finished') this.cameraRig.orbit(dt, state.position, { radius: 8, height: 2.6, speed: 0.22 });
     else if (this.state === 'replay') this.aimReplayCamera(this.replay, dt);
     else if (!paused) this.cameraRig.follow(dt, state, input);
@@ -1927,6 +2201,7 @@ export class Game {
     this.speedBlur?.dispose();
     this.liveBloom?.dispose();
     this.effects?.dispose();
+    this.dropCarVisuals();
     this.car?.dispose();
     this.scenery?.dispose();
     this.roads?.dispose();

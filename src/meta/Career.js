@@ -6,9 +6,10 @@ import {
   getUpgradeSlot, hasCarNitro, normalizeCarUpgrades,
 } from '../vehicle/upgradeTuning.js';
 import {
-  ACHIEVEMENTS, CAR_UNLOCKS, CONTRACT_REWARD, CONTRACT_TEMPLATES, CREDITS, MASTERY_STARS, MASTERY_STAR_CREDITS, masteryStars, LEGACY_GATES, legacyLevelForXp, RIVALS, RIVAL_TIERS, DAILY_TEMPLATES, streakBoost, FEATURE_UNLOCKS, MAP_UNLOCKS,
-  MEDAL_LABELS, MEDAL_TARGETS, MEDAL_TIERS, PRO_BONUS, RIM_OPTIONS, UNLOCKS, XP,
-  levelForXp, medalTargets, xpForLevel,
+  ACHIEVEMENTS, AD_CREDIT_PACK, CAR_UNLOCKS, CONTRACT_REWARD, CONTRACT_TEMPLATES, CREDITS, DAILY_CHECKIN_REWARDS,
+  MASTERY_STARS, MASTERY_STAR_CREDITS, masteryStars, LEGACY_GATES, legacyLevelForXp, RIVALS, RIVAL_TIERS,
+  DAILY_TEMPLATES, streakBoost, FEATURE_UNLOCKS, MAP_UNLOCKS, MEDAL_LABELS, MEDAL_TARGETS, MEDAL_TIERS,
+  PRO_BONUS, RIM_OPTIONS, UNLOCKS, XP, levelForXp, medalTargets, xpForLevel,
 } from './catalog.js';
 import { LEGACY_MAP, parseTrackKey, trackKey } from './trackKey.js';
 import { MAPS } from '../world/maps.js';
@@ -16,7 +17,9 @@ import { track } from '../net/telemetry.js';
 import { isNameAllowed, NAME_PATTERN } from './nameFilter.js';
 
 const STORAGE_KEY = 'slop-drift-profile-v1';
-const PROFILE_VERSION = 2; // 2: tougher level curve; v1 saves keep the cars and maps they had opened
+// 2: tougher level curve; v1 saves keep the cars and maps they had opened.
+// 3: cars unlock with Chai Credits only; earlier saves keep every car their level had already opened.
+const PROFILE_VERSION = 3;
 const AUTOSAVE_SECONDS = 15;
 
 /** @typedef {import('../core/contracts.js').Profile} Profile */
@@ -103,10 +106,15 @@ function newProfile(now) {
     cosmetics: { paint: 'pearl', rim: 'silver', number: '27', neon: 'off', car: 'hatch' },
     favorites: [],
     daily: { date: '', done: false, lastDoneDate: null, streak: 0 },
+    checkIn: { lastClaimDate: null, day: 0, cycle: 1, grandClaims: 0 },
+    adRewards: { date: '', crCount: 0 },
     contracts: { date: '', progress: {}, done: {} },
     mastery: {},
     rivals: {},
     speedTraps: {},
+    lastRanks: {},
+    /** Maps whose one free free-roam run has been used (meta/trackLock.js isRoamOpen). */
+    freeRoamUsed: {},
   };
 }
 
@@ -129,12 +137,25 @@ function normalizeProfile(raw, now) {
     ? [...new Set(raw.unlockedMaps.filter((id) => Boolean(MAPS[id])))]
     : [];
   profile.upgrades = {};
+  profile.freeRoamUsed = raw.freeRoamUsed && typeof raw.freeRoamUsed === 'object' ? { ...raw.freeRoamUsed } : {};
   if (raw.upgrades && typeof raw.upgrades === 'object') {
     for (const car of CARS) {
       if (raw.upgrades[car.id]) profile.upgrades[car.id] = normalizeCarUpgrades(raw.upgrades[car.id]);
     }
   }
   profile.daily = { ...base.daily, ...(raw.daily || {}) };
+  const rawCheck = raw.checkIn && typeof raw.checkIn === 'object' ? raw.checkIn : {};
+  profile.checkIn = {
+    lastClaimDate: typeof rawCheck.lastClaimDate === 'string' ? rawCheck.lastClaimDate : null,
+    day: Math.min(7, Math.max(0, Math.floor(Number(rawCheck.day) || 0))),
+    cycle: Math.max(1, Math.floor(Number(rawCheck.cycle) || 1)),
+    grandClaims: Math.max(0, Math.floor(Number(rawCheck.grandClaims) || 0)),
+  };
+  const rawAd = raw.adRewards && typeof raw.adRewards === 'object' ? raw.adRewards : {};
+  profile.adRewards = {
+    date: typeof rawAd.date === 'string' ? rawAd.date : '',
+    crCount: Math.max(0, Math.floor(Number(rawAd.crCount) || 0)),
+  };
   profile.mastery = {};
   for (const car of CARS) {
     const xp = Number(raw.mastery?.[car.id]);
@@ -158,6 +179,7 @@ function normalizeProfile(raw, now) {
     : base.contracts;
   profile.medals = raw.medals && typeof raw.medals === 'object' ? { ...raw.medals } : {};
   profile.achievements = raw.achievements && typeof raw.achievements === 'object' ? { ...raw.achievements } : {};
+  profile.lastRanks = raw.lastRanks && typeof raw.lastRanks === 'object' ? { ...raw.lastRanks } : {};
   profile.xp = Number.isFinite(raw.xp) && raw.xp >= 0 ? raw.xp : 0;
   for (const key of Object.keys(profile.medals)) if (!MEDAL_TIERS.includes(profile.medals[key])) delete profile.medals[key];
 
@@ -190,6 +212,14 @@ function normalizeProfile(raw, now) {
     }
   }
 
+  // v2 saves: cars used to open by level. Keep the ones this driver's level had opened; from now on only credits.
+  if ((raw.version || 1) < 3 && profile.xp > 0) {
+    const level = levelForXp(profile.xp);
+    for (const [carId, gate] of Object.entries(CAR_UNLOCKS)) {
+      if (gate.earlyCost && level >= gate.level && !profile.unlockedCars.includes(carId)) profile.unlockedCars.push(carId);
+    }
+  }
+
   profile.name = sanitizeName(raw.name) || base.name;
   if (typeof profile.id !== 'string' || profile.id.length < 8) profile.id = base.id;
   profile.version = PROFILE_VERSION;
@@ -209,6 +239,7 @@ export class Career {
     this.events = [];
     this.run = null;
     this.trialCar = null;
+    this.trialPaint = null;
     this.lastReward = null;
     this.saveClock = 0;
     this.profile = this.load();
@@ -323,20 +354,47 @@ export class Career {
     return gained;
   }
 
+  /** Weekend Flash event active Friday-Sunday UTC (+25% XP & CR bonus). */
+  isWeekendEvent() {
+    const day = this.now().getUTCDay();
+    return day === 5 || day === 6 || day === 0;
+  }
+
+  /** Remember online rank per track and signal when the player drops below a prior rank. */
+  recordLeaderboardRank(key, rank) {
+    if (!key || !Number.isFinite(rank) || rank < 1) return { prevRank: null, dropped: false };
+    const ranks = (this.profile.lastRanks ||= {});
+    const prevRank = Number.isFinite(ranks[key]) ? ranks[key] : null;
+    const dropped = prevRank !== null && rank > prevRank;
+    if (ranks[key] !== rank) {
+      ranks[key] = rank;
+      this.save();
+    }
+    return { prevRank, dropped };
+  }
+
   // ------------------------------------------------------------------ car, map & feature locks
 
+  /** Cars are bought with Chai Credits (CAR_UNLOCKS earlyCost); levels no longer open them. The starter car is free. */
   isCarUnlocked(carId) {
     const gate = CAR_UNLOCKS[carId];
     if (!gate) return CARS.some((c) => c.id === carId);
-    if (this.level >= gate.level) return true;
+    if (!gate.earlyCost) return true;
     return this.profile.unlockedCars.includes(carId);
+  }
+
+  /** Take a map's one free free-roam run (meta/trackLock.js). */
+  useFreeRoam(mapId) {
+    if (this.profile.freeRoamUsed[mapId]) return;
+    this.profile.freeRoamUsed[mapId] = true;
+    this.save();
   }
 
   carRequirementText(carId) {
     if (this.isCarUnlocked(carId)) return '';
     const gate = CAR_UNLOCKS[carId];
     if (!gate) return '';
-    return gate.earlyCost ? `Level ${gate.level} or ${gate.earlyCost.toLocaleString('en-US')} CR` : `Level ${gate.level}`;
+    return `${gate.earlyCost.toLocaleString('en-US')} CR`;
   }
 
   buyCarEarly(carId) {
@@ -365,6 +423,24 @@ export class Career {
     const had = Boolean(this.trialCar);
     this.trialCar = null;
     return had;
+  }
+
+  /** Temporarily equips one locked paint wrap for the next run (Rewarded Ad). */
+  startTrialPaint(paintId) {
+    if (!PAINT_OPTIONS.some((p) => p.id === paintId)) return false;
+    this.trialPaint = paintId;
+    return true;
+  }
+
+  clearTrialPaint() {
+    const had = Boolean(this.trialPaint);
+    this.trialPaint = null;
+    return had;
+  }
+
+  activePaintId() {
+    if (this.trialPaint && PAINT_OPTIONS.some((p) => p.id === this.trialPaint)) return this.trialPaint;
+    return this.profile.cosmetics.paint;
   }
 
   activeCarId() {
@@ -553,10 +629,6 @@ export class Career {
     for (const f of FEATURE_UNLOCKS) {
       if (this.level < f.level) candidates.push({ label: f.label, slot: 'feature', level: f.level });
     }
-    for (const car of CARS) {
-      const gate = CAR_UNLOCKS[car.id];
-      if (gate && !this.isCarUnlocked(car.id)) candidates.push({ label: car.label, slot: 'car', level: gate.level });
-    }
     for (const map of Object.values(MAPS)) {
       const gate = MAP_UNLOCKS[map.id];
       if (gate && !this.isMapUnlocked(map.id)) candidates.push({ label: `${map.label} map`, slot: 'map', level: gate.level });
@@ -601,6 +673,7 @@ export class Career {
     if (requires.level && this.level < requires.level) return false;
     if (requires.medalCount && this.countMedals(requires.medalCount.tier) < requires.medalCount.count) return false;
     if (requires.achievement && !this.profile.achievements[requires.achievement]) return false;
+    if (requires.checkIn && (this.profile.checkIn?.grandClaims || 0) < 1) return false;
     return true;
   }
 
@@ -661,6 +734,7 @@ export class Career {
 
   requirementText(def) {
     const requires = def.requires || {};
+    if (requires.checkIn) return `Day ${requires.checkIn} Check-In`;
     if (requires.level) return `Level ${requires.level}`;
     if (requires.medalCount) {
       const { tier, count } = requires.medalCount;
@@ -744,6 +818,8 @@ export class Career {
       maps,
       features,
       trialCar: this.trialCar,
+      trialPaint: this.trialPaint,
+      adCredits: this.adCreditOffer(),
     };
   }
 
@@ -1146,7 +1222,7 @@ export class Career {
 
     this.addXp(XP.finish, 'Finish');
     this.addCredits(CREDITS.finish, 'Finish');
-    if (result.isRecord) {
+    if (result.isRecord && !result.timeExtended) {
       this.addXp(XP.personalBest, 'Personal best');
       this.addCredits(CREDITS.personalBest, 'Personal best');
     }
@@ -1166,7 +1242,8 @@ export class Career {
     }
 
     let medal = null;
-    const earned = this.medalFor(result.modeId, result);
+    let earned = this.medalFor(result.modeId, result);
+    if (earned && result.timeExtended && tierIndex(earned) > 0) earned = 'bronze';
     const medalKey = this.trackKey(result.modeId);
     if (earned) {
       const prior = this.profile.medals[medalKey] || null;
@@ -1213,7 +1290,7 @@ export class Career {
     if ((result.respawns || 0) === 0) this.trigger(`clean:${modeId}`);
     if (run.timeOfDay === 'night') this.trigger('finish:night');
 
-    const rival = run.rivalId ? this.resolveRival(run.rivalId, result, run.rivalFinish) : null;
+    const rival = !result.timeExtended && run.rivalId ? this.resolveRival(run.rivalId, result, run.rivalFinish) : null;
 
     let daily = null;
     const challenge = this.daily();
@@ -1221,11 +1298,20 @@ export class Career {
 
     this.checkStatAchievements();
     const mastery = this.applyMastery(run);
+    if (this.isWeekendEvent()) {
+      const baseXp = [...run.lines.values()].reduce((s, v) => s + v, 0);
+      const baseCr = [...run.creditLines.values()].reduce((s, v) => s + v, 0);
+      if (baseXp > 0) this.addXp(Math.round(baseXp * 0.25), 'Weekend Flash (+25%)');
+      if (baseCr > 0) this.addCredits(Math.round(baseCr * 0.25), 'Weekend Flash (+25%)');
+    }
     const trialEnded = this.clearTrialCar();
+    const trialPaintEnded = this.clearTrialPaint();
     const summary = this.summarize(run, before, medal, daily);
     summary.mastery = mastery;
     summary.rival = rival;
     summary.trialEnded = trialEnded;
+    summary.trialPaintEnded = trialPaintEnded;
+    summary.timeExtended = Boolean(result.timeExtended);
     this.lastReward = { xpGained: summary.xpGained, creditsGained: summary.creditsGained, carId: run.carId, claimed: false };
     this.run = null;
     this.save();
@@ -1246,11 +1332,161 @@ export class Career {
     return { xpBonus, crBonus, mastery, credits: this.credits, level: this.levelInfo() };
   }
 
+  /** Small daily pack of rewarded-ad Chai Credits for garage upgrades & unlocks. */
+  adCreditOffer() {
+    const today = utcDate(this.now());
+    const state = this.profile.adRewards || { date: '', crCount: 0 };
+    const count = state.date === today ? (state.crCount || 0) : 0;
+    const remaining = Math.max(0, AD_CREDIT_PACK.dailyCap - count);
+    return { amount: AD_CREDIT_PACK.amount, remaining, ready: remaining > 0 };
+  }
+
+  claimAdCredits() {
+    const offer = this.adCreditOffer();
+    if (!offer.ready) return null;
+    const today = utcDate(this.now());
+    const state = this.profile.adRewards || { date: '', crCount: 0 };
+    const nextCount = (state.date === today ? (state.crCount || 0) : 0) + 1;
+    this.profile.adRewards = { date: today, crCount: nextCount };
+    this.addCredits(offer.amount);
+    this.save();
+    return { amount: offer.amount, credits: this.credits, remaining: Math.max(0, AD_CREDIT_PACK.dailyCap - nextCount) };
+  }
+
+  /** 7-Day Daily Check-In streak state and reward table (UTC calendar). */
+  checkInStatus() {
+    const today = utcDate(this.now());
+    const yesterday = previousUtcDate(today);
+    const state = this.profile.checkIn || { lastClaimDate: null, day: 0, cycle: 1, grandClaims: 0 };
+    const baseCycle = Math.max(1, state.cycle || 1);
+    let claimedToday = false;
+    let claimable = true;
+    let currentDay = 1;
+    let cycle = baseCycle;
+    let streakBroken = false;
+    let lostDay = null;
+
+    if (!state.lastClaimDate) {
+      currentDay = 1;
+      cycle = 1;
+    } else if (state.lastClaimDate === today) {
+      claimedToday = true;
+      claimable = false;
+      currentDay = Math.max(1, Math.min(7, state.day || 1));
+      cycle = baseCycle;
+    } else if (state.lastClaimDate === yesterday) {
+      if ((state.day || 0) >= 7) {
+        currentDay = 1;
+        cycle = baseCycle + 1;
+      } else {
+        currentDay = (state.day || 0) + 1;
+        cycle = baseCycle;
+      }
+    } else if ((state.day || 0) > 0 && (state.day || 0) < 7) {
+      streakBroken = true;
+      lostDay = state.day + 1;
+      currentDay = 1;
+      cycle = baseCycle + 1;
+    } else {
+      currentDay = 1;
+      cycle = (state.day || 0) >= 7 ? baseCycle + 1 : baseCycle;
+    }
+
+    const mult = cycle >= 2 ? 1.5 : 1;
+    const days = DAILY_CHECKIN_REWARDS.map((def) => {
+      const credits = Math.round((def.credits * mult) / 10) * 10;
+      const xp = def.xp || 0;
+      const claimed = claimedToday ? def.day <= currentDay : def.day < currentDay;
+      const active = claimable && def.day === currentDay;
+      return { ...def, credits, xp, claimed, active };
+    });
+
+    return {
+      today,
+      claimable,
+      claimedToday,
+      currentDay,
+      cycle,
+      grandClaims: state.grandClaims || 0,
+      streakBroken,
+      lostDay,
+      canRescue: streakBroken,
+      days,
+    };
+  }
+
+  /** Restore a missed check-in streak right up to the lost day (for Rewarded Ad). */
+  rescueCheckInStreak() {
+    const status = this.checkInStatus();
+    if (!status.streakBroken) return null;
+    const yesterday = previousUtcDate(status.today);
+    this.profile.checkIn = {
+      ...(this.profile.checkIn || {}),
+      lastClaimDate: yesterday,
+    };
+    this.save();
+    return this.checkInStatus();
+  }
+
+  /** Claim today's Daily Check-In reward (1x free or 2x via Rewarded Ad). */
+  claimCheckIn({ doubled = false } = {}) {
+    const status = this.checkInStatus();
+    if (!status.claimable) return null;
+    const def = status.days[status.currentDay - 1];
+    if (!def) return null;
+    const mult = doubled ? 2 : 1;
+    let creditsGained = def.credits * mult;
+    const xpGained = (def.xp || 0) * mult;
+
+    const prevGrand = this.profile.checkIn?.grandClaims || 0;
+    this.profile.checkIn = {
+      lastClaimDate: status.today,
+      day: status.currentDay,
+      cycle: status.cycle,
+      grandClaims: prevGrand + (status.currentDay === 7 ? 1 : 0),
+    };
+
+    let carUnlocked = null;
+    if (def.carVoucher) {
+      const locked = CARS
+        .filter((car) => !this.isCarUnlocked(car.id))
+        .sort((a, b) => (CAR_UNLOCKS[a.id]?.earlyCost || 1e9) - (CAR_UNLOCKS[b.id]?.earlyCost || 1e9))[0];
+      if (locked) {
+        this.profile.unlockedCars.push(locked.id);
+        this.knownUnlocks.add(`car:${locked.id}`);
+        carUnlocked = { id: locked.id, label: locked.label };
+        this.events.push({ type: 'unlock', title: locked.label, detail: 'Day 7 Grand Prize Car Unlock' });
+      } else {
+        creditsGained += def.fallbackCredits || 1000;
+      }
+    }
+
+    this.addCredits(creditsGained);
+    if (xpGained > 0) this.addXp(xpGained);
+    const cosmeticUnlocked = def.cosmeticId
+      ? (PAINT_OPTIONS.find((p) => `paint:${p.id}` === def.cosmeticId)?.label || '7-Day Legend')
+      : null;
+    this.announceUnlocks();
+    this.save();
+    return {
+      day: status.currentDay,
+      cycle: status.cycle,
+      creditsGained,
+      xpGained,
+      doubled: Boolean(doubled),
+      carUnlocked,
+      cosmeticUnlocked,
+      credits: this.credits,
+      level: this.levelInfo(),
+    };
+  }
+
   abandonRun() {
     if (!this.run) return null;
     const run = this.run;
     const mastery = this.applyMastery(run);
     const trialEnded = this.clearTrialCar();
+    this.clearTrialPaint();
     const summary = this.summarize(run, this.levelInfo(run.startXp), null, null);
     summary.mastery = mastery;
     summary.trialEnded = trialEnded;

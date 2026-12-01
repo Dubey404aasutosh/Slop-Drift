@@ -218,6 +218,7 @@ export const UNLOCKS = Object.freeze([
   { id: 'paint:minato-gold', slot: 'paint', value: 'minato-gold', label: 'Minato Gold', requires: { achievement: 'tokyo-tower' } },
   { id: 'paint:saltline', slot: 'paint', value: 'saltline', label: 'Saltline Service', requires: { achievement: 'hollow-pumps' } },
   { id: 'paint:obsidian', slot: 'paint', value: 'obsidian', label: 'Obsidian Oni', requires: { achievement: 'all-gold' } },
+  { id: 'paint:legend-7', slot: 'paint', value: 'legend-7', label: '7-Day Legend', requires: { checkIn: 7 } },
 ]);
 
 /** Rim colours by unlock value. */
@@ -362,3 +363,47 @@ export const DAILY_TEMPLATES = Object.freeze([
   { id: 'drift-night', modes: ['drift'], text: (t) => `Score ${t} drift points at night`, target: (m) => m.bronze * 1.6, kind: 'score', timeOfDay: 'night' },
   { id: 'circuit', modes: ['circuit'], text: (t) => `Finish both laps under ${t}`, target: (m) => m.silver, kind: 'time' },
 ]);
+
+/** 7-day daily login check-in rewards (Cycle 2+ increases CR payouts by +50% and keeps XP + Grand Prize). */
+export const DAILY_CHECKIN_REWARDS = Object.freeze([
+  Object.freeze({ day: 1, credits: 150, xp: 0, label: 'Day 1', detail: '150 CR' }),
+  Object.freeze({ day: 2, credits: 250, xp: 0, label: 'Day 2', detail: '250 CR' }),
+  Object.freeze({ day: 3, credits: 400, xp: 0, label: 'Day 3', detail: '400 CR' }),
+  Object.freeze({ day: 4, credits: 600, xp: 0, label: 'Day 4', detail: '600 CR' }),
+  Object.freeze({ day: 5, credits: 900, xp: 0, label: 'Day 5', detail: '900 CR' }),
+  Object.freeze({ day: 6, credits: 1200, xp: 0, label: 'Day 6', detail: '1,200 CR' }),
+  Object.freeze({ day: 7, credits: 2500, xp: 500, cosmeticId: 'paint:legend-7', carVoucher: true, fallbackCredits: 1000, label: 'Day 7 Grand Prize', detail: '2,500 CR · +500 XP · Legend Wrap · Free Car' }),
+]);
+
+export const AD_CREDIT_PACK = Object.freeze({ amount: 150, dailyCap: 5 });
+
+/**
+ * Per-map race cutoff in seconds for solo timed races (`bronze * 1.25` rounded up to 5s), or null if untimed.
+ * Drift/free roam are excluded because score events have their own clock and roam is open-ended.
+ */
+export function raceTimeLimitFor(track, carRank = null) {
+  const targets = medalTargets(track);
+  if (!targets || targets.kind !== 'time' || !Number.isFinite(targets.bronze)) return null;
+  return Math.ceil((targets.bronze * 1.25 * carTimeFactor(carRank)) / 5) * 5;
+}
+
+/** The class rank the medal times were set with (Rally Hatch, B185). */
+export const REFERENCE_CAR_RANK = 185;
+
+/**
+ * Time-limit scale for the car on the grid (effectiveClassInfo rank): a slower car gets more time, a faster one
+ * less, by the square root of the rank ratio, kept within 0.8-1.25 so no car makes a track trivial or impossible.
+ */
+export function carTimeFactor(carRank) {
+  if (!Number.isFinite(carRank) || carRank <= 0) return 1;
+  return Math.min(1.25, Math.max(0.8, Math.sqrt(REFERENCE_CAR_RANK / carRank)));
+}
+
+/** Extra seconds granted when continuing an expired solo race via rewarded ad (+30s, +45s, or +60s by event length). */
+export function extraTimeSecondsFor(track) {
+  const limit = raceTimeLimitFor(track);
+  if (!limit) return 30;
+  if (limit >= 240) return 60;
+  if (limit >= 150) return 45;
+  return 30;
+}

@@ -1,7 +1,7 @@
 // First-session and retention helpers: `node tests/launch.test.mjs` (exit code 1 on failure).
 // Next-event and next-unlock suggestions, the cloud/local progress merge, and the new-player ad delay.
 import { Career } from '../src/meta/Career.js';
-import { mergeProfiles, mirroredStorage, profileXp } from '../src/platform/progressStorage.js';
+import { mergeLesson, mergeProfiles, mergeRecords, mergeSettings, mirroredStorage, profileXp } from '../src/platform/progressStorage.js';
 import { CrazyGamesPlatform } from '../src/platform/CrazyGames.js';
 import { ClipZones, findApexes } from '../src/render/ClipZones.js';
 import { SpeedTraps, findSpeedTraps } from '../src/render/SpeedTraps.js';
@@ -187,6 +187,13 @@ check('merge: achievements, upgrades, mastery and rival wins combine', merged.ac
 check('merge: an unreadable copy never wipes a good one', mergeProfiles('{broken', deviceA) === deviceA);
 const mergedStore = mirroredStorage(memory({ [KEY]: deviceA }), memory({ [KEY]: deviceB }));
 check('merge: the mirrored store returns and writes back the merged save', JSON.parse(mergedStore.getItem(KEY)).unlockedCars.length === 2);
+
+const recA = JSON.stringify({ sprint: { time: 112.4 }, 'mussoorie.drift': { score: 8500 } });
+const recB = JSON.stringify({ sprint: { time: 109.1 }, 'tokyo.bay': { time: 210.5 }, 'mussoorie.drift': { score: 6200 } });
+const mRec = JSON.parse(mergeRecords(recA, recB));
+check('mergeRecords picks fastest times and highest drift scores across devices', mRec.sprint.time === 109.1 && mRec['mussoorie.drift'].score === 8500 && mRec['tokyo.bay'].time === 210.5);
+check('mergeSettings prefers valid primary settings copy', JSON.parse(mergeSettings(JSON.stringify({ units: 'mph' }), JSON.stringify({ units: 'kmh', traffic: false }))).units === 'mph');
+check('mergeLesson preserves completed status from either copy', JSON.parse(mergeLesson(JSON.stringify({ step: 1, runs: 2, done: false }), JSON.stringify({ step: 3, runs: 3, done: true }))).done === true);
 
 console.log(`\n${passes} passed, ${failures} failed`);
 if (failures > 0) process.exit(1);

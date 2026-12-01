@@ -157,8 +157,11 @@ const upg1 = career.buyUpgrade('hatch', 'engine');
 check('stage 1 engine upgrade installs at Level 1 and unlocks First Wrench', upg1.ok && career.carUpgrades('hatch').engine === 1 && Boolean(career.profile.achievements['first-upgrade']));
 check('stage 2 engine upgrade blocked below level 5', career.buyUpgrade('hatch', 'engine').reason === 'level-locked');
 career.addXp(xpForLevel(14));
+check('levels never open cars: level 14 still has only the Rally Hatch', career.isCarUnlocked('hatch') && CARS.filter((car) => car.id !== 'hatch').every((car) => !career.isCarUnlocked(car.id)));
+career.addCredits(CARS.reduce((sum, car) => sum + (CAR_UNLOCKS[car.id]?.earlyCost || 0), 0));
+for (const car of CARS) if (!career.isCarUnlocked(car.id)) career.buyCarEarly(car.id);
+check('every car opens with Chai Credits', CARS.every((car) => career.isCarUnlocked(car.id) && career.setCosmetic('car', car.id)));
 career.addCredits(20000);
-check('all cars unlocked at level 14', CARS.every((car) => career.isCarUnlocked(car.id) && career.setCosmetic('car', car.id)));
 for (const slot of ['engine', 'tires', 'nitro', 'chassis']) {
   while (career.canBuyUpgrade('gt', slot).ok) career.buyUpgrade('gt', slot);
 }
@@ -495,6 +498,10 @@ const v1 = memoryStorage();
 v1.setItem('slop-drift-profile-v1', JSON.stringify({ version: 1, xp: 900, credits: 500, medals: {} }));
 const v1c = new Career({ storage: v1, now });
 check('a v1 save keeps maps and cars its old level had opened', v1c.level < 5 && v1c.isMapUnlocked('fujimi') && v1c.isCarUnlocked('tokyo'));
+const v2 = memoryStorage();
+v2.setItem('slop-drift-profile-v1', JSON.stringify({ version: 2, xp: xpForLevel(6), credits: 0, medals: {} }));
+const v2c = new Career({ storage: v2, now });
+check('a v2 save keeps the cars its level had opened before cars went credits-only', v2c.isCarUnlocked('thar') && v2c.isCarUnlocked('tokyo') && !v2c.isCarUnlocked('raijin'));
 
 // --- speed traps: PBs, target clears, Radar Breaker achievement & persistence
 const st = new Career({ storage: memoryStorage(), now });
@@ -507,6 +514,77 @@ const repeatTrap = st.recordSpeedTrap({ key: 'mussoorie:r0:trap:1', name: 'Trap 
 check('slower repeat does not re-pay or overwrite PB', !repeatTrap.clearedNow && !repeatTrap.isPb && st.profile.speedTraps['mussoorie:r0:trap:1'] === 152);
 for (let k = 2; k <= 5; k += 1) st.recordSpeedTrap({ key: `mussoorie:r0:trap:${k}`, name: `Trap ${k}`, speedKmh: 160, targetKmh: 140 });
 check('clearing 5 speed traps awards Radar Breaker and persists', Boolean(st.profile.achievements['speed-traps-5']) && new Career({ storage: st.storage, now }).profile.speedTraps['mussoorie:r0:trap:5'] === 160);
+
+// --- 7-day check-in rewards, streak rescue, ad credits, time-extended medal cap & rank tracking
+{
+  const { raceTimeLimitFor, extraTimeSecondsFor } = await import('../src/meta/catalog.js');
+  check('raceTimeLimitFor computes per-map cutoff for timed tracks and null for roam',
+    raceTimeLimitFor(trackKey('alpine', 'sprint')) > 0
+    && raceTimeLimitFor(trackKey('mussoorie', 'sprint')) > 0
+    && raceTimeLimitFor(trackKey('alpine', 'roam')) === null
+    && extraTimeSecondsFor(trackKey('apex', 'gp')) === 60);
+  const key = trackKey('mussoorie', 'sprint');
+  check('time limits scale with the car: slower cars get more time, faster ones less, within bounds',
+    raceTimeLimitFor(key, getCar('thar').classRank) > raceTimeLimitFor(key, getCar('hatch').classRank)
+    && raceTimeLimitFor(key, getCar('gt').classRank) < raceTimeLimitFor(key, getCar('hatch').classRank)
+    && raceTimeLimitFor(key, getCar('hatch').classRank) === raceTimeLimitFor(key));
+  const { firstTrack, isTrackOpen, isRoamOpen, allTracksFinished } = await import('../src/meta/trackLock.js');
+  const modes = MODES.filter((m) => ['sprint', 'circuit', 'drift', 'roam'].includes(m.id));
+  check('tracks open one at a time: each needs the one before it finished (free roam is not on the ladder)',
+    firstTrack(modes).id === 'sprint' && isTrackOpen(modes, {}, 'sprint') && !isTrackOpen(modes, {}, 'circuit') && isTrackOpen(modes, {}, 'roam')
+    && isTrackOpen(modes, { sprint: { time: 120 } }, 'circuit') && !isTrackOpen(modes, { sprint: { time: 120 } }, 'drift')
+    && isTrackOpen(modes, { sprint: { time: 120 }, circuit: { time: 240 } }, 'drift'));
+  const allDone = { sprint: { time: 120 }, circuit: { time: 240 }, drift: { score: 3000 } };
+  check('free roam: one free run per map, then locked until every track is finished, then open for good',
+    isRoamOpen(modes, {}, false) && !isRoamOpen(modes, { sprint: { time: 120 } }, true)
+    && !allTracksFinished(modes, { sprint: { time: 120 } }) && allTracksFinished(modes, allDone) && isRoamOpen(modes, allDone, true));
+  const roamer = new Career({ storage: memoryStorage(), now });
+  roamer.useFreeRoam('mussoorie');
+  check('the used free run is saved per map', new Career({ storage: roamer.storage, now }).profile.freeRoamUsed.mussoorie === true && !roamer.profile.freeRoamUsed.alpine);
+
+  let dClock = new Date('2026-12-01T10:00:00Z'); // Tuesday
+  const ci = new Career({ storage: memoryStorage(), now: () => dClock });
+  for (let d = 1; d <= 6; d += 1) {
+    const s = ci.checkInStatus();
+    check(`check-in day ${d} is claimable`, s.claimable && s.currentDay === d);
+    const res = ci.claimCheckIn();
+    check(`check-in day ${d} pays credits and locks same-day duplicate`, res && res.day === d && res.creditsGained > 0 && ci.claimCheckIn() === null);
+    dClock = new Date(dClock.getTime() + 86400000);
+  }
+  const day7 = ci.claimCheckIn();
+  check('check-in day 7 grants Grand Prize wrap, XP, credits and car unlock',
+    day7 && day7.day === 7 && day7.creditsGained >= 2500 && day7.xpGained === 500
+    && ci.isUnlocked(UNLOCKS.find((u) => u.id === 'paint:legend-7'))
+    && Boolean(day7.carUnlocked));
+
+  // Cycle 2 scaling & missed day streak rescue
+  dClock = new Date(dClock.getTime() + 86400000);
+  const c2 = ci.checkInStatus();
+  check('after day 7, cycle 2 starts at day 1 with scaled rewards', c2.cycle === 2 && c2.currentDay === 1 && c2.days[0].credits > 150);
+  ci.claimCheckIn(); // Cycle 2 Day 1
+  dClock = new Date(dClock.getTime() + 3 * 86400000); // miss 2 days
+  check('missing days marks streak broken and rescue restores it',
+    ci.checkInStatus().streakBroken === true && ci.rescueCheckInStreak()?.currentDay === 2);
+
+  // Ad credit daily pack cap (5/day)
+  let packs = 0;
+  while (ci.claimAdCredits()) packs += 1;
+  check('ad credit pack caps at 5 claims per day', packs === 5 && !ci.adCreditOffer().ready);
+
+  // Time-extended run caps medal at Bronze and skips PB bonus
+  const extCareer = new Career({ storage: memoryStorage(), now: () => new Date('2026-12-02T10:00:00Z') }); // Wednesday (non-weekend)
+  extCareer.beginRun({ modeId: 'sprint' });
+  const extSum = extCareer.finishRun(result('sprint', { time: 45, isRecord: false, timeExtended: true }));
+  check('time-extended finish caps gold-pace time at bronze and skips PB bonus',
+    extSum.medal?.tier === 'bronze' && !extSum.lines.some((l) => l.label === 'Personal best'));
+
+  // Rank drop & weekend detection
+  const firstRank = extCareer.recordLeaderboardRank('sprint', 4);
+  const dropped = extCareer.recordLeaderboardRank('sprint', 7);
+  check('leaderboard rank drop is detected once', !firstRank.dropped && dropped.dropped && dropped.prevRank === 4);
+  const satCareer = new Career({ storage: memoryStorage(), now: () => new Date('2026-12-05T10:00:00Z') }); // Saturday
+  check('weekend flash event activates Fri-Sun UTC', satCareer.isWeekendEvent() === true && extCareer.isWeekendEvent() === false);
+}
 
 console.log(`\n${passes} passed, ${failures} failed`);
 process.exit(failures ? 1 : 0);

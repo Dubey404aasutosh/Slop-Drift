@@ -8,10 +8,11 @@ import { DEG2RAD } from '../core/math.js';
 const PRESETS = Object.freeze({
   day: Object.freeze({
     skyElevation: 47, lightElevation: 47, azimuth: 148,
-    turbidity: 2.2, rayleigh: 1.05, mie: 0.0035, mieG: 0.8,
-    exposure: 0.56, sun: 0xfff2dc, sunIntensity: 5.4,
-    hemiSky: 0xcfe2ff, hemiGround: 0x6b6452, hemiIntensity: 1.15, envIntensity: 0.7,
-    fogDensity: 0.00027, fogFloor: 0x000000, fogTint: 0xffffff, fogGain: 1,
+    // Toned down (Dec 2026): the old 0.56 exposure and white haze washed the horizon out at midday.
+    turbidity: 2.2, rayleigh: 1.05, mie: 0.003, mieG: 0.78,
+    exposure: 0.5, sun: 0xfff2dc, sunIntensity: 5.2,
+    hemiSky: 0xcfe2ff, hemiGround: 0x6b6452, hemiIntensity: 1.08, envIntensity: 0.66,
+    fogDensity: 0.00021, fogFloor: 0x000000, fogTint: 0xe8eef6, fogGain: 1,
     clouds: 0.36, cloudDensity: 0.42, stars: 0, moon: false,
   }),
   dawn: Object.freeze({
@@ -43,10 +44,11 @@ const PRESETS = Object.freeze({
 const MUSSOORIE_OVERRIDES = Object.freeze({
   day: Object.freeze({
     skyElevation: 26, lightElevation: 24, azimuth: 232,
-    turbidity: 3.0, rayleigh: 1.45, mie: 0.0046, mieG: 0.82,
-    exposure: 0.59, sun: 0xffe4bd, sunIntensity: 5.5,
-    hemiSky: 0xbfd9ff, hemiGround: 0x5c6248, hemiIntensity: 1.18, envIntensity: 0.86,
-    fogDensity: 0.00031, fogTint: 0xf5f8ff,
+    // Toned down (Dec 2026): driving toward the low sun, the haze and 0.59 exposure blew the sky and valley to white.
+    turbidity: 2.4, rayleigh: 1.35, mie: 0.0032, mieG: 0.76,
+    exposure: 0.5, sun: 0xffe4bd, sunIntensity: 5.2,
+    hemiSky: 0xbfd9ff, hemiGround: 0x5c6248, hemiIntensity: 1.05, envIntensity: 0.76,
+    fogDensity: 0.00022, fogTint: 0xdfe8f2,
     clouds: 0.44, cloudDensity: 0.45,
   }),
   dawn: Object.freeze({

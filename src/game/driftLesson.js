@@ -2,6 +2,8 @@
 // hold the slide and bank it). Finished once, it never shows again; after a few runs without finishing it
 // stops too, so it never nags someone who simply drives clean. Progress lives in localStorage.
 
+import { mergeLesson, mirroredStorage } from '../platform/progressStorage.js';
+
 export const LESSON_STEPS = Object.freeze([
   Object.freeze({ id: 'speed', keys: 'Hold <kbd>W</kbd> to build speed', touch: 'Hold the gas pedal on the right to build speed' }),
   Object.freeze({ id: 'slide', keys: 'Turning into a corner, tap <kbd>Space</kbd> to kick the back out', touch: 'Turning into a corner, tap DRIFT to kick the back out' }),
@@ -29,6 +31,21 @@ export class DriftLesson {
 
   save() {
     try { this.store?.setItem(KEY, JSON.stringify({ step: this.step, runs: this.runs, done: this.done })); } catch { /* storage blocked */ }
+  }
+
+  /** Mirror lesson state into CrazyGames cloud storage so completed tutorials don't replay across devices. */
+  attachStore(cloud) {
+    if (!cloud) return;
+    const local = this.store || globalThis.localStorage || null;
+    this.save();
+    this.store = mirroredStorage(cloud, local, mergeLesson);
+    let saved = null;
+    try { saved = JSON.parse(this.store?.getItem(KEY) || 'null'); } catch { saved = null; }
+    if (saved) {
+      this.step = Math.min(LESSON_STEPS.length, Math.max(0, Math.floor(Number(saved.step) || 0)));
+      this.runs = Math.max(0, Math.floor(Number(saved.runs) || 0));
+      this.done = Boolean(saved.done) || this.step >= LESSON_STEPS.length;
+    }
   }
 
   /** A run starts (not free roam's menu idle). Returns whether the coach shows on this run. */

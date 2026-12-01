@@ -3,9 +3,29 @@
 
 import { MAPS, DEFAULT_MAP } from './world/maps.js';
 import { LEGACY_MAP, trackKey } from './meta/trackKey.js';
+import { mergeRecords, mergeSettings, mirroredStorage } from './platform/progressStorage.js';
 
 const STORAGE_KEY = 'slop-drift-settings-v2';
 const RECORDS_KEY = 'slop-drift-records-v1';
+
+let customSettingsStore = null;
+let customRecordsStore = null;
+const settingsStore = () => customSettingsStore || globalThis.localStorage || null;
+const recordsStore = () => customRecordsStore || globalThis.localStorage || null;
+
+/** Mirror settings and per-map records through CrazyGames SDK.data without changing normal load/save callers. */
+export function attachCloudStores(cloud) {
+  if (!cloud) {
+    customSettingsStore = null;
+    customRecordsStore = null;
+    return;
+  }
+  const local = globalThis.localStorage || null;
+  customSettingsStore = mirroredStorage(cloud, local, mergeSettings);
+  customRecordsStore = mirroredStorage(cloud, local, mergeRecords);
+  customSettingsStore.getItem(STORAGE_KEY);
+  customRecordsStore.getItem(RECORDS_KEY);
+}
 
 /** Surface ids returned by World.sampleGround(). Index into SURFACE_PROPS. */
 export const SURFACE = Object.freeze({ ASPHALT: 0, GRAVEL: 1, GRASS: 2, DIRT: 3, ROCK: 4, SNOW: 5, WATER: 6, MUD: 7, WOOD: 8, HARDPACK: 9, COBBLE: 10, CONCRETE: 11, KERB: 12 });
@@ -119,6 +139,7 @@ export const PAINT_OPTIONS = Object.freeze([
   Object.freeze({ id: 'sunburst', label: 'Sunburst Drift', finishTag: 'GLOSS', finishMode: 0, iridescence: 0.28, skinUrl: skinUrl('sunburst-rising.webp'), color: 0xffb21a, creviceColor: 0x823800, flopColor: 0xffe46e, metalness: 0.44, roughness: 0.15, clearcoat: 0.96, clearcoatRoughness: 0.04, flake: 0.24, blend: 0.58 }),
   Object.freeze({ id: 'summit', label: 'Liquid Chrome', finishTag: 'CHROME', finishMode: 3, iridescence: 0.42, skinUrl: skinUrl('summit-chrome.webp'), color: 0xe6ecf4, creviceColor: 0x4b5563, flopColor: 0x82e6ff, metalness: 0.92, roughness: 0.09, clearcoat: 0.92, clearcoatRoughness: 0.04, flake: 0.08, blend: 0.65 }),
   Object.freeze({ id: 'obsidian', label: 'Obsidian Oni', finishTag: 'SATIN', finishMode: 1, iridescence: 0.18, skinUrl: skinUrl('obsidian-oni.webp'), color: 0x101116, creviceColor: 0x020204, flopColor: 0x3b3e48, metalness: 0.24, roughness: 0.32, clearcoat: 0.48, clearcoatRoughness: 0.24, flake: 0.18, blend: 0.50 }),
+  Object.freeze({ id: 'legend-7', label: '7-Day Legend', finishTag: 'LEGEND', finishMode: 3, iridescence: 0.92, color: 0xf7b32b, creviceColor: 0x3b1206, flopColor: 0xff2f92, metalness: 0.88, roughness: 0.11, clearcoat: 1.0, clearcoatRoughness: 0.03, flake: 0.34, blend: 0.72 }),
 ]);
 
 export const SKIN_OPTIONS = PAINT_OPTIONS;
@@ -224,7 +245,8 @@ export const CONFIG = Object.freeze({
   physics: Object.freeze({ fixedDt: 1 / 120, maxSubSteps: 8 }),
   // retrySeconds: the countdown for a restart of the same event (Backspace / R / Retry); the first start gets the full one.
   race: Object.freeze({ countdownSeconds: 3, retrySeconds: 1, checkpointSpacing: 320 }),
-  nitro: Object.freeze({ capacity: 100, drainPerSecond: 24, refillPerSecond: 6, driftRefill: 9, forceMultiplier: 1.35 }),
+  // N2O is earned, not given: the tank starts empty and only drifting (plus near misses and wall taps) fills it.
+  nitro: Object.freeze({ capacity: 100, drainPerSecond: 24, refillPerSecond: 0, driftRefill: 16, forceMultiplier: 1.35 }),
   camera: Object.freeze({ fovBase: 62, fovSpeedGain: 16, blendSeconds: 0.45 }),
   input: Object.freeze({ deadzone: 0.12 }),
 });
@@ -307,7 +329,7 @@ export function normalizeSettings(input = {}) {
 
 export function loadSettings() {
   try {
-    const raw = globalThis.localStorage?.getItem(STORAGE_KEY);
+    const raw = settingsStore()?.getItem(STORAGE_KEY);
     return normalizeSettings(raw ? JSON.parse(raw) : DEFAULT_SETTINGS);
   } catch {
     return normalizeSettings(DEFAULT_SETTINGS);
@@ -317,7 +339,7 @@ export function loadSettings() {
 export function saveSettings(settings) {
   const normalized = normalizeSettings(settings);
   try {
-    globalThis.localStorage?.setItem(STORAGE_KEY, JSON.stringify(normalized));
+    settingsStore()?.setItem(STORAGE_KEY, JSON.stringify(normalized));
   } catch {
     // Storage can be unavailable (private mode); settings then last for the session only.
   }
@@ -328,7 +350,7 @@ export function saveSettings(settings) {
 // Alpine entries saved before maps existed (bare mode ids) are still the Alpine records.
 function readAllRecords() {
   try {
-    const raw = globalThis.localStorage?.getItem(RECORDS_KEY);
+    const raw = recordsStore()?.getItem(RECORDS_KEY);
     const parsed = raw ? JSON.parse(raw) : {};
     return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
   } catch {
@@ -359,7 +381,7 @@ export function saveRecords(records, mapId = LEGACY_MAP) {
   const all = readAllRecords();
   for (const [modeId, record] of Object.entries(records || {})) all[trackKey(mapId, modeId)] = record;
   try {
-    globalThis.localStorage?.setItem(RECORDS_KEY, JSON.stringify(all));
+    recordsStore()?.setItem(RECORDS_KEY, JSON.stringify(all));
   } catch {
     // See saveSettings.
   }

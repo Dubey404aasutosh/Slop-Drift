@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { Hud, formatTime, formatDelta, formatInt, recordKind, formatTarget, medalFor, validateName, normalizePartyCode, isPartyCode, paintColor } from '../src/ui/Hud.js';
+import { Hud, formatTime, formatDelta, formatInt, recordKind, formatTarget, medalFor, validateName, normalizePartyCode, isPartyCode, paintColor, untilUtcMidnight } from '../src/ui/Hud.js';
 import { applyDeadzone, isFormField, KEY_BINDINGS, PAD_BUTTONS } from '../src/input/Input.js';
 import { normalizeTrack } from '../src/ui/Minimap.js';
 import * as THREE from 'three';
@@ -91,7 +91,8 @@ test('isFormField', () => {
 
 test('bindings keep the documented keys', () => {
   assert.deepEqual(KEY_BINDINGS.handbrake, ['Space']);
-  assert.deepEqual(KEY_BINDINGS.pause, ['KeyP', 'Escape']);
+  assert.deepEqual(KEY_BINDINGS.pause, ['KeyP']);
+  assert.equal(KEY_BINDINGS.pause.includes('Escape'), false);
   assert.deepEqual(KEY_BINDINGS.shiftUp, ['KeyE']);
   assert.deepEqual(KEY_BINDINGS.shiftDown, ['KeyQ']);
   assert.equal(PAD_BUTTONS.throttle, 7);
@@ -253,10 +254,10 @@ test('Mussoorie Landmarks surface classifier and Atmosphere Himalayan lighting p
 test('Custom car wrap skins catalog and conformal PPF shader uniforms', () => {
   const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   assert.equal(SKIN_OPTIONS, PAINT_OPTIONS);
-  assert.equal(SKIN_OPTIONS.length, 22);
+  assert.equal(SKIN_OPTIONS.length, 23);
   for (const skin of SKIN_OPTIONS) {
     assert.ok(skin.label && Number.isFinite(skin.color) && skin.finishTag);
-    if (skin.id === 'saltline' || skin.id === 'minato-gold') continue; // Earned service/factory finishes are procedural.
+    if (skin.id === 'saltline' || skin.id === 'minato-gold' || skin.id === 'legend-7') continue; // Earned/milestone finishes are procedural.
     assert.ok(skin.skinUrl && skin.skinUrl.endsWith('.webp'), `missing webp skinUrl for ${skin.id}`);
     const relSkin = skin.skinUrl.slice(skin.skinUrl.indexOf('/src/assets/skins/') + 1);
     assert.ok(fs.existsSync(path.join(rootDir, relSkin)), `missing asset on disk for ${skin.id}: ${relSkin}`);
@@ -424,3 +425,8 @@ test('quiet driving: career pop-ups wait for the run to end, and the finish tick
 });
 
 console.log(`\n${passed} passed`);
+
+test('daily rewards countdown runs to the next UTC midnight', () => {
+  assert.equal(untilUtcMidnight(Date.UTC(2026, 11, 1, 18, 48, 0)), '5h 12m');
+  assert.equal(untilUtcMidnight(Date.UTC(2026, 11, 1, 23, 50, 0)), '10m');
+});

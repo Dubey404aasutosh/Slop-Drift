@@ -6,6 +6,9 @@ import { getCar } from '../vehicle/cars.js';
 import { bodyPoseTarget, smoothBodyPose } from './bodyPose.js';
 import { CarLights } from './CarLights.js';
 
+const SPIN_AXIS = new THREE.Vector3(0, 1, 0);
+const spinQuat = new THREE.Quaternion();
+
 const WHEEL_KEYS = ['frontLeft', 'frontRight', 'rearLeft', 'rearRight'];
 
 /**
@@ -198,6 +201,15 @@ export class CarVisual {
     // never push the shadow under the surface.
     if (grounded > 0) this.contactShadow.position.y = groundY - this.model.position.y + 0.02;
     this.model.updateUnderglow(dt, grounded);
+  }
+
+  /**
+   * Home showcase: turn the synced car about its own up axis (call after sync). The road under a parked car
+   * is usually sloped; spinning about its local up keeps all four wheels on that slope instead of wobbling.
+   */
+  spinInPlace(yaw) {
+    spinQuat.setFromAxisAngle(SPIN_AXIS, yaw);
+    this.model.quaternion.multiply(spinQuat);
   }
 
   dispose() {

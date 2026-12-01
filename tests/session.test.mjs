@@ -821,6 +821,26 @@ test('AudioEngine: per-car profiles drive the synth layer without per-frame node
 });
 
 // ------------------------------------------------------------------ run
+test('RaceSession: raceTimeLimit fires timeOut once, extendTime resumes, and timeExtended disqualifies PB record', () => {
+  const world = makeWorld();
+  const session = new RaceSession({ world, mode: mode('climb'), records: {}, raceTimeLimit: 10 });
+  const d = new Driver(world, session, 1);
+  d.placeAtStart();
+  d.drive(900, 100, 20); // ~9s, before 10s cutoff
+  assert(!d.events.some((e) => e.type === 'timeOut'), 'no timeout before limit');
+  d.drive(200, 100, 20); // crosses 10s cutoff
+  const timeouts = d.events.filter((e) => e.type === 'timeOut');
+  assert(timeouts.length === 1 && timeouts[0].canExtend === true, 'timeout emitted once at cutoff');
+  d.setState(0);
+  d.tick(1);
+  assert(d.events.filter((e) => e.type === 'timeOut').length === 1, 'timeout does not repeat while waiting');
+  assert(session.extendTime(30) === true && session.timeExtensions === 1 && !session.timedOut, 'extendTime clears timeout and increments count');
+  d.drive(850, 100, 20); // crosses finish line at s=1900
+  const fin = d.events.find((e) => e.type === 'finish');
+  assert(fin && fin.result.timeExtended === true && fin.result.isRecord === false && !session.records.climb?.time,
+    'timeExtended finish awards run completion without saving PB record');
+});
+
 for (const [name, fn] of pending) {
   try {
     await fn();

@@ -13,7 +13,11 @@ function crazygamesHtmlPlugin() {
         .replace(/\s*<!--\s*Lets the game run from any static file server[\s\S]*?-->\s*/i, '\n    ')
         .replace(/\s*<script\s+type="importmap">[\s\S]*?<\/script>/i, '')
         // The PWA manifest and touch icon are left out of the CrazyGames zip (see package:crazygames).
-        .replace(/\s*<link rel="(?:manifest|apple-touch-icon)"[^>]*>/g, '');
+        .replace(/\s*<link rel="(?:manifest|apple-touch-icon|canonical)"[^>]*>/g, '')
+        // Remove external slopdrift.xyz canonical/OG/Twitter/JSON-LD metadata from portal zip.
+        .replace(/\s*<meta\s+(?:property="og:[^"]*"|name="twitter:[^"]*")[^>]*>/g, '')
+        .replace(/\s*<!--\s*Link previews[\s\S]*?-->/g, '')
+        .replace(/\s*<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/i, '');
     },
   };
 }

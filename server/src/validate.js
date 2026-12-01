@@ -307,6 +307,7 @@ export const EVENT_NAMES = Object.freeze(new Set([
   'mode_pick', 'run_start', 'run_quit', 'finish', 'map_select', 'map_unlock', 'map_switch', 'map_switch_failed', 'map_test_drive', 'settings_change',
   'ad_request', 'ad_start', 'ad_finish', 'ad_error', 'share_click', 'share_done',
   'lesson_show', 'lesson_step', 'lesson_done', 'challenge_open', 'replay_start',
+  'cg_auth_prompt', 'race_timeout', 'race_time_extend',
 ]));
 export const MAX_EVENT_BATCH = 40;
 export const MAX_EVENT_PROPS = 2000;
