@@ -5059,3 +5059,575 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
 .sdh .sdh-home-next.is-hot { animation: sdh-hn-in 0.55s 0.15s var(--snap) both; }
 .sdh-cd.is-active { animation: sdh-tile-in 0.35s var(--snap) both; box-shadow: 0 0 0 2px var(--marigold), 0 0 26px rgba(242, 176, 30, 0.55); }
 .sdh .sdh-checkin-claim { animation: none; box-shadow: 0 0 0 2px var(--marigold), 0 0 24px rgba(242, 176, 30, 0.5); }
+
+/* ==================================================================
+   MOBILE & RESPONSIVE OVERFLOW SAFEGUARDS (2026-12)
+   Single authoritative responsive layer placed after cleanup/perf skins
+   so narrower viewports & short landscape screens never overflow or clip.
+   ================================================================== */
+
+.sdh {
+  max-width: 100vw;
+  overflow: hidden;
+}
+
+.sdh-panel,
+.sdh-panel-sub,
+.sdh-panel-finish,
+.sdh-panel-settings,
+.sdh-panel-party,
+.sdh-panel-pause,
+.sdh-hub-top,
+.sdh-hub-bar,
+.sdh-hub-nav,
+.sdh-hub-tabs,
+.sdh-hub-view,
+.sdh-home-view,
+.sdh-home-left,
+.sdh-home-right,
+.sdh-forza,
+.sdh-forza-view,
+.sdh-forza-stage,
+.sdh-forza-inspector,
+.sdh-garage-view,
+.sdh-garage-left,
+.sdh-garage-stage,
+.sdh-fin,
+.sdh-fin-stage,
+.sdh-events-view,
+.sdh-events-grid,
+.sdh-events-left,
+.sdh-events-right {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.sdh .sdh-banner-slot,
+.sdh .sdh-banner-slot-wide {
+  max-width: min(100%, 728px);
+  overflow: hidden;
+}
+
+.sdh .sdh-dialog {
+  padding:
+    max(10px, env(safe-area-inset-top))
+    max(10px, env(safe-area-inset-right))
+    max(10px, env(safe-area-inset-bottom))
+    max(10px, env(safe-area-inset-left));
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sdh .sdh-dialog-card {
+  width: min(27em, 100%);
+  max-width: 100%;
+  max-height: calc(100dvh - 20px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sdh .sdh-checkin-card {
+  width: min(46em, 100%);
+}
+
+.sdh .sdh-panel-head-row { flex-wrap: wrap; }
+.sdh .sdh-tabs { max-width: 100%; }
+.sdh .sdh-tab { min-width: 0; max-width: 100%; }
+.sdh .sdh-cos-grid { grid-template-columns: repeat(auto-fill, minmax(min(6.4em, 100%), 1fr)); }
+.sdh .sdh-car-grid { grid-template-columns: repeat(auto-fill, minmax(min(9em, 100%), 1fr)); }
+.sdh .sdh-seg label,
+.sdh .sdh-seg span { min-width: 0; }
+
+/* Tablets & narrower viewports: beat line 4225's 2-column .sdh-forza-grid rule */
+@media (max-width: 1080px) {
+  .sdh .sdh-forza-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9em;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+  .sdh .sdh-forza-stage { min-height: 16em; }
+  .sdh .sdh-forza-inspector { overflow: visible; }
+  .sdh .sdh-garage-view > .sdh-credit {
+    position: static;
+    margin-top: 0.25em;
+  }
+}
+
+/* Portrait phones & small screens */
+@media (max-width: 760px) {
+  .sdh[data-screen="menu"] .sdh-panel-menu {
+    padding:
+      calc(var(--hub-top-h, 7.6em) + 0.45em)
+      max(0.75em, env(safe-area-inset-right))
+      max(0.75em, env(safe-area-inset-bottom))
+      max(0.75em, env(safe-area-inset-left));
+  }
+
+  .sdh .sdh-panel,
+  .sdh .sdh-panel-sub,
+  .sdh .sdh-panel-finish,
+  .sdh .sdh-panel-settings,
+  .sdh .sdh-panel-party,
+  .sdh .sdh-panel-pause {
+    max-width: 100vw;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .sdh .sdh-hub-top {
+    --hub-pad: max(0.75em, env(safe-area-inset-left), env(safe-area-inset-right));
+    padding: max(0.5em, env(safe-area-inset-top)) var(--hub-pad) 0.45em;
+    gap: 0.35em;
+    overflow-x: hidden;
+  }
+  .sdh .sdh-hub-bar {
+    gap: 0.35em 0.55em;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .sdh .sdh-hub-brand { margin-right: 0.2em; }
+  .sdh .sdh-brand-hub { font-size: clamp(1.25em, 5vw, 1.65em); }
+  .sdh .sdh-hub-pills {
+    margin-left: auto;
+    flex: 1 1 auto;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.35em;
+  }
+  .sdh .sdh-checkin-chip,
+  .sdh .sdh-hub-stat,
+  .sdh .sdh-weekend-pill {
+    padding: 0.2em 0.48em;
+    font-size: 0.84em;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+  .sdh .sdh-hub-driver {
+    border-left: 0;
+    padding: 0;
+    gap: 0.35em;
+    background: transparent;
+    box-shadow: none;
+  }
+  .sdh .sdh-hub-driver-meta {
+    display: flex;
+    min-width: 0;
+  }
+  .sdh .sdh-hub-driver-row {
+    gap: 0.35em;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .sdh .sdh-hub-driver .sdh-pb-name {
+    max-width: 7.5em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.95em;
+  }
+  .sdh .sdh-hub-bumper { display: none; }
+  .sdh .sdh-hub-nav { width: 100%; }
+  .sdh .sdh-hub-tabs {
+    flex: 1 1 auto;
+    gap: 0.25em;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+  .sdh .sdh-hub-tab {
+    font-size: 0.92em;
+    padding: 0.28em 0.65em 0.2em;
+  }
+
+  .sdh .sdh-banner-slot,
+  .sdh .sdh-banner-slot-wide {
+    max-width: min(320px, 100%);
+    height: 50px;
+    overflow: hidden;
+  }
+
+  /* Home v2 portrait stack */
+  .sdh .sdh-home-view {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.8em;
+    align-content: start;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+  .sdh .sdh-home-left {
+    overflow: visible;
+    gap: 0.5em;
+    padding-right: 0;
+  }
+  .sdh .sdh-home-right {
+    justify-self: stretch;
+    align-self: start;
+  }
+  .sdh .sdh-home-tag,
+  .sdh .sdh-home-hello {
+    letter-spacing: 0.12em;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .sdh .sdh-home-logo {
+    font-size: clamp(2.1em, 11vw, 3.2em);
+    line-height: 0.94;
+    overflow-wrap: anywhere;
+  }
+  .sdh .sdh-home-btn,
+  .sdh .sdh-home-btn.is-minor {
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    padding: 0.34em 0.9em;
+    transform: none;
+    font-size: clamp(1.05em, 4.2vw, 1.3em) !important;
+    min-height: 2.2em;
+  }
+  .sdh .sdh-home-btn > *,
+  .sdh .sdh-home-btn.is-veteran::after {
+    transform: none;
+  }
+  .sdh .sdh-home-btn:hover,
+  .sdh .sdh-home-btn:focus-visible,
+  .sdh .sdh-home-btn:active {
+    transform: none;
+  }
+  .sdh .sdh-home-btn.is-primary {
+    font-size: clamp(1.35em, 5.5vw, 1.75em) !important;
+    min-height: 2.15em;
+  }
+  .sdh .sdh-home-next {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    padding: 0.75em 0.9em;
+  }
+  .sdh .sdh-home-next-meta,
+  .sdh .sdh-home-next-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* Drive Now / Map Chooser v2 */
+  .sdh .sdh-forza { gap: 0.55em; overflow-x: hidden; }
+  .sdh .sdh-forza-stage { min-height: 13.5em; }
+  .sdh .sdh-forza-regions {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+  .sdh .sdh-forza-stage-tools { flex-wrap: wrap; gap: 0.35em; }
+  .sdh .sdh-forza-tod { flex-wrap: wrap; gap: 0.25em; }
+  .sdh .sdh-forza-launch {
+    position: sticky;
+    bottom: 0;
+    margin: 0.4em 0 0;
+    padding: 0.6em 0 0.2em;
+    flex-wrap: wrap;
+    gap: 0.45em;
+    width: 100%;
+  }
+  .sdh .sdh-forza-start,
+  .sdh .sdh-map-go,
+  .sdh .sdh-forza-roam {
+    min-width: 0;
+    flex: 1 1 8.5em;
+    width: auto;
+    font-size: clamp(1em, 4.2vw, 1.3em);
+    padding: 0.45em 0.8em;
+    justify-content: center;
+    text-align: center;
+  }
+  .sdh .sdh-stage-info > div {
+    grid-template-columns: minmax(5.5em, 7.5em) minmax(0, 1fr);
+    gap: 0.4em;
+  }
+  .sdh .sdh-track-detail {
+    grid-template-areas: "name" "cells" "medals";
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sdh .sdh-track-cells,
+  .sdh .sdh-track-medals { flex-wrap: wrap; gap: 0.35em; }
+
+  /* Garage v2 */
+  .sdh .sdh-garage-view {
+    grid-template-columns: minmax(0, 1fr);
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+  .sdh .sdh-garage-view .sdh-garage-lighting {
+    position: static;
+    align-self: flex-end;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: 100%;
+    margin-bottom: 0.25em;
+  }
+  .sdh .sdh-car-hero,
+  .sdh .sdh-view-title {
+    font-size: clamp(1.5em, 6.8vw, 2.2em);
+    overflow-wrap: anywhere;
+  }
+  .sdh .sdh-garage-view .sdh-stat-row {
+    grid-template-columns: minmax(6em, 7.4em) minmax(0, 1fr) 2.6em;
+    gap: 0.45em;
+  }
+  .sdh .sdh-gtabs {
+    margin: 0.35em 0 0;
+    padding: 0;
+    gap: 0.25em;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+  .sdh .sdh-gtab {
+    transform: none;
+    padding: 0.35em 0.65em;
+    font-size: 0.9em;
+    flex: 1 0 auto;
+    white-space: nowrap;
+  }
+  .sdh .sdh-gtab > span { transform: none; }
+  .sdh .sdh-gtray { padding: 0.65em 0.7em; }
+  .sdh .sdh-gtray-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65em;
+  }
+  .sdh .sdh-garage-view .sdh-number-field {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--sd-edge);
+    padding-top: 0.55em;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .sdh .sdh-garage-view > .sdh-credit {
+    position: static;
+    margin-top: 0.3em;
+  }
+
+  /* Events */
+  .sdh .sdh-events-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.7em;
+  }
+}
+
+/* Narrow portrait phones (320px - 560px) */
+@media (max-width: 560px) {
+  .sdh .sdh-checkin-card {
+    padding: 1em 0.9em;
+    gap: 0.55em;
+    font-size: clamp(11.5px, 3.2vw, 14px);
+  }
+  .sdh .sdh-checkin-head { flex-wrap: wrap; gap: 0.45em; }
+  .sdh .sdh-checkin-track {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45em;
+  }
+  .sdh .sdh-cd { min-width: 0; padding: 0.5em 0.3em; }
+  .sdh .sdh-cd.is-grand {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35em 0.7em;
+    padding: 0.6em 0.75em;
+  }
+  .sdh .sdh-checkin-actions { flex-wrap: wrap; gap: 0.5em; }
+  .sdh .sdh-checkin-claim { min-width: 0; flex: 1 1 10em; }
+  .sdh .sdh-checkin-actions [data-act="checkin-close"] { min-width: 0; flex: 1 1 6.5em; }
+
+  .sdh .sdh-panel-finish,
+  .sdh .sdh-panel-party,
+  .sdh .sdh-panel-sub,
+  .sdh .sdh-panel-settings {
+    --panel-w: 100vw;
+    width: 100%;
+    max-width: 100vw;
+    padding-left: max(0.85em, env(safe-area-inset-left));
+    padding-right: max(0.85em, env(safe-area-inset-right));
+  }
+  .sdh .sdh-fin-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45em;
+  }
+  .sdh .sdh-fin-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45em;
+    font-size: clamp(1em, 4vw, 1.25em);
+  }
+  .sdh .sdh-fin-more {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(auto-fit, minmax(4.6em, 1fr));
+    gap: 0.4em;
+  }
+  .sdh .sdh-finish-foot {
+    flex-wrap: wrap;
+    gap: 0.45em;
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .sdh .sdh-lb-row {
+    grid-template-columns: 1.5em minmax(0, 1fr) auto auto 1.9em;
+    gap: 0.3em;
+    font-size: 0.92em;
+  }
+  .sdh .sdh-lb-rank,
+  .sdh .sdh-lb-value { font-size: 1.15em; }
+  .sdh .sdh-lb-window { flex-wrap: wrap; }
+}
+
+/* Race HUD & Touch controls on narrow phones (prevents slider/pedal overlap) */
+@media (max-width: 480px) {
+  .sdh .sdh-touch {
+    --tb: clamp(44px, 13.5vmin, 56px);
+    --tgap: clamp(6px, 2vmin, 10px);
+    --tl: max(10px, env(safe-area-inset-left));
+    --tr: max(10px, env(safe-area-inset-right));
+  }
+  .sdh .sdt-steer { width: clamp(132px, 38vw, 190px); }
+  .sdh .sdh-race .sdh-main-time { font-size: clamp(2.1em, 7.5vw, 2.8em); }
+  .sdh .sdh-race .sdh-rows { min-width: 0; max-width: 52vw; }
+  .sdh .sdh-race .sdh-progress { min-width: 0; max-width: 48vw; }
+  .sdh .sdh-checkpoints,
+  .sdh .sdh-cp {
+    max-width: calc(100vw - 20px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* Ultra-narrow phones (320px - 390px) */
+@media (max-width: 390px) {
+  .sdh .sdh-hub-convoy-txt,
+  .sdh .sdh-hub-tagline,
+  .sdh .sdh-hub-driver .sdh-pb-name { display: none; }
+  .sdh .sdh-guest-save { padding: 0.14em 0.42em; font-size: 0.72em; }
+  .sdh .sdh-hub-pills .sdh-icon { width: 2em; height: 2em; }
+  .sdh .sdh-checkin-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sdh .sdh-checkin-actions > * { flex: 1 1 100%; width: 100%; }
+  .sdh .sdh-fin-main { grid-template-columns: minmax(0, 1fr); }
+  .sdh .sdh-forza-event { gap: 0.38em; padding: 0.38em 0.42em; }
+  .sdh .sdh-forza-event .sdh-route-thumb { width: 2.5em; height: 1.65em; }
+  .sdh .sdh-panel-party-results .sdh-finish-foot { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Short phone landscape screens */
+@media (max-height: 540px) {
+  .sdh[data-screen="menu"] .sdh-panel-menu {
+    padding-top: calc(var(--hub-top-h, 5.4em) + 0.4em);
+    padding-bottom: max(0.45em, env(safe-area-inset-bottom));
+  }
+  .sdh .sdh-hub-top {
+    --hub-pad: max(0.85em, env(safe-area-inset-left), env(safe-area-inset-right));
+    padding-top: max(0.35em, env(safe-area-inset-top));
+    padding-bottom: 0.35em;
+    gap: 0.25em;
+  }
+  .sdh .sdh-hub-tagline,
+  .sdh .sdh-hub-bumper { display: none; }
+  .sdh .sdh-hub-tab { padding: 0.22em 0.6em 0.16em; font-size: 0.9em; }
+
+  .sdh .sdh-home-view {
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+  .sdh .sdh-home-left {
+    overflow-y: auto;
+    overflow-x: hidden;
+    max-height: 100%;
+    padding-right: 0.25em;
+    gap: 0.4em;
+  }
+  .sdh .sdh-home-logo { font-size: clamp(1.7em, 4.2vw, 2.4em); }
+  .sdh .sdh-home-tag,
+  .sdh .sdh-home-hello { letter-spacing: 0.14em; }
+  .sdh .sdh-home-btn,
+  .sdh .sdh-home-btn.is-minor {
+    width: 100%;
+    margin-left: 0;
+    padding: 0.25em 0.85em;
+    transform: none;
+    font-size: 1.02em !important;
+    min-height: 2em;
+  }
+  .sdh .sdh-home-btn > *,
+  .sdh .sdh-home-btn.is-veteran::after { transform: none; }
+  .sdh .sdh-home-btn:hover,
+  .sdh .sdh-home-btn:focus-visible,
+  .sdh .sdh-home-btn:active { transform: none; }
+  .sdh .sdh-home-btn.is-primary {
+    font-size: 1.4em !important;
+    min-height: 1.9em;
+  }
+  .sdh .sdh-home-next {
+    min-width: 0;
+    max-width: 100%;
+    padding: 0.6em 0.75em;
+  }
+
+  .sdh .sdh-forza-grid { overflow-y: auto; overflow-x: hidden; }
+  .sdh .sdh-forza-inspector { overflow-y: auto; max-height: 100%; }
+  .sdh .sdh-forza-tod,
+  .sdh .sdh-forza-launch { flex-wrap: wrap; }
+  .sdh .sdh-forza-start,
+  .sdh .sdh-map-go,
+  .sdh .sdh-forza-roam {
+    min-width: 0;
+    flex: 1 1 auto;
+    font-size: 1.05em;
+  }
+
+  .sdh .sdh-garage-view { overflow-y: auto; overflow-x: hidden; }
+  .sdh .sdh-garage-view .sdh-stat-row {
+    grid-template-columns: minmax(6em, 7.2em) minmax(0, 1fr) 2.4em;
+    gap: 0.4em;
+  }
+  .sdh .sdh-garage-view > .sdh-credit { position: static; margin-top: 0.2em; }
+
+  .sdh .sdh-panel-finish,
+  .sdh .sdh-panel-settings,
+  .sdh .sdh-panel-sub,
+  .sdh .sdh-panel-pause,
+  .sdh .sdh-panel-party {
+    max-height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .sdh .sdh-checkin-card {
+    padding: 0.8em 0.95em;
+    gap: 0.4em;
+    max-height: calc(100dvh - 16px);
+  }
+  .sdh .sdh-cd { padding: 0.38em 0.25em; }
+  .sdh .sdh-checkin-grand { font-size: 0.88em; }
+}
+
+/* Landscape phones wide enough for 2-column HUD menus & 4x2 check-in grid */
+@media (max-height: 540px) and (min-width: 540px) {
+  .sdh .sdh-home-view {
+    grid-template-columns: minmax(14em, 1.05fr) minmax(0, 0.95fr);
+  }
+  .sdh .sdh-forza-grid {
+    grid-template-columns: minmax(14em, 1fr) minmax(0, 1.05fr);
+  }
+  .sdh .sdh-forza-stage { min-height: 10em; max-height: 100%; }
+  .sdh .sdh-checkin-track {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.4em;
+  }
+  .sdh .sdh-cd.is-grand { grid-column: span 2; }
+}

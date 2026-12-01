@@ -430,3 +430,40 @@ test('daily rewards countdown runs to the next UTC midnight', () => {
   assert.equal(untilUtcMidnight(Date.UTC(2026, 11, 1, 18, 48, 0)), '5h 12m');
   assert.equal(untilUtcMidnight(Date.UTC(2026, 11, 1, 23, 50, 0)), '10m');
 });
+
+test('hud.css and apex.css enforce mobile portrait and short landscape overflow safeguards', () => {
+  const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const hudCss = fs.readFileSync(path.join(rootDir, 'src/ui/hud.css'), 'utf8');
+  const apexCss = fs.readFileSync(path.join(rootDir, 'src/game/apex.css'), 'utf8');
+
+  const safeguardsIdx = hudCss.indexOf('MOBILE & RESPONSIVE OVERFLOW SAFEGUARDS');
+  assert.ok(safeguardsIdx !== -1, 'mobile safeguards section present at tail of hud.css');
+  const tail = hudCss.slice(safeguardsIdx);
+
+  // Desktop 2-col .sdh-forza-grid must not win over <=1080px responsive rule
+  const desktopForzaIdx = hudCss.lastIndexOf('grid-template-columns: minmax(19em, 1fr)');
+  assert.ok(desktopForzaIdx !== -1, 'found baseline desktop .sdh-forza-grid rule');
+  const tabletMediaIdx = hudCss.lastIndexOf('@media (max-width: 1080px)');
+  assert.ok(tabletMediaIdx > safeguardsIdx && tabletMediaIdx > desktopForzaIdx, '1080px media query overrides desktop .sdh-forza-grid');
+  assert.match(tail, /@media \(max-width: 1080px\)[\s\S]*?\.sdh \.sdh-forza-grid\s*\{[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1fr\)/);
+
+  // Root & dialog scroll containment
+  assert.match(tail, /\.sdh\s*\{[\s\S]*?max-width:\s*100vw;[\s\S]*?overflow:\s*hidden;/);
+  assert.match(tail, /\.sdh \.sdh-dialog-card\s*\{[\s\S]*?max-height:\s*calc\(100dvh - 20px\);[\s\S]*?overflow-y:\s*auto;/);
+
+  // Narrow portrait & check-in modal rules
+  assert.match(tail, /@media \(max-width: 760px\)[\s\S]*?\.sdh \.sdh-hub-pills[\s\S]*?flex-wrap:\s*wrap/);
+  assert.match(tail, /@media \(max-width: 760px\)[\s\S]*?\.sdh \.sdh-hub-driver-meta\s*\{[\s\S]*?display:\s*flex;/);
+  assert.match(tail, /@media \(max-width: 760px\)[\s\S]*?\.sdh \.sdh-home-next\s*\{[\s\S]*?min-width:\s*0;/);
+  assert.match(tail, /@media \(max-width: 760px\)[\s\S]*?\.sdh \.sdh-garage-view\s*\{[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1fr\)/);
+  assert.match(tail, /@media \(max-width: 560px\)[\s\S]*?\.sdh \.sdh-checkin-track[\s\S]*?repeat\(3,\s*minmax\(0,\s*1fr\)\)/);
+  assert.match(tail, /@media \(max-width: 480px\)[\s\S]*?\.sdh \.sdt-steer\s*\{\s*width:\s*clamp\(132px,\s*38vw,\s*190px\);/);
+  assert.match(tail, /@media \(max-width: 390px\)[\s\S]*?\.sdh \.sdh-checkin-track[\s\S]*?repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
+
+  // Short phone landscape menu scrolling & side-by-side layout when wide enough
+  assert.match(tail, /@media \(max-height: 540px\)[\s\S]*?\.sdh \.sdh-home-left[\s\S]*?overflow-y:\s*auto;/);
+  assert.match(tail, /@media \(max-height: 540px\) and \(min-width: 540px\)/);
+
+  // Overlay containment in apex.css
+  assert.ok(apexCss.includes('max-width:min(320px,calc(100vw - 24px))'), 'apex photo panel caps width within narrow mobile screens');
+});
