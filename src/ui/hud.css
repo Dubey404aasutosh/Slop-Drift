@@ -5631,3 +5631,199 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
   }
   .sdh .sdh-cd.is-grand { grid-column: span 2; }
 }
+
+/* ==================================================================
+   PHONES (2026-12-01): portrait and landscape layouts for every hub screen.
+   Portrait = (max-aspect-ratio: 1/1). Landscape phone = (max-height: 540px).
+   ================================================================== */
+
+/* ---- Garage: info always visible (an old short-screen rule hid it), compact rows */
+@media (max-height: 540px) {
+  .sdh .sdh-garage-view .sdh-garage-left { display: flex !important; width: auto; padding: 0.3em 0 0; overflow-y: auto; }
+  .sdh .sdh-garage-view .sdh-garage-inspect { display: flex !important; gap: 0.3em; }
+  .sdh .sdh-garage-main { grid-template-columns: minmax(14em, 19em) minmax(0, 1fr); }
+  .sdh .sdh-garage-view .sdh-car-sub { font-size: 0.78em; }
+  .sdh .sdh-garage-view .sdh-garage-cta-stack .sdh-btn { min-height: 2.1em; font-size: 0.85em; }
+  .sdh .sdh-garage-view .sdh-car-lock-note { font-size: 0.75em; padding: 0.3em 0.5em; }
+  .sdh .sdh-garage-view .sdh-stage-hint { display: none; }
+  .sdh-garage-view .sdh-stage-arrow { width: 2.2em; height: 3em; }
+}
+@media (max-aspect-ratio: 1/1) {
+  .sdh .sdh-garage-main { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(11em, 1fr); gap: 0.3em; }
+  .sdh .sdh-garage-view .sdh-garage-left { display: flex !important; max-height: none; overflow: visible; padding: 0; }
+  .sdh .sdh-garage-view .sdh-garage-inspect { display: flex !important; gap: 0.3em; }
+  .sdh .sdh-garage-view .sdh-car-hero { font-size: 2em; }
+  .sdh .sdh-garage-view .sdh-car-sub { font-size: 0.78em; }
+  .sdh .sdh-garage-view .sdh-stat-list { display: flex; flex-direction: column; gap: 0.25em; margin-top: 0.2em; }
+  .sdh .sdh-garage-view .sdh-stat-row { grid-template-columns: 7.5em minmax(0, 1fr) 2.6em; gap: 0.6em; }
+  .sdh .sdh-garage-view .sdh-stat-label { font-size: 0.78em; }
+  .sdh .sdh-garage-view .sdh-stat-val { font-size: 1em; }
+  .sdh .sdh-garage-view .sdh-garage-cta-stack { margin-top: 0.3em; }
+  .sdh .sdh-garage-view .sdh-garage-cta-stack .sdh-btn { min-height: 2.1em; font-size: 0.85em; }
+  /* Lighting moves under the car, arrows stay at the sides. */
+  .sdh .sdh-garage-view .sdh-garage-lighting { top: auto; bottom: 0.3em; left: 50%; right: auto; transform: translateX(-50%); }
+  .sdh .sdh-garage-view .sdh-garage-lighting .sdh-light-btn { font-size: 0.7em; padding: 0.3em 0.5em 0.2em; }
+  .sdh-garage-view .sdh-garage-count, .sdh .sdh-garage-view .sdh-stage-hint { display: none; }
+  .sdh-garage-view .sdh-garage-lockmark { font-size: 0.95em; }
+  .sdh-gtabs { gap: 0.25em; }
+  .sdh-gtab { font-size: 0.95em; min-height: 2em; padding: 0.1em 0.4em 0; }
+  .sdh-gtray { padding: 0.45em 0.6em; margin-top: 0.4em; }
+  .sdh-gtray-head .sdh-wrap-filters { display: none; }
+  .sdh-garage-view .sdh-cos { width: 4.4em; }
+  .sdh-garage-view .sdh-cos-swatch, .sdh-garage-view .sdh-cos-swatch.is-skin { height: 2.4em; }
+  .sdh-garage-view .sdh-cos-req { display: none; }
+}
+
+/* ---- Drive Now: the DRIVE button stays on screen; landscape phones keep list | details side by side */
+@media (max-aspect-ratio: 1/1), (max-height: 540px) {
+  .sdh .sdh-forza-launch {
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
+    margin: 0 -0.2em;
+    padding: 0.5em 0.2em max(0.3em, env(safe-area-inset-bottom));
+    background: linear-gradient(0deg, rgba(10, 10, 11, 0.98) 70%, rgba(10, 10, 11, 0));
+  }
+  .sdh .sdh-forza-start { font-size: 1.25em; min-height: 2.3em; flex: 1 1 auto; }
+  .sdh .sdh-forza-roam { font-size: 0.85em; min-height: 2.8em; }
+  .sdh .sdh-forza-stage-tools { display: none; }
+}
+@media (max-height: 540px) and (min-aspect-ratio: 1/1) {
+  .sdh .sdh-forza-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 0.8em; }
+  .sdh .sdh-forza-stage { min-height: 0; }
+  .sdh .sdh-forza-canvas-wrap { min-height: 6em; }
+  .sdh .sdh-overview-forza { min-height: 6em; }
+  .sdh .sdh-forza-info .sdh-forza-events { max-height: none; }
+  .sdh .sdh-forza-view { overflow-y: auto; }
+}
+@media (max-aspect-ratio: 1/1) {
+  .sdh .sdh-forza-canvas-wrap, .sdh .sdh-forza-row { display: none; }
+  .sdh .sdh-forza-stage { min-height: 0; }
+  .sdh .sdh-tour-title { font-size: 2em; }
+}
+
+/* ---- Top bar on landscape phones: one row (tabs inline), no XP box or driver name */
+@media (max-height: 540px) and (min-aspect-ratio: 1/1) {
+  .sdh .sdh-hub-nav { order: 0; flex: 1 1 auto; }
+  .sdh .sdh-hub-xpbox, .sdh .sdh-hub-driver, .sdh .sdh-hub-tagline, .sdh .sdh-hub-convoy { display: none; }
+  .sdh .sdh-hub-tab { font-size: 0.85em; padding: 0.38em 0.6em 0.28em; }
+  .sdh .sdh-brand-hub { font-size: 1.4em; }
+  .sdh .sdh-hub-top { padding-top: max(0.3em, env(safe-area-inset-top)); padding-bottom: 0.3em; }
+}
+@media (max-aspect-ratio: 1/1) {
+  .sdh .sdh-hub-xpbox, .sdh .sdh-hub-tagline, .sdh .sdh-hub-convoy { display: none; }
+  .sdh .sdh-hub-driver .sdh-hub-driver-meta { display: none; }
+  .sdh .sdh-hub-tab { font-size: 0.9em; padding: 0.4em 0.65em 0.3em; }
+}
+
+/* ---- Home on portrait: menu up top, car in the middle, the cards at the bottom */
+@media (max-aspect-ratio: 1/1) {
+  .sdh .sdh-home-logo { font-size: 2.6em; }
+  .sdh .sdh-home-btn { width: 100%; }
+  .sdh .sdh-home-btn.is-minor { width: 60%; }
+  .sdh-home-foot { gap: 0.6em; }
+  .sdh .sdh-home-next { min-width: 0; max-width: none; width: 100%; }
+  .sdh-home-region small { display: none; }
+}
+
+/* ---- Daily Rewards on phones: one compact row of days that scrolls, grand prize at the end */
+@media (max-width: 720px), (max-height: 540px) {
+  .sdh .sdh-checkin-card { padding: 1em; gap: 0.6em; }
+  .sdh .sdh-checkin-card .sdh-title { font-size: 1.6em; }
+  .sdh .sdh-checkin-track {
+    display: grid !important;
+    grid-template-columns: repeat(6, 4.3em) 6.5em !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 0.2em;
+  }
+  .sdh .sdh-checkin-track::-webkit-scrollbar { display: none; }
+  .sdh .sdh-cd { padding: 0.45em 0.2em; }
+  .sdh .sdh-cd.is-grand { grid-column: auto; }
+  .sdh .sdh-cd b { font-size: 1em; }
+  .sdh .sdh-checkin-grand { font-size: 0.72em; text-align: left; }
+  .sdh .sdh-checkin-actions .sdh-btn { flex: 1 1 auto; justify-content: center; }
+}
+
+/* ---- Results on portrait: the card takes the screen; replay keeps playing above it */
+@media (max-aspect-ratio: 1/1) {
+  .sdh .sdh-panel-finish { top: auto; height: min(78vh, 100%); padding-left: 1.2em; padding-right: 1.2em; }
+  .sdh .sdh-finish-title { font-size: 2.8em; }
+  .sdh .sdh-finish-body .sdh-hero { font-size: 3.4em; }
+  .sdh .sdh-fin-main .sdh-btn { font-size: 1.2em; }
+}
+
+/* ---- Touch: generous tap targets on hub controls */
+@media (pointer: coarse) {
+  .sdh .sdh-hub-tab, .sdh-award-tab, .sdh-gtab, .sdh-fin-tool, .sdh .sdh-light-btn, .sdh-stage-step, .sdh-hub-settings { min-height: 40px; }
+  .sdh .sdh-forza-event { min-height: 3.2em; }
+}
+
+/* Portrait fixes: info above the car, lighting under it; Home keeps the "next" card on screen. */
+@media (max-aspect-ratio: 1/1) {
+  .sdh .sdh-garage-view .sdh-garage-left { order: 1; }
+  .sdh .sdh-garage-view .sdh-garage-stage { order: 2; position: relative; inset: auto; min-height: 13em; }
+  .sdh .sdh-garage-view .sdh-car-hero { font-size: 1.8em; line-height: 0.9; }
+  .sdh-home-view { overflow: hidden; }
+  .sdh-home-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "next next" "region car"; align-items: end; gap: 0.5em; }
+  .sdh .sdh-home-next { grid-area: next; }
+  .sdh-home-region { grid-area: region; }
+  .sdh .sdh-home-car { grid-area: car; margin-left: 0; padding: 0.4em 0.8em 0.35em; }
+  .sdh-home-region b { font-size: 1.6em; }
+  .sdh-home-peak { display: none; }
+  .sdh-home-car b { font-size: 1.1em; }
+}
+@media (max-aspect-ratio: 1/1) {
+  .sdh .sdh-garage-view .sdh-garage-lighting { position: absolute; width: max-content; max-width: calc(100% - 1em); gap: 0.2em; }
+}
+@media (max-aspect-ratio: 1/1) {
+  .sdh .sdh-garage-view .sdh-garage-lighting { top: 0.2em; bottom: auto; }
+  .sdh-garage-view .sdh-stage-arrow { top: 60%; }
+}
+/* Landscape phones: one bar row. Older narrow-screen rules stretched the tabs and stats to full width. */
+@media (max-height: 540px) and (min-aspect-ratio: 1/1) {
+  .sdh .sdh-hub-bar { flex-wrap: nowrap; gap: 0.5em; }
+  .sdh .sdh-hub-nav { width: auto; flex: 1 1 auto; min-width: 0; order: 0; }
+  .sdh .sdh-hub-pills { width: auto; flex: 0 0 auto; margin-left: auto; gap: 0.4em; }
+  .sdh .sdh-hub-tabs { overflow-x: auto; }
+  .sdh .sdh-hub-credits .sdh-hub-statcol small { display: none; }
+  .sdh .sdh-hub-settings span { display: none; }
+  .sdh .sdh-hub-tagline { display: none; }
+  /* Garage: smaller tray so the car and its info keep the middle of the screen. */
+  .sdh-gtray-head { display: none; }
+  .sdh-gtray { margin-top: 0.3em; padding: 0.3em 0.8em; }
+  .sdh-gtab { min-height: 1.8em; font-size: 0.95em; }
+  .sdh .sdh-garage-view { gap: 0.3em; }
+  /* Drive Now: no route map or big title on a short screen; regions, tracks, details and DRIVE fit. */
+  .sdh .sdh-tour-head { display: none; }
+  .sdh .sdh-forza-canvas-wrap, .sdh .sdh-forza-stage-tools, .sdh .sdh-map-stage-chips { display: none; }
+  .sdh .sdh-forza-info .sdh-map-stage-name { font-size: 1.8em; }
+  .sdh .sdh-forza-info .sdh-map-stage-status, .sdh .sdh-forza-info .sdh-map-stage-tag { display: none; }
+  .sdh .sdh-forza-stage { justify-content: flex-end; }
+}
+/* Landscape phones, Drive Now: the screen does not scroll; the track list does, DRIVE stays in view on the right. */
+@media (max-height: 540px) and (min-aspect-ratio: 1/1) {
+  .sdh .sdh-forza-view { display: flex; flex-direction: column; overflow: hidden; gap: 0.4em; }
+  .sdh .sdh-forza-side { flex: none; }
+  .sdh .sdh-forza-grid { flex: 1 1 auto; min-height: 0; overflow: hidden; grid-template-rows: minmax(0, 1fr); }
+  .sdh .sdh-forza-info { min-height: 0; overflow-y: auto; }
+  .sdh .sdh-forza-stage { min-height: 0; justify-content: flex-end; gap: 0.4em; }
+  .sdh .sdh-forza-launch { position: static; padding: 0; background: none; flex-wrap: wrap; }
+  .sdh .sdh-forza-launch .sdh-btn { flex: 1 1 100%; }
+}
+@media (max-height: 540px) and (min-aspect-ratio: 1/1) {
+  .sdh .sdh-forza-view { flex: 1 1 auto; min-height: 0; height: auto; }
+}
+/* Results toolbar: a flex row. As a grid with minmax(0, 1fr) columns, its row was sized for zero-width
+   columns (labels wrapping letter by letter), which made it ~220px tall on phones. */
+.sdh .sdh-fin-more { display: flex; gap: 0.3em; }
+.sdh .sdh-fin-more .sdh-fin-tool { flex: 1 1 0; }
+@media (max-aspect-ratio: 1/1) {
+  .sdh .sdh-fin-main { grid-template-columns: 1fr 1fr; }
+  .sdh .sdh-fin-main .sdh-btn { font-size: 1.05em; min-height: 2.3em; }
+  .sdh-fin-tiles { gap: 0.3em; }
+  .sdh-fin-tile { padding: 0.5em 0.5em 0.45em; }
+  .sdh-fin-tile b { font-size: 1.3em; }
+  .sdh-fin-tile.is-medal b { font-size: 1em; }
+  .sdh-fin-tile.is-medal .sdh-medal { width: 1.6em; height: 1.6em; }
+}

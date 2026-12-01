@@ -91,6 +91,9 @@ export class Game {
     if (!hadSavedSettings && typeof __CRAZYGAMES_BUILD__ !== 'undefined' && __CRAZYGAMES_BUILD__) {
       this.settings = { ...this.settings, startGate: false };
     }
+    /** Phones and tablets: menus draw at ~30 fps (onFrame) and motion blur starts off (a full extra screen pass). */
+    this.touchDevice = Boolean(globalThis.matchMedia?.('(pointer: coarse)')?.matches);
+    if (!hadSavedSettings && this.touchDevice) this.settings = { ...this.settings, motionBlur: false };
     // A "beat this run" link picks its map before the world loads (src/game/challenge.js).
     this.linkedChallenge = takeChallenge();
     if (this.linkedChallenge && this.linkedChallenge.map !== this.settings.map) {
@@ -1925,6 +1928,9 @@ export class Game {
       this.lastTime = now;
       return;
     }
+    // Phones in the menus: every other frame (~30 fps) halves GPU work and heat; the skipped time folds into
+    // the next frame's dt. Racing always runs at the full rate.
+    if (this.touchDevice && this.state === 'menu' && now - this.lastTime < 30) return;
     const rawMs = now - this.lastTime;
     const dt = clamp(rawMs / 1000, 0, 0.1);
     this.lastTime = now;
@@ -1968,22 +1974,26 @@ export class Game {
         // the menu and turning a slow 360 in place.
         if (!this.homeSpin.dragging) this.homeSpin.yaw += dt * 0.35;
         this.car.spinInPlace?.(this.homeSpin.yaw);
+        // Wide screens: car right of the menu. Portrait phones: centred between the menu and the cards, wider lens.
+        const tall = this.cameraRig.camera.aspect < 1;
         this.cameraRig.showcase(dt, state.position, {
           baseYaw: Math.atan2(state.forward.x, -state.forward.z),
           yawOffset: -0.68,
           pitchOffset: 0.05,
-          radius: 9.2,
-          shiftRight: 2.6,
-          shiftUp: 0.1,
-          fov: 38,
+          radius: tall ? 13 : 9.2,
+          shiftRight: tall ? 0 : 2.6,
+          shiftUp: tall ? 1.1 : 0.1,
+          fov: tall ? 52 : 38,
         });
       } else if (this.hud.isGarageShowcaseActive?.()) {
         if (!this.garageOrbit.dragging) this.garageOrbit.yaw += dt * 0.09;
         const baseYaw = Math.atan2(state.forward.x, -state.forward.z);
+        const tall = this.cameraRig.camera.aspect < 1;
         this.cameraRig.showcase(dt, state.position, {
           baseYaw,
           yawOffset: this.garageOrbit.yaw,
           pitchOffset: this.garageOrbit.pitch,
+          ...(tall ? { radius: 9.5, shiftRight: 0, shiftUp: 0.2, fov: 52 } : {}),
         });
       } else {
         this.cameraRig.orbit(dt, state.position, { radius: 11, height: 3.4, speed: 0.1 });
