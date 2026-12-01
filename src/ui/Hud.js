@@ -9,7 +9,7 @@ import {
 import { CARS, getCar } from '../vehicle/cars.js';
 import { UPGRADE_SLOTS, MAX_UPGRADE_STAGE, computeDynoTelemetry, effectiveCarRatings, effectiveClassInfo, hasCarNitro } from '../vehicle/upgradeTuning.js';
 import { ElevationStrip, Minimap } from './Minimap.js';
-import { CAR_UNLOCKS, MAP_UNLOCKS, MEDAL_LABELS, MEDAL_TARGETS, MEDAL_TIERS, medalTargets, raceTimeLimitFor, streakBoost } from '../meta/catalog.js';
+import { CAR_UNLOCKS, MAP_UNLOCKS, MEDAL_LABELS, MEDAL_TARGETS, MEDAL_TIERS, medalTargets, raceTimeLimitFor, streakBoost, trackTimeOfDay } from '../meta/catalog.js';
 import { trackKey } from '../meta/trackKey.js';
 import { allTracksFinished, firstTrack, isRoamOpen, isTrackFinished, isTrackOpen, trackBefore } from '../meta/trackLock.js';
 import { CHAI_GLASS, ICON } from './icons.js';
@@ -80,6 +80,21 @@ function awardBadge(groupId, done) {
     ${AWARD_EMBLEMS[groupId] || AWARD_EMBLEMS.racing}
     ${done ? '<circle cx="31" cy="31" r="6" class="ab-tick-bg"/><path d="M28.2 31.1l2 2 3.8-4" class="ab-tick"/>' : ''}
   </svg>`;
+}
+
+/** The hour a stage runs at (catalog.trackTimeOfDay); maps with a fixed sky override it, Hollow Creek keeps its own. */
+function stageTimeOfDay(mapId, modeId) {
+  const fixed = { tokyo: 'night', fujimi: 'day', apex: 'day' }[mapId];
+  return fixed || (mapId === 'hollow' ? null : trackTimeOfDay(modeId));
+}
+const TOD_LABEL = { dawn: 'DAWN', day: 'DAYLIGHT', sunset: 'DUSK', night: 'NIGHT' };
+function todIcon(tod) {
+  const sun = '<circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>';
+  const body = tod === 'night'
+    ? '<path d="M15.5 3.5A8.5 8.5 0 1 0 20.5 15 7 7 0 0 1 15.5 3.5z" fill="currentColor"/><circle cx="19" cy="5" r="1.1" fill="currentColor"/>'
+    : tod === 'day' ? sun
+      : '<path d="M6 16a6 6 0 0 1 12 0" fill="currentColor"/><path d="M12 4.5v3M4.2 9.2l2 2M19.8 9.2l-2 2M2.5 19.5h19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>';
+  return `<svg class="sdh-tod-ico is-${tod}" viewBox="0 0 24 24" aria-hidden="true">${body}</svg>`;
 }
 
 /** Daily reward art: a chai glass (days 1-2), a coin stack (3-4), a cash pouch (5-6), the day-7 gift. */
@@ -725,8 +740,8 @@ export class Hud {
         <div class="sdh-finish-body"></div>
         <footer class="sdh-panel-foot sdh-finish-foot">
           <div class="sdh-fin-bonus">
-            <button type="button" class="sdh-btn sdh-btn-bonus" data-act="double-rewards" hidden>${ICON.flame}<span>2× XP &amp; CR (Ad)</span></button>
-            <button type="button" class="sdh-btn sdh-btn-bonus" data-act="finish-test-drive" hidden>${ICON.car}<span>Test drive</span></button>
+            <button type="button" class="sdh-btn sdh-btn-bonus" data-act="double-rewards" hidden>${ICON.play}<span>2× XP &amp; CR (Ad)</span></button>
+            <button type="button" class="sdh-btn sdh-btn-bonus" data-act="finish-test-drive" hidden>${ICON.play}<span>Test drive</span></button>
           </div>
           <div class="sdh-fin-main">
             <button type="button" class="sdh-btn sdh-btn-primary sdh-fin-retry" data-act="restart"><span>RETRY</span><span class="sdh-home-chev" aria-hidden="true">&raquo;</span><kbd>R</kbd></button>
@@ -795,12 +810,12 @@ export class Hud {
           </div>
         </div>
         ${IS_CRAZY_BUILD ? '' : '<nav class="sdh-legal" aria-label="Legal"><a href="privacy/" target="_blank" rel="noopener">Privacy</a><a href="terms/" target="_blank" rel="noopener">Terms</a></nav>'}
-        <div class="sdh-ad-veil" role="status" aria-live="polite" hidden>
-          <div class="sdh-ad-box">
-            <span class="sdh-ad-spin" aria-hidden="true"></span>
-            <b>Loading ad…</b>
-            <small>Gameplay is paused until the ad closes</small>
-          </div>
+      </div>
+      <div class="sdh-ad-veil" role="status" aria-live="polite" hidden>
+        <div class="sdh-ad-box">
+          <span class="sdh-ad-spin" aria-hidden="true"></span>
+          <b>Loading ad…</b>
+          <small>Gameplay is paused until the ad closes</small>
         </div>
       </div>`;
     this.root.appendChild(el);
@@ -1021,7 +1036,7 @@ export class Hud {
           <div class="sdh-to-progress" aria-hidden="true"><i data-to="bar"></i></div>
           <p class="sdh-to-copy" id="${this.uid}-to-copy" data-to="copy"></p>
           <button type="button" class="sdh-to-extend" data-act="extend-time">
-            <span class="sdh-to-play">${ICON.play}</span><span>WATCH AD</span><b class="sdh-num" data-to="secs">+30 S</b>
+            <span class="sdh-to-play">${ICON.play}</span><span>WATCH AD</span><b class="sdh-num" data-to="secs">+10 S</b>
           </button>
           <small class="sdh-to-left" data-to="left"></small>
           <div class="sdh-to-row">
@@ -1671,6 +1686,8 @@ export class Hud {
     this.raceEl.toggleAttribute('inert', this.screen !== 'race' || this.adBlocking);
     this.el.classList.toggle('is-racing', racing);
     this.currentPanel = panel;
+    // Sync banners only after panel `.is-open` and hub views update so the container is visible in DOM.
+    this.syncBanner();
     // The flyover only runs while the Forza map drone preview is visible.
     if (this.screen === 'menu' && !this.sub && this.hubTab === 'map' && (this.forzaView === 'drone' || this.previewMapId !== this.mapId)) {
       this.playMapClip();
@@ -1822,7 +1839,6 @@ export class Hud {
     for (const view of this.el.querySelectorAll('[data-hub-view]')) {
       view.hidden = view.dataset.hubView !== this.hubTab;
     }
-    this.syncBanner();
   }
 
   /** Block all HUD interaction and reveal the loading-ad veil while midgame or rewarded ads run. */
@@ -2053,7 +2069,7 @@ export class Hud {
    * rewarded ad for extra seconds (Game.extendRunTime); restart and menu sit under it.
    * @param {{extraSeconds?:number, canExtend?:boolean, used?:number, maxUses?:number, progress?:number}} info
    */
-  showTimeoutPause({ extraSeconds = 30, canExtend = true, used = 0, maxUses = 2, progress = null } = {}) {
+  showTimeoutPause({ extraSeconds = 10, canExtend = true, used = 0, maxUses = 1, progress = null } = {}) {
     this.syncPauseSteer();
     this.screen = 'pause';
     this.sub = null;
@@ -3073,7 +3089,7 @@ export class Hud {
           <ol class="sdh-checkin-track" data-checkin="grid" aria-label="Seven-day rewards"></ol>
           <p class="sdh-checkin-grand" data-checkin="grand"></p>
           <div class="sdh-checkin-actions">
-            <button type="button" class="sdh-btn sdh-btn-bonus" data-act="checkin-rescue" hidden>${ICON.restart}<span>Restore streak (Ad)</span></button>
+            <button type="button" class="sdh-btn sdh-btn-bonus" data-act="checkin-rescue" hidden>${ICON.play}<span>Restore streak (Ad)</span></button>
             <button type="button" class="sdh-btn sdh-btn-primary sdh-checkin-claim" data-act="checkin-claim">${ICON.check}<span>Claim</span></button>
           </div>
         </div>
@@ -3688,6 +3704,8 @@ export class Hud {
         const best = pickKind === 'time' && Number.isFinite(rec?.time) ? formatTime(rec.time)
           : pickKind === 'score' && Number.isFinite(rec?.score) ? `${formatInt(rec.score)} pts` : '—';
         rows.push(`<div class="sdh-sr-type"><dt>${ICON.flag}</dt><dd><span class="sdh-fe-cat ${cat.cls}">${esc(cat.tag)}</span>${esc(pickKind === 'score' ? 'DRIFT EVENT' : 'RACE EVENT')}</dd></div>`);
+        const tod = stageTimeOfDay(map.id, pick.id);
+        if (tod) rows.push(`<div class="sdh-sr-tod"><dt>TIME OF DAY</dt><dd>${todIcon(tod)}${TOD_LABEL[tod]}</dd></div>`);
         if (km) rows.push(`<div><dt>LENGTH</dt><dd class="sdh-num">${km.toFixed(1)} km${pick.laps > 1 ? ` <small>× ${pick.laps} LAPS</small>` : ''}</dd></div>`);
         if (targets?.gold != null) rows.push(`<div><dt>TARGET</dt><dd class="sdh-num">${esc(formatTarget(targets.kind, targets.gold))}</dd></div>`);
         if (limit) rows.push(`<div><dt>TIME LIMIT</dt><dd class="sdh-num">${Math.floor(limit / 60)}:${String(limit % 60).padStart(2, '0')} <small>${esc(this.carClassCode())}</small></dd></div>`);
@@ -3758,7 +3776,7 @@ export class Hud {
       go.classList.toggle('sdh-btn-primary', mapOwned);
       go.innerHTML = mapUnlocked
         ? `${ICON.car}<span>TRAVEL &amp; LOAD ${esc(map.label.toUpperCase())}</span>`
-        : `${ICON.play}<span>TEST DRIVE · 1 VISIT</span>`;
+        : `${ICON.play}<span>TEST DRIVE · 1 VISIT${IS_CRAZY_BUILD ? ' (AD)' : ''}</span>`;
     }
   }
 
@@ -4004,7 +4022,7 @@ export class Hud {
     const item = (this.garage?.items || []).find((it) => it.slot === 'paint' && it.value === this.selectedLockedPaint && !it.unlocked);
     const canOffer = Boolean(item && this.garage?.rewardedReady !== false && this.garage?.trialPaint !== item.value);
     btn.hidden = !canOffer;
-    if (canOffer) btn.querySelector('span').textContent = `Try ${item.label} (1 Run Ad)`;
+    if (canOffer) btn.querySelector('span').textContent = `Try ${item.label} (1 Run${IS_CRAZY_BUILD ? ' Ad' : ''})`;
   }
 
   toggleFavorite(carId) {

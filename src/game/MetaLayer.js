@@ -13,6 +13,8 @@ import { RouteProgress, formatRaceTime } from './PartyRace.js';
 import * as THREE from 'three';
 import { track } from '../net/telemetry.js';
 
+const IS_CRAZY_BUILD = typeof __CRAZYGAMES_BUILD__ !== 'undefined' && __CRAZYGAMES_BUILD__;
+
 /** Garage look of a car you have not unlocked yet. */
 const LOCKED_PAINT = Object.freeze({ color: 0x2b2c2f, metalness: 0.15, roughness: 0.72, clearcoat: 0.1 });
 
@@ -332,12 +334,8 @@ export class MetaLayer {
     };
     hud.onStartDaily = () => {
       const daily = career.daily();
-      if (daily.timeOfDay) {
-        // The modifier is for this challenge only: Game.enterMenu puts the player's own time of day back.
-        this.game.dailyTimeRestore ??= this.game.settings.timeOfDay;
-        this.game.applyTimeOfDay(daily.timeOfDay);
-      }
-      this.game.beginRun(daily.modeId);
+      // The modifier is for this challenge only: Game.enterMenu puts the player's own time of day back.
+      this.game.beginRun(daily.modeId, daily.timeOfDay ? { timeOfDay: daily.timeOfDay } : {});
     };
     hud.onDuel = (rivalId) => this.startDuel(rivalId);
     hud.onRaceGhost = () => {
@@ -424,7 +422,13 @@ export class MetaLayer {
     };
   }
 
+  isRewardedReady() {
+    if (IS_CRAZY_BUILD) return Boolean(this.game.platform?.rewardedAvailable);
+    return !this.game.platform?.initialized || Boolean(this.game.platform?.rewardedAvailable);
+  }
+
   refreshProfile() {
+    const rewardedReady = this.isRewardedReady();
     this.hud.setProfile({
       name: this.career.profile.name,
       level: this.career.levelInfo(),
@@ -437,7 +441,7 @@ export class MetaLayer {
       // Until the first finished race the hub shows only what a newcomer needs (Hud.renderProfile).
       rookie: (this.career.profile.stats?.finishes || 0) === 0,
       // Off CrazyGames a test drive is free; on CrazyGames it needs a rewarded ad that can play.
-      testDriveReady: !this.game.platform?.initialized || Boolean(this.game.platform?.rewardedAvailable),
+      testDriveReady: rewardedReady,
       avatarUrl: this.game.platformUser?.profilePictureUrl || null,
       loggedIn: Boolean(this.game.platformUser),
       canLogin: Boolean(this.game.platform?.userAvailable && !this.game.platformUser),
@@ -459,6 +463,7 @@ export class MetaLayer {
 
   refreshAll() {
     const { hud, career } = this;
+    const rewardedReady = this.isRewardedReady();
     this.refreshProfile();
     hud.setMedals(career.medalBoard());
     hud.setDaily(career.daily());
@@ -467,10 +472,10 @@ export class MetaLayer {
     hud.setGarage({
       ...career.garage(),
       adCredits: career.adCreditOffer(),
-      rewardedReady: !this.game.platform?.initialized || Boolean(this.game.platform?.rewardedAvailable),
+      rewardedReady,
     });
     hud.setCheckIn?.(career.checkInStatus(), {
-      rewardedReady: !this.game.platform?.initialized || Boolean(this.game.platform?.rewardedAvailable),
+      rewardedReady,
       canAutoOpen: (career.profile.stats?.finishes || 0) >= 1,
     });
   }

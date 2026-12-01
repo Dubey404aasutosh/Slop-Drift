@@ -835,6 +835,9 @@ test('RaceSession: raceTimeLimit fires timeOut once, extendTime resumes, and tim
   d.tick(1);
   assert(d.events.filter((e) => e.type === 'timeOut').length === 1, 'timeout does not repeat while waiting');
   assert(session.extendTime(30) === true && session.timeExtensions === 1 && !session.timedOut, 'extendTime clears timeout and increments count');
+  d.hold(31, 10); // cross extended 40s cutoff without reaching s=1900 finish
+  const secondTimeout = d.events.filter((e) => e.type === 'timeOut').at(-1);
+  assert(secondTimeout && secondTimeout.canExtend === false && session.maxTimeExtensions === 1, 'second timeout allows no further revive');
   d.drive(850, 100, 20); // crosses finish line at s=1900
   const fin = d.events.find((e) => e.type === 'finish');
   assert(fin && fin.result.timeExtended === true && fin.result.isRecord === false && !session.records.climb?.time,

@@ -558,7 +558,7 @@ check('clearing 5 speed traps awards Radar Breaker and persists', Boolean(st.pro
     raceTimeLimitFor(trackKey('alpine', 'sprint')) > 0
     && raceTimeLimitFor(trackKey('mussoorie', 'sprint')) > 0
     && raceTimeLimitFor(trackKey('alpine', 'roam')) === null
-    && extraTimeSecondsFor(trackKey('apex', 'gp')) === 60);
+    && extraTimeSecondsFor(trackKey('apex', 'gp')) === 10);
   const key = trackKey('mussoorie', 'sprint');
   check('time limits scale with the car: slower cars get more time, faster ones less, within bounds',
     raceTimeLimitFor(key, getCar('thar').classRank) > raceTimeLimitFor(key, getCar('hatch').classRank)

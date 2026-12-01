@@ -400,11 +400,26 @@ export function carTimeFactor(carRank) {
   return Math.min(1.15, Math.max(0.78, Math.sqrt(REFERENCE_CAR_RANK / carRank)));
 }
 
-/** Extra seconds granted when continuing an expired solo race via rewarded ad (+30s, +45s, or +60s by event length). */
-export function extraTimeSecondsFor(track) {
-  const limit = raceTimeLimitFor(track);
-  if (!limit) return 30;
-  if (limit >= 240) return 60;
-  if (limit >= 150) return 45;
-  return 30;
+/** Extra seconds granted when continuing an expired solo race via rewarded ad: a short push to the line. */
+export const EXTRA_TIME_SECONDS = 10;
+export function extraTimeSecondsFor() {
+  return EXTRA_TIME_SECONDS;
+}
+
+/**
+ * Each track runs at its own hour, so the events feel different: the loop in daylight, the circuit into dusk,
+ * the climbs at dawn, the descent and the drift session under the lights. Maps with a fixed sky (Tokyo nights,
+ * Fujimi and APEX days, Hollow Creek's own clock) and free roam keep theirs (Game.applyRunTimeOfDay).
+ */
+export const TRACK_TIME_OF_DAY = Object.freeze({
+  sprint: 'day',
+  circuit: 'sunset',
+  climb: 'dawn',
+  descent: 'night',
+  drift: 'night',
+  peak: 'dawn',
+  peakdown: 'sunset',
+});
+export function trackTimeOfDay(modeId) {
+  return TRACK_TIME_OF_DAY[modeId] || null;
 }

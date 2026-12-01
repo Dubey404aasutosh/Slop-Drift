@@ -503,4 +503,59 @@ test('hud.css and apex.css enforce mobile portrait and short landscape overflow 
   // Garage // Tuning Dyno rack, callout pins, showcase part cards, and mobile tuning breakpoints
   assert.match(hudCss, /GARAGE \/\/ TUNING SHOP OVERHAUL[\s\S]*?\.sdh-tune-pin\.is-left[\s\S]*?\.sdh-tune-dyno[\s\S]*?\.sdh-dyno-equip[\s\S]*?\.sdh-upg-card/);
   assert.match(hudCss, /@media \(max-width: 760px\), \(max-aspect-ratio: 1\/1\)[\s\S]*?\.sdh \.sdh-garage-view\.is-tuning \.sdh-tune-dyno/);
+
+  // CrazyGames ad veil is outside .sdh-loading and Events grid maintains >=300px banner column on tablet
+  const hudSrc = fs.readFileSync(path.join(rootDir, 'src/ui/Hud.js'), 'utf8');
+  const loadingEnd = hudSrc.indexOf('</div>\n      <div class="sdh-ad-veil"');
+  assert.ok(loadingEnd !== -1, 'sdh-ad-veil sits outside .sdh-loading wrapper');
+  assert.ok(hudCss.includes('minmax(328px, 0.9fr)'), 'Events left panel preserves >=300px inner width for 300x250 banner');
+});
+
+test('Hud.applyScreen syncs banner only after panel is marked open and views updated', () => {
+  const mkCls = () => {
+    const set = new Set();
+    return {
+      toggle: (c, f) => (f === undefined ? (set.has(c) ? set.delete(c) : set.add(c)) : (f ? set.add(c) : set.delete(c))),
+      has: (c) => set.has(c),
+    };
+  };
+  const menuPanel = { classList: mkCls(), toggleAttribute() {}, setAttribute() {}, querySelector: () => null };
+  const lbPanel = { classList: mkCls(), toggleAttribute() {}, setAttribute() {}, querySelector: () => null };
+  const mapView = { dataset: { hubView: 'map' }, hidden: true };
+  const eventsView = { dataset: { hubView: 'events' }, hidden: true };
+  let openStateOnBannerCall = null;
+  let viewHiddenOnBannerCall = null;
+  const hud = Object.create(Hud.prototype);
+  Object.assign(hud, {
+    screen: 'menu',
+    sub: 'leaderboard',
+    hubTab: 'map',
+    currentPanel: null,
+    adBlocking: false,
+    loadingActive: false,
+    dialogOpen: false,
+    checkinOpen: false,
+    bannerId: null,
+    bannerVisible: false,
+    el: {
+      dataset: {},
+      classList: mkCls(),
+      contains: () => false,
+      querySelectorAll: (sel) => (sel === '.sdh-panel' ? [menuPanel, lbPanel] : sel === '[data-hub-view]' ? [mapView, eventsView] : []),
+    },
+    raceEl: { toggleAttribute() {} },
+    q: (sel) => (sel === '[data-panel="menu"]' ? menuPanel : sel === '[data-panel="leaderboard"]' ? lbPanel : null),
+    renderHubChrome() {},
+    pauseMapClip() {},
+    activeBannerId: () => (hud.sub === 'leaderboard' ? 'sd-banner-leaderboard' : null),
+    onBannerVisible: (nextId) => {
+      if (nextId === 'sd-banner-leaderboard') {
+        openStateOnBannerCall = lbPanel.classList.has('is-open');
+        viewHiddenOnBannerCall = mapView.hidden;
+      }
+    },
+  });
+  hud.applyScreen(false);
+  assert.equal(openStateOnBannerCall, true, 'panel receives is-open before banner request fires');
+  assert.equal(viewHiddenOnBannerCall, false, 'hub views update hidden state before banner request fires');
 });

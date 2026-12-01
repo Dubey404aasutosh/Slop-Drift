@@ -67,7 +67,7 @@ export class RaceSession {
     this.isRace = this.kind === 'laps' || this.kind === 'p2p';
     this.raceTimeLimit = this.isRace && !mode.practice && Number(raceTimeLimit) > 0 ? Number(raceTimeLimit) : null;
     this.timeExtensions = 0;
-    this.maxTimeExtensions = 2;
+    this.maxTimeExtensions = 1;
     this.timedOut = false;
 
     // Checkpoints as d values, strictly inside (0, finishD), in driving order.

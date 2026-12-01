@@ -229,6 +229,14 @@ check('storage blocked: the lesson still works for the session', (() => {
     check('with an ad blocker the rewarded ad reports why instead of failing silently', p.rewardedAvailable === false && unavailable === 'unavailable' && finished);
   }
   {
+    const { p, calls } = make();
+    p.lastAdTime = 0;
+    let rewarded = 0;
+    await p.requestRewardedAd({ onReward: () => { rewarded += 1; } });
+    await p.requestMidgameAd({});
+    check('rewarded ad updates cooldown so midgame never fires immediately after', rewarded === 1 && calls.length === 1 && p.lastAdTime > 0);
+  }
+  {
     const { p } = make();
     check('the logged-in CrazyGames username is read', (await p.username()) === 'pahadi.racer_99');
     p.sdk.user.getUser = async () => null;

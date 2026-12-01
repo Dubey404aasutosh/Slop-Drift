@@ -402,7 +402,10 @@ export class CrazyGamesPlatform {
       onBeforeRequest,
       onStart,
       onReward,
-      onFinish: () => onFinish?.(),
+      onFinish: (played) => {
+        if (played) this.lastAdTime = Date.now();
+        onFinish?.();
+      },
       onError: (code) => {
         if (code === 'adblock' || code === 'adsDisabled') this.adsBlocked = true;
         onUnavailable?.(code);

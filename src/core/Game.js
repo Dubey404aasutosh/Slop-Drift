@@ -35,7 +35,7 @@ import { Effects } from '../render/Effects.js';
 import { SpeedBlur } from '../render/SpeedBlur.js';
 import { CarDamage } from '../render/CarDamage.js';
 import { Career, formatTarget } from '../meta/Career.js';
-import { extraTimeSecondsFor, raceTimeLimitFor } from '../meta/catalog.js';
+import { extraTimeSecondsFor, raceTimeLimitFor, trackTimeOfDay } from '../meta/catalog.js';
 import { trackKey } from '../meta/trackKey.js';
 import { MetaLayer } from '../game/MetaLayer.js';
 import { NetClient } from '../net/NetClient.js';
@@ -81,6 +81,8 @@ function carVisualKey(carId, layout) {
   return `${carId}|${layout.map((w) => `${w.x.toFixed(3)},${w.y.toFixed(3)},${w.z.toFixed(3)}`).join(';')}`;
 }
 
+const IS_CRAZY_BUILD = typeof __CRAZYGAMES_BUILD__ !== 'undefined' && __CRAZYGAMES_BUILD__;
+
 export class Game {
   constructor(root) {
     this.root = root;
@@ -88,7 +90,7 @@ export class Game {
       try { return Boolean(globalThis.localStorage?.getItem('slop-drift-settings-v2')); } catch { return true; }
     })();
     this.settings = loadSettings();
-    if (!hadSavedSettings && typeof __CRAZYGAMES_BUILD__ !== 'undefined' && __CRAZYGAMES_BUILD__) {
+    if (!hadSavedSettings && IS_CRAZY_BUILD) {
       this.settings = { ...this.settings, startGate: false };
     }
     /** Phones and tablets: menus draw at ~30 fps (onFrame) and motion blur starts off (a full extra screen pass). */
@@ -106,8 +108,8 @@ export class Game {
     }
     this.records = loadRecords(this.settings.map); // this map's records, keyed by mode id
     this.platform = new CrazyGamesPlatform();
-    // Ad-block detection lands late; hide the rewarded buttons it disables as soon as it does.
-    this.platform.onAdblock = () => this.meta?.refreshProfile?.();
+    // Ad-block detection lands late; refresh all views so every rewarded CTA hides as soon as it does.
+    this.platform.onAdblock = () => this.meta?.refreshAll?.();
     this.state = 'loading';
     this.mode = MODES[0];
     this.session = null;
@@ -199,8 +201,10 @@ export class Game {
     this.useCloudSave();
     this.usePlatformName();
     platformReady.then(() => {
-      if (!this._cloudAttached && !this.disposed) this.useCloudSave();
+      if (this.disposed) return;
+      if (!this._cloudAttached) this.useCloudSave();
       this.usePlatformName();
+      this.meta?.refreshAll?.();
     });
     // CrazyGames delivers challenge links as invite params, which exist only once its SDK is up.
     const invited = takeChallenge(this.platform);
@@ -741,7 +745,12 @@ export class Game {
    * Homepage map picker. The two maps are separate worlds, so switching saves the choice and
    * reloads into the new one (applySettings shows the loading screen before the reload).
    */
-  selectMap(mapId) {
+  isRewardedReady() {
+    if (IS_CRAZY_BUILD) return Boolean(this.platform?.rewardedAvailable);
+    return !this.platform?.initialized || Boolean(this.platform?.rewardedAvailable);
+  }
+
+  selectMap(mapId, { skipAd = false } = {}) {
     const map = MAPS[mapId];
     if (!map || (this.state !== 'menu' && this.state !== 'finished')) return false; // 'finished': Drive it on a new-map unlock
     if (map.id === this.map?.id) {
@@ -753,9 +762,9 @@ export class Game {
       const loan = () => {
         this.career.trialMap = map.id;
         track('map_test_drive', { map: map.id });
-        this.selectMap(map.id);
+        this.selectMap(map.id, { skipAd: true });
       };
-      if (this.platform?.initialized && !this.platform.rewardedAvailable) {
+      if (!this.isRewardedReady()) {
         this.hud.toast(`${map.label} requires ${this.career.mapRequirementText(map.id)}`, 'warn');
       } else {
         this.runRewardedAd({ onReward: loan });
@@ -767,13 +776,26 @@ export class Game {
       track('map_select', { from: this.map?.id, map: map.id });
       this.applySettings({ ...this.settings, map: map.id, ...(map.id === 'hollow' ? { timeOfDay: 'night' } : {}) });
     };
-    this.maybeShowMidgameAd(finishSwitch, { allowFromMenu: true });
+    if (skipAd) finishSwitch();
+    else this.maybeShowMidgameAd(finishSwitch, { allowFromMenu: true });
     return true;
   }
 
   /** Switch time of day and remember it (the daily challenge can ask for night). */
   applyTimeOfDay(name) {
     if (!this.world.apex && this.settings.timeOfDay !== name) this.applySettings({ ...this.settings, timeOfDay: name });
+  }
+
+  /**
+   * A run's own hour (the track's, or the daily challenge's); null puts the player's own setting back.
+   * The player's choice is remembered in ownTimeRestore and comes back in the menu (enterMenu).
+   */
+  applyRunTimeOfDay(name) {
+    if (this.world.apex || ['tokyo', 'fujimi', 'hollow'].includes(this.map.id)) return;
+    const own = this.ownTimeRestore ?? this.settings.timeOfDay;
+    const want = name || own;
+    this.ownTimeRestore = want === own ? null : own;
+    this.applyTimeOfDay(want);
   }
 
   // ---------------------------------------------------------------- state changes
@@ -786,9 +808,9 @@ export class Game {
     this.lesson?.stopRun();
     this.finishReplay = null;
     this.hud.setDriving?.(false, 'menu');
-    if (this.dailyTimeRestore) {
-      const own = this.dailyTimeRestore;
-      this.dailyTimeRestore = null;
+    if (this.ownTimeRestore) {
+      const own = this.ownTimeRestore;
+      this.ownTimeRestore = null;
       this.applyTimeOfDay(own);
     }
     this.platform?.gameplayStop();
@@ -851,6 +873,8 @@ export class Game {
     this.partyRace?.onRunStart(modeId, options);
     this.audio.unlock();
     this.mode = mode;
+    // Party races keep the shared sky; everything else runs at the track's (or the daily challenge's) hour.
+    if (!meeting && !options.party) this.applyRunTimeOfDay(options.timeOfDay || trackTimeOfDay(mode.id));
     const soloTimed = !meeting && !options.party && !mode.practice;
     const raceTimeLimit = soloTimed ? raceTimeLimitFor(trackKey(this.map.id, mode.id), this.carRank()) : null;
     this.session = new RaceSession({
@@ -1440,9 +1464,9 @@ export class Game {
     this.audio.silence();
     const key = trackKey(this.map.id, this.mode.id);
     const extraSeconds = extraTimeSecondsFor(key);
-    const canExtend = Boolean(event?.canExtend) && (!this.platform?.initialized || Boolean(this.platform?.rewardedAvailable));
+    const canExtend = Boolean(event?.canExtend) && this.isRewardedReady();
     track('race_timeout', { map: this.map.id, mode: this.mode.id, used: event?.used || 0, canExtend });
-    this.hud.showTimeoutPause?.({ extraSeconds, canExtend, used: event?.used || 0, maxUses: this.session?.maxTimeExtensions ?? 2, progress: this.session?.hud?.progress });
+    this.hud.showTimeoutPause?.({ extraSeconds, canExtend, used: event?.used || 0, maxUses: this.session?.maxTimeExtensions ?? 1, progress: this.session?.hud?.progress });
   }
 
   extendRunTime() {
@@ -1528,10 +1552,10 @@ export class Game {
     if (flag) {
       this.audio?.silence?.();
       this.platform?.clearAllBanners?.();
-      if (this.state === 'running' || this.state === 'countdown') this.platform?.gameplayStop?.();
+      if (this.state === 'running') this.platform?.gameplayStop?.();
     } else {
       this.lastTime = performance.now();
-      if (this.state === 'running' || this.state === 'countdown') this.platform?.gameplayStart?.();
+      if (this.state === 'running') this.platform?.gameplayStart?.();
     }
   }
 
@@ -1553,6 +1577,12 @@ export class Game {
 
   runRewardedAd({ onReward, onUnavailable, onFinish } = {}) {
     if (!this.platform?.initialized) {
+      if (IS_CRAZY_BUILD) {
+        if (onUnavailable) onUnavailable('unavailable');
+        else this.hud?.toast?.('No ad available right now. Try again in a bit.', 'info');
+        onFinish?.();
+        return;
+      }
       onReward?.();
       onFinish?.();
       return;

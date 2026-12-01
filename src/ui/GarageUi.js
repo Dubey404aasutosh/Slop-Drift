@@ -472,7 +472,7 @@ export function garageHubMarkup() {
                 ${ICON.lock}<span>UNLOCK</span>
               </button>
               <button type="button" class="sdh-btn sdh-garage-trial" data-act="car-test-drive" hidden>
-                ${ICON.play}<span>TEST DRIVE (1 RUN)</span>
+                ${ICON.play}<span>TEST DRIVE · 1 RUN${typeof __CRAZYGAMES_BUILD__ !== 'undefined' && __CRAZYGAMES_BUILD__ ? ' (AD)' : ''}</span>
               </button>
             </div>
           </div>
@@ -534,7 +534,7 @@ export function garageHubMarkup() {
                 <button type="button" class="sdh-subpill" data-act="wrap-filter" data-wrap-cat="METAL">METAL</button>
               </div>
               <button type="button" class="sdh-btn sdh-btn-bonus sdh-try-wrap-btn" data-act="paint-try-ad" hidden>
-                ${ICON.paint}<span>Try Locked Wrap (Ad)</span>
+                ${ICON.play}<span>Try Locked Wrap${typeof __CRAZYGAMES_BUILD__ !== 'undefined' && __CRAZYGAMES_BUILD__ ? ' (Ad)' : ''}</span>
               </button>
             </div>
             <div class="sdh-gtray-row">
@@ -554,7 +554,7 @@ export function garageHubMarkup() {
               <span class="sdh-gtray-k" data-g="upgradesTitle">TUNING · RALLY HATCH</span>
               <span class="sdh-upgrades-cr"><b class="sdh-num" data-p="credits">200</b> CR</span>
               <button type="button" class="sdh-btn sdh-btn-bonus sdh-ad-cr-btn" data-act="garage-ad-credits" hidden>
-                ${ICON.chai}<span>+100 CR (AD)</span>
+                ${ICON.play}<span>+100 CR${typeof __CRAZYGAMES_BUILD__ !== 'undefined' && __CRAZYGAMES_BUILD__ ? ' (AD)' : ''}</span>
               </button>
             </div>
             <div class="sdh-upgrades-list" data-g="upgradesList"></div>
@@ -629,12 +629,6 @@ export function forzaMapHubMarkup() {
               <span>CAR</span>
               <b data-forza="activeCar">RALLY HATCH · B185</b>
               <button type="button" class="sdh-subpill" data-act="hub-tab" data-hub-tab="garage">CHANGE</button>
-            </div>
-            <div class="sdh-forza-tod" role="group" aria-label="Time of day">
-              <button type="button" class="sdh-light-btn" data-act="garage-time" data-time="dawn">DAWN</button>
-              <button type="button" class="sdh-light-btn" data-act="garage-time" data-time="day">DAY</button>
-              <button type="button" class="sdh-light-btn" data-act="garage-time" data-time="sunset">DUSK</button>
-              <button type="button" class="sdh-light-btn" data-act="garage-time" data-time="night">NIGHT</button>
             </div>
           </div>
           ${typeof __CRAZYGAMES_BUILD__ !== 'undefined' && __CRAZYGAMES_BUILD__ ? '<div class="sdh-banner-slot sdh-banner-slot-wide" id="sd-banner-map" aria-label="Advertisement"></div>' : ''}

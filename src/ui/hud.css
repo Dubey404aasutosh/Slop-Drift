@@ -2731,7 +2731,7 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
   .sdh-forza-canvas-wrap { min-height: 0; }
   .sdh-overview-forza, .sdh-forza-drone { flex: none; min-height: 0; aspect-ratio: 16 / 10; height: auto; max-height: 18em; }
   .sdh-forza-events { max-height: 15em; }
-  .sdh-events-grid { grid-template-columns: minmax(15.5em, 0.9fr) minmax(0, 1.25fr); gap: 0.75em; }
+  .sdh-events-grid { grid-template-columns: minmax(328px, 0.9fr) minmax(0, 1.25fr); gap: 0.75em; }
 }
 
 @media (max-aspect-ratio: 1/1), (max-width: 720px) {
@@ -3000,7 +3000,7 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
 }
 @media (max-height: 540px) and (min-width: 580px) {
   .sdh-forza-grid { grid-template-columns: minmax(0, 1.05fr) minmax(16em, 0.95fr); }
-  .sdh-events-grid { grid-template-columns: minmax(15.5em, 0.9fr) minmax(0, 1.25fr); gap: 0.7em; }
+  .sdh-events-grid { grid-template-columns: minmax(min(100%, 342px), 0.9fr) minmax(0, 1.25fr); gap: 0.7em; }
 }
 
 /* Accent colour picker (Settings) */
@@ -3236,8 +3236,8 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
 /* Leaderboard period switch. */
 .sdh-lb-window { display: flex; gap: 0.4em; margin: 0.2em 0 0.4em; }
 .sdh-lb-window .sdh-subpill.is-on { background: var(--marigold); color: var(--ink); }
-/* CrazyGames banner slot, Events tab only; the SDK picks a size that fits. */
-.sdh-banner-slot { width: 100%; max-width: 336px; height: 250px; margin: 0.8em auto 0; }
+/* CrazyGames responsive banner slots: 300x250 in Events sidebar, 728x90 wide elsewhere; compact 320x50 on small screens. */
+.sdh-banner-slot { width: 100%; max-width: 300px; height: 250px; margin: 0.8em auto 0; }
 .sdh-banner-slot-wide { max-width: 728px; height: 90px; margin: 0.8em auto 0; }
 @media (max-width: 760px), (max-height: 560px) {
   .sdh-banner-slot, .sdh-banner-slot-wide { max-width: 320px; height: 50px; }
@@ -7160,3 +7160,76 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
 .sdh .sdh-award-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
 .sdh .sdh-award-tabs::-webkit-scrollbar { display: none; }
 .sdh .sdh-award-tab { flex: none; }
+
+/* Drive Now: the stage's own hour, with a sun / sunrise / moon. */
+.sdh-stage-rows .sdh-sr-tod dd { display: flex; align-items: center; gap: 0.45em; letter-spacing: 0.06em; }
+.sdh-tod-ico { width: 1.15em; height: 1.15em; flex: none; }
+.sdh-tod-ico.is-day { color: #ffd34d; }
+.sdh-tod-ico.is-dawn { color: #ffb38a; }
+.sdh-tod-ico.is-sunset { color: #ff8a5c; }
+.sdh-tod-ico.is-night { color: #9db8ff; }
+
+/* ==================================================================
+   PHONE TYPE SCALE (2026-12-02): nothing under ~9.5px on a phone. The base unit (--u) was 8.9px on a
+   sideways phone, so 0.8em labels landed at 6-7px. Landscape phones get a bigger unit and floors for the
+   smallest labels; portrait gets the same floors. Keyboard hints are hidden on touch screens.
+   ================================================================== */
+@media (pointer: coarse) {
+  .sdh kbd:not(.sdh-coach kbd) { display: none; }
+}
+/* Touch devices (Input marks the root) and phone-sized screens have no keyboard: no key hints. */
+.sdh.sdh--touch kbd:not(.sdh-coach kbd) { display: none; }
+@media (max-height: 540px) and (min-aspect-ratio: 1/1), (max-aspect-ratio: 1/1) and (max-width: 560px) {
+  .sdh :is(.sdh-home-btn, .sdh-btn, .sdh-title-roam) kbd { display: none; }
+}
+@media (max-height: 540px) and (min-aspect-ratio: 1/1) {
+  .sdh { --u: clamp(10px, min(1.3vw, 2.8vh), 12.5px); }
+}
+/* Drive Now region strip scrolls sideways on phones: tiles size to their full name instead of cutting it. */
+@media (max-height: 540px) and (min-aspect-ratio: 1/1), (max-aspect-ratio: 1/1) and (max-width: 560px) {
+  .sdh .sdh-forza-regions .sdh-forza-region { flex: 0 0 auto; width: auto; max-width: none; }
+  .sdh .sdh-forza-regions .sdh-forza-region-top b { overflow: visible; text-overflow: clip; white-space: nowrap; }
+  .sdh .sdh-forza-region-badge { white-space: nowrap; }
+}
+@media (max-height: 540px) and (min-aspect-ratio: 1/1), (max-aspect-ratio: 1/1) and (max-width: 560px) {
+  /* Race HUD labels */
+  .sdh .sdh-race :is(.sdh-k, .sdh-unit, .sdh-elev-unit) { font-size: max(9.5px, 0.82em); }
+  .sdh .sdh-race :is(.sdh-mode-label, .sdh-lap) { font-size: max(10px, 0.9em); }
+  .sdh[data-screen="race"] .sdh-toast { font-size: max(11px, 0.92em); }
+  /* Drift School and TIME'S UP: fixed, readable sizes instead of shrinking with the HUD unit. */
+  .sdh .sdh-howto.sdh-coach { font-size: 11px; width: min(17em, 52vw); }
+  .sdh .sdh-coach .sdh-coach-head { font-size: 9.5px; }
+  .sdh .sdh-coach .sdh-coach-count { font-size: 10px; }
+  .sdh .sdh-coach .sdh-coach-foot { font-size: 9.5px; }
+  .sdh .sdh-coach kbd, .sdh [data-checkin="chipText"] { font-size: max(9.5px, 0.9em) !important; }
+  .sdh .sdh-to-card { font-size: 12.5px; }
+  .sdh .sdh-to-mode, .sdh .sdh-to-left { font-size: 10px; }
+  /* Hub micro labels. !important: these are floors, and older layout rules set smaller sizes with longer selectors. */
+  .sdh :is(.sdh-home-k, .sdh-cd-day, .sdh-cd small, .sdh-rival-tier, .sdh-upg-stage, .sdh-award-tab em, .sdh-forza-roam small, .sdh-upg-cost .sdh-num, .sdh-streak-week small, .sdh-streak-week span, .sdh-players-list em) { font-size: max(9.5px, 0.7em) !important; }
+  .sdh :is(.sdh-forza-region-badge, .sdh-fe-cat, .sdh-stage-rows dt, .sdh-forza-car-pill > span, .sdh-forza-car-pill small, .sdh-cos-tag, .sdh-stage-rows dd small) { font-size: max(9.5px, 0.7em) !important; }
+  .sdh :is(.sdh-cos-label, .sdh-upg-effect, .sdh-car-sub, .sdh-light-btn, .sdh-to-copy) { font-size: max(10.5px, 0.8em) !important; }
+  .sdh .sdh-car-sub span { font-size: inherit !important; }
+  .sdh .sdh-credit { font-size: 9px; }
+  .sdh :is(.sdh-hub-statcol small, .sdh-hn-goal, .sdh-map-stage-status, .sdh-sm-medal small, .sdh-group-hint, .sdh-tune-pin-box small, .sdh-tune-pin-sub, .sdh-checkin-grand, .sdh-stat-row span) { font-size: max(9.5px, 0.7em) !important; }
+  /* Results */
+  .sdh :is(.sdh-fin-tile small, .sdh-fin-continue small) { font-size: max(9.5px, 0.7em) !important; }
+  .sdh .sdh-fin-tool span { font-size: max(10px, 0.8em) !important; }
+  /* Touch: Drift School shows the on-screen controls, not keyboard keys. */
+  .sdh.sdh--touch .sdh-coach .sdh-coach-keys { display: none; }
+  .sdh .sdh-stars i { font-size: max(10px, 1em); }
+}
+
+/* Drift School on a sideways phone: a short two-column card (scene | words) under the top bar, so the
+   whole lesson reads without covering the road, and nothing is cut at the bottom. */
+@media (max-height: 540px) and (min-aspect-ratio: 1/1) {
+  .sdh .sdh-howto.sdh-coach {
+    display: grid; grid-template-columns: 9.5em minmax(0, 1fr); grid-template-rows: auto auto; gap: 0.35em 0.7em;
+    width: min(30em, 56vw); max-height: none; padding: 0.55em 0.7em; overflow: visible;
+  }
+  .sdh .sdh-coach .sdh-coach-head { grid-column: 1 / -1; }
+  .sdh .sdh-coach .sdh-coach-stage { grid-column: 1; grid-row: 2; min-height: 0; height: auto; align-self: center; }
+  .sdh .sdh-coach .sdh-coach-steps, .sdh .sdh-coach .sdh-coach-done { grid-column: 2; grid-row: 2; align-self: center; }
+  .sdh .sdh-coach .sdh-coach-title { font-size: 1.05em; }
+  .sdh .sdh-coach .sdh-coach-steps li > span { font-size: 0.92em; line-height: 1.3; }
+  .sdh .sdh-coach .sdh-coach-foot { display: none; }
+}
