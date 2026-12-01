@@ -21,8 +21,8 @@ import { OFF_TRACK_RESET } from '../game/RaceSession.js';
 import { COACH_SCENES, COACH_TITLES } from './coachScenes.js';
 import { isNameAllowed, NAME_PATTERN } from '../meta/nameFilter.js';
 import {
-  CAR_SORT_MODES, HUB_TABS, MAP_SUBTITLES, boostDialSvg, carRatingRows,
-  driveUnitSvg, dynoGraphSvg, eventCategoryBadge, forzaMapHubMarkup, garageHubMarkup,
+  CAR_SORT_MODES, HUB_TABS, MAP_SUBTITLES, carRatingRows,
+  driveUnitSvg, eventCategoryBadge, forzaMapHubMarkup, garageHubMarkup,
   homeHubMarkup, hubHeaderMarkup, mapSubtitleMarkup, sortCars, tuningPartSvg,
 } from './GarageUi.js';
 import { DriftBackground } from './driftBackground.js';
@@ -62,6 +62,62 @@ const AWARD_GROUPS = [
   { id: 'rivals', label: 'Rivals & streaks', icon: 'flag' },
 ];
 
+/**
+ * Challenge badges: a hexagon in the category's colour with its emblem (trophy, tyre smoke, map pin, wrench,
+ * crossed flags). Colour comes from CSS (--gc on .sdh-award.is-<group>); locked ones are greyed there.
+ */
+const AWARD_EMBLEMS = {
+  racing: '<path d="M14 11h12v4a6 6 0 0 1-12 0z" class="ab-fill"/><path d="M14 12.5h-3a3 3 0 0 0 3 4M26 12.5h3a3 3 0 0 1-3 4M20 21v4M15.5 28h9M17 25h6" class="ab-line"/>',
+  drifting: '<circle cx="17" cy="21" r="6" class="ab-fill"/><circle cx="17" cy="21" r="2.2" class="ab-hole"/><path d="M24 25c2.5 0 4-1.6 4-3.6 0-1.6-1.2-2.6-2.6-2.6M22.5 16.5c1.5-2.2 4.6-2.6 6.4-.8M25 29c3 .4 5.5-1 6-3.4" class="ab-line"/>',
+  explorer: '<path d="M9 29l7-10 4 5 3-4 8 9z" class="ab-fill"/><path d="M20 8a4.5 4.5 0 0 1 4.5 4.5c0 3.4-4.5 7.5-4.5 7.5s-4.5-4.1-4.5-7.5A4.5 4.5 0 0 1 20 8z" class="ab-pin"/><circle cx="20" cy="12.5" r="1.6" class="ab-hole"/>',
+  garage: '<circle cx="23" cy="21" r="5.5" class="ab-fill"/><circle cx="23" cy="21" r="2" class="ab-hole"/><path d="M23 13v2.2M23 26.8V29M15 21h2.2M28.8 21H31M17.3 15.3l1.6 1.6M27.1 25.1l1.6 1.6M17.3 26.7l1.6-1.6M27.1 16.9l1.6-1.6" class="ab-line"/><path d="M10 30l7-7" class="ab-line ab-thick"/>',
+  rivals: '<path d="M12 29L22 11M28 29L18 11" class="ab-line ab-thick"/><path d="M22 11h7l-1.6 3 1.6 3h-7zM18 11h-7l1.6 3-1.6 3h7z" class="ab-fill"/>',
+};
+function awardBadge(groupId, done) {
+  return `<svg class="sdh-award-svg" viewBox="0 0 40 40" aria-hidden="true">
+    <path d="M20 2.5l15.2 8.75v17.5L20 37.5 4.8 28.75v-17.5z" class="ab-hex"/>
+    <path d="M20 5.5l12.6 7.25v14.5L20 34.5 7.4 27.25v-14.5z" class="ab-inner"/>
+    ${AWARD_EMBLEMS[groupId] || AWARD_EMBLEMS.racing}
+    ${done ? '<circle cx="31" cy="31" r="6" class="ab-tick-bg"/><path d="M28.2 31.1l2 2 3.8-4" class="ab-tick"/>' : ''}
+  </svg>`;
+}
+
+/** Daily reward art: a chai glass (days 1-2), a coin stack (3-4), a cash pouch (5-6), the day-7 gift. */
+function dailyArt(day) {
+  if (day >= 7) {
+    return `<svg class="sdh-cd-svg" viewBox="0 0 48 48" aria-hidden="true">
+      <rect x="9" y="21" width="30" height="19" rx="2" fill="#e5533d" stroke="#15161a" stroke-width="2"/>
+      <rect x="7" y="15" width="34" height="7" rx="2" fill="#f0694f" stroke="#15161a" stroke-width="2"/>
+      <path d="M21 15h6v25h-6z" fill="#f2b01e" stroke="#15161a" stroke-width="2"/>
+      <path d="M24 15c-3-6-10-7-10-3s6 3 10 3zM24 15c3-6 10-7 10-3s-6 3-10 3z" fill="#f2b01e" stroke="#15161a" stroke-width="2" stroke-linejoin="round"/>
+    </svg>`;
+  }
+  if (day >= 5) {
+    return `<svg class="sdh-cd-svg" viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M17 17c-6 5-9 12-7 18 1.5 5 7 7 14 7s12.5-2 14-7c2-6-1-13-7-18z" fill="#e9c784" stroke="#15161a" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M17 17l-3-7 6 3 4-5 4 5 6-3-3 7z" fill="#d7ad5e" stroke="#15161a" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M16 17h16" stroke="#15161a" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="24" cy="31" r="6.5" fill="#f2b01e" stroke="#15161a" stroke-width="2"/>
+      <text x="24" y="34" text-anchor="middle" font-size="7.5" font-weight="900" fill="#15161a">CR</text>
+    </svg>`;
+  }
+  if (day >= 3) {
+    const coin = (y) => `<ellipse cx="22" cy="${y + 3}" rx="11" ry="4" fill="#c8901a" stroke="#15161a" stroke-width="2"/><ellipse cx="22" cy="${y}" rx="11" ry="4" fill="#f2b01e" stroke="#15161a" stroke-width="2"/>`;
+    return `<svg class="sdh-cd-svg" viewBox="0 0 48 48" aria-hidden="true">
+      ${coin(34)}${coin(28)}${coin(22)}
+      <g transform="rotate(-18 36 26)"><ellipse cx="36" cy="26" rx="4.5" ry="9" fill="#f2b01e" stroke="#15161a" stroke-width="2"/><ellipse cx="36" cy="26" rx="2" ry="5" fill="none" stroke="#15161a" stroke-width="1.4" opacity="0.5"/></g>
+    </svg>`;
+  }
+  return `<svg class="sdh-cd-svg" viewBox="0 0 48 48" aria-hidden="true">
+    <path d="M17 8c-2 2.5 2 4 0 6.5M24 6c-2 2.5 2 4 0 6.5M31 8c-2 2.5 2 4 0 6.5" fill="none" stroke="#9aa0a8" stroke-width="2" stroke-linecap="round" class="sdh-cd-steam"/>
+    <path d="M12 17h24l-3 23H15z" fill="#fbf4e4" stroke="#15161a" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M13.3 24h21.4l-2.1 16H15.4z" fill="#c8731e"/>
+    <path d="M12 17h24l-3 23H15z" fill="none" stroke="#15161a" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M16 20l1.6 17" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+    <ellipse cx="24" cy="42" rx="14" ry="2.6" fill="#d9d3c4" stroke="#15161a" stroke-width="2"/>
+  </svg>`;
+}
+
 /** One achievement card: big icon, name, what to do, a progress bar when it can be counted, the reward. */
 /**
  * One challenge tile: icon, name, progress (bar + count) or the XP it pays. The "how" is folded away and opens on
@@ -75,7 +131,7 @@ function awardCard(a) {
   return `
     <li class="sdh-award ${state} is-${esc(group.id)}" style="--p:${pct.toFixed(3)}">
       <button type="button" class="sdh-award-btn" data-act="award-toggle" aria-expanded="false">
-        <span class="sdh-award-icon">${a.unlocked ? ICON.check : ICON[group.icon]}</span>
+        <span class="sdh-award-icon">${awardBadge(group.id, a.unlocked)}</span>
         <span class="sdh-award-main">
           <b>${esc(a.title)}</b>
           ${p && !a.unlocked ? `<span class="sdh-award-bar"><i></i></span>` : ''}
@@ -458,6 +514,7 @@ export class Hud {
     this.onPreviewCar = noop;
     this.onBuyUpgrade = noop;
     this.onBuyCarEarly = noop;
+    this.onBuyMap = noop;
     this.onTestDriveCar = noop;
     this.onDoubleRewards = noop;
     this.onToggleGhost = noop;
@@ -585,9 +642,9 @@ export class Hud {
             </div>
             <div class="sdh-coach-stage">${COACH_SCENES.map((scene, i) => `<div class="sdh-coach-scene" data-scene="${i}">${scene}</div>`).join('')}</div>
             <ol class="sdh-coach-steps">${LESSON_STEPS.map((step, i) => `
-              <li data-step="${i}"><b class="sdh-coach-title">${COACH_TITLES[i] || ''}</b><span><span class="sdh-coach-keys">${step.keys}</span><span class="sdh-help-touch">${esc(step.touch)}</span></span></li>`).join('')}
+              <li data-step="${i}"${step.noKit ? ' class="has-nokit"' : ''}><b class="sdh-coach-title">${COACH_TITLES[i] || ''}</b><span><span class="sdh-coach-keys">${step.keys}</span><span class="sdh-help-touch">${esc(step.touch)}</span>${step.noKit ? `<span class="sdh-coach-nokit">${esc(step.noKit)}</span>` : ''}</span></li>`).join('')}
             </ol>
-            <div class="sdh-coach-done"><b class="sdh-coach-title">THAT’S A DRIFT!</b><span>Chain them for a bigger multiplier.</span></div>
+            <div class="sdh-coach-done"><b class="sdh-coach-title">YOU’RE A DRIFTER</b><span>Chain drifts for a bigger multiplier and more nitro.</span></div>
             <div class="sdh-coach-foot"><span class="sdh-help-keys"><kbd>A</kbd><kbd>D</kbd> steer</span><span class="sdh-help-keys"><kbd>R</kbd> respawn</span><span class="sdh-help-keys"><kbd>P</kbd> menu</span><span class="sdh-help-touch"><span data-p="steerHint">Arrows</span> on the left steer · Pause top right</span></div>
           </div>
         </div>
@@ -945,7 +1002,6 @@ export class Hud {
           <p class="sdh-copy sdh-pause-copy"></p>
         </header>
         <div class="sdh-stack">
-          <button type="button" class="sdh-btn sdh-btn-bonus" data-act="extend-time" hidden>${ICON.flame}<span>+30s Extra Time (Ad)</span></button>
           <button type="button" class="sdh-btn sdh-btn-primary" data-act="resume">${ICON.play}<span>Resume</span><kbd>P</kbd></button>
           <button type="button" class="sdh-btn" data-act="restart">${ICON.restart}<span>Restart event</span></button>
           <button type="button" class="sdh-btn" data-act="respawn">${ICON.respawn}<span>Reset to road</span><kbd>R</kbd></button>
@@ -954,7 +1010,26 @@ export class Hud {
           <button type="button" class="sdh-btn" data-act="menu">${ICON.home}<span>Main menu</span></button>
         </div>
         <canvas class="sdh-overview sdh-overview-pause" aria-label="Map of the roads"></canvas>
-      </aside>`;
+      </aside>
+      <div class="sdh-timeout" role="alertdialog" aria-modal="true" aria-labelledby="${this.uid}-to-title" aria-describedby="${this.uid}-to-copy">
+        <div class="sdh-to-card">
+          <div class="sdh-to-clock" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><rect x="27" y="3" width="10" height="6" rx="2"/><path d="M48 14l4-4" class="sdh-to-knob"/><circle cx="32" cy="36" r="23" class="sdh-to-ring-bg"/><circle cx="32" cy="36" r="23" class="sdh-to-ring" pathLength="1"/><path d="M32 36V20" class="sdh-to-hand"/><circle cx="32" cy="36" r="3"/></svg>
+          </div>
+          <span class="sdh-to-mode" data-to="mode"></span>
+          <h2 class="sdh-to-title" id="${this.uid}-to-title">TIME’S UP</h2>
+          <div class="sdh-to-progress" aria-hidden="true"><i data-to="bar"></i></div>
+          <p class="sdh-to-copy" id="${this.uid}-to-copy" data-to="copy"></p>
+          <button type="button" class="sdh-to-extend" data-act="extend-time">
+            <span class="sdh-to-play">${ICON.play}</span><span>WATCH AD</span><b class="sdh-num" data-to="secs">+30 S</b>
+          </button>
+          <small class="sdh-to-left" data-to="left"></small>
+          <div class="sdh-to-row">
+            <button type="button" class="sdh-to-alt" data-act="restart">${ICON.restart}<span>RESTART</span></button>
+            <button type="button" class="sdh-to-alt" data-act="menu">${ICON.home}<span>MENU</span></button>
+          </div>
+        </div>
+      </div>`;
   }
 
   settingsMarkup() {
@@ -1186,8 +1261,7 @@ export class Hud {
         case 'garage-ad-credits': this.onGarageAdCredits?.(); break;
         case 'open-checkin': this.openCheckIn(); break;
         case 'checkin-close': this.closeCheckIn(); break;
-        case 'checkin-claim': this.onCheckInClaim?.(false); break;
-        case 'checkin-double': this.onCheckInClaim?.(true); break;
+        case 'checkin-claim': this.claimCheckIn(); break;
         case 'checkin-rescue': this.onCheckInRescue?.(); break;
         case 'extend-time': this.onExtendTime?.(); break;
         case 'party': this.openParty(); break;
@@ -1205,6 +1279,7 @@ export class Hud {
           break;
         case 'party-results': if (this.partyResults) this.showPartyResults(this.partyResults, { force: true }); break;
         case 'map-preview': this.previewMap(target.dataset.map); break;
+        case 'map-buy': this.onBuyMap?.(this.previewMapId); break;
         case 'map-go': this.onSelectMap?.(this.previewMapId); break;
         case 'sub-back': this.closeSub(); break;
         case 'cg-login': this.onPlatformLogin?.(); break;
@@ -1568,6 +1643,8 @@ export class Hud {
     const prev = this.currentPanel;
     const activeTab = this.sub && this.screen === 'menu' ? this.sub : this.hubTab;
     this.el.dataset.screen = this.screen;
+    if (this.screen !== 'pause') this.timeoutOpen = false;
+    this.el.classList.toggle('is-timeout', Boolean(this.timeoutOpen));
     if (this.screen !== 'race') this.showHowTo(false); // only while driving
     this.el.dataset.hubTab = activeTab;
     this.el.classList.toggle('is-settings', Boolean(this.sub));
@@ -1913,6 +1990,12 @@ export class Hud {
     });
   }
 
+  /** Drift school's nitro step: cars without the N2O kit are told where to fit one instead of which key fires it. */
+  setCoachKit(hasKit) {
+    const coach = this.q('.sdh-coach');
+    if (coach && coach.classList.contains('no-kit') === Boolean(hasKit)) coach.classList.toggle('no-kit', !hasKit);
+  }
+
   /** Drift school: steps before `index` are ticked, `index` is current; past the last step shows the wrap-up. */
   setCoachStep(index) {
     const coach = this.q('.sdh-coach');
@@ -1956,45 +2039,42 @@ export class Hud {
     this.syncPauseSteer();
     this.screen = 'pause';
     this.sub = null;
-    const panel = this.q('[data-panel="pause"]');
-    panel?.classList.remove('is-timeout');
+    this.timeoutOpen = false;
     const title = this.q('.sdh-pause-title');
     if (title) title.textContent = 'Paused';
-    const resumeBtn = this.q('[data-act="resume"]');
-    if (resumeBtn) resumeBtn.hidden = false;
-    const respawnBtn = this.q('[data-act="respawn"]');
-    if (respawnBtn) respawnBtn.hidden = false;
-    const extendBtn = this.q('[data-act="extend-time"]');
-    if (extendBtn) extendBtn.hidden = true;
     const calm = this.mapId === 'tokyo' ? 'The city stays lit. Your line is waiting.' : 'Take a breath. The mountain will wait.';
     this.q('.sdh-pause-copy').textContent = copyText || calm;
     this.q('.sdh-pause-mode').textContent = this.v.modeLabel.raw || '';
     this.applyScreen();
   }
 
-  /** Pause modal variant when a solo race reaches its per-map time cutoff. */
-  showTimeoutPause({ extraSeconds = 30, canExtend = true, used = 0 } = {}) {
+  /**
+   * Solo race hit its time cutoff: a centred TIME'S UP popup over the frozen race. The main button plays a
+   * rewarded ad for extra seconds (Game.extendRunTime); restart and menu sit under it.
+   * @param {{extraSeconds?:number, canExtend?:boolean, used?:number, maxUses?:number, progress?:number}} info
+   */
+  showTimeoutPause({ extraSeconds = 30, canExtend = true, used = 0, maxUses = 2, progress = null } = {}) {
     this.syncPauseSteer();
     this.screen = 'pause';
     this.sub = null;
-    const panel = this.q('[data-panel="pause"]');
-    panel?.classList.add('is-timeout');
-    const title = this.q('.sdh-pause-title');
-    if (title) title.textContent = 'Out of time!';
-    const resumeBtn = this.q('[data-act="resume"]');
-    if (resumeBtn) resumeBtn.hidden = true;
-    const respawnBtn = this.q('[data-act="respawn"]');
-    if (respawnBtn) respawnBtn.hidden = true;
-    const extendBtn = this.q('[data-act="extend-time"]');
-    if (extendBtn) {
-      extendBtn.hidden = !canExtend;
-      extendBtn.querySelector('span').textContent = `Watch Ad for +${extraSeconds}s (${Math.max(0, 2 - used)} left)`;
-    }
-    this.q('.sdh-pause-copy').textContent = canExtend
-      ? `The clock hit zero! Watch an ad for +${extraSeconds}s to finish your run, or restart for a clean record.`
-      : 'Time limit reached. Restart the event to set a clean record.';
-    this.q('.sdh-pause-mode').textContent = this.v.modeLabel.raw || '';
+    this.timeoutOpen = true;
+    const box = this.q('.sdh-timeout');
+    const set = (key, text) => { const el = box?.querySelector(`[data-to="${key}"]`); if (el) el.textContent = text; };
+    const raw = Number.isFinite(progress) ? Math.round(Math.max(0, Math.min(1, progress)) * 100) : null;
+    const pct = raw >= 1 ? raw : null; // "0% of the way" says nothing
+    set('mode', this.v.modeLabel.raw || '');
+    set('secs', `+${extraSeconds} S`);
+    set('left', canExtend ? `${Math.max(0, maxUses - used)} of ${maxUses} left this run` : '');
+    set('copy', canExtend
+      ? `${pct != null ? `You were ${pct}% of the way. ` : ''}Watch a short ad and keep driving.`
+      : `${pct != null ? `${pct}% of the way. ` : ''}Restart for a clean run at the record.`);
+    const bar = box?.querySelector('[data-to="bar"]');
+    if (bar) bar.style.transform = `scaleX(${pct != null ? pct / 100 : 0})`;
+    const extendBtn = box?.querySelector('[data-act="extend-time"]');
+    if (extendBtn) extendBtn.hidden = !canExtend;
+    box?.classList.toggle('is-final', !canExtend);
     this.applyScreen();
+    (canExtend ? extendBtn : box?.querySelector('[data-act="restart"]'))?.focus({ preventScroll: true });
   }
 
   /**
@@ -2834,10 +2914,21 @@ export class Hud {
     }
   }
 
-  toast(text, kind = 'info') {
+  /**
+   * @param {string} text
+   * @param {'info'|'good'|'warn'} [kind]
+   * @param {{race?: 'show'|'keep'|'drop'}} [opts]  During a race (not free roam) only warnings show; 'keep' holds
+   *   a highlight for the finish screen, 'drop' discards it, 'show' forces it through.
+   */
+  toast(text, kind = 'info', { race } = {}) {
     if (!text) return;
     const message = String(text);
     const now = performance.now();
+    if (this.driving && this.hudMode === 'race') {
+      const policy = race || (kind === 'warn' ? 'show' : 'drop');
+      if (policy === 'keep') this.heldNotify.push({ type: 'highlight', title: message });
+      if (policy !== 'show') return;
+    }
     // While driving: one toast at a time, shorter, and the same line never twice in a few seconds.
     if (this.driving) {
       if (now - (this.recentToasts.get(message) ?? -Infinity) < 4000) return;
@@ -2845,6 +2936,9 @@ export class Hud {
       if (this.recentToasts.size > 20) this.recentToasts.delete(this.recentToasts.keys().next().value);
       this.toastsEl.querySelectorAll('.sdh-toast').forEach((old) => old.remove());
     }
+    // Drift School sits top-centre on first runs: notices drop in under its card instead of over it.
+    const coach = this.howToOn && this.screen === 'race' ? this.q('.sdh-coach') : null;
+    this.toastsEl.style.top = coach ? `${Math.round(coach.getBoundingClientRect().bottom + 8)}px` : '';
     const item = document.createElement('div');
     item.className = `sdh-toast is-${['good', 'warn'].includes(kind) ? kind : 'info'}`;
     item.textContent = message;
@@ -2871,13 +2965,17 @@ export class Hud {
 
   releaseNotifications(reason) {
     let held = this.heldNotify.splice(0);
-    // The finish ticket shows achievements, the level bar, the medal and unlocks: no second copy on top.
-    if (reason === 'finish') held = held.filter((ev) => !['achievement', 'levelUp', 'medal', 'unlock'].includes(ev.type));
-    if (held.length <= 1) { held.forEach((ev) => this.notify(ev)); return; }
-    const xp = held.reduce((sum, ev) => sum + (Number.isFinite(ev.xp) ? ev.xp : 0), 0);
-    const achievements = held.filter((ev) => ev.type === 'achievement').length;
-    const title = achievements === held.length ? `${achievements} achievements` : `${held.length} new rewards`;
-    this.notify({ type: 'achievement', title, detail: held.slice(0, 2).map((ev) => ev.title).join(' · ') + (held.length > 2 ? ' …' : ''), xp });
+    // The finish ticket shows the level bar and the medal big: no second copy. Achievements, unlocks and the
+    // run's highlights (held while driving) come in as notifications on the results screen.
+    if (reason === 'finish') held = held.filter((ev) => !['levelUp', 'medal'].includes(ev.type));
+    const achievements = held.filter((ev) => ev.type === 'achievement');
+    const rest = held.filter((ev) => ev.type !== 'achievement');
+    if (achievements.length > 1) {
+      const xp = achievements.reduce((sum, ev) => sum + (Number.isFinite(ev.xp) ? ev.xp : 0), 0);
+      this.notify({ type: 'achievement', title: `${achievements.length} achievements`, detail: achievements.slice(0, 2).map((ev) => ev.title).join(' · ') + (achievements.length > 2 ? ' …' : ''), xp });
+    } else achievements.forEach((ev) => this.notify(ev));
+    // At most two more cards: unlocks first, then highlights.
+    rest.sort((a, b) => (a.type === 'unlock' ? -1 : 0) - (b.type === 'unlock' ? -1 : 0)).slice(0, 2).forEach((ev) => this.notify(ev));
   }
 
   setDebugVisible(visible) {
@@ -2976,9 +3074,7 @@ export class Hud {
           <p class="sdh-checkin-grand" data-checkin="grand"></p>
           <div class="sdh-checkin-actions">
             <button type="button" class="sdh-btn sdh-btn-bonus" data-act="checkin-rescue" hidden>${ICON.restart}<span>Restore streak (Ad)</span></button>
-            <button type="button" class="sdh-btn sdh-btn-bonus" data-act="checkin-double" hidden>${ICON.flame}<span>Claim 2× (Ad)</span></button>
             <button type="button" class="sdh-btn sdh-btn-primary sdh-checkin-claim" data-act="checkin-claim">${ICON.check}<span>Claim</span></button>
-            <button type="button" class="sdh-btn" data-act="checkin-close"><span>Continue</span></button>
           </div>
         </div>
       </div>`;
@@ -3036,6 +3132,22 @@ export class Hud {
     (this.q('[data-act="checkin-claim"]:not([hidden])') || this.q('[data-act="checkin-close"]'))?.focus?.();
   }
 
+  /** One tap: claim today, let the tile stamp itself, then the window closes by itself. */
+  claimCheckIn() {
+    if (this.checkinClaiming || !this.checkin?.claimable) return;
+    this.checkinClaiming = true;
+    const card = this.q('.sdh-checkin-card');
+    card?.classList.add('is-claiming');
+    const day = this.checkin.currentDay;
+    this.onCheckInClaim?.(false);
+    this.q(`.sdh-cd[data-day="${day}"]`)?.classList.add('is-stamp');
+    this.later(() => {
+      this.checkinClaiming = false;
+      card?.classList.remove('is-claiming');
+      this.closeCheckIn();
+    }, this.reducedMotion?.matches ? 300 : 1100);
+  }
+
   closeCheckIn() {
     const dlg = this.q('.sdh-checkin-dialog');
     if (!dlg) return;
@@ -3067,10 +3179,10 @@ export class Hud {
       grid.innerHTML = (s.days || []).map((d) => {
         const state = d.claimed ? 'is-done' : d.active ? 'is-active' : 'is-next';
         const reward = d.day === 7
-          ? `<span class="sdh-cd-gift" aria-hidden="true">${ICON.trophy}</span><b class="sdh-num">${formatInt(d.credits)}</b><small>+ CAR</small>`
-          : `<span class="sdh-cd-chai" aria-hidden="true">${ICON.chai}</span><b class="sdh-num">${formatInt(d.credits)}</b><small>CR</small>`;
+          ? `<span class="sdh-cd-art">${dailyArt(7)}</span><b class="sdh-num">${formatInt(d.credits)}</b><small>+ CAR</small>`
+          : `<span class="sdh-cd-art">${dailyArt(d.day)}</span><b class="sdh-num">${formatInt(d.credits)}</b><small>CR</small>`;
         return `
-          <li class="sdh-cd ${state}${d.day === 7 ? ' is-grand' : ''}" title="${esc(d.label)}: ${esc(d.detail)}" style="--i:${d.day - 1}">
+          <li class="sdh-cd ${state}${d.day === 7 ? ' is-grand' : ''}" data-day="${d.day}" title="${esc(d.label)}: ${esc(d.detail)}" style="--i:${d.day - 1}">
             <span class="sdh-cd-day">${d.claimed ? ICON.check : `DAY ${d.day}`}</span>
             ${reward}
           </li>`;
@@ -3080,18 +3192,15 @@ export class Hud {
     const grand = (s.days || []).find((d) => d.day === 7);
     if (grandEl) grandEl.innerHTML = grand ? `<b>DAY 7</b> ${esc(grand.detail)}` : '';
     const claimBtn = this.q('[data-act="checkin-claim"]');
-    const dblBtn = this.q('[data-act="checkin-double"]');
     const rescueBtn = this.q('[data-act="checkin-rescue"]');
     if (claimBtn) {
       claimBtn.hidden = !s.claimable;
       const today = (s.days || []).find((d) => d.active);
       claimBtn.querySelector('span').textContent = today ? `Claim ${formatInt(today.credits)} CR` : 'Claim';
     }
-    if (dblBtn) dblBtn.hidden = !(s.claimable && this.checkInRewardedReady && s.currentDay < 7);
     if (rescueBtn) rescueBtn.hidden = !(s.streakBroken && this.checkInRewardedReady);
-    // Continue only when there is nothing to claim, so the one thing to press is obvious.
-    const cont = this.q('.sdh-checkin-actions [data-act="checkin-close"]');
-    if (cont) cont.hidden = Boolean(s.claimable);
+    // Nothing to claim (opened from the chip later): no buttons, only the countdown and the close cross.
+    this.q('.sdh-checkin-actions')?.toggleAttribute('hidden', !s.claimable && !(rescueBtn && !rescueBtn.hidden));
   }
 
   /** @param {import('../core/contracts.js').RewardSummary|null} r */
@@ -3156,7 +3265,15 @@ export class Hud {
     const row = (icon, title, detail, act = '') => rows.push(act
       ? `<li><button type="button" class="sdh-upnext-row" data-act="${act}">${icon}<span><b>${title}</b><small>${detail}</small></span></button></li>`
       : `<li><div class="sdh-upnext-row">${icon}<span><b>${title}</b><small>${detail}</small></span></div></li>`);
-    if (up.nextMap) row(ICON.lock, `Next map: ${esc(up.nextMap.label)}`, `Level ${up.nextMap.level} · ${formatInt(up.nextMap.xpToGo)} XP to go`);
+    if (up.nextMap) {
+      const m = up.nextMap;
+      const detail = m.xpToGo > 0
+        ? `Level ${m.level} · ${formatInt(m.xpToGo)} XP${m.cost > 0 ? ` + ${formatInt(m.cost)} CR` : ''}`
+        : m.ready
+          ? `Ready to unlock · ${formatInt(m.cost)} CR`
+          : `Level ${m.level} met · ${formatInt(m.cost)} CR`;
+      row(ICON.lock, `Next map: ${esc(m.label)}`, detail);
+    }
     const daily = up.daily;
     if (daily && !daily.done) row(ICON.flame, 'Daily challenge', `${esc(daily.text)} · +${formatInt(daily.xp)} XP`, 'daily');
     else if (daily?.done) row(ICON.flame, `${daily.streak}-day streak`, 'Back tomorrow');
@@ -3465,6 +3582,7 @@ export class Hud {
       const mapState = this.garage?.maps?.[id];
       const mapUnlocked = mapState ? mapState.unlocked : true;
       const mapLv = mapState?.level || MAP_UNLOCKS[id]?.level || 1;
+      const mapCost = mapState?.cost ?? MAP_UNLOCKS[id]?.cost ?? 0;
       // Grid order: the map you are on, other open maps, the "Locked" heading, then locked maps by level.
       const open = mapUnlocked || id === this.mapId;
       tab.style.order = id === this.mapId ? '1' : open ? '2' : String(100 + mapLv);
@@ -3478,11 +3596,17 @@ export class Hud {
       if (badge) {
         const locked = !mapUnlocked && id !== this.mapId;
         const stars = locked ? 0 : this.regionStars(MAPS[id]);
+        const shortCost = mapCost >= 1000 ? `${+(mapCost / 1000).toFixed(1)}K` : mapCost;
+        const costTag = mapCost > 0 ? ` · ${shortCost} CR` : '';
+        const ready = locked && Boolean(mapState?.canBuy);
         badge.innerHTML = locked
-          ? `${ICON.lock}LV ${mapLv}`
+          ? ready
+            ? `${ICON.lock}UNLOCK · ${shortCost} CR`
+            : `${ICON.lock}LV ${mapLv}${costTag}`
           : `<span class="sdh-stars" aria-label="${stars} of 3 stars">${'<i class="is-on">★</i>'.repeat(stars)}${'<i>★</i>'.repeat(3 - stars)}</span>`;
         badge.classList.toggle('is-loaded', id === this.mapId);
-        badge.classList.toggle('is-locked', locked);
+        badge.classList.toggle('is-locked', locked && !ready);
+        badge.classList.toggle('is-ready', ready);
       }
     }
     const lockedHead = this.q('.sdh-region-group[data-group="locked"]');
@@ -3544,6 +3668,14 @@ export class Hud {
         return `<button type="button" class="sdh-stage-pip ${cls}" data-act="forza-select-mode" data-fmode="${esc(m.id)}" aria-label="Stage ${i + 1}: ${esc(m.label)}" aria-pressed="${i === pickIdx}"></button>`;
       }).join('');
     }
+    const mapGate = this.garage?.maps?.[map.id];
+    const mapOwned = !mapGate || mapGate.unlocked;
+    const mapUnlocked = here || mapOwned;
+    const driverLv = this.garage?.level ?? this.profile?.level?.level ?? 1;
+    const reqLv = mapGate?.level || MAP_UNLOCKS[map.id]?.level || 2;
+    const reqCost = mapGate?.cost ?? MAP_UNLOCKS[map.id]?.cost ?? 0;
+    const canBuyMap = Boolean(mapGate?.canBuy);
+    const onTrialHere = here && Boolean(mapGate?.onTrial);
     const rowsEl = this.q('[data-forza="rows"]');
     if (rowsEl) {
       const rows = [];
@@ -3561,7 +3693,7 @@ export class Hud {
         if (limit) rows.push(`<div><dt>TIME LIMIT</dt><dd class="sdh-num">${Math.floor(limit / 60)}:${String(limit % 60).padStart(2, '0')} <small>${esc(this.carClassCode())}</small></dd></div>`);
         if (!pickOpen) rows.push(`<div class="sdh-sr-lock"><dt>${ICON.lock}</dt><dd>FINISH ${esc((trackBefore(mapModes, pick.id)?.label || 'the stage before').toUpperCase())} TO UNLOCK</dd></div>`);
         else if (here && pickKind !== 'none') rows.push(`<div><dt>YOUR BEST</dt><dd class="sdh-num">${esc(best)}</dd></div>`);
-        else if (!here) rows.push(`<div class="sdh-sr-lock"><dt>${ICON.map}</dt><dd>TRAVEL TO ${esc(map.label.toUpperCase())} TO RACE</dd></div>`);
+        else if (!here) rows.push(`<div class="sdh-sr-lock"><dt>${mapOwned ? ICON.map : ICON.lock}</dt><dd>${mapOwned ? `TRAVEL TO ${esc(map.label.toUpperCase())} TO RACE` : `UNLOCK AT ${esc((mapGate?.requirement || `Level ${reqLv}`).toUpperCase())}`}</dd></div>`);
       }
       rowsEl.innerHTML = rows.join('');
     }
@@ -3591,9 +3723,8 @@ export class Hud {
     const startBtn = this.q('.sdh-forza-start');
     const startLbl = this.q('[data-forza="startLabel"]');
     const roamBtn = this.q('.sdh-forza-roam');
+    const buyBtn = this.q('.sdh-map-buy');
     const go = this.q('.sdh-map-go');
-    const mapGate = this.garage?.maps?.[map.id];
-    const mapUnlocked = here || !mapGate || mapGate.unlocked;
     if (startBtn) {
       startBtn.hidden = !here;
       startBtn.disabled = !pickOpen;
@@ -3607,16 +3738,27 @@ export class Hud {
       roamBtn.querySelector('span').innerHTML = `FREE ROAM${roamTag ? `<small>${roamTag}</small>` : ''}`;
     }
     if (startLbl) startLbl.textContent = pickOpen ? 'DRIVE STAGE' : 'LOCKED';
+    if (buyBtn) {
+      const showBuy = !mapOwned && (!here || onTrialHere);
+      buyBtn.hidden = !showBuy;
+      if (showBuy) {
+        buyBtn.disabled = !canBuyMap;
+        buyBtn.innerHTML = canBuyMap
+          ? `${ICON.map}<span>UNLOCK · ${formatInt(reqCost)} CR</span>`
+          : driverLv < reqLv
+            ? `${ICON.lock}<span>LV ${esc(reqLv)} + ${formatInt(reqCost)} CR TO UNLOCK</span>`
+            : `${ICON.lock}<span>NEED ${formatInt(reqCost)} CR TO UNLOCK</span>`;
+      }
+    }
     if (go) {
       // A locked map can still be visited once on a test drive (a rewarded ad on CrazyGames), like a locked car.
-      const loan = !mapUnlocked && this.profile?.testDriveReady !== false;
-      go.hidden = here;
-      go.disabled = !mapUnlocked && !loan;
+      const loan = !mapOwned && this.profile?.testDriveReady !== false;
+      go.hidden = here || (!mapOwned && !loan);
+      go.disabled = !mapOwned && !loan;
+      go.classList.toggle('sdh-btn-primary', mapOwned);
       go.innerHTML = mapUnlocked
         ? `${ICON.car}<span>TRAVEL &amp; LOAD ${esc(map.label.toUpperCase())}</span>`
-        : loan
-          ? `${ICON.play}<span>TEST DRIVE · 1 VISIT · LV ${esc(mapGate?.level || MAP_UNLOCKS[map.id]?.level || 2)} TO UNLOCK</span>`
-          : `${ICON.lock}<span>UNLOCKS AT LEVEL ${esc(mapGate?.level || MAP_UNLOCKS[map.id]?.level || 2)}</span>`;
+        : `${ICON.play}<span>TEST DRIVE · 1 VISIT</span>`;
     }
   }
 
@@ -3698,7 +3840,7 @@ export class Hud {
     this.achievements = Array.isArray(list) ? list : [];
     const done = this.achievements.filter((a) => a.unlocked);
     const total = this.achievements.length;
-    this.q('.sdh-ach-count').textContent = `${done.length}/${total}`;
+    this.q('.sdh-ach-count').innerHTML = `${done.length}<small>/${total}</small>`;
     this.q('.sdh-ach-ring')?.style.setProperty('--p', String(total ? done.length / total : 0));
     const xp = this.q('[data-ach="xp"]');
     if (xp) xp.textContent = formatInt(done.reduce((sum, a) => sum + (a.xp || 0), 0));
@@ -4149,10 +4291,8 @@ export class Hud {
     const isTuning = this.garageTray === 'upgrades';
     const banner = this.q('[data-g="tuneBanner"]');
     const pinsEl = this.q('[data-g="tunePins"]');
-    const dynoEl = this.q('[data-g="tuneDyno"]');
     if (banner) banner.hidden = !isTuning;
     if (pinsEl) pinsEl.hidden = !isTuning || !carUnlocked;
-    if (dynoEl) dynoEl.hidden = !isTuning;
 
     const credits = this.garage?.credits ?? 0;
     const driverLv = this.garage?.level ?? this.profile?.level?.level ?? 1;
@@ -4172,97 +4312,6 @@ export class Hud {
       set('torque', `${formatInt(c.peakTorqueNm)} NM · ${(c.redlineRpm / 1000).toFixed(1)}K RPM`);
       pinsEl.querySelector('.sdh-tune-pin.is-left')?.classList.toggle('is-highlighted', previewSlot === 'tires' || previewSlot === 'chassis');
       pinsEl.querySelector('.sdh-tune-pin.is-right')?.classList.toggle('is-highlighted', previewSlot === 'engine' || previewSlot === 'nitro');
-    }
-
-    if (dynoEl && isTuning) {
-      const dynoTel = computeDynoTelemetry(car, u, carUnlocked ? previewSlot : null);
-      const slotMeta = UPGRADE_SLOTS.find((s) => s.id === previewSlot) || UPGRADE_SLOTS[0];
-      const previewStage = u[slotMeta.id] || 0;
-      const selectedMeta = UPGRADE_SLOTS.find((s) => s.id === selectedSlot) || UPGRADE_SLOTS[0];
-      const selStage = u[selectedSlot] || 0;
-      const selMaxed = selStage >= MAX_UPGRADE_STAGE;
-      const selNext = selMaxed ? null : selectedMeta.stages[selStage];
-      const selLvBlocked = selNext && driverLv < selNext.level;
-      const selCrBlocked = selNext && credits < selNext.cost;
-
-      const slotLbl = dynoEl.querySelector('[data-tune="slotLabel"]');
-      const stageLbl = dynoEl.querySelector('[data-tune="stageLabel"]');
-      if (slotLbl) slotLbl.textContent = slotMeta.label.toUpperCase();
-      if (stageLbl) {
-        stageLbl.textContent = previewStage >= MAX_UPGRADE_STAGE
-          ? 'STAGE 3 · MAX'
-          : previewStage === 0 ? 'STOCK → STG 1' : `STG ${previewStage} → STG ${previewStage + 1}`;
-      }
-      const graphBox = dynoEl.querySelector('[data-tune="dynoGraph"]');
-      if (graphBox) graphBox.innerHTML = dynoGraphSvg(dynoTel);
-
-      const sw = dynoTel.switches;
-      const setD = (key, text) => { const el = dynoEl.querySelector(`[data-tune="${key}"]`); if (el) el.textContent = text; };
-      setD('driveState', sw.drive);
-      dynoEl.querySelector('[data-tune="driveRocker"]')?.classList.toggle('is-on', sw.driveOn);
-      setD('nitroState', sw.nitroLabel);
-      dynoEl.querySelector('[data-tune="nitroRocker"]')?.classList.toggle('is-on', sw.nitroOn);
-      const dialWrap = dynoEl.querySelector('[data-tune="dialWrap"]');
-      if (dialWrap) dialWrap.innerHTML = boostDialSvg(sw.dialNorm);
-      setD('dialValue', `${sw.hpPerTonne} HP/T`);
-
-      dynoEl.querySelector('[data-act="tune-focus"][data-slot="tires"]')?.classList.toggle('is-focused', previewSlot === 'tires');
-      dynoEl.querySelector('[data-act="tune-focus"][data-slot="nitro"]')?.classList.toggle('is-focused', previewSlot === 'nitro');
-      dynoEl.querySelector('[data-act="tune-focus"][data-slot="engine"]')?.classList.toggle('is-focused', previewSlot === 'engine');
-
-      // Bars are built once and then only their widths and numbers change, so hovering a part or buying a
-      // stage slides them (CSS transitions) instead of redrawing the panel.
-      const barsBox = dynoEl.querySelector('[data-tune="dynoBars"]');
-      if (barsBox) {
-        if (barsBox.children.length !== dynoTel.bars.length) {
-          barsBox.innerHTML = dynoTel.bars.map((bar) => `
-            <div class="sdh-dbar-row" data-bar="${esc(bar.id)}">
-              <div class="sdh-dbar-head"><span>${esc(bar.label)}</span><b class="sdh-num"><span data-v></span> <em data-d></em></b></div>
-              <div class="sdh-dbar-track"><i class="sdh-dbar-next"></i><i class="sdh-dbar-cur"></i><i class="sdh-dbar-tick"></i></div>
-            </div>`).join('');
-        }
-        dynoTel.bars.forEach((bar, i) => {
-          const row = barsBox.children[i];
-          const cur = Math.round(bar.now * 100);
-          const nxt = Math.round(bar.next * 100);
-          const up = nxt > cur || Boolean(bar.deltaLabel);
-          row.classList.toggle('has-delta', up);
-          row.classList.toggle('is-focus', bar.id === previewSlot);
-          row.querySelector('[data-v]').textContent = bar.display;
-          row.querySelector('[data-d]').textContent = bar.deltaLabel || '';
-          row.querySelector('.sdh-dbar-cur').style.width = `${cur}%`;
-          row.querySelector('.sdh-dbar-next').style.width = `${Math.max(cur, nxt)}%`;
-          row.querySelector('.sdh-dbar-tick').style.left = `${up ? nxt : cur}%`;
-        });
-      }
-
-      const effectEl = dynoEl.querySelector('[data-tune="stageEffect"]');
-      if (effectEl) {
-        const previewNext = previewStage >= MAX_UPGRADE_STAGE ? null : slotMeta.stages[previewStage];
-        effectEl.textContent = !carUnlocked
-          ? `Unlock ${car.label} (${formatInt(earlyCost)} CR) to tune performance parts.`
-          : previewNext
-            ? `${previewNext.label.toUpperCase()} · ${previewNext.effect}`
-            : `${slotMeta.label.toUpperCase()} · MAXIMUM PERFORMANCE INSTALLED`;
-      }
-
-      const equipBtn = dynoEl.querySelector('[data-tune="equipBtn"]');
-      const equipLbl = dynoEl.querySelector('[data-tune="equipLabel"]');
-      if (equipBtn && equipLbl) {
-        equipBtn.dataset.slot = selectedSlot;
-        const canBuySel = carUnlocked && !selMaxed && !selLvBlocked && !selCrBlocked;
-        equipBtn.disabled = !canBuySel;
-        equipBtn.classList.toggle('is-buy', canBuySel);
-        equipBtn.classList.toggle('is-max', carUnlocked && selMaxed);
-        equipBtn.classList.toggle('is-locked', !carUnlocked || Boolean(selLvBlocked));
-        equipLbl.textContent = !carUnlocked
-          ? `UNLOCK · ${formatInt(earlyCost)} CR`
-          : selMaxed
-            ? 'STAGE 3 · MAXED'
-            : selLvBlocked
-              ? `LOCKED · LV ${selNext.level}`
-              : `${canBuySel ? 'EQUIP' : 'NEED'} STG ${selNext.stage} · ${formatInt(selNext.cost)} CR`;
-      }
     }
 
     if (!list) return;
@@ -4298,7 +4347,7 @@ export class Hud {
       const disabled = maxed || lvBlocked || crBlocked;
       const isSelected = slot.id === selectedSlot;
       const pips = [1, 2, 3].map((n) => `<i class="${stage >= n ? 'is-on' : ''}"></i>`).join('');
-      const btnLabel = maxed ? 'MAXED' : lvBlocked ? `LV ${next.level}` : `${formatInt(next.cost)} CR`;
+      const btnLabel = maxed ? 'MAXED' : lvBlocked ? `LV ${next.level}` : crBlocked ? `NEED ${formatInt(next.cost)} CR` : `UPGRADE · ${formatInt(next.cost)} CR`;
       const cardTitle = slot.id === 'nitro' ? 'NITROUS (N2O)'
         : slot.id === 'tires' ? 'TIRES & ANGLE'
           : slot.label.toUpperCase();
@@ -4317,7 +4366,7 @@ export class Hud {
               <span class="sdh-upg-effect">${esc(effectText)}</span>
             </span>
           </button>
-          <button type="button" class="sdh-upg-cost${!disabled ? ' is-buy' : ''}" data-act="buy-upgrade" data-slot="${esc(slot.id)}"${disabled ? ' disabled' : ''}>
+          <button type="button" class="sdh-upg-cost${!disabled ? ' is-buy' : ''}${crBlocked && !lvBlocked ? ' is-short' : ''}" data-act="buy-upgrade" data-slot="${esc(slot.id)}"${disabled ? ' disabled' : ''}>
             ${lvBlocked ? ICON.lock : ''}<span class="sdh-num">${esc(btnLabel)}</span>
           </button>
         </div>`;
@@ -4630,12 +4679,12 @@ export class Hud {
     if (this.notifyBusy || !this.notifyQueue.length) return;
     const ev = this.notifyQueue.shift();
     this.notifyBusy = true;
-    const type = ['achievement', 'levelUp', 'unlock', 'medal', 'daily'].includes(ev.type) ? ev.type : 'achievement';
+    const type = ['achievement', 'levelUp', 'unlock', 'medal', 'daily', 'highlight'].includes(ev.type) ? ev.type : 'achievement';
     const tier = type === 'medal' ? MEDAL_TIERS.find((t) => `${ev.title} ${ev.detail || ''}`.toLowerCase().includes(t)) : null;
     const icon = type === 'medal' ? medalBadge(tier || 'gold', ' sdh-medal-md')
       : type === 'levelUp' ? `<span class="sdh-lv-badge sdh-num">${esc((ev.title.match(/\d+/) || ['↑'])[0])}</span>`
-        : type === 'daily' ? ICON.flame : type === 'unlock' ? ICON.car : ICON.medal;
-    const kicker = { achievement: 'Achievement', levelUp: 'Level up', unlock: 'Unlocked', medal: 'Medal', daily: 'Daily challenge' }[type];
+        : type === 'daily' ? ICON.flame : type === 'unlock' ? ICON.car : type === 'highlight' ? ICON.flag : ICON.medal;
+    const kicker = { achievement: 'Achievement', levelUp: 'Level up', unlock: 'Unlocked', medal: 'Medal', daily: 'Daily challenge', highlight: 'From your run' }[type];
     const item = document.createElement('div');
     item.className = `sdh-notify is-${type}`;
     item.innerHTML = `<span class="sdh-notify-icon">${icon}</span>

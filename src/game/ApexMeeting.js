@@ -34,7 +34,7 @@ export class ApexMeeting{
     this.rules=choice(form,'Track limits',[[.65,'Club'],[.2,'Strict'],[1.25,'Relaxed']]);
     this.laps=choice(form,'Race length',[[2,'2 laps'],[1,'1 lap'],[3,'3 laps'],[6,'6 laps'],[12,'12 laps'],[24,'24 laps']]);
     this.entries=choice(form,'Opponents',[[3,'3 cars'],[0,'Solo'],[1,'1 car'],[7,'7 cars']]);
-    this.level=choice(form,'Difficulty',[[.94,'Club'],[1.06,'Professional'],[.80,'Novice']]);
+    this.level=choice(form,'Difficulty',[[.98,'Club'],[1.09,'Professional'],[.85,'Novice']]);
     this.weather=choice(form,'Weather',[['clear','Clear'],['clouds','Partly cloudy'],['mist','Valley mist'],['overcast','Overcast'],['light','Light rain'],['rain','Heavy rain'],['drying','Post-rain drying'],['change','Changeable']]);
     this.time=choice(form,'Start time',[['day','Daylight'],['sunset','Sunset'],['night','Night'],['dawn','Dawn'],['cycle','Accelerated endurance cycle']]);
     this.limit=choice(form,'Pit limiter',[[60,'60 km/h'],[50,'50 km/h'],[80,'80 km/h']]);
@@ -145,7 +145,7 @@ export class ApexMeeting{
     if (this.gt) g.vehicle.setTuning(getCar('gt').tuning);
     const race=this.custom && ['race','cup'].includes(this.sessionType) || mode.id==='circuit';
     const qualify=this.custom && this.sessionType==='qualify';
-    this.grid.start((race||qualify) && !party?(this.custom?Number(this.entries.value):3):0,this.custom?Number(this.level.value):.94,race && this.format.value==='weekend'?this.gridOrder:null);
+    this.grid.start((race||qualify) && !party?(this.custom?Number(this.entries.value):3):0,this.custom?Number(this.level.value):.98,race && this.format.value==='weekend'?this.gridOrder:null);
     this.replay=new ApexReplay(1+this.grid.field.length);
     if(this.grid.field.length){
       const slot=this.grid.order.indexOf(-1),r=g.session.route,road=g.world.roads[r.roadId],s=r.startS-12-slot*4;

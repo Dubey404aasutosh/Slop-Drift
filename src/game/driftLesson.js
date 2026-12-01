@@ -1,5 +1,5 @@
-// The first-drives coach: three steps that tick off as the player does them (build speed, kick the back out,
-// hold the slide and bank it). Finished once, it never shows again; after a few runs without finishing it
+// The first-drives coach: four steps that tick off as the player does them (build speed, kick the back out,
+// hold the slide and bank it, then fire the nitro the drifting earned). Finished once, it never shows again; after a few runs without finishing it
 // stops too, so it never nags someone who simply drives clean. Progress lives in localStorage.
 
 import { mergeLesson, mirroredStorage } from '../platform/progressStorage.js';
@@ -8,6 +8,13 @@ export const LESSON_STEPS = Object.freeze([
   Object.freeze({ id: 'speed', keys: 'Hold <kbd>W</kbd> to build speed', touch: 'Hold the gas pedal on the right to build speed' }),
   Object.freeze({ id: 'slide', keys: 'Turning into a corner, tap <kbd>Space</kbd> to kick the back out', touch: 'Turning into a corner, tap DRIFT to kick the back out' }),
   Object.freeze({ id: 'hold', keys: 'Steer into the slide and hold it, then straighten up to bank the points', touch: 'Steer into the slide and hold it, then straighten up to bank the points' }),
+  // Cars without the N2O kit learn where nitro comes from and pass on their next banked drift (noKit copy).
+  Object.freeze({
+    id: 'nitro',
+    keys: 'Drifting fills your nitro. On a straight, hold <kbd>Shift</kbd> to fire it',
+    touch: 'Drifting fills your nitro. On a straight, hold N2O to fire it',
+    noKit: 'Drifting fills nitro. Fit the N2O kit in Garage · Tuning to fire it',
+  }),
 ]);
 export const LESSON_MAX_RUNS = 6;
 const KEY = 'slopdrift.lesson';
@@ -70,14 +77,16 @@ export class DriftLesson {
   /**
    * Per frame while driving. Returns null (nothing changed), {step} when a step completes, or {step, done}
    * when it was the last one.
-   * @param {{speedKmh?: number}} state
+   * @param {{speedKmh?: number, boosting?: boolean, noKit?: boolean}} state  noKit: the car has no nitrous fitted
    * @param {{active?: boolean, event?: string|null, lastDriftScore?: number}} drift
    */
   update(state, drift) {
     if (!this.showing || this.done) return null;
+    const banked = drift?.event === 'drift_end' && (drift.lastDriftScore || 0) > 0;
     const passed = (this.step === 0 && (state?.speedKmh || 0) >= SPEED_KMH)
       || (this.step === 1 && Boolean(drift?.active))
-      || (this.step === 2 && drift?.event === 'drift_end' && (drift.lastDriftScore || 0) > 0);
+      || (this.step === 2 && banked)
+      || (this.step === 3 && (state?.noKit ? banked : Boolean(state?.boosting)));
     if (!passed) return null;
     const step = this.step;
     this.step += 1;

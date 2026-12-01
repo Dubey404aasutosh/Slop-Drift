@@ -866,7 +866,7 @@ test('weekly board: weeks start on Monday, UTC', () => {
 
 test('levels: a new account cannot show L99', () => {
   const now = 1_800_000_000_000;
-  assert(validate.plausibleLevel(99, now, now) === 5, `fresh account shows at most L5 (2,500 XP up front): ${validate.plausibleLevel(99, now, now)}`);
+  assert(validate.plausibleLevel(99, now, now) === 4, `fresh account shows at most L4 (2,500 XP up front): ${validate.plausibleLevel(99, now, now)}`);
   assert(validate.plausibleLevel(3, now, now) === 3, 'honest low levels are untouched');
   assert(validate.plausibleLevel(10, now - 2 * 3_600_000, now) === 10, 'L10 is believable after two hours');
   assert(validate.plausibleLevel(99, now - 365 * 86_400_000, now) === 99, 'old accounts are not capped');

@@ -756,7 +756,7 @@ export class Game {
         this.selectMap(map.id);
       };
       if (this.platform?.initialized && !this.platform.rewardedAvailable) {
-        this.hud.toast(`${map.label} unlocks at ${this.career.mapRequirementText(map.id)}`, 'warn');
+        this.hud.toast(`${map.label} requires ${this.career.mapRequirementText(map.id)}`, 'warn');
       } else {
         this.runRewardedAd({ onReward: loan });
       }
@@ -1172,8 +1172,8 @@ export class Game {
     const label = res?.clearedNow ? `${hit.speedKmh} KM/H ★ TARGET` : `${hit.speedKmh} KM/H`;
     this.hud.flashStyleCallout?.({ kind: 'speedTrap', label, bonus: res?.credits || 0 });
     this.audio.stylePing?.('transition');
-    if (res?.clearedNow) this.hud.toast(`${hit.name} cleared · ${hit.speedKmh} km/h (target ${hit.targetKmh}) · +${res.credits} CR`, 'good');
-    else if (res?.isPb) this.hud.toast(`${hit.name} PB · ${hit.speedKmh} km/h (target ${hit.targetKmh})`, 'good');
+    if (res?.clearedNow) this.hud.toast(`${hit.name} cleared · ${hit.speedKmh} km/h (target ${hit.targetKmh}) · +${res.credits} CR`, 'good', { race: 'keep' });
+    else if (res?.isPb) this.hud.toast(`${hit.name} PB · ${hit.speedKmh} km/h (target ${hit.targetKmh})`, 'good', { race: 'keep' });
     else this.hud.toast(`${hit.name} · ${hit.speedKmh} km/h (target ${hit.targetKmh})`, 'info');
   }
 
@@ -1442,7 +1442,7 @@ export class Game {
     const extraSeconds = extraTimeSecondsFor(key);
     const canExtend = Boolean(event?.canExtend) && (!this.platform?.initialized || Boolean(this.platform?.rewardedAvailable));
     track('race_timeout', { map: this.map.id, mode: this.mode.id, used: event?.used || 0, canExtend });
-    this.hud.showTimeoutPause?.({ extraSeconds, canExtend, used: event?.used || 0 });
+    this.hud.showTimeoutPause?.({ extraSeconds, canExtend, used: event?.used || 0, maxUses: this.session?.maxTimeExtensions ?? 2, progress: this.session?.hud?.progress });
   }
 
   extendRunTime() {
@@ -1466,6 +1466,7 @@ export class Game {
     if (this.state === 'running') this.platform?.gameplayStart();
     if (this.session && !this.meta.room) this.meta.joinRoom(this.mode.id);
     this.hud.showRace();
+    if (this.lesson?.showing) this.hud.showHowTo(true); // the pause menu hid Drift School; bring it back
     this.input.setDrivingEnabled(this.state === 'running');
     if (this.state === 'countdown') this.input.setTouchStaged?.(true);
   }
@@ -1697,6 +1698,7 @@ export class Game {
     const meeting = this.mode?.id === 'apex-meeting' ? this.apexMeeting : null;
     // GT racing rules on the weekend: no nitrous.
     const boosting = !meeting?.gt && hasCarNitro(car, upgrades) && input.boost && input.throttle > 0.1 && this.nitro > 0.5;
+    this.boosting = boosting; // Drift School's nitro step (tickHowTo)
     // Crash damage: a crushed nose loses power, bent front suspension pulls to one side.
     controls.throttle = input.throttle * this.damage.powerFactor;
     controls.brake = input.brake;
@@ -1826,7 +1828,7 @@ export class Game {
       if (this.hud.showCheckpoint) {
         this.hud.showCheckpoint({ index: event.index, total: event.total, split, label: this.world.apex && (event.index===3 || event.index===7) ? 'SECTOR '+(event.index===3?1:2) : 'CHECKPOINT', km: this.distanceToNextGate(event) });
       } else {
-        this.hud.toast(`Checkpoint ${event.index + 1}/${event.total}${split === null ? '' : `  ${formatDelta(split)}`}`, split !== null && split > 0 ? 'warn' : 'good');
+        this.hud.toast(`Checkpoint ${event.index + 1}/${event.total}${split === null ? '' : `  ${formatDelta(split)}`}`, split !== null && split > 0 ? 'warn' : 'good', { race: 'drop' });
       }
     } else if (event.type === 'lap') {
       this.audio.checkpoint();
@@ -2083,7 +2085,9 @@ export class Game {
 
   tickHowTo(dt, state) {
     if (!this.lesson?.showing) return;
-    const change = this.lesson.update(state, this.drift.snapshot());
+    const noKit = !hasCarNitro(getCar(this.carId), this.career?.carUpgrades?.(this.carId));
+    this.hud.setCoachKit?.(!noKit);
+    const change = this.lesson.update({ ...state, boosting: Boolean(this.boosting), noKit }, this.drift.snapshot());
     if (!change) return;
     track(change.done ? 'lesson_done' : 'lesson_step', { step: LESSON_STEPS[change.step].id, runs: this.lesson.runs });
     this.audio.ui?.();

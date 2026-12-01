@@ -15,29 +15,25 @@ export const MEDAL_LABELS = Object.freeze({ bronze: 'Bronze', silver: 'Silver', 
  * Drift targets come from the scoring formula: a strong 120 s session is about 5-6k.
  */
 export const MEDAL_TARGETS = Object.freeze({
-  sprint: Object.freeze({ kind: 'time', bronze: 215, silver: 188, gold: 168, author: 157 }),
-  circuit: Object.freeze({ kind: 'time', bronze: 430, silver: 375, gold: 336, author: 316 }),
-  climb: Object.freeze({ kind: 'time', bronze: 140, silver: 122, gold: 110, author: 103 }),
-  descent: Object.freeze({ kind: 'time', bronze: 128, silver: 112, gold: 101, author: 93 }),
-  drift: Object.freeze({ kind: 'score', bronze: 1500, silver: 4000, gold: 8000, author: 14000 }),
+  sprint: Object.freeze({ kind: 'time', bronze: 198, silver: 175, gold: 158, author: 149 }),
+  circuit: Object.freeze({ kind: 'time', bronze: 396, silver: 350, gold: 316, author: 298 }),
+  climb: Object.freeze({ kind: 'time', bronze: 129, silver: 114, gold: 103, author: 97 }),
+  descent: Object.freeze({ kind: 'time', bronze: 118, silver: 104, gold: 95, author: 88 }),
+  drift: Object.freeze({ kind: 'score', bronze: 2000, silver: 5000, gold: 10000, author: 16500 }),
 });
 
 /**
- * Mussoorie medal targets, measured (2026-11-29): the scripted driver (tests/autopilot.js, stock Rally Hatch,
- * default assists, traffic off) drove each event here and the matching Alpine event, and each Mussoorie gold
- * is its run scaled by Alpine's gold / run for that event type, so both maps are equally hard. Bronze, silver
- * and author keep Alpine's ratios to gold.
- *   Alpine runs: loop 203.0, climb 114.4, descent 108.8 s.
- *   Mussoorie runs: loop 116.8, climb 66.6, descent 63.0, Nag Tibba climb 134.2, Nag Tibba descent 126.7 s.
+ * Mussoorie medal targets, tightened (~6-8% faster across timed modes) relative to the measured
+ * Alpine baseline so Bronze/Silver/Gold/Author require cleaner corner speed and fewer mistakes.
  */
 export const MUSSOORIE_MEDAL_TARGETS = Object.freeze({
-  sprint: Object.freeze({ kind: 'time', bronze: 124, silver: 109, gold: 97, author: 91 }),
-  circuit: Object.freeze({ kind: 'time', bronze: 248, silver: 217, gold: 194, author: 182 }),
-  climb: Object.freeze({ kind: 'time', bronze: 81, silver: 71, gold: 64, author: 60 }),
-  descent: Object.freeze({ kind: 'time', bronze: 74, silver: 64, gold: 58, author: 53 }),
+  sprint: Object.freeze({ kind: 'time', bronze: 114, silver: 101, gold: 91, author: 86 }),
+  circuit: Object.freeze({ kind: 'time', bronze: 228, silver: 202, gold: 182, author: 172 }),
+  climb: Object.freeze({ kind: 'time', bronze: 75, silver: 66, gold: 60, author: 56 }),
+  descent: Object.freeze({ kind: 'time', bronze: 68, silver: 60, gold: 54, author: 50 }),
   drift: MEDAL_TARGETS.drift,
-  peak: Object.freeze({ kind: 'time', bronze: 164, silver: 143, gold: 129, author: 121 }),
-  peakdown: Object.freeze({ kind: 'time', bronze: 150, silver: 131, gold: 118, author: 109 }),
+  peak: Object.freeze({ kind: 'time', bronze: 151, silver: 133, gold: 121, author: 114 }),
+  peakdown: Object.freeze({ kind: 'time', bronze: 138, silver: 122, gold: 111, author: 103 }),
 });
 
 function keyedByTrack(mapId, targets) {
@@ -50,29 +46,29 @@ function keyedByTrack(mapId, targets) {
  */
 export const TRACK_MEDAL_TARGETS = Object.freeze({
   ...keyedByTrack('apex', {
-    ...Object.fromEntries(Object.entries({sprint:340,gp:235,bowl:102})
-      .map(([id,gold])=>[id,{kind:'time',bronze:Math.round(gold*1.4),silver:Math.round(gold*1.17),gold,author:Math.round(gold*.87)}])),
+    ...Object.fromEntries(Object.entries({ sprint: 320, gp: 221, bowl: 96 })
+      .map(([id, gold]) => [id, { kind: 'time', bronze: Math.round(gold * 1.28), silver: Math.round(gold * 1.13), gold, author: Math.round(gold * 0.87) }])),
   }),
   ...keyedByTrack('tokyo', {
-    ...Object.fromEntries(Object.entries({ sprint: 245, circuit: 490, shibuya: 152, express: 347, bay: 196, parkade: 179, parkdown: 165, tour: 635, underground: 85 })
-      .map(([id, gold]) => [id, { kind: 'time', bronze: Math.round(gold * 1.5), silver: Math.round(gold * 1.23), gold, author: Math.round(gold * 0.85) }])),
+    ...Object.fromEntries(Object.entries({ sprint: 230, circuit: 460, shibuya: 143, express: 326, bay: 184, parkade: 168, parkdown: 155, tour: 597, underground: 80 })
+      .map(([id, gold]) => [id, { kind: 'time', bronze: Math.round(gold * 1.35), silver: Math.round(gold * 1.18), gold, author: Math.round(gold * 0.85) }])),
     drift: MEDAL_TARGETS.drift,
   }),
   ...keyedByTrack('fujimi', {
-    sprint: { kind: 'time', bronze: 190, silver: 156, gold: 128, author: 112 },
-    circuit: { kind: 'time', bronze: 380, silver: 312, gold: 256, author: 224 },
+    sprint: { kind: 'time', bronze: 174, silver: 145, gold: 120, author: 106 },
+    circuit: { kind: 'time', bronze: 348, silver: 290, gold: 240, author: 212 },
     drift: MEDAL_TARGETS.drift,
   }),
   ...keyedByTrack('hollow', {
-    sprint: { kind: 'time', bronze: 276, silver: 235, gold: 205, author: 186 },
-    circuit: { kind: 'time', bronze: 552, silver: 470, gold: 410, author: 372 },
+    sprint: { kind: 'time', bronze: 254, silver: 218, gold: 193, author: 176 },
+    circuit: { kind: 'time', bronze: 508, silver: 436, gold: 386, author: 352 },
     drift: MEDAL_TARGETS.drift,
-    quarter: { kind: 'time', bronze: 176, silver: 151, gold: 133, author: 120 },
-    vanishing: { kind: 'time', bronze: 385, silver: 337, gold: 292, author: 264 },
+    quarter: { kind: 'time', bronze: 162, silver: 140, gold: 125, author: 114 },
+    vanishing: { kind: 'time', bronze: 354, silver: 313, gold: 274, author: 250 },
   }),
   ...keyedByTrack('jungle', {
-    sprint: { kind: 'time', bronze: 310, silver: 270, gold: 235, author: 210 },
-    circuit: { kind: 'time', bronze: 620, silver: 540, gold: 470, author: 420 },
+    sprint: { kind: 'time', bronze: 285, silver: 251, gold: 221, author: 199 },
+    circuit: { kind: 'time', bronze: 570, silver: 502, gold: 442, author: 398 },
     drift: MEDAL_TARGETS.drift,
   }),
   ...keyedByTrack('alpine', MEDAL_TARGETS),
@@ -86,29 +82,27 @@ export function medalTargets(key) {
 
 /** XP awarded for things that happen while driving. */
 export const XP = Object.freeze({
-  perKm: 6,
-  perCheckpoint: 2,
-  perDriftPoints: 1 / 80, // banked drift points -> XP
-  finish: 25,
-  personalBest: 30,
-  medal: Object.freeze({ bronze: 40, silver: 80, gold: 160, author: 300 }), // first time each tier per event
-  dailyChallenge: 200,
-  nearMiss: 8,
+  perKm: 4,
+  perCheckpoint: 1,
+  perDriftPoints: 1 / 100, // banked drift points -> XP
+  finish: 20,
+  personalBest: 20,
+  medal: Object.freeze({ bronze: 30, silver: 60, gold: 120, author: 240 }), // first time each tier per event
+  dailyChallenge: 150,
+  nearMiss: 5,
 });
 
-/** Chai Credits (CR) awarded alongside XP to buy car upgrades and early car unlocks. */
-// About twice the early pay of the first economy (starter 150, finish 30, 4/km): a Stage 1 upgrade is affordable
-// before the first race and trying things is not punished. Upgrade and car prices are unchanged.
+/** Chai Credits (CR) awarded alongside XP to buy car upgrades, map access, and new cars. */
 export const CREDITS = Object.freeze({
-  starter: 400,
-  perKm: 8,
-  perDriftPoints: 1 / 50,
-  finish: 60,
-  personalBest: 40,
-  medal: Object.freeze({ bronze: 60, silver: 120, gold: 200, author: 400 }),
-  dailyChallenge: 200,
-  achievementFactor: 0.5,
-  nearMiss: 10,
+  starter: 200,
+  perKm: 5,
+  perDriftPoints: 1 / 75,
+  finish: 35,
+  personalBest: 25,
+  medal: Object.freeze({ bronze: 40, silver: 80, gold: 150, author: 300 }),
+  dailyChallenge: 150,
+  achievementFactor: 0.4,
+  nearMiss: 6,
 });
 
 /** Difficulty bonus multipliers for unassisted handling and Manual transmission (+15% each). */
@@ -118,19 +112,25 @@ export const PRO_BONUS = Object.freeze({
 });
 
 /**
- * Total XP needed to reach `level` (level 1 needs 0). A race pays roughly 80-150 XP, so level 2 comes in
- * the first couple of races (and opens the second map), Tokyo inside the first session, and Apex in days.
- *   L2 180, L3 607, L4 1,231, L6 3,010, L8 5,422, L10 8,420
+ * Total XP needed to reach `level` (level 1 needs 0).
+ *   L2 220, L3 766, L5 2,668, L7 5,533, L10 11,473, L12 16,499, L15 25,403
  */
 export function xpForLevel(level) {
   if (level <= 1) return 0;
-  return Math.round(180 * Math.pow(level - 1, 1.75));
+  return Math.round(220 * Math.pow(level - 1, 1.8));
 }
 
-/** The curve before the economy was tightened; Career uses it once to migrate older saves. */
+/** The v1 curve before the economy was tightened; Career uses it once to migrate v1 saves. */
 export function legacyLevelForXp(xp) {
   let level = 1;
   while (Math.round(100 * Math.pow(level, 1.55)) <= xp && level < 99) level += 1;
+  return level;
+}
+
+/** The v2-v3 curve before maps gained higher levels & credit fees; Career uses it once to migrate v2/v3 saves. */
+export function v3LevelForXp(xp) {
+  let level = 1;
+  while (Math.round(180 * Math.pow(level, 1.75)) <= xp && level < 99) level += 1;
   return level;
 }
 
@@ -140,43 +140,44 @@ export function levelForXp(xp) {
   return level;
 }
 
-/** Progression gates for cars. Players unlock free on reaching `level`, or buy early with `earlyCost` CR. */
+/** Progression gates for cars. Players unlock cars by spending `earlyCost` CR (`level: 1` for starter). */
 export const CAR_UNLOCKS = Object.freeze({
   hatch: Object.freeze({ level: 1, earlyCost: 0 }),
-  thar: Object.freeze({ level: 2, earlyCost: 600 }),
-  tokyo: Object.freeze({ level: 6, earlyCost: 2500 }),
-  raijin: Object.freeze({ level: 10, earlyCost: 5000 }),
-  gt: Object.freeze({ level: 14, earlyCost: 8000 }),
+  thar: Object.freeze({ level: 3, earlyCost: 1200 }),
+  tokyo: Object.freeze({ level: 7, earlyCost: 4500 }),
+  raijin: Object.freeze({ level: 11, earlyCost: 9500 }),
+  gt: Object.freeze({ level: 15, earlyCost: 16000 }),
 });
 
 /**
- * Progression gates for world maps: each one opens with a driver level, never with credits
- * (joining a friend's Party on any map always bypasses the lock).
+ * Progression gates for world maps: each region beyond Mussoorie requires both reaching `level`
+ * and paying `cost` CR to unlock (joining a friend's Party on any map always bypasses the lock).
  */
-// Fast early cadence: a second map after a race or two, Tokyo in the first session (was L3/5/7/9/11/13).
 export const MAP_UNLOCKS = Object.freeze({
-  mussoorie: Object.freeze({ level: 1 }),
-  alpine: Object.freeze({ level: 2 }),
-  fujimi: Object.freeze({ level: 3 }),
-  tokyo: Object.freeze({ level: 4 }),
-  jungle: Object.freeze({ level: 6 }),
-  hollow: Object.freeze({ level: 8 }),
-  apex: Object.freeze({ level: 10 }),
+  mussoorie: Object.freeze({ level: 1, cost: 0 }),
+  alpine: Object.freeze({ level: 3, cost: 750 }),
+  fujimi: Object.freeze({ level: 5, cost: 1800 }),
+  tokyo: Object.freeze({ level: 7, cost: 3500 }),
+  jungle: Object.freeze({ level: 10, cost: 6000 }),
+  hollow: Object.freeze({ level: 12, cost: 9000 }),
+  apex: Object.freeze({ level: 15, cost: 13500 }),
 });
 
-/** Gates before the economy was tightened; older saves keep what these had already opened. */
+/** Gates from older save versions; Career keeps what earlier saves had already opened. */
 export const LEGACY_GATES = Object.freeze({
   cars: Object.freeze({ thar: 2, tokyo: 5, raijin: 9, gt: 12 }),
   maps: Object.freeze({ alpine: 2, fujimi: 3, tokyo: 5, jungle: 7, hollow: 9, apex: 11 }),
+  v2Cars: Object.freeze({ thar: 2, tokyo: 6, raijin: 10, gt: 14 }),
+  v3Maps: Object.freeze({ alpine: 2, fujimi: 3, tokyo: 4, jungle: 6, hollow: 8, apex: 10 }),
 });
 
 /** Gameplay features unlocked while leveling up. */
 export const FEATURE_UNLOCKS = Object.freeze([
-  Object.freeze({ id: 'ghosts', label: 'Ghost Rivals & Live Split Delta', level: 2, summary: 'Race your Personal Best and global leaderboard ghosts.' }),
+  Object.freeze({ id: 'ghosts', label: 'Ghost Rivals & Live Split Delta', level: 3, summary: 'Race your Personal Best and global leaderboard ghosts.' }),
   Object.freeze({ id: 'tuning-1', label: 'Garage Upgrades Stage 1', level: 2, summary: 'Unlock Stage 1 engine, tires, nitrous & brake kits.' }),
-  Object.freeze({ id: 'tuning-2', label: 'Garage Upgrades Stage 2', level: 5, summary: 'Unlock twin-scroll turbos, angle kits & dual N2O.' }),
-  Object.freeze({ id: 'pro-bonus', label: 'Pro Difficulty Bonus (+30%)', level: 6, summary: 'Earn +15% XP & CR each for unassisted handling and Manual gears.' }),
-  Object.freeze({ id: 'tuning-3', label: 'Pro Race Spec Stage 3', level: 9, summary: 'Unlock top-tier forged internals, compounds & cryo N2O.' }),
+  Object.freeze({ id: 'tuning-2', label: 'Garage Upgrades Stage 2', level: 6, summary: 'Unlock twin-scroll turbos, angle kits & dual N2O.' }),
+  Object.freeze({ id: 'pro-bonus', label: 'Pro Difficulty Bonus (+30%)', level: 8, summary: 'Earn +15% XP & CR each for unassisted handling and Manual gears.' }),
+  Object.freeze({ id: 'tuning-3', label: 'Pro Race Spec Stage 3', level: 11, summary: 'Unlock top-tier forged internals, compounds & cryo N2O.' }),
 ]);
 
 /**
@@ -187,33 +188,33 @@ export const UNLOCKS = Object.freeze([
   { id: 'paint:pearl', slot: 'paint', value: 'pearl', label: 'Himalayan Topo', requires: { level: 1 } },
   { id: 'paint:chameleon', slot: 'paint', value: 'chameleon', label: 'Oil-Slick Chameleon', requires: { level: 1 } },
   { id: 'paint:violet', slot: 'paint', value: 'violet', label: 'Midnight Sakura', requires: { level: 1 } },
-  { id: 'paint:bayside', slot: 'paint', value: 'bayside', label: 'Bayside Flip Pearl', requires: { level: 1 } },
-  { id: 'paint:ruby-carbon', slot: 'paint', value: 'ruby-carbon', label: 'Ruby Exposed Carbon', requires: { level: 1 } },
-  { id: 'paint:stealth-gunmetal', slot: 'paint', value: 'stealth-gunmetal', label: 'Stealth Gunmetal Hex', requires: { level: 1 } },
-  { id: 'paint:tiffany-ice', slot: 'paint', value: 'tiffany-ice', label: 'Tiffany Liquid Pearl', requires: { level: 1 } },
+  { id: 'paint:bayside', slot: 'paint', value: 'bayside', label: 'Bayside Flip Pearl', requires: { level: 3 } },
+  { id: 'paint:ruby-carbon', slot: 'paint', value: 'ruby-carbon', label: 'Ruby Exposed Carbon', requires: { level: 5 } },
+  { id: 'paint:stealth-gunmetal', slot: 'paint', value: 'stealth-gunmetal', label: 'Stealth Gunmetal Hex', requires: { level: 7 } },
+  { id: 'paint:tiffany-ice', slot: 'paint', value: 'tiffany-ice', label: 'Tiffany Liquid Pearl', requires: { level: 9 } },
   { id: 'paint:ember', slot: 'paint', value: 'ember', label: 'Tokyo Touge', requires: { level: 1 } },
   { id: 'paint:glacier', slot: 'paint', value: 'glacier', label: 'Alpine Glacier', requires: { level: 1 } },
   { id: 'paint:acid', slot: 'paint', value: 'acid', label: 'Acid Splinter', requires: { level: 1 } },
   { id: 'paint:racing-green', slot: 'paint', value: 'racing-green', label: 'Monsoon Emerald', requires: { level: 1 } },
-  { id: 'paint:kitsune', slot: 'paint', value: 'kitsune', label: 'Neon Cyber Kitsune', requires: { level: 2 } },
-  { id: 'rim:graphite', slot: 'rim', value: 'graphite', label: 'Graphite rims', requires: { level: 3 } },
-  { id: 'paint:gold-rush', slot: 'paint', value: 'gold-rush', label: '24K Brushed Gold', requires: { level: 4 } },
-  { id: 'number:custom', slot: 'number', value: 'custom', label: 'Custom door number', requires: { level: 5 } },
-  { id: 'paint:damascus', slot: 'paint', value: 'damascus', label: 'Damascus Titanium', requires: { level: 6 } },
-  { id: 'rim:bronze', slot: 'rim', value: 'bronze', label: 'Bronze rims', requires: { level: 7 } },
-  { id: 'paint:midnight', slot: 'paint', value: 'midnight', label: 'Forged Carbon', requires: { level: 8 } },
+  { id: 'paint:kitsune', slot: 'paint', value: 'kitsune', label: 'Neon Cyber Kitsune', requires: { level: 3 } },
+  { id: 'rim:graphite', slot: 'rim', value: 'graphite', label: 'Graphite rims', requires: { level: 4 } },
+  { id: 'paint:gold-rush', slot: 'paint', value: 'gold-rush', label: '24K Brushed Gold', requires: { level: 6 } },
+  { id: 'number:custom', slot: 'number', value: 'custom', label: 'Custom door number', requires: { level: 6 } },
+  { id: 'paint:damascus', slot: 'paint', value: 'damascus', label: 'Damascus Titanium', requires: { level: 8 } },
+  { id: 'rim:bronze', slot: 'rim', value: 'bronze', label: 'Bronze rims', requires: { level: 9 } },
+  { id: 'paint:midnight', slot: 'paint', value: 'midnight', label: 'Forged Carbon', requires: { level: 11 } },
   { id: 'paint:arctic-splinter', slot: 'paint', value: 'arctic-splinter', label: 'Arctic Stealth Camo', requires: { medalCount: { tier: 'silver', count: 1 } } },
   { id: 'paint:sunset-fade', slot: 'paint', value: 'sunset-fade', label: 'Supernova Fade', requires: { medalCount: { tier: 'gold', count: 1 } } },
   { id: 'paint:sunburst', slot: 'paint', value: 'sunburst', label: 'Sunburst Drift', requires: { medalCount: { tier: 'gold', count: 3 } } },
   { id: 'rim:gold', slot: 'rim', value: 'gold', label: 'Gold rims', requires: { medalCount: { tier: 'gold', count: 5 } } },
   { id: 'paint:summit', slot: 'paint', value: 'summit', label: 'Liquid Chrome', requires: { medalCount: { tier: 'author', count: 1 } } },
   { id: 'neon:cyan', slot: 'neon', value: 'cyan', label: 'Cyan neon', requires: { level: 1 } },
-  { id: 'neon:magenta', slot: 'neon', value: 'magenta', label: 'Magenta neon', requires: { level: 2 } },
-  { id: 'neon:lime', slot: 'neon', value: 'lime', label: 'Lime neon', requires: { level: 3 } },
-  { id: 'neon:red', slot: 'neon', value: 'red', label: 'Red neon', requires: { level: 5 } },
-  { id: 'neon:amber', slot: 'neon', value: 'amber', label: 'Amber neon', requires: { level: 6 } },
-  { id: 'neon:violet', slot: 'neon', value: 'violet', label: 'Violet neon', requires: { level: 9 } },
-  { id: 'neon:ice', slot: 'neon', value: 'ice', label: 'Ice White neon', requires: { level: 12 } },
+  { id: 'neon:magenta', slot: 'neon', value: 'magenta', label: 'Magenta neon', requires: { level: 3 } },
+  { id: 'neon:lime', slot: 'neon', value: 'lime', label: 'Lime neon', requires: { level: 4 } },
+  { id: 'neon:red', slot: 'neon', value: 'red', label: 'Red neon', requires: { level: 6 } },
+  { id: 'neon:amber', slot: 'neon', value: 'amber', label: 'Amber neon', requires: { level: 8 } },
+  { id: 'neon:violet', slot: 'neon', value: 'violet', label: 'Violet neon', requires: { level: 11 } },
+  { id: 'neon:ice', slot: 'neon', value: 'ice', label: 'Ice White neon', requires: { level: 14 } },
   { id: 'neon:rainbow', slot: 'neon', value: 'rainbow', label: 'Rainbow neon', requires: { achievement: 'night-run' } },
   { id: 'paint:minato-gold', slot: 'paint', value: 'minato-gold', label: 'Minato Gold', requires: { achievement: 'tokyo-tower' } },
   { id: 'paint:saltline', slot: 'paint', value: 'saltline', label: 'Saltline Service', requires: { achievement: 'hollow-pumps' } },
@@ -306,9 +307,9 @@ export const CONTRACT_TEMPLATES = Object.freeze([
 export const RIVAL_TIERS = Object.freeze({
   // pace: x gold time with no personal best. vsBest: x your best on that event (whichever is faster wins).
   // catchUp: how hard they push when you get ahead; easeOff: how much they wait when far ahead (0 = never).
-  rookie: Object.freeze({ label: 'Rookie', pace: 1.03, vsBest: 1.0, catchUp: 0.12, easeOff: 0.06, xp: 150, credits: 200 }),
-  challenger: Object.freeze({ label: 'Challenger', pace: 0.95, vsBest: 0.975, catchUp: 0.16, easeOff: 0.03, xp: 300, credits: 400 }),
-  boss: Object.freeze({ label: 'Boss', pace: 0.9, vsBest: 0.955, catchUp: 0.2, easeOff: 0, xp: 600, credits: 800 }),
+  rookie: Object.freeze({ label: 'Rookie', pace: 0.99, vsBest: 0.985, catchUp: 0.15, easeOff: 0.04, xp: 120, credits: 150 }),
+  challenger: Object.freeze({ label: 'Challenger', pace: 0.92, vsBest: 0.96, catchUp: 0.2, easeOff: 0.01, xp: 240, credits: 300 }),
+  boss: Object.freeze({ label: 'Boss', pace: 0.87, vsBest: 0.94, catchUp: 0.25, easeOff: 0, xp: 450, credits: 600 }),
 });
 
 export const RIVALS = Object.freeze([
@@ -336,17 +337,17 @@ export const RIVALS = Object.freeze([
 ]);
 
 /**
- * Car mastery: XP earned while driving a car fills its own five stars. Star n pays n x 100 CR once.
+ * Car mastery: XP earned while driving a car fills its own five stars. Star n pays n x 75 CR once.
  * Stars 1-5 at 250 / 700 / 1,500 / 3,000 / 6,000 XP in that car.
  */
 export const MASTERY_STARS = Object.freeze([250, 700, 1500, 3000, 6000]);
-export const MASTERY_STAR_CREDITS = 100;
+export const MASTERY_STAR_CREDITS = 75;
 
 export function masteryStars(xp) {
   return MASTERY_STARS.filter((need) => xp >= need).length;
 }
 
-export const CONTRACT_REWARD = Object.freeze({ xp: 80, credits: 100 });
+export const CONTRACT_REWARD = Object.freeze({ xp: 50, credits: 60 });
 
 /** Daily challenge payout grows with the streak: x1 on day 1, +25% a day, capped at x2.5 from day 7. */
 export function streakBoost(day) {
@@ -366,25 +367,25 @@ export const DAILY_TEMPLATES = Object.freeze([
 
 /** 7-day daily login check-in rewards (Cycle 2+ increases CR payouts by +50% and keeps XP + Grand Prize). */
 export const DAILY_CHECKIN_REWARDS = Object.freeze([
-  Object.freeze({ day: 1, credits: 150, xp: 0, label: 'Day 1', detail: '150 CR' }),
-  Object.freeze({ day: 2, credits: 250, xp: 0, label: 'Day 2', detail: '250 CR' }),
-  Object.freeze({ day: 3, credits: 400, xp: 0, label: 'Day 3', detail: '400 CR' }),
-  Object.freeze({ day: 4, credits: 600, xp: 0, label: 'Day 4', detail: '600 CR' }),
-  Object.freeze({ day: 5, credits: 900, xp: 0, label: 'Day 5', detail: '900 CR' }),
-  Object.freeze({ day: 6, credits: 1200, xp: 0, label: 'Day 6', detail: '1,200 CR' }),
-  Object.freeze({ day: 7, credits: 2500, xp: 500, cosmeticId: 'paint:legend-7', carVoucher: true, fallbackCredits: 1000, label: 'Day 7 Grand Prize', detail: '2,500 CR · +500 XP · Legend Wrap · Free Car' }),
+  Object.freeze({ day: 1, credits: 75, xp: 0, label: 'Day 1', detail: '75 CR' }),
+  Object.freeze({ day: 2, credits: 125, xp: 0, label: 'Day 2', detail: '125 CR' }),
+  Object.freeze({ day: 3, credits: 200, xp: 0, label: 'Day 3', detail: '200 CR' }),
+  Object.freeze({ day: 4, credits: 300, xp: 0, label: 'Day 4', detail: '300 CR' }),
+  Object.freeze({ day: 5, credits: 450, xp: 0, label: 'Day 5', detail: '450 CR' }),
+  Object.freeze({ day: 6, credits: 650, xp: 0, label: 'Day 6', detail: '650 CR' }),
+  Object.freeze({ day: 7, credits: 1200, xp: 250, cosmeticId: 'paint:legend-7', carVoucher: true, fallbackCredits: 600, label: 'Day 7 Grand Prize', detail: '1,200 CR · +250 XP · Legend Wrap · Free Car' }),
 ]);
 
-export const AD_CREDIT_PACK = Object.freeze({ amount: 150, dailyCap: 5 });
+export const AD_CREDIT_PACK = Object.freeze({ amount: 100, dailyCap: 3 });
 
 /**
- * Per-map race cutoff in seconds for solo timed races (`bronze * 1.25` rounded up to 5s), or null if untimed.
+ * Per-map race cutoff in seconds for solo timed races (`bronze * 1.12` rounded up to 5s), or null if untimed.
  * Drift/free roam are excluded because score events have their own clock and roam is open-ended.
  */
 export function raceTimeLimitFor(track, carRank = null) {
   const targets = medalTargets(track);
   if (!targets || targets.kind !== 'time' || !Number.isFinite(targets.bronze)) return null;
-  return Math.ceil((targets.bronze * 1.25 * carTimeFactor(carRank)) / 5) * 5;
+  return Math.ceil((targets.bronze * 1.12 * carTimeFactor(carRank)) / 5) * 5;
 }
 
 /** The class rank the medal times were set with (Rally Hatch, B185). */
@@ -392,11 +393,11 @@ export const REFERENCE_CAR_RANK = 185;
 
 /**
  * Time-limit scale for the car on the grid (effectiveClassInfo rank): a slower car gets more time, a faster one
- * less, by the square root of the rank ratio, kept within 0.8-1.25 so no car makes a track trivial or impossible.
+ * less, by the square root of the rank ratio, kept within 0.78-1.15 so no car makes a track trivial or impossible.
  */
 export function carTimeFactor(carRank) {
   if (!Number.isFinite(carRank) || carRank <= 0) return 1;
-  return Math.min(1.25, Math.max(0.8, Math.sqrt(REFERENCE_CAR_RANK / carRank)));
+  return Math.min(1.15, Math.max(0.78, Math.sqrt(REFERENCE_CAR_RANK / carRank)));
 }
 
 /** Extra seconds granted when continuing an expired solo race via rewarded ad (+30s, +45s, or +60s by event length). */

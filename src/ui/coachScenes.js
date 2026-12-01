@@ -74,7 +74,26 @@ const HOLD = svg(`
   ${key({ x: 192, y: 38, k: 'D', t: '▶', values: '0;1;1;0;0', times: '0;0.18;0.72;0.76;1', dur: '3.4s' })}
   <text x="205" y="76" class="cc-cue">HOLD<animate attributeName="opacity" values="0.3;1;1;0.3;0.3" keyTimes="0;0.18;0.72;0.76;1" dur="3.4s" repeatCount="indefinite"/></text>`);
 
+// Step 4: the slide through the bend fills the nitro bar; on the straight Shift fires it and the car flames away.
+const NITRO_PATH = 'M-12 84 C42 84 58 30 112 30 L262 30';
+const NITRO_DUR = '3.6s';
+const NITRO = svg(`
+  <path d="${NITRO_PATH}" class="cc-road-line"/>
+  ${marks(NITRO_PATH, NITRO_DUR, 0.06, 0.4)}
+  <g>
+    <animateMotion path="${NITRO_PATH}" dur="${NITRO_DUR}" rotate="auto" calcMode="linear" keyPoints="0;0.42;1" keyTimes="0;0.6;1" repeatCount="indefinite"/>
+    <g><animateTransform attributeName="transform" type="rotate" values="0;-32;-36;-10;0;0" keyTimes="0;0.15;0.4;0.55;0.6;1" dur="${NITRO_DUR}" repeatCount="indefinite"/>
+      <path d="M-10 -3.5 L-24 0 L-10 3.5 Z" class="cc-flame" opacity="0"><animate attributeName="opacity" values="0;0;1;0.6;1;0.7;1;0" keyTimes="0;0.62;0.66;0.72;0.78;0.84;0.92;0.97" dur="${NITRO_DUR}" repeatCount="indefinite"/></path>
+      ${CAR}
+    </g>
+  </g>
+  <text x="8" y="12" class="cc-label">NITRO</text>
+  <rect x="8" y="16" width="62" height="5" rx="2.5" class="cc-bar"/>
+  <rect x="8" y="16" width="0" height="5" rx="2.5" class="cc-bar-fill"><animate attributeName="width" values="0;0;62;62;0;0" keyTimes="0;0.1;0.58;0.62;0.95;1" dur="${NITRO_DUR}" repeatCount="indefinite"/></rect>
+  ${key({ x: 180, y: 56, w: 50, k: 'SHIFT', t: 'N2O', values: '0;0;1;1;0;0', times: '0;0.61;0.63;0.94;0.96;1', dur: NITRO_DUR })}
+  <text x="205" y="90" class="cc-cue">HOLD<animate attributeName="opacity" values="0.3;0.3;1;1;0.3" keyTimes="0;0.61;0.63;0.94;1" dur="${NITRO_DUR}" repeatCount="indefinite"/></text>`);
+
 /** One scene per LESSON_STEPS entry, in order. */
-export const COACH_SCENES = Object.freeze([SPEED, SLIDE, HOLD]);
+export const COACH_SCENES = Object.freeze([SPEED, SLIDE, HOLD, NITRO]);
 /** Short headline per step, shown above the step's full instruction. */
-export const COACH_TITLES = Object.freeze(['BUILD SPEED', 'KICK THE BACK OUT', 'HOLD IT, THEN BANK IT']);
+export const COACH_TITLES = Object.freeze(['BUILD SPEED', 'KICK THE BACK OUT', 'HOLD IT, THEN BANK IT', 'DRIFT FOR NITRO']);

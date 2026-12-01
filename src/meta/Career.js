@@ -7,7 +7,7 @@ import {
 } from '../vehicle/upgradeTuning.js';
 import {
   ACHIEVEMENTS, AD_CREDIT_PACK, CAR_UNLOCKS, CONTRACT_REWARD, CONTRACT_TEMPLATES, CREDITS, DAILY_CHECKIN_REWARDS,
-  MASTERY_STARS, MASTERY_STAR_CREDITS, masteryStars, LEGACY_GATES, legacyLevelForXp, RIVALS, RIVAL_TIERS,
+  MASTERY_STARS, MASTERY_STAR_CREDITS, masteryStars, LEGACY_GATES, legacyLevelForXp, v3LevelForXp, RIVALS, RIVAL_TIERS,
   DAILY_TEMPLATES, streakBoost, FEATURE_UNLOCKS, MAP_UNLOCKS, MEDAL_LABELS, MEDAL_TARGETS, MEDAL_TIERS,
   PRO_BONUS, RIM_OPTIONS, UNLOCKS, XP, levelForXp, medalTargets, xpForLevel,
 } from './catalog.js';
@@ -19,7 +19,8 @@ import { isNameAllowed, NAME_PATTERN } from './nameFilter.js';
 const STORAGE_KEY = 'slop-drift-profile-v1';
 // 2: tougher level curve; v1 saves keep the cars and maps they had opened.
 // 3: cars unlock with Chai Credits only; earlier saves keep every car their level had already opened.
-const PROFILE_VERSION = 3;
+// 4: steeper XP curve and maps require both level and Chai Credits; earlier saves keep maps their level had opened.
+const PROFILE_VERSION = 4;
 const AUTOSAVE_SECONDS = 15;
 
 /** @typedef {import('../core/contracts.js').Profile} Profile */
@@ -213,10 +214,19 @@ function normalizeProfile(raw, now) {
   }
 
   // v2 saves: cars used to open by level. Keep the ones this driver's level had opened; from now on only credits.
-  if ((raw.version || 1) < 3 && profile.xp > 0) {
-    const level = levelForXp(profile.xp);
-    for (const [carId, gate] of Object.entries(CAR_UNLOCKS)) {
-      if (gate.earlyCost && level >= gate.level && !profile.unlockedCars.includes(carId)) profile.unlockedCars.push(carId);
+  const version = raw.version || 1;
+  if (version < 3 && profile.xp > 0) {
+    const oldCarLevel = version < 2 ? legacyLevelForXp(profile.xp) : v3LevelForXp(profile.xp);
+    for (const [carId, gateLevel] of Object.entries(LEGACY_GATES.v2Cars)) {
+      if (oldCarLevel >= gateLevel && !profile.unlockedCars.includes(carId)) profile.unlockedCars.push(carId);
+    }
+  }
+
+  // v2-v3 saves: maps used to open by level alone. Keep maps those gates had opened; from now on level + credits.
+  if (version >= 2 && version < 4 && profile.xp > 0) {
+    const oldMapLevel = v3LevelForXp(profile.xp);
+    for (const [mapId, gateLevel] of Object.entries(LEGACY_GATES.v3Maps)) {
+      if (oldMapLevel >= gateLevel && MAPS[mapId] && !profile.unlockedMaps.includes(mapId)) profile.unlockedMaps.push(mapId);
     }
   }
 
@@ -450,23 +460,53 @@ export class Career {
     return 'hatch';
   }
 
-  isMapUnlocked(mapId) {
-    if (this.trialMap === mapId) return true; // one visit on a test drive (Game.selectMap)
+  isMapOwned(mapId) {
     const gate = MAP_UNLOCKS[mapId];
     if (!gate) return Boolean(MAPS[mapId]);
-    if (this.level >= gate.level) return true;
+    if (gate.level <= 1 && !gate.cost) return true;
     return this.profile.unlockedMaps.includes(mapId);
   }
 
+  isMapUnlocked(mapId) {
+    if (this.trialMap === mapId) return true; // one visit on a test drive (Game.selectMap)
+    return this.isMapOwned(mapId);
+  }
+
   mapRequirementText(mapId) {
-    if (this.isMapUnlocked(mapId)) return '';
+    if (this.isMapOwned(mapId)) return '';
     const gate = MAP_UNLOCKS[mapId];
-    return gate ? `Level ${gate.level}` : '';
+    if (!gate) return '';
+    const parts = [];
+    if (this.level < gate.level) parts.push(`Level ${gate.level}`);
+    if (gate.cost) parts.push(`${gate.cost.toLocaleString('en-US')} CR`);
+    return parts.join(' + ') || `Level ${gate.level}`;
+  }
+
+  canBuyMap(mapId) {
+    const map = MAPS[mapId];
+    const gate = MAP_UNLOCKS[mapId];
+    if (!map || !gate) return { ok: false, reason: 'unknown-map', level: 1, cost: 0 };
+    if (this.isMapOwned(mapId)) return { ok: false, reason: 'already-unlocked', level: gate.level, cost: gate.cost || 0 };
+    if (this.level < gate.level) return { ok: false, reason: 'level-too-low', level: gate.level, cost: gate.cost || 0 };
+    if (this.credits < (gate.cost || 0)) return { ok: false, reason: 'insufficient-credits', level: gate.level, cost: gate.cost || 0 };
+    return { ok: true, level: gate.level, cost: gate.cost || 0 };
+  }
+
+  buyMap(mapId) {
+    const check = this.canBuyMap(mapId);
+    if (!check.ok) return check;
+    const cost = check.cost || 0;
+    if (cost > 0) this.profile.credits -= cost;
+    this.profile.unlockedMaps.push(mapId);
+    if (this.trialMap === mapId) this.trialMap = null;
+    this.announceUnlocks();
+    this.save();
+    return { ok: true, credits: this.profile.credits, cost };
   }
 
   /** Unlock a map on career when joining via a friend's party link or legacy record. */
   grantMapAccess(mapId) {
-    if (!MAPS[mapId] || this.isMapUnlocked(mapId)) return false;
+    if (!MAPS[mapId] || this.isMapOwned(mapId)) return false;
     this.profile.unlockedMaps.push(mapId);
     this.knownUnlocks.add(`map:${mapId}`);
     this.save();
@@ -614,14 +654,23 @@ export class Career {
   }
 
   /** Closest locked level milestone across features, cars, maps, and cosmetics. */
-  /** The next map to open by level: { id, label, level, xpToGo }, or null when all are open. */
+  /** The next map to open: { id, label, level, xpToGo, cost, crToGo, ready }, or null when all are owned. */
   nextMap() {
     const next = Object.entries(MAP_UNLOCKS)
-      .filter(([id]) => MAPS[id] && !this.isMapUnlocked(id))
+      .filter(([id]) => MAPS[id] && !this.isMapOwned(id))
       .sort((a, b) => a[1].level - b[1].level)[0];
     if (!next) return null;
     const [id, gate] = next;
-    return { id, label: MAPS[id].label, level: gate.level, xpToGo: Math.max(0, xpForLevel(gate.level) - this.profile.xp) };
+    const cost = gate.cost || 0;
+    return {
+      id,
+      label: MAPS[id].label,
+      level: gate.level,
+      xpToGo: Math.max(0, xpForLevel(gate.level) - this.profile.xp),
+      cost,
+      crToGo: Math.max(0, cost - this.credits),
+      ready: this.level >= gate.level && this.credits >= cost,
+    };
   }
 
   nextUnlock() {
@@ -631,7 +680,9 @@ export class Career {
     }
     for (const map of Object.values(MAPS)) {
       const gate = MAP_UNLOCKS[map.id];
-      if (gate && !this.isMapUnlocked(map.id)) candidates.push({ label: `${map.label} map`, slot: 'map', level: gate.level });
+      if (gate && this.level < gate.level && !this.isMapOwned(map.id)) {
+        candidates.push({ label: `${map.label} map`, slot: 'map', level: gate.level, cost: gate.cost || 0 });
+      }
     }
     for (const def of UNLOCKS) {
       if (def.requires?.level && !this.isUnlocked(def)) candidates.push({ label: def.label, slot: def.slot, level: def.requires.level });
@@ -643,6 +694,7 @@ export class Career {
       label: next.label,
       slot: next.slot,
       level: next.level,
+      cost: next.cost || 0,
       xpToGo: Math.max(0, Math.ceil(xpForLevel(next.level) - this.profile.xp)),
     };
   }
@@ -686,7 +738,7 @@ export class Career {
   progressionUnlockedIds() {
     const set = this.unlockedIds();
     for (const car of CARS) if (this.isCarUnlocked(car.id)) set.add(`car:${car.id}`);
-    for (const map of Object.values(MAPS)) if (this.isMapUnlocked(map.id)) set.add(`map:${map.id}`);
+    for (const map of Object.values(MAPS)) if (this.isMapOwned(map.id)) set.add(`map:${map.id}`);
     for (const f of FEATURE_UNLOCKS) if (this.isFeatureUnlocked(f.id)) set.add(`feature:${f.id}`);
     return set;
   }
@@ -705,7 +757,7 @@ export class Career {
     }
     for (const map of Object.values(MAPS)) {
       const id = `map:${map.id}`;
-      if (this.knownUnlocks.has(id) || !this.isMapUnlocked(map.id)) continue;
+      if (this.knownUnlocks.has(id) || !this.isMapOwned(map.id)) continue;
       this.knownUnlocks.add(id);
       const entry = { id, label: `${map.label} map`, slot: 'map' };
       track('map_unlock', { map: map.id, level: this.levelInfo().level });
@@ -804,7 +856,15 @@ export class Career {
     for (const car of CARS) carUpgrades[car.id] = this.carUpgrades(car.id);
     const maps = {};
     for (const id of Object.keys(MAPS)) {
-      maps[id] = { unlocked: this.isMapUnlocked(id), requirement: this.mapRequirementText(id), level: MAP_UNLOCKS[id]?.level || 1 };
+      const gate = MAP_UNLOCKS[id] || { level: 1, cost: 0 };
+      maps[id] = {
+        unlocked: this.isMapOwned(id),
+        onTrial: this.trialMap === id,
+        requirement: this.mapRequirementText(id),
+        level: gate.level,
+        cost: gate.cost || 0,
+        canBuy: this.canBuyMap(id).ok,
+      };
     }
     const features = {};
     for (const f of FEATURE_UNLOCKS) features[f.id] = { unlocked: this.isFeatureUnlocked(f.id), level: f.level, label: f.label, summary: f.summary };

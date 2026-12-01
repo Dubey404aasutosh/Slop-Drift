@@ -1,7 +1,7 @@
 // Career (progression) tests: node tests/career.test.mjs
 import { Career, formatTarget, sanitizeName } from '../src/meta/Career.js';
 import {
-  ACHIEVEMENTS, CAR_UNLOCKS, CONTRACT_REWARD, CREDITS, MASTERY_STARS, MASTERY_STAR_CREDITS, streakBoost, FEATURE_UNLOCKS, MAP_UNLOCKS, MEDAL_TARGETS,
+  ACHIEVEMENTS, AD_CREDIT_PACK, CAR_UNLOCKS, CONTRACT_REWARD, CREDITS, DAILY_CHECKIN_REWARDS, MASTERY_STARS, MASTERY_STAR_CREDITS, streakBoost, FEATURE_UNLOCKS, MAP_UNLOCKS, MEDAL_TARGETS,
   MUSSOORIE_MEDAL_TARGETS, TRACK_MEDAL_TARGETS, UNLOCKS, XP, levelForXp, medalTargets, xpForLevel,
 } from '../src/meta/catalog.js';
 import { trackKey, parseTrackKey, modeOfTrack } from '../src/meta/trackKey.js';
@@ -154,11 +154,12 @@ freshEarly.addCredits(CAR_UNLOCKS.thar.earlyCost, 'Test');
 const early = freshEarly.buyCarEarly('thar');
 check('early unlock buys locked car with credits', early.ok && freshEarly.isCarUnlocked('thar') && freshEarly.profile.cosmetics.car === 'thar');
 
+career.addCredits(1500, 'Test');
 const upg1 = career.buyUpgrade('hatch', 'engine');
 check('stage 1 engine upgrade installs at Level 1 and unlocks First Wrench', upg1.ok && career.carUpgrades('hatch').engine === 1 && Boolean(career.profile.achievements['first-upgrade']));
-check('stage 2 engine upgrade blocked below level 5', career.buyUpgrade('hatch', 'engine').reason === 'level-locked');
-career.addXp(xpForLevel(14));
-check('levels never open cars: level 14 still has only the Rally Hatch', career.isCarUnlocked('hatch') && CARS.filter((car) => car.id !== 'hatch').every((car) => !career.isCarUnlocked(car.id)));
+check('stage 2 engine upgrade blocked below level 6', career.buyUpgrade('hatch', 'engine').reason === 'level-locked');
+career.addXp(xpForLevel(15));
+check('levels never open cars: level 15 still has only the Rally Hatch', career.isCarUnlocked('hatch') && CARS.filter((car) => car.id !== 'hatch').every((car) => !career.isCarUnlocked(car.id)));
 career.addCredits(CARS.reduce((sum, car) => sum + (CAR_UNLOCKS[car.id]?.earlyCost || 0), 0));
 for (const car of CARS) if (!career.isCarUnlocked(car.id)) career.buyCarEarly(car.id);
 check('every car opens with Chai Credits', CARS.every((car) => career.isCarUnlocked(car.id) && career.setCosmetic('car', car.id)));
@@ -197,16 +198,16 @@ career = new Career({ storage: memoryStorage(), now });
 check('cannot pick a locked paint', career.setCosmetic('paint', 'midnight') === false && career.profile.cosmetics.paint === 'pearl');
 check('can pick a free paint', career.setCosmetic('paint', 'ember') === true && career.profile.cosmetics.paint === 'ember');
 check('custom number locked at level 1', career.setCosmetic('number', '9') === false);
-career.addXp(xpForLevel(5));
-check('custom number after level 5', career.setCosmetic('number', '9x9') === true && career.profile.cosmetics.number === '99');
+career.addXp(xpForLevel(6));
+check('custom number after level 6', career.setCosmetic('number', '9x9') === true && career.profile.cosmetics.number === '99');
 check('retired smoke colours cannot be equipped', !career.setCosmetic('smoke', 'cyan'));
 check('silver rims always allowed', career.setCosmetic('rim', 'silver'));
 const garage = career.garage();
 check('garage lists every unlock plus silver rims, no neon and cars', garage.items.length === UNLOCKS.length + 2 + CARS.length
   && garage.items.some((i) => i.id === 'rim:silver') && garage.items.some((i) => i.id === 'neon:off') && !garage.items.some((i) => i.slot === 'smoke'));
 check('neon is off by default and always switchable off', garage.selected.neon === 'off' && career.setCosmetic('neon', 'off'));
-check('cyan neon fits at level 5', career.setCosmetic('neon', 'cyan') && career.profile.cosmetics.neon === 'cyan');
-check('ice neon locked until level 12', career.setCosmetic('neon', 'ice') === false && career.profile.cosmetics.neon === 'cyan');
+check('cyan neon fits at level 6', career.setCosmetic('neon', 'cyan') && career.profile.cosmetics.neon === 'cyan');
+check('ice neon locked until level 14', career.setCosmetic('neon', 'ice') === false && career.profile.cosmetics.neon === 'cyan');
 check('rainbow neon needs the night achievement', career.setCosmetic('neon', 'rainbow') === false);
 check('unknown neon rejected', career.setCosmetic('neon', 'plaid') === false);
 check('rally hatch is the default car', garage.selected.car === 'hatch');
@@ -495,7 +496,7 @@ check('it starts slow and is faster on the straights than in the turns', speeds[
 check('it faces along the road', fwd.x * tangent.tx + fwd.z * tangent.tz > 0.95);
 check('two laps end back at the start line', pos.distanceTo(startPos) < 6, pos.distanceTo(startPos).toFixed(1));
 
-// --- tougher economy: maps open by level, a race does not skip levels, old saves keep their unlocks
+// --- tougher economy: maps require level + CR, a race does not skip levels, old saves keep their unlocks
 const eco = new Career({ storage: memoryStorage(), now, mapId: 'mussoorie' });
 eco.beginRun({ modeId: 'sprint' });
 for (let i = 0; i < 60 * 110; i += 1) eco.trackFrame(1 / 60, state(27), noDrift); // a ~2 min, 3 km race
@@ -507,20 +508,36 @@ const fresh = new Career({ storage: memoryStorage(), now, mapId: 'mussoorie' });
 {
   const { UPGRADE_SLOTS } = await import('../src/vehicle/upgradeTuning.js');
   const cheapestStage1 = Math.min(...UPGRADE_SLOTS.map((slot) => slot.stages[0].cost));
-  check('a new career can afford a Stage 1 upgrade before its first race', fresh.credits >= cheapestStage1, `${fresh.credits} CR vs ${cheapestStage1}`);
-  check('one ordinary race pays at least another Stage 1 upgrade', ecoSummary.creditsGained >= cheapestStage1, `${ecoSummary.creditsGained} CR`);
+  check('a new career must earn credits before buying its first Stage 1 upgrade', fresh.credits < cheapestStage1, `${fresh.credits} CR vs ${cheapestStage1}`);
+  check('one ordinary race pays meaningful credits without granting a full Stage 1 upgrade at once', ecoSummary.creditsGained >= CREDITS.finish && ecoSummary.creditsGained < cheapestStage1, `${ecoSummary.creditsGained} CR vs ${cheapestStage1}`);
 }
-check('Alpine opens at level 2, not before', !fresh.isMapUnlocked('alpine') && (() => { fresh.addXp(xpForLevel(2)); return fresh.isMapUnlocked('alpine'); })());
-check('the first race already opens the second map', ecoSummary.xpGained >= xpForLevel(2) ? eco.isMapUnlocked('alpine') : true, `${ecoSummary.xpGained} XP`);
-check('map ladder opens a new map at L2, L3, L4, L6, L8, L10', ['mussoorie', 'alpine', 'fujimi', 'tokyo', 'jungle', 'hollow', 'apex'].map((id) => MAP_UNLOCKS[id].level).join() === '1,2,3,4,6,8,10');
+check('Alpine requires Level 3 and CR before opening', (() => {
+  if (fresh.isMapUnlocked('alpine')) return false;
+  fresh.addXp(xpForLevel(2));
+  if (fresh.isMapUnlocked('alpine') || fresh.canBuyMap('alpine').reason !== 'level-too-low') return false;
+  fresh.addXp(xpForLevel(3) - fresh.profile.xp);
+  if (fresh.isMapUnlocked('alpine') || fresh.canBuyMap('alpine').reason !== 'insufficient-credits') return false;
+  fresh.addCredits(MAP_UNLOCKS.alpine.cost, 'Test');
+  const crBefore = fresh.credits;
+  const bought = fresh.buyMap('alpine');
+  return bought.ok && fresh.isMapUnlocked('alpine') && fresh.credits === crBefore - MAP_UNLOCKS.alpine.cost;
+})());
+check('the first race does not already unlock the second map', !eco.isMapUnlocked('alpine'), `${ecoSummary.xpGained} XP`);
+check('map ladder opens a new map at L1, L3, L5, L7, L10, L12, L15 with rising CR prices',
+  ['mussoorie', 'alpine', 'fujimi', 'tokyo', 'jungle', 'hollow', 'apex'].map((id) => MAP_UNLOCKS[id].level).join() === '1,3,5,7,10,12,15'
+  && ['alpine', 'fujimi', 'tokyo', 'jungle', 'hollow', 'apex'].every((id, i, arr) => MAP_UNLOCKS[id].cost > 0 && (i === 0 || MAP_UNLOCKS[id].cost > MAP_UNLOCKS[arr[i - 1]].cost)));
 const v1 = memoryStorage();
 v1.setItem('slop-drift-profile-v1', JSON.stringify({ version: 1, xp: 900, credits: 500, medals: {} }));
 const v1c = new Career({ storage: v1, now });
 check('a v1 save keeps maps and cars its old level had opened', v1c.level < 5 && v1c.isMapUnlocked('fujimi') && v1c.isCarUnlocked('tokyo'));
 const v2 = memoryStorage();
-v2.setItem('slop-drift-profile-v1', JSON.stringify({ version: 2, xp: xpForLevel(6), credits: 0, medals: {} }));
+v2.setItem('slop-drift-profile-v1', JSON.stringify({ version: 2, xp: Math.round(180 * Math.pow(5, 1.75)), credits: 0, medals: {} }));
 const v2c = new Career({ storage: v2, now });
 check('a v2 save keeps the cars its level had opened before cars went credits-only', v2c.isCarUnlocked('thar') && v2c.isCarUnlocked('tokyo') && !v2c.isCarUnlocked('raijin'));
+const v3 = memoryStorage();
+v3.setItem('slop-drift-profile-v1', JSON.stringify({ version: 3, xp: Math.round(180 * Math.pow(3, 1.75)), credits: 0, medals: {} }));
+const v3c = new Career({ storage: v3, now });
+check('a v3 save keeps maps its old level had opened without charging credits retroactively', v3c.isMapUnlocked('alpine') && v3c.isMapUnlocked('fujimi') && v3c.isMapUnlocked('tokyo') && !v3c.isMapUnlocked('jungle'));
 
 // --- speed traps: PBs, target clears, Radar Breaker achievement & persistence
 const st = new Career({ storage: memoryStorage(), now });
@@ -572,23 +589,23 @@ check('clearing 5 speed traps awards Radar Breaker and persists', Boolean(st.pro
   }
   const day7 = ci.claimCheckIn();
   check('check-in day 7 grants Grand Prize wrap, XP, credits and car unlock',
-    day7 && day7.day === 7 && day7.creditsGained >= 2500 && day7.xpGained === 500
+    day7 && day7.day === 7 && day7.creditsGained >= DAILY_CHECKIN_REWARDS[6].credits && day7.xpGained === DAILY_CHECKIN_REWARDS[6].xp
     && ci.isUnlocked(UNLOCKS.find((u) => u.id === 'paint:legend-7'))
     && Boolean(day7.carUnlocked));
 
   // Cycle 2 scaling & missed day streak rescue
   dClock = new Date(dClock.getTime() + 86400000);
   const c2 = ci.checkInStatus();
-  check('after day 7, cycle 2 starts at day 1 with scaled rewards', c2.cycle === 2 && c2.currentDay === 1 && c2.days[0].credits > 150);
+  check('after day 7, cycle 2 starts at day 1 with scaled rewards', c2.cycle === 2 && c2.currentDay === 1 && c2.days[0].credits > DAILY_CHECKIN_REWARDS[0].credits);
   ci.claimCheckIn(); // Cycle 2 Day 1
   dClock = new Date(dClock.getTime() + 3 * 86400000); // miss 2 days
   check('missing days marks streak broken and rescue restores it',
     ci.checkInStatus().streakBroken === true && ci.rescueCheckInStreak()?.currentDay === 2);
 
-  // Ad credit daily pack cap (5/day)
+  // Ad credit daily pack cap
   let packs = 0;
   while (ci.claimAdCredits()) packs += 1;
-  check('ad credit pack caps at 5 claims per day', packs === 5 && !ci.adCreditOffer().ready);
+  check('ad credit pack caps at configured daily limit', packs === AD_CREDIT_PACK.dailyCap && !ci.adCreditOffer().ready);
 
   // Time-extended run caps medal at Bronze and skips PB bonus
   const extCareer = new Career({ storage: memoryStorage(), now: () => new Date('2026-12-02T10:00:00Z') }); // Wednesday (non-weekend)

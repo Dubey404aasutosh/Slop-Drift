@@ -115,16 +115,16 @@ test('formatTarget', () => {
 });
 
 test('medalFor uses MEDAL_TARGETS direction', () => {
-  assert.equal(medalFor('sprint', 160), 'gold');
-  assert.equal(medalFor('sprint', 157), 'author');
+  assert.equal(medalFor('sprint', 155), 'gold');
+  assert.equal(medalFor('sprint', 149), 'author');
   assert.equal(medalFor('sprint', 300), null);
-  assert.equal(medalFor('drift', 4000), 'silver');
+  assert.equal(medalFor('drift', 5000), 'silver');
   assert.equal(medalFor('drift', 100), null);
   assert.equal(medalFor('roam', 1), null);
   // Per map: a Mussoorie sprint time is judged against the Mussoorie targets.
-  assert.equal(medalFor('sprint', 160, 'alpine'), 'gold');
-  assert.equal(medalFor('sprint', 160, 'mussoorie'), null);
-  assert.equal(medalFor('sprint', 92, 'mussoorie'), 'gold');
+  assert.equal(medalFor('sprint', 155, 'alpine'), 'gold');
+  assert.equal(medalFor('sprint', 155, 'mussoorie'), null);
+  assert.equal(medalFor('sprint', 88, 'mussoorie'), 'gold');
 });
 
 test('validateName', () => {
@@ -198,7 +198,9 @@ test('GarageUi car metadata, sorting, ratings and drivetrain SVG', () => {
   assert.ok(dynoGraphSvg(tel).includes('<svg') && dynoGraphSvg(tel).includes('TORQUE NM') && dynoGraphSvg(tel).includes('POWER HP'));
   assert.ok(boostDialSvg(tel.switches.dialNorm).includes('<svg') && boostDialSvg(tel.switches.dialNorm).includes('sdh-dial-svg'));
   const markup = garageHubMarkup();
-  assert.ok(markup.includes('GARAGE <em>//</em> TUNING') && markup.includes('data-g="tuneDyno"') && markup.includes('data-g="tunePins"'));
+  assert.ok(markup.includes('GARAGE <em>//</em> TUNING') && markup.includes('data-g="tunePins"'));
+  assert.ok(!markup.includes('data-g="tuneDyno"'), 'tuning buys straight from the part cards; no dyno side panel');
+  assert.ok(markup.includes('data-act="garage-ad-credits"'), 'the ad credits button stays in the tuning tray');
 });
 
 test('loading screen backdrop, map subtitles and 3D TitleFx drift helpers', () => {
@@ -316,6 +318,7 @@ test('hud.css keeps map chooser, tabs, and garage responsive on phone portrait, 
   assert.ok(hudCss.includes('@media (max-height: 540px)'), 'phone landscape and short-tab breakpoint present');
   assert.ok(hudCss.includes('touch-action: none'), '3D garage stage handles touch orbit without page scroll');
   assert.ok(hudCss.includes('.sdh-forza-drone .sdh-map-shot { width: 100%; height: 100%;'), 'drone preview fits container');
+  assert.ok(hudCss.includes('.sdh-map-buy'), 'map unlock CTA styling present');
 });
 
 test('adaptive hardware quality detection, underglow slot caps, and idle Effects fast path', () => {
@@ -420,7 +423,26 @@ test('quiet driving: career pop-ups wait for the run to end, and the finish tick
   hud.notify({ type: 'daily', title: 'Daily challenge done', xp: 200 });
   assert.equal(hud.shown.length, 0, 'nothing pops while driving');
   hud.setDriving(false, 'finish');
-  assert.deepEqual(hud.shown.map((e) => e.title), ['Daily challenge done'], 'after a finish only what the ticket does not list');
+  assert.deepEqual(hud.shown.map((e) => e.title), ['Off the Line', 'Daily challenge done'], 'after a finish: achievements and the rest come in; the level bar is on the ticket');
+
+  // Mid-race only warnings show; highlights marked 'keep' wait for the results screen.
+  hud.shown = [];
+  hud.hudMode = 'race';
+  hud.toastsEl = { querySelectorAll: () => [], appendChild() { hud.toasted = (hud.toasted || 0) + 1; }, children: [], style: {} };
+  hud.later = () => {};
+  hud.q = () => null;
+  const realDocument = globalThis.document;
+  globalThis.document = { createElement: () => ({ classList: { add() {} } }) };
+  hud.setDriving(true);
+  hud.toast('Lap 1  1:02.31', 'good');
+  hud.toast('Speed trap cleared · +40 CR', 'good', { race: 'keep' });
+  assert.equal(hud.toasted || 0, 0, 'race: good and info notices stay off the road');
+  hud.toast('Off track too long', 'warn');
+  assert.equal(hud.toasted, 1, 'race: warnings still show');
+  globalThis.document = realDocument;
+  hud.setDriving(false, 'finish');
+  assert.deepEqual(hud.shown.map((e) => e.title), ['Speed trap cleared · +40 CR'], 'the kept highlight shows after the finish');
+  hud.hudMode = 'calm';
 
   hud.shown = [];
   hud.setDriving(true);

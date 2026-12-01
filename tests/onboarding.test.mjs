@@ -85,8 +85,10 @@ check('takeChallenge prefers CrazyGames invite params', (() => {
   check('step 1: build speed', lesson.update({ speedKmh: 60 }, {})?.step === 0 && lesson.step === 1);
   check('step 2: kick the back out', lesson.update({ speedKmh: 60 }, { active: true })?.step === 1 && lesson.step === 2);
   check('a wipeout does not count as banking', lesson.update({}, { event: 'wipeout', lastDriftScore: 0 }) === null);
-  const last = lesson.update({}, { event: 'drift_end', lastDriftScore: 340 });
-  check('step 3: bank it, and the lesson is done', last?.step === 2 && last.done === true && lesson.done);
+  check('step 3: bank it', lesson.update({}, { event: 'drift_end', lastDriftScore: 340 })?.step === 2 && !lesson.done);
+  check('step 4 waits for the nitro to be fired', lesson.update({ boosting: false }, {}) === null);
+  const last = lesson.update({ boosting: true }, {});
+  check('step 4: fire the nitro, and the lesson is done', last?.step === 3 && last.done === true && lesson.done);
   const again = new DriftLesson(store);
   check('done is remembered across sessions', again.done && again.startRun() === false);
 }
@@ -101,7 +103,16 @@ check('takeChallenge prefers CrazyGames invite params', (() => {
   check(`it stops nagging after ${LESSON_MAX_RUNS} runs`, resumed.done && resumed.startRun() === false);
 }
 check('players with finished races before the lesson skip it', new DriftLesson(memoryStorage(), { experienced: true }).startRun() === false);
-check('three steps, each with keyboard and touch copy', LESSON_STEPS.length === 3 && LESSON_STEPS.every((s) => s.keys && s.touch));
+check('four steps, each with keyboard and touch copy', LESSON_STEPS.length === 4 && LESSON_STEPS.every((s) => s.keys && s.touch));
+{
+  const lesson = new DriftLesson(memoryStorage());
+  lesson.startRun();
+  lesson.update({ speedKmh: 60 }, {});
+  lesson.update({}, { active: true });
+  lesson.update({}, { event: 'drift_end', lastDriftScore: 200 });
+  check('no N2O kit: the nitro step passes on the next banked drift', lesson.update({ noKit: true }, {}) === null
+    && lesson.update({ noKit: true }, { event: 'drift_end', lastDriftScore: 150 })?.done === true);
+}
 const { COACH_SCENES, COACH_TITLES } = await import('../src/ui/coachScenes.js');
 check('every Drift School step has an animated scene and a title', COACH_SCENES.length === LESSON_STEPS.length && COACH_TITLES.length === LESSON_STEPS.length && COACH_SCENES.every((svg) => svg.startsWith('<svg') && svg.includes('<animate')));
 check('storage blocked: the lesson still works for the session', (() => {

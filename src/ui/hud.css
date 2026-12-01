@@ -957,8 +957,8 @@
 .sdh-map-stage-chips { display: flex; flex-wrap: wrap; gap: 0.22em 0.28em; margin: 0.2em 0 0; padding: 0; list-style: none; }
 .sdh-map-chip { padding: 0.05em 0.42em 0; border: 2px solid rgba(237, 230, 211, 0.45); color: var(--chalk); font-size: 0.74em; font-weight: 700; letter-spacing: 0.03em; white-space: nowrap; }
 .sdh-map-chip.is-count { border-color: var(--marigold); color: var(--marigold); }
-.sdh-map-go { justify-content: center; width: 100%; margin-top: 0.5em; min-height: 2.3em; padding: 0.3em 0.7em 0.2em; font-size: 0.92em; }
-.sdh-map-go .sdh-ico { width: 1.1em; height: 1.1em; }
+.sdh-map-go, .sdh-map-buy { justify-content: center; width: 100%; margin-top: 0.5em; min-height: 2.3em; padding: 0.3em 0.7em 0.2em; font-size: 0.92em; }
+.sdh-map-go .sdh-ico, .sdh-map-buy .sdh-ico { width: 1.1em; height: 1.1em; }
 .sdh-map-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8em, 100%), 1fr)); gap: 0.4em; }
 .sdh-map-tab { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.45em; min-width: 0; padding: 0.2em; border: 2px solid rgba(244, 241, 232, 0.42); background: transparent; color: var(--chalk); text-align: left; cursor: pointer; }
 .sdh-map-tab-shot { width: 2.9em; height: 1.9em; object-fit: cover; object-position: 50% 44%; border: var(--line) solid var(--rim); filter: saturate(0.8) brightness(0.88); }
@@ -2688,7 +2688,7 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
 .sdh-fe-best { font-size: 1.25em; color: var(--marigold); }
 
 .sdh-forza-launch { display: flex; gap: 0.5em; flex-wrap: wrap; }
-.sdh-forza-start, .sdh-forza-inspector .sdh-map-go { flex: 1.4 1 12em; justify-content: center; margin-top: 0; min-height: 2.9em; font-size: 1.05em; }
+.sdh-forza-start, .sdh-forza-inspector .sdh-map-go, .sdh-forza-inspector .sdh-map-buy { flex: 1.4 1 12em; justify-content: center; margin-top: 0; min-height: 2.9em; font-size: 1.05em; }
 .sdh-forza-roam { flex: 1 1 8em; justify-content: center; }
 
 /* ------------------------------------------------------------------ Events Tab inside Hub */
@@ -3041,7 +3041,8 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
 
 .sdh-forza-region.is-locked .sdh-forza-region-img { filter: brightness(0.48) saturate(0.4); }
 .sdh-forza-region-badge.is-locked { background: var(--board); color: var(--marigold); border-color: var(--marigold); }
-.sdh-map-go:disabled { opacity: 0.55; cursor: not-allowed; filter: grayscale(0.4); }
+.sdh-forza-region-badge.is-ready { background: var(--marigold); color: var(--ink); border-color: var(--rim); }
+.sdh-map-go:disabled, .sdh-map-buy:disabled { opacity: 0.55; cursor: not-allowed; filter: grayscale(0.4); }
 
 .sdh-garage-upgrades { display: flex; flex-direction: column; gap: 0.55em; min-height: 0; }
 .sdh-upgrades-cr { padding: 0.14em 0.5em 0.08em; border: var(--line) solid var(--rim); background: var(--marigold); color: var(--ink); font-size: 0.86em; font-weight: 700; }
@@ -3888,8 +3889,8 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
 .sdh .sdh-forza-pin.is-selected { background: var(--marigold); }
 .sdh .sdh-map-stage-chips { display: none; }
 .sdh .sdh-forza-launch { justify-content: flex-end; align-items: stretch; gap: 0.7em; }
-.sdh .sdh-forza-start, .sdh .sdh-map-go { flex: 0 1 18em; min-height: 2.3em; justify-content: space-between; font-size: 1.7em; padding: 0.2em 1em 0.1em; }
-.sdh .sdh-map-go { font-size: 1.15em; min-height: 3.2em; flex-basis: 24em; }
+.sdh .sdh-forza-start, .sdh .sdh-map-go, .sdh .sdh-map-buy { flex: 0 1 18em; min-height: 2.3em; justify-content: space-between; font-size: 1.7em; padding: 0.2em 1em 0.1em; }
+.sdh .sdh-map-go, .sdh .sdh-map-buy { font-size: 1.15em; min-height: 3.2em; flex-basis: 18em; justify-content: center; gap: 0.45em; }
 .sdh .sdh-forza-roam { flex: 0 1 10em; font-size: 1.05em; }
 
 /* ---------------------------------------------------------------- World Tour (events) */
@@ -4298,7 +4299,7 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
 .sdh .sdh-forza-launch { flex: none; flex-wrap: nowrap; }
 .sdh .sdh-forza-start { font-size: 1.45em; min-height: 2.2em; }
 .sdh .sdh-forza-roam { min-height: 3.1em; }
-.sdh .sdh-map-go > span { white-space: normal; line-height: 1.15; }
+.sdh .sdh-map-go > span, .sdh .sdh-map-buy > span { white-space: normal; line-height: 1.15; }
 
 /* ---------------------------------------------------------------- Results: readable rewards, a footer that matches the panel */
 .sdh .sdh-panel-foot { background: #0f0f10; border-top: 1px solid var(--sd-edge); }
@@ -5335,6 +5336,7 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
   }
   .sdh .sdh-forza-start,
   .sdh .sdh-map-go,
+  .sdh .sdh-map-buy,
   .sdh .sdh-forza-roam {
     min-width: 0;
     flex: 1 1 8.5em;
@@ -5583,6 +5585,7 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
   .sdh .sdh-forza-launch { flex-wrap: wrap; }
   .sdh .sdh-forza-start,
   .sdh .sdh-map-go,
+  .sdh .sdh-map-buy,
   .sdh .sdh-forza-roam {
     min-width: 0;
     flex: 1 1 auto;
@@ -6832,3 +6835,328 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
   .sdh-sm-medal small { display: none; }
   .sdh .sdh-forza-view .sdh-forza-canvas-wrap { display: flex; flex: 1 1 auto; min-height: 5em; }
 }
+
+/* ==================================================================
+   TUNING v3 (2026-12-02): no dyno side panel. The car gets the full width and each part card carries
+   a big shaded illustration, its next stage and an UPGRADE · price button.
+   ================================================================== */
+.sdh .sdh-garage-view.is-tuning .sdh-garage-main { grid-template-columns: minmax(0, 1fr); }
+.sdh .sdh-garage-view.is-tuning .sdh-gtray { min-height: 0; }
+.sdh .sdh-upg-select {
+  display: grid; grid-template-columns: 7.4em minmax(0, 1fr); grid-template-rows: auto auto 1fr;
+  column-gap: 0.75em; row-gap: 0.3em; padding: 0.6em 0.75em 2.9em; height: 100%;
+}
+.sdh .sdh-upg-art {
+  grid-column: 1; grid-row: 1 / span 3; align-self: center; height: 5.2em; margin: 0; border: 0;
+  background: radial-gradient(ellipse at 50% 55%, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+}
+.sdh .sdh-part-svg { height: 100%; width: 100%; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.7)); }
+.sdh .sdh-upg-cap { grid-column: 2; grid-row: 1; }
+.sdh .sdh-upg-title { font-size: 1em; }
+.sdh .sdh-upg-foot { grid-column: 2; grid-row: 2; flex-direction: column; align-items: flex-start; gap: 0.2em; padding-right: 0; }
+.sdh .sdh-upg-stage { font-size: 0.72em; }
+.sdh .sdh-upg-effect {
+  font-size: 0.76em; line-height: 1.3; white-space: normal;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.sdh .sdh-upg-cost { right: 0.75em; bottom: 0.6em; padding: 0.42em 0.95em 0.32em; font-size: 0.92em; }
+.sdh .sdh-upg-cost.is-short { border-color: rgba(242, 176, 30, 0.45); color: var(--marigold); background: rgba(25, 28, 34, 0.92); }
+.sdh .sdh-upg-card:hover .sdh-part-svg { transform: scale(1.06) rotate(-2deg); }
+.sdh .sdh-part-svg { transition: transform 0.25s var(--snap); }
+.sdh-garage-upgrades .sdh-gtray-head .sdh-ad-cr-btn { margin-left: auto; min-height: 2em; font-size: 0.8em; }
+
+/* Tablets and phones (portrait): cards scroll sideways, picture on top. */
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .sdh .sdh-upg-select { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; padding: 0.5em 0.6em 2.7em; }
+  .sdh .sdh-upg-art { grid-column: 1; grid-row: 2; height: 4.4em; }
+  .sdh .sdh-upg-cap { grid-column: 1; grid-row: 1; }
+  .sdh .sdh-upg-foot { grid-column: 1; grid-row: 3; }
+  .sdh .sdh-upg-cost { left: 0.6em; right: 0.6em; justify-content: center; }
+  .sdh .sdh-upg-card { flex: 0 0 clamp(11.5em, 46vw, 14em); }
+}
+/* Phones held sideways: compact cards, small picture beside the text. */
+@media (max-height: 540px) and (min-aspect-ratio: 1/1) {
+  .sdh .sdh-garage-view.is-tuning .sdh-garage-main { grid-template-columns: minmax(0, 1fr); }
+  .sdh .sdh-upg-art { display: grid; grid-column: 1; grid-row: 1 / span 2; height: 3em; }
+  .sdh .sdh-upg-select { grid-template-columns: 4.4em minmax(0, 1fr); grid-template-rows: auto auto; padding: 0.35em 0.5em 2.3em; column-gap: 0.45em; }
+  .sdh .sdh-upg-cap { grid-column: 2; grid-row: 1; }
+  .sdh .sdh-upg-foot { grid-column: 2; grid-row: 2; }
+  .sdh .sdh-upg-effect { -webkit-line-clamp: 1; font-size: 0.68em; }
+  .sdh .sdh-upg-title { font-size: 0.85em; }
+  /* The price sits beside the text, not over it: cards here are only one line tall. */
+  .sdh .sdh-upg-card { flex: 0 0 19.5em; flex-direction: row; align-items: center; }
+  .sdh .sdh-upg-select { flex: 1 1 auto; min-width: 0; padding: 0.35em 0.4em 0.35em 0.5em; }
+  .sdh .sdh-upg-cost { position: static; flex: none; margin-right: 0.5em; font-size: 0.74em; padding: 0.4em 0.6em 0.3em; }
+}
+
+/* ==================================================================
+   DRIFT SCHOOL v3 (2026-12-02): a light, quiet card that reads as a lesson rather than game chrome.
+   Paper white, ink text, one teal accent; the scene sits on a pale road. Four steps (driftLesson.js).
+   ================================================================== */
+.sdh .sdh-howto.sdh-coach {
+  --cs-bg: rgba(247, 246, 242, 0.97);
+  --cs-ink: #15161a;
+  --cs-sub: #62656d;
+  --cs-line: rgba(21, 22, 26, 0.1);
+  --cs-accent: #12a7bd;
+  width: min(21em, 84vw);
+  gap: 0.6em;
+  padding: 0.85em 0.95em 0.8em;
+  border-radius: 14px;
+  background: var(--cs-bg);
+  color: var(--cs-ink);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28), 0 1px 0 rgba(255, 255, 255, 0.6) inset;
+}
+.sdh .sdh-coach .sdh-coach-head { font: 700 0.7em/1 var(--font-ui); font-style: normal; letter-spacing: 0.18em; color: var(--cs-sub); }
+.sdh .sdh-coach .sdh-coach-pips { gap: 0.35em; }
+.sdh .sdh-coach .sdh-coach-pips i { width: 0.5em; height: 0.5em; border-radius: 50%; transform: none; background: var(--cs-line); }
+.sdh .sdh-coach .sdh-coach-pips i.is-done { background: var(--cs-accent); }
+.sdh .sdh-coach .sdh-coach-count { color: var(--cs-sub); opacity: 1; font-size: 0.95em; }
+.sdh .sdh-coach .sdh-coach-stage { border-radius: 10px; background: #eceef1; min-height: 6em; }
+.sdh-coach[data-cur="3"] [data-scene="3"] { opacity: 1; }
+.sdh .sdh-coach .sdh-coach-title { font: 800 1.15em/1.1 var(--font-ui); font-style: normal; letter-spacing: 0.02em; color: var(--cs-ink); }
+.sdh .sdh-coach .sdh-coach-steps li > span { font-size: 0.9em; color: var(--cs-sub); }
+.sdh .sdh-coach .sdh-coach-keys kbd {
+  color: var(--cs-ink); background: #fff; border: 1.5px solid rgba(21, 22, 26, 0.35); border-bottom-width: 3px;
+  border-radius: 5px; box-shadow: none; padding: 0 0.4em; font-weight: 800;
+}
+.sdh .sdh-coach .sdh-coach-done .sdh-coach-title { color: var(--cs-accent); }
+.sdh .sdh-coach .sdh-coach-done span { color: var(--cs-sub); }
+.sdh .sdh-coach .sdh-coach-foot { border-top-color: var(--cs-line); color: var(--cs-sub); opacity: 1; }
+.sdh .sdh-coach .sdh-coach-foot kbd { color: var(--cs-ink); background: #fff; border-color: rgba(21, 22, 26, 0.3); }
+/* Nitro step on a car without the kit: where to get one, not which key fires it. */
+.sdh-coach-nokit { display: none; }
+.sdh-coach.no-kit li.has-nokit .sdh-coach-nokit { display: inline; }
+.sdh-coach.no-kit li.has-nokit :is(.sdh-coach-keys, .sdh-help-touch) { display: none !important; }
+/* Scene art on paper: pale road, ink car with a teal stripe, outlined keycaps that light teal. */
+.sdh-coach .cc-road { fill: #d5d8de; }
+.sdh-coach .cc-road-line { stroke: #d5d8de; }
+.sdh-coach .cc-lane { stroke: rgba(21, 22, 26, 0.35); }
+.sdh-coach .cc-streaks line { stroke: rgba(21, 22, 26, 0.35); }
+.sdh-coach .cc-marks { stroke: rgba(21, 22, 26, 0.28); }
+.sdh-coach .cc-body { fill: #15161a; }
+.sdh-coach .cc-stripe { fill: #12a7bd; }
+.sdh-coach .cc-glass { fill: rgba(255, 255, 255, 0.45); }
+.sdh-coach .cc-cap { fill: #fff; stroke: rgba(21, 22, 26, 0.4); }
+.sdh-coach .cc-cap-on { fill: #12a7bd; }
+.sdh-coach :is(.cc-k, .cc-t) { fill: #15161a; }
+.sdh-coach .cc-on { fill: #fff; }
+.sdh-coach .cc-cue { fill: #62656d; }
+.sdh-coach .cc-points { fill: #12a7bd; font-style: normal; }
+.sdh-coach .cc-flame { fill: #12a7bd; }
+.sdh-coach .cc-label { font: 700 6px/1 var(--font-ui); letter-spacing: 0.2em; fill: #62656d; }
+.sdh-coach .cc-bar { fill: rgba(21, 22, 26, 0.12); }
+.sdh-coach .cc-bar-fill { fill: #12a7bd; }
+@media (max-height: 540px) {
+  .sdh .sdh-howto.sdh-coach { width: min(17.5em, 56vw); padding: 0.6em 0.7em; font-size: 0.85em; }
+}
+
+/* ==================================================================
+   TIME'S UP (2026-12-02): when a solo race's clock runs out, a centred popup over the frozen race
+   instead of the side pause menu. One big WATCH AD · +30 S button, restart and menu under it.
+   ================================================================== */
+.sdh-timeout {
+  position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 1em;
+  background: radial-gradient(ellipse at center, rgba(10, 10, 11, 0.55) 0%, rgba(10, 10, 11, 0.85) 75%);
+  visibility: hidden; opacity: 0; pointer-events: none; transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+}
+.sdh.is-timeout .sdh-timeout { visibility: visible; opacity: 1; pointer-events: auto; transition: opacity 0.2s ease; }
+.sdh.is-timeout .sdh-panel-pause { display: none; }
+.sdh-to-card {
+  position: relative; width: min(22em, 92vw); display: flex; flex-direction: column; align-items: center; gap: 0.55em;
+  padding: 1.5em 1.4em 1.2em; text-align: center; color: var(--chalk);
+  background: linear-gradient(180deg, #19191c, #0e0e10); box-shadow: inset 0 4px 0 var(--marigold), 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+.sdh-to-clock { width: 4.4em; height: 4.4em; margin-top: -3.4em; padding: 0.5em; border-radius: 50%; background: #0e0e10; box-shadow: 0 0 0 3px var(--marigold); }
+.sdh-to-clock svg { width: 100%; height: 100%; overflow: visible; }
+.sdh-to-clock rect, .sdh-to-clock circle:last-child { fill: var(--marigold); }
+.sdh-to-knob { stroke: var(--marigold); stroke-width: 4; stroke-linecap: round; }
+.sdh-to-ring-bg { fill: none; stroke: rgba(244, 241, 232, 0.14); stroke-width: 5; }
+.sdh-to-ring { fill: none; stroke: #ff5a4e; stroke-width: 5; stroke-dasharray: 1 1; stroke-dashoffset: 0; transform: rotate(-90deg); transform-origin: 32px 36px; }
+.sdh-to-hand { stroke: var(--chalk); stroke-width: 3.5; stroke-linecap: round; transform-origin: 32px 36px; }
+.sdh-to-mode { font: 700 0.72em/1 var(--font-ui); letter-spacing: 0.22em; text-transform: uppercase; color: var(--marigold); }
+.sdh-to-title { margin: 0; font: italic 800 2.6em/0.95 var(--font-display); color: var(--chalk); padding-right: 0.1em; }
+.sdh-to-progress { width: 100%; height: 0.36em; background: rgba(244, 241, 232, 0.12); overflow: hidden; transform: skewX(var(--slant)); }
+.sdh-to-progress i { display: block; height: 100%; background: var(--marigold); transform-origin: 0 50%; transform: scaleX(0); transition: transform 0.7s 0.25s var(--snap); }
+.sdh-to-copy { margin: 0.1em 0 0.2em; font-size: 0.95em; line-height: 1.35; color: rgba(244, 241, 232, 0.82); }
+.sdh-to-extend {
+  width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.6em; min-height: 3.2em; padding: 0.5em 1em;
+  border: 0; background: var(--marigold); color: var(--ink); cursor: pointer;
+  font: italic 800 1.2em/1 var(--font-display); transform: skewX(var(--slant)); transition: transform 0.12s var(--snap), background 0.12s;
+}
+.sdh-to-extend > * { transform: skewX(var(--unslant)); }
+.sdh-to-extend b { padding: 0.2em 0.45em 0.12em; background: var(--ink); color: var(--marigold); font-size: 0.9em; }
+.sdh-to-play { display: grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--ink); color: var(--marigold); }
+.sdh-to-play svg { width: 0.8em; height: 0.8em; }
+.sdh-to-extend:hover { background: var(--chalk); }
+.sdh-to-extend:active { transform: skewX(var(--slant)) scale(0.97); }
+.sdh-to-extend[hidden] { display: none; }
+.sdh-to-left { font-size: 0.72em; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(244, 241, 232, 0.55); }
+.sdh-to-left:empty { display: none; }
+.sdh-to-row { display: flex; gap: 0.5em; width: 100%; margin-top: 0.2em; }
+.sdh-to-alt {
+  flex: 1 1 0; display: flex; align-items: center; justify-content: center; gap: 0.45em; min-height: 2.6em;
+  border: 1.5px solid rgba(244, 241, 232, 0.25); background: transparent; color: var(--chalk); cursor: pointer;
+  font: italic 800 0.95em/1 var(--font-display); transform: skewX(var(--slant)); transition: border-color 0.12s, color 0.12s;
+}
+.sdh-to-alt > * { transform: skewX(var(--unslant)); }
+.sdh-to-alt svg { width: 1em; height: 1em; }
+.sdh-to-alt:hover { border-color: var(--marigold); color: var(--marigold); }
+.sdh-timeout.is-final .sdh-to-alt[data-act="restart"] { background: var(--marigold); border-color: var(--marigold); color: var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .sdh.is-timeout .sdh-to-card { animation: sdh-to-pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+  .sdh.is-timeout .sdh-to-clock { animation: sdh-to-shake 0.5s 0.15s both; }
+  .sdh.is-timeout .sdh-to-hand { animation: sdh-to-tick 0.6s 0.1s steps(6) both; }
+  .sdh.is-timeout .sdh-to-ring { animation: sdh-to-drain 0.6s 0.1s ease-in both; }
+  .sdh.is-timeout .sdh-to-extend { animation: sdh-to-glow 1.6s 0.8s ease-in-out infinite; }
+  @keyframes sdh-to-pop { from { opacity: 0; transform: scale(0.8) translateY(1em); } to { opacity: 1; transform: none; } }
+  @keyframes sdh-to-shake { 0%, 100% { transform: none; } 20% { transform: rotate(-12deg); } 40% { transform: rotate(10deg); } 60% { transform: rotate(-6deg); } 80% { transform: rotate(3deg); } }
+  @keyframes sdh-to-tick { from { transform: rotate(-60deg); } to { transform: rotate(0deg); } }
+  @keyframes sdh-to-drain { from { stroke-dashoffset: -0.2; } to { stroke-dashoffset: -1; } }
+  /* A soft pulse on the one button that matters; transform only. */
+  @keyframes sdh-to-glow { 0%, 100% { transform: skewX(var(--slant)); } 50% { transform: skewX(var(--slant)) scale(1.035); } }
+}
+@media (max-height: 540px) {
+  .sdh-to-card { padding: 1.1em 1.1em 0.9em; gap: 0.4em; font-size: 0.85em; }
+  .sdh-to-title { font-size: 2.1em; }
+}
+
+/* ==================================================================
+   QUIET NOTICES (2026-12-02): race pop-ups match Drift School, as light pills that read at a glance and then go.
+   Only warnings show mid-race (Hud.toast); achievements and highlights wait for the results screen.
+   ================================================================== */
+.sdh {
+  --ln-bg: rgba(247, 246, 242, 0.95);
+  --ln-ink: #15161a;
+  --ln-sub: #62656d;
+  --ln-good: #12a7bd;
+  --ln-warn: #e5533d;
+}
+.sdh[data-screen="race"] .sdh-toast {
+  display: inline-flex; align-items: center; gap: 0.55em;
+  background: var(--ln-bg); color: var(--ln-ink); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+}
+.sdh[data-screen="race"] .sdh-toast::before { content: ''; flex: none; width: 0.5em; height: 0.5em; border-radius: 50%; background: var(--ln-sub); }
+.sdh[data-screen="race"] .sdh-toast.is-good, .sdh[data-screen="race"] .sdh-toast.is-warn { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22); }
+.sdh[data-screen="race"] .sdh-toast.is-good::before { background: var(--ln-good); }
+.sdh[data-screen="race"] .sdh-toast.is-warn::before { background: var(--ln-warn); }
+.sdh .sdh-cp { background: var(--ln-bg); color: var(--ln-ink); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22); }
+.sdh .sdh-cp-cap { color: var(--ln-sub); }
+.sdh .sdh-cp-sub { color: var(--ln-sub); }
+.sdh .sdh-cp-split.is-ahead { color: #0f8f6a; }
+.sdh .sdh-cp-split.is-behind { color: var(--ln-warn); }
+.sdh .sdh-slogan > span { background: var(--ln-bg); color: var(--ln-ink); border-left-color: var(--ln-good); }
+/* Career cards (achievements, unlocks, run highlights): the same paper, a tinted round icon, the XP as a teal pill. */
+.sdh .sdh-notify {
+  border: 0; outline: 0; border-radius: 14px; padding: 0.55em 0.8em 0.5em 0.55em;
+  background: var(--ln-bg); color: var(--ln-ink); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+  animation: sdh-notice-in 0.35s var(--snap);
+}
+.sdh .sdh-notify.is-medal, .sdh .sdh-notify.is-levelUp, .sdh .sdh-notify.is-daily, .sdh .sdh-notify.is-unlock { background: var(--ln-bg); color: var(--ln-ink); }
+.sdh .sdh-notify-icon { border-radius: 50%; background: rgba(18, 167, 189, 0.14); color: var(--ln-good); }
+.sdh .sdh-notify.is-unlock .sdh-notify-icon, .sdh .sdh-notify.is-medal .sdh-notify-icon { background: rgba(242, 176, 30, 0.2); color: #9a6a00; }
+.sdh .sdh-notify-icon > .sdh-ico { width: 1.3em; height: 1.3em; }
+.sdh .sdh-notify-main small { color: var(--ln-sub); font-size: 0.68em; }
+.sdh .sdh-notify-main b { font: 800 1.05em/1.2 var(--font-ui); color: var(--ln-ink); }
+.sdh .sdh-notify-main span { color: var(--ln-sub); font-size: 0.82em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sdh .sdh-notify-xp { padding: 0.25em 0.6em 0.18em; border-radius: 999px; background: var(--ln-good); color: #fff; font: 800 0.85em/1 var(--font-num); }
+
+/* ==================================================================
+   DAILY REWARDS v3 (2026-12-02): cream card like the hub's cream buttons, drawn rewards, one CLAIM.
+   Claiming stamps the tile and the window closes itself (Hud.claimCheckIn).
+   ================================================================== */
+.sdh .sdh-checkin-card {
+  --dr-bg: #f4efe2; --dr-tile: #fffaf0; --dr-ink: #15161a; --dr-sub: #6b665b; --dr-line: rgba(21, 22, 26, 0.12);
+  width: min(40em, 100%); gap: 0.8em; padding: 1.3em 1.4em 1.2em;
+  border: 0; outline: 0; border-radius: 18px; clip-path: none;
+  background: var(--dr-bg); color: var(--dr-ink);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5), inset 0 5px 0 var(--marigold);
+}
+.sdh .sdh-checkin-card .sdh-eyebrow { color: var(--dr-sub); font-style: normal; letter-spacing: 0.2em; }
+.sdh .sdh-checkin-card .sdh-title { color: var(--dr-ink); font-size: 2em; }
+.sdh .sdh-checkin-head .sdh-icon { border-radius: 50%; background: rgba(21, 22, 26, 0.07); color: var(--dr-ink); }
+.sdh .sdh-checkin-head .sdh-icon:hover { background: var(--dr-ink); color: var(--dr-bg); }
+.sdh .sdh-checkin-sub { color: var(--dr-sub); font-weight: 600; }
+.sdh .sdh-checkin-sub.is-ready { color: var(--dr-ink); }
+.sdh .sdh-checkin-sub.is-ready::before { content: ''; display: inline-block; width: 0.55em; height: 0.55em; margin-right: 0.45em; border-radius: 50%; background: var(--marigold); vertical-align: 0.05em; }
+.sdh .sdh-checkin-sub.is-broken { color: #c0412d; }
+.sdh .sdh-checkin-track { gap: 0.45em; }
+.sdh .sdh-cd {
+  position: relative; gap: 0.2em; padding: 0.55em 0.3em 0.5em; border-radius: 12px;
+  background: var(--dr-tile); border: 1px solid var(--dr-line); box-shadow: none; opacity: 1;
+}
+.sdh .sdh-cd-art { display: grid; place-items: center; width: 2.9em; height: 2.9em; }
+.sdh .sdh-cd-svg { width: 100%; height: 100%; }
+.sdh .sdh-cd-day { color: var(--dr-sub); }
+.sdh .sdh-cd b { color: var(--dr-ink); font-size: 1.15em; }
+.sdh .sdh-cd small { color: var(--dr-sub); }
+.sdh .sdh-cd.is-next { opacity: 1; }
+.sdh .sdh-cd.is-next .sdh-cd-art { opacity: 0.85; }
+.sdh .sdh-cd.is-active { background: var(--marigold); border-color: var(--marigold); box-shadow: 0 8px 20px rgba(242, 176, 30, 0.45); animation: sdh-dr-bob 1.8s ease-in-out infinite; }
+.sdh .sdh-cd.is-active :is(.sdh-cd-day, b, small) { color: var(--dr-ink); }
+.sdh .sdh-cd.is-done { background: transparent; border-style: dashed; }
+.sdh .sdh-cd.is-done > :not(.sdh-cd-day) { opacity: 0.35; }
+.sdh .sdh-cd.is-done .sdh-cd-day { color: #0f8f6a; }
+.sdh .sdh-cd.is-grand { background: #fff3d6; border-color: rgba(242, 176, 30, 0.8); }
+.sdh .sdh-cd.is-grand b { color: var(--dr-ink); }
+.sdh .sdh-cd.is-grand.is-active { background: var(--marigold); }
+.sdh .sdh-checkin-grand { color: var(--dr-sub); }
+.sdh .sdh-checkin-grand b { color: var(--dr-ink); }
+.sdh .sdh-checkin-actions { justify-content: stretch; }
+.sdh .sdh-checkin-actions[hidden] { display: none; }
+.sdh .sdh-checkin-claim {
+  flex: 1 1 auto; justify-content: center; min-height: 3em; border: 0; border-radius: 12px; transform: none;
+  background: var(--dr-ink); color: var(--marigold); box-shadow: 0 8px 20px rgba(21, 22, 26, 0.25); animation: none;
+  font: 800 1.15em/1 var(--font-ui); letter-spacing: 0.06em; text-transform: uppercase;
+}
+.sdh .sdh-checkin-claim > * { transform: none; }
+.sdh .sdh-checkin-claim:hover { background: #2a2b31; }
+.sdh .sdh-checkin-actions [data-act="checkin-rescue"] { border-radius: 12px; transform: none; background: transparent; color: var(--dr-ink); border: 1.5px solid var(--dr-line); }
+.sdh .sdh-checkin-actions [data-act="checkin-rescue"] > * { transform: none; }
+/* The claimed tile gets stamped. */
+.sdh .sdh-cd.is-stamp { animation: sdh-dr-stamp 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+.sdh .sdh-cd.is-stamp .sdh-cd-day { color: #0f8f6a; }
+.sdh .sdh-checkin-card.is-claiming .sdh-checkin-sub { visibility: hidden; }
+@keyframes sdh-dr-bob { 50% { transform: translateY(-3px); } }
+@keyframes sdh-dr-stamp { 0% { transform: scale(1); } 35% { transform: scale(1.12) rotate(-3deg); } 100% { transform: none; } }
+.sdh-cd-steam { animation: sdh-dr-steam 2.4s ease-in-out infinite; }
+@keyframes sdh-dr-steam { 0%, 100% { opacity: 0.2; transform: translateY(1px); } 50% { opacity: 0.9; transform: translateY(-1.5px); } }
+@media (prefers-reduced-motion: reduce) { .sdh .sdh-cd.is-active, .sdh .sdh-cd.is-stamp, .sdh-cd-steam { animation: none; } }
+
+/* ==================================================================
+   CHALLENGES v3 (2026-12-02): category badges drawn as hexagons in the category colour; the count ring
+   stacks done over total so "23/47" never spills out of it.
+   ================================================================== */
+.sdh .sdh-award { --gc: #f2b01e; }
+.sdh .sdh-award.is-drifting { --gc: #ff7a5c; }
+.sdh .sdh-award.is-explorer { --gc: #3cc8a0; }
+.sdh .sdh-award.is-garage { --gc: #6aa8ff; }
+.sdh .sdh-award.is-rivals { --gc: #c58bff; }
+.sdh .sdh-award-icon { flex: none; display: grid; place-items: center; width: 2.9em; height: 2.9em; border-radius: 0; background: none; }
+.sdh .sdh-award-icon .sdh-award-svg { width: 100%; height: 100%; }
+.sdh .sdh-award.is-locked .sdh-award-icon { opacity: 0.6; }
+.ab-hex { fill: color-mix(in srgb, var(--gc) 16%, transparent); stroke: var(--gc); stroke-width: 1.6; stroke-linejoin: round; }
+.ab-inner { fill: none; stroke: var(--gc); stroke-opacity: 0.3; stroke-width: 0.8; }
+.ab-fill { fill: var(--gc); }
+.ab-line { fill: none; stroke: var(--gc); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ab-thick { stroke-width: 2.6; }
+.ab-hole { fill: #1b1c20; }
+.ab-pin { fill: #f4f1e8; stroke: var(--gc); stroke-width: 1.4; }
+.ab-tick-bg { fill: #15161a; stroke: var(--gc); stroke-width: 1.4; }
+.ab-tick { fill: none; stroke: var(--gc); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sdh .sdh-award.is-done .ab-hex { fill: var(--gc); }
+.sdh .sdh-award.is-done :is(.ab-fill) { fill: #15161a; }
+.sdh .sdh-award.is-done :is(.ab-line) { stroke: #15161a; }
+.sdh .sdh-award.is-done .ab-inner { stroke: #15161a; }
+/* The progress bar and the "going" edge take the category colour too. */
+.sdh .sdh-award.is-going .sdh-award-bar i { background: var(--gc); }
+.sdh .sdh-award-main { min-width: 0; }
+.sdh .sdh-award-main b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sdh .sdh-award-side { flex: none; max-width: 46%; }
+.sdh .sdh-award-count { white-space: nowrap; font-size: 0.85em; }
+/* Ring: big done count, small total under it. */
+.sdh .sdh-panel-sub[data-panel="achievements"] .sdh-ach-ring b { display: flex; flex-direction: column; align-items: center; justify-self: center; align-self: center; margin: 0; line-height: 0.9; font-size: 1.4em; }
+.sdh .sdh-ach-count small { font: 700 0.55em/1 var(--font-num); font-style: normal; opacity: 0.7; margin-top: 0.15em; }
+.sdh .sdh-award-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.sdh .sdh-award-tabs::-webkit-scrollbar { display: none; }
+.sdh .sdh-award-tab { flex: none; }

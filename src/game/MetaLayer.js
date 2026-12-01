@@ -1,6 +1,7 @@
 import { CARS, getCar } from '../vehicle/cars.js';
 import { getMode, getNeon, getPaint, MODES } from '../config.js';
 import { CAR_UNLOCKS, RIM_OPTIONS, medalTargets } from '../meta/catalog.js';
+import { MAPS } from '../world/maps.js';
 import { LEGACY_MAP, modeOfTrack, trackKey } from '../meta/trackKey.js';
 import { GhostRecorder } from '../ghost/GhostRecorder.js';
 import { GhostPlayer } from '../ghost/GhostPlayer.js';
@@ -282,6 +283,24 @@ export class MetaLayer {
         hud.toast(res.reason === 'insufficient-credits' ? 'Not enough Chai Credits yet' : 'Cannot unlock yet', 'warn');
       }
     };
+    hud.onBuyMap = (mapId) => {
+      const res = career.buyMap(mapId);
+      if (res.ok) {
+        this.game.audio?.purchase?.();
+        this.syncNetProfile();
+        this.flushEvents();
+        this.refreshAll();
+        this.game.partyRace?.pushView?.();
+        hud.toast(`${MAPS[mapId]?.label || mapId} unlocked!`, 'good');
+      } else {
+        const msg = res.reason === 'level-too-low'
+          ? `Reach Level ${res.level} first`
+          : res.reason === 'insufficient-credits'
+            ? `Need ${res.cost?.toLocaleString('en-US')} CR`
+            : 'Cannot unlock yet';
+        hud.toast(msg, 'warn');
+      }
+    };
     hud.onTestDriveCar = (carId) => {
       const activateTrial = () => {
         if (!career.startTrialCar(carId)) return;
@@ -323,7 +342,7 @@ export class MetaLayer {
     hud.onDuel = (rivalId) => this.startDuel(rivalId);
     hud.onRaceGhost = () => {
       if (career.isFeatureUnlocked && !career.isFeatureUnlocked('ghosts')) {
-        hud.toast('Ghost Rivals unlock at Level 2', 'info');
+        hud.toast(`Ghost Rivals unlock at ${career.featureRequirementText('ghosts') || 'Level 3'}`, 'info');
         return;
       }
       this.ghostVisible = true;
@@ -525,7 +544,7 @@ export class MetaLayer {
 
   async raceLeaderboardGhost(modeId, playerId) {
     if (this.career.isFeatureUnlocked && !this.career.isFeatureUnlocked('ghosts')) {
-      this.hud.toast('Ghost Rivals unlock at Level 2', 'info');
+      this.hud.toast(`Ghost Rivals unlock at ${this.career.featureRequirementText('ghosts') || 'Level 3'}`, 'info');
       return;
     }
     let data = null;

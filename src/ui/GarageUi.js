@@ -101,59 +101,134 @@ export function eventCategoryBadge(mode) {
   return { tag: 'CIRCUIT', cls: 'is-road' };
 }
 
-/** Mechanical blueprint/part SVGs rendered inside the Garage // Tuning showcase carousel cards. */
+let partSvgSeq = 0;
+
+/**
+ * Shaded part illustrations for the Garage // Tuning cards: a turbocharger, a tyre on its rim, a nitrous bottle,
+ * and a drilled brake disc with a coilover. The stage tints the accents (grey stock, yellow tuned, green maxed).
+ */
 export function tuningPartSvg(slotId, stage = 0) {
-  const accent = stage >= 3 ? '#6dff8b' : stage > 0 ? 'var(--marigold)' : '#9aa3ad';
+  const accent = stage >= 3 ? '#6dff8b' : stage > 0 ? '#f2b01e' : '#8c96a1';
+  // Gradient ids are unique per drawing: a duplicate id resolves to the first copy, which may sit in a hidden pane.
+  const seq = (partSvgSeq += 1);
+  const id = (name) => `sdp-${slotId}-${seq}-${name}`;
+  const metal = (name, a, b, c) => `<linearGradient id="${id(name)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="0.5" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;
+  const radial = (name, a, b) => `<radialGradient id="${id(name)}" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`;
+  const wrap = (defs, body) => `<svg class="sdh-part-svg" viewBox="0 0 160 90" aria-hidden="true"><defs>${defs}</defs>${body}</svg>`;
+
   if (slotId === 'tires') {
-    return `
-      <svg class="sdh-part-svg" viewBox="0 0 120 68" aria-hidden="true">
-        <ellipse cx="64" cy="36" rx="31" ry="26" fill="#181b20" stroke="#7d8792" stroke-width="2"/>
-        <ellipse cx="52" cy="36" rx="25" ry="25" fill="#232830" stroke="#c7d0da" stroke-width="2"/>
-        <ellipse cx="52" cy="36" rx="16" ry="16" fill="#101216" stroke="#8f9aa6" stroke-width="1.8"/>
-        <circle cx="52" cy="36" r="5" fill="${accent}" stroke="#0d0f12" stroke-width="1.4"/>
-        <path d="M52 20v11M52 41v11M38 28l9 5M57 39l9 5M38 44l9-5M57 33l9-5" stroke="#d9e0e8" stroke-width="2.4" stroke-linecap="round"/>
-        <path d="M72 13l11 4M78 20l11 4M81 28l11 3M81 36l11 2M79 44l11 1M74 52l10-1" stroke="#4f5863" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M59 24a12 12 0 0 1 6 12" fill="none" stroke="${accent}" stroke-width="3.2" stroke-linecap="round"/>
-      </svg>`;
+    const spokes = [0, 72, 144, 216, 288].map((a) => `<path d="M0 -5.5 L-3.2 -19 Q0 -21 3.2 -19 Z" fill="url(#${id('rim')})" stroke="#4a525c" stroke-width="0.6" transform="rotate(${a})"/>`).join('');
+    const tread = Array.from({ length: 13 }, (_, i) => {
+      const t = -1.2 + (i / 12) * 2.4;
+      const y = 45 + Math.sin(t) * 36;
+      const w = Math.cos(t) * 13;
+      return `<path d="M${(70 + w * 0.35).toFixed(1)} ${(y - 1.6).toFixed(1)} h${(w * 1.1).toFixed(1)} l2 3.2 h${(-w * 1.1).toFixed(1)} z" fill="#2c3036"/>`;
+    }).join('');
+    return wrap(
+      `${radial('rim', '#f4f7fa', '#8f99a4')}${metal('tyre', '#30343a', '#16181c', '#0b0c0e')}${radial('disc', '#b9c0c8', '#5b636c')}`,
+      `<ellipse cx="88" cy="45" rx="26" ry="38" fill="#0d0e10"/>
+       <path d="M70 7 L88 7 A26 38 0 0 1 88 83 L70 83 Z" fill="url(#${id('tyre')})"/>
+       ${tread}
+       <ellipse cx="70" cy="45" rx="26" ry="38" fill="#121316" stroke="#2a2e34" stroke-width="1.2"/>
+       <ellipse cx="70" cy="45" rx="20.5" ry="30" fill="#07080a"/>
+       <text x="70" y="13.5" text-anchor="middle" font-size="4.2" font-weight="700" fill="#4a5059" letter-spacing="0.6">SLOP R</text>
+       <g transform="translate(70 45) scale(0.86 1.26)">
+         <circle r="22" fill="url(#${id('rim')})"/>
+         <circle r="20.3" fill="#1b1e23"/>
+         <circle r="16" fill="url(#${id('disc')})"/>
+         <path d="M-13 -9 A16 16 0 0 1 -2 -15.8" fill="none" stroke="#cc2f2f" stroke-width="4.5"/>
+         ${spokes}
+         <circle r="20.6" fill="none" stroke="${accent}" stroke-width="1.3"/>
+         <circle r="5.8" fill="#2a2f36" stroke="#9aa3ad" stroke-width="0.8"/>
+         <circle r="2.6" fill="${accent}"/>
+       </g>`,
+    );
   }
+
   if (slotId === 'nitro') {
-    return `
-      <svg class="sdh-part-svg" viewBox="0 0 120 68" aria-hidden="true">
-        <path d="M22 48c-8 0-12-8-6-17 4-6 14-5 19-10" fill="none" stroke="#8592a0" stroke-width="2.6" stroke-dasharray="3 2"/>
-        <rect x="34" y="21" width="54" height="24" rx="12" fill="#222a35" stroke="#b8c3cf" stroke-width="2"/>
-        <rect x="44" y="25" width="32" height="16" rx="2" fill="#14181f" stroke="${accent}" stroke-width="1.3"/>
-        <text x="60" y="36" text-anchor="middle" fill="${accent}" font-family="sans-serif" font-size="10" font-weight="800" font-style="italic">N2O</text>
-        <path d="M88 28h10v10H88z" fill="#c9a24b" stroke="#0f1114" stroke-width="1.5"/>
-        <circle cx="96" cy="18" r="7" fill="#111418" stroke="#d5dde6" stroke-width="1.8"/>
-        <path d="M96 18l3.5-3.5" stroke="${accent}" stroke-width="2" stroke-linecap="round"/>
-        <path d="M98 33h13l4-4" fill="none" stroke="#d9e0e8" stroke-width="2.4" stroke-linecap="round"/>
-      </svg>`;
+    return wrap(
+      `<linearGradient id="${id('body')}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b8fe8"/><stop offset="0.35" stop-color="#2a63c9"/><stop offset="1" stop-color="#123a86"/></linearGradient>
+       ${metal('brass', '#f6d78a', '#c89a32', '#7d5b14')}${metal('steel', '#e9edf1', '#a5aeb8', '#5c656f')}${radial('gauge', '#ffffff', '#c9d0d8')}`,
+      `<path d="M128 49 C142 50 146 62 138 72 C132 80 120 78 112 82" fill="none" stroke="#3a3f46" stroke-width="5" stroke-linecap="round"/>
+       <path d="M128 49 C142 50 146 62 138 72 C132 80 120 78 112 82" fill="none" stroke="#8a929b" stroke-width="5" stroke-linecap="round" stroke-dasharray="1.6 1.6" opacity="0.8"/>
+       <rect x="106" y="78" width="9" height="8" rx="1.5" fill="url(#${id('brass')})"/>
+       <rect x="20" y="28" width="94" height="36" rx="18" fill="url(#${id('body')})" stroke="#0b2559" stroke-width="1"/>
+       <rect x="26" y="31" width="80" height="5" rx="2.5" fill="#ffffff" opacity="0.22"/>
+       <rect x="44" y="34" width="44" height="24" rx="2" fill="#f2f4f7"/>
+       <rect x="44" y="34" width="44" height="4" fill="${accent}"/>
+       <text x="66" y="52.5" text-anchor="middle" font-size="12" font-weight="900" font-style="italic" fill="#123a86">N₂O</text>
+       <rect x="113" y="39" width="10" height="14" rx="2" fill="url(#${id('steel')})"/>
+       <rect x="122" y="42" width="8" height="8" rx="1.5" fill="url(#${id('brass')})"/>
+       <rect x="116" y="30" width="4" height="9" fill="url(#${id('brass')})"/>
+       <circle cx="118" cy="22" r="9.5" fill="#2b2f35"/>
+       <circle cx="118" cy="22" r="7.8" fill="url(#${id('gauge')})"/>
+       <path d="M112.6 25 A6 6 0 1 1 123.4 25" fill="none" stroke="#7c858f" stroke-width="0.9" stroke-dasharray="0.8 1.6"/>
+       <path d="M118 22 L${stage >= 3 ? '123 18' : stage > 0 ? '121 16.5' : '114 17.5'}" stroke="${stage > 0 ? '#d23a2a' : '#555'}" stroke-width="1.4" stroke-linecap="round"/>
+       <circle cx="118" cy="22" r="1.4" fill="#222"/>`,
+    );
   }
+
   if (slotId === 'chassis') {
-    return `
-      <svg class="sdh-part-svg" viewBox="0 0 120 68" aria-hidden="true">
-        <circle cx="42" cy="36" r="21" fill="#20252d" stroke="#cdd6df" stroke-width="2"/>
-        <circle cx="42" cy="36" r="14" fill="none" stroke="#6d7885" stroke-width="1.4" stroke-dasharray="2 3"/>
-        <circle cx="42" cy="36" r="7" fill="#101216" stroke="#b2bcc7" stroke-width="1.8"/>
-        <path d="M51 17c8 3 13 10 13 19s-4 14-10 17l-6-7c4-2 6-6 6-10 0-5-2-9-7-11z" fill="${accent}" stroke="#0f1114" stroke-width="1.5"/>
-        <g transform="rotate(-18 90 34)">
-          <rect x="85" y="7" width="10" height="54" rx="3" fill="#2a3038" stroke="#c8d1db" stroke-width="1.7"/>
-          <path d="M80 19l20-3M80 25l20-3M80 31l20-3M80 37l20-3M80 43l20-3" stroke="${accent}" stroke-width="3" stroke-linecap="round"/>
-          <rect x="82" y="12" width="16" height="5" rx="1" fill="#8b96a3"/>
-          <rect x="82" y="47" width="16" height="5" rx="1" fill="#8b96a3"/>
-        </g>
-      </svg>`;
+    const holes = [];
+    for (let ring = 0; ring < 2; ring += 1) {
+      const r = ring ? 22 : 17;
+      for (let i = 0; i < 10; i += 1) {
+        const a = ((i + ring * 0.5) / 10) * Math.PI * 2;
+        holes.push(`<circle cx="${(Math.cos(a) * r).toFixed(1)}" cy="${(Math.sin(a) * r).toFixed(1)}" r="1.5" fill="#2a2e34"/>`);
+      }
+    }
+    const lugs = [0, 72, 144, 216, 288].map((a) => `<circle cx="0" cy="-7" r="1.6" fill="#c9d0d8" transform="rotate(${a})"/>`).join('');
+    const coils = Array.from({ length: 8 }, (_, i) => `<path d="M104 ${18 + i * 7} Q117 ${21.5 + i * 7} 130 ${18 + i * 7}" fill="none" stroke="${accent}" stroke-width="3.2" stroke-linecap="round"/>`).join('');
+    const coilsBack = Array.from({ length: 7 }, (_, i) => `<path d="M104 ${18 + i * 7} Q117 ${21.5 + i * 7 + 3.5} 130 ${25 + i * 7}" fill="none" stroke="#000" stroke-opacity="0.45" stroke-width="2.6"/>`).join('');
+    return wrap(
+      `${radial('disc', '#e3e8ed', '#7b848e')}${radial('hat', '#8d96a0', '#3d444c')}${metal('caliper', '#f0553f', '#c42a1d', '#7d150c')}${metal('steel', '#eef1f4', '#a7b0ba', '#5a636d')}`,
+      `<g transform="translate(52 46)">
+         <circle r="31" fill="url(#${id('disc')})" stroke="#59616a" stroke-width="1"/>
+         <circle r="29.5" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="2"/>
+         ${holes.join('')}
+         <circle r="12.5" fill="url(#${id('hat')})" stroke="#2c3238" stroke-width="1"/>
+         ${lugs}
+         <circle r="3.4" fill="#1b1e22" stroke="${accent}" stroke-width="1.2"/>
+       </g>
+       <path d="M56 13 A33 33 0 0 1 84 33 L78 38 A26 26 0 0 0 57 21 Z" fill="url(#${id('caliper')})" stroke="#5c0f08" stroke-width="0.8"/>
+       <text x="70" y="27" font-size="5" font-weight="900" font-style="italic" fill="#fff" transform="rotate(32 70 27)">SD</text>
+       <rect x="112" y="6" width="10" height="8" rx="1.5" fill="url(#${id('steel')})"/>
+       <rect x="99" y="13" width="36" height="5" rx="2.5" fill="#2f353c"/>
+       <rect x="111" y="16" width="12" height="62" rx="2" fill="url(#${id('steel')})"/>
+       ${coilsBack}
+       ${coils}
+       <rect x="101" y="73" width="32" height="5" rx="2.5" fill="#2f353c"/>
+       <rect x="113" y="78" width="8" height="9" rx="1.5" fill="#3a4048"/>
+       <circle cx="117" cy="84" r="2" fill="#9aa3ad"/>`,
+    );
   }
-  return `
-    <svg class="sdh-part-svg" viewBox="0 0 120 68" aria-hidden="true">
-      <path d="M18 46h28c7 0 12-5 14-12l4-10c2-6 7-10 15-10h22" fill="none" stroke="#a6b1bc" stroke-width="7" stroke-linecap="round"/>
-      <path d="M18 46h28c7 0 12-5 14-12l4-10c2-6 7-10 15-10h22" fill="none" stroke="#262c34" stroke-width="3.2" stroke-linecap="round"/>
-      <circle cx="46" cy="34" r="18" fill="#1b2027" stroke="#cfd8e2" stroke-width="2.2"/>
-      <circle cx="46" cy="34" r="11" fill="#101317" stroke="${accent}" stroke-width="1.8"/>
-      <path d="M46 24v20M36 34h20M39 27l14 14M53 27 39 41" stroke="#b9c3ce" stroke-width="1.5"/>
-      <circle cx="46" cy="34" r="3" fill="${accent}"/>
-      <rect x="94" y="10" width="14" height="9" rx="2" fill="#2a313a" stroke="${accent}" stroke-width="1.6"/>
-    </svg>`;
+
+  // Engine & turbo: compressor snail with its wheel, centre housing, heat-tinted turbine side, wastegate.
+  const blades = Array.from({ length: 10 }, (_, i) => `<path d="M0 0 Q4 -6 1.5 -13" fill="none" stroke="#c2cad3" stroke-width="1.5" stroke-linecap="round" transform="rotate(${i * 36})"/>`).join('');
+  return wrap(
+    `${radial('comp', '#f1f4f7', '#7f8994')}${metal('pipe', '#e8ecf0', '#a3acb6', '#59626c')}
+     <radialGradient id="${id('hot')}" cx="0.4" cy="0.35" r="0.8"><stop offset="0" stop-color="#b7a07a"/><stop offset="0.55" stop-color="#6d5a45"/><stop offset="1" stop-color="#3b3a52"/></radialGradient>
+     ${metal('chra', '#9aa3ad', '#5f6771', '#363c43')}`,
+    `<path d="M50 30 V17 Q50 13 54 13 H108" fill="none" stroke="#7d8791" stroke-width="13" stroke-linejoin="round"/>
+     <path d="M50 30 V17 Q50 13 54 13 H108" fill="none" stroke="#c3cbd3" stroke-width="9" stroke-linejoin="round"/>
+     <path d="M46.5 28 V17 Q46.5 9.8 54 9.8 H108" fill="none" stroke="#f1f4f7" stroke-width="1.6" stroke-linejoin="round" opacity="0.8"/>
+     <rect x="106" y="4.5" width="7" height="17" rx="1.5" fill="#6f7882"/>
+     <circle cx="112" cy="52" r="21" fill="url(#${id('hot')})" stroke="#2a2a33" stroke-width="1"/>
+     <path d="M112 52 m-14 0 a14 14 0 1 0 28 0" fill="none" stroke="#000" stroke-opacity="0.3" stroke-width="3"/>
+     <rect x="126" y="44" width="16" height="16" rx="2" fill="#4c4a55" stroke="#2a2a33"/>
+     ${[0, 1, 2, 3].map((i) => `<circle cx="${129 + (i % 2) * 10}" cy="${47 + Math.floor(i / 2) * 10}" r="1.4" fill="#9aa3ad"/>`).join('')}
+     <rect x="80" y="40" width="22" height="24" rx="3" fill="url(#${id('chra')})"/>
+     <rect x="86" y="62" width="6" height="12" rx="1.5" fill="#4a5159"/>
+     <circle cx="128" cy="24" r="7" fill="url(#${id('pipe')})" stroke="#4a5159"/>
+     <path d="M128 31 L122 40" stroke="#6f7882" stroke-width="2"/>
+     <path d="M56 52 m-29 0 a29 29 0 1 1 29 29 L56 81 L40 81 A29 29 0 0 1 27 52 Z" fill="url(#${id('comp')})" stroke="#4d5660" stroke-width="1.1"/>
+     <path d="M56 26 A26 26 0 0 1 82 52" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2"/>
+     <circle cx="56" cy="52" r="17" fill="#1a1d22" stroke="${accent}" stroke-width="2.4"/>
+     <circle cx="56" cy="52" r="14.5" fill="#2a2f36"/>
+     <g transform="translate(56 52)">${blades}</g>
+     <circle cx="56" cy="52" r="3.6" fill="#d8dee5" stroke="#4a5159"/>
+     ${[0, 60, 120, 180, 240, 300].map((a) => `<circle cx="56" cy="31.5" r="1.3" fill="#5a636d" transform="rotate(${a} 56 52)"/>`).join('')}`,
+  );
 }
 
 function dynoSmoothPath(values, maxVal, x0 = 26, x1 = 216, y0 = 86, y1 = 10) {
@@ -273,8 +348,8 @@ export function hubHeaderMarkup(uid, chaiGlass) {
           <button type="button" class="sdh-hub-stat" data-act="hub-tab" data-hub-tab="achievements" title="Medals earned">
             ${ICON.trophy}<span class="sdh-num" data-hub="medalCount">0</span>
           </button>
-          <button type="button" class="sdh-hub-stat sdh-hub-credits" data-act="hub-tab" data-hub-tab="garage" title="Chai Credits — spend in Garage Upgrades">
-            ${ICON.chai}<span class="sdh-hub-statcol"><small>CHAI CREDITS</small><span class="sdh-num" data-p="credits">150</span></span>
+          <button type="button" class="sdh-hub-stat sdh-hub-credits" data-act="hub-tab" data-hub-tab="garage" title="Chai Credits — spend in Garage & Map">
+            ${ICON.chai}<span class="sdh-hub-statcol"><small>CHAI CREDITS</small><span class="sdh-num" data-p="credits">200</span></span>
           </button>
           <button type="button" class="sdh-checkin-chip" data-act="open-checkin" title="7-Day Daily Check-In Rewards" hidden>
             <span data-checkin="chipText">DAY 1</span>
@@ -284,7 +359,7 @@ export function hubHeaderMarkup(uid, chaiGlass) {
           <div class="sdh-hub-xpbox" title="Driver XP progress">
             <div class="sdh-hub-xprow">
               <b class="sdh-hub-xplv">XP LV <span class="sdh-num" data-p="level">1</span></b>
-              <span class="sdh-num" data-hub="xpFraction">0 / 150 XP</span>
+              <span class="sdh-num" data-hub="xpFraction">0 / 220 XP</span>
             </div>
             <div class="sdh-xp sdh-hub-xpbar"><i data-p="xp"></i></div>
           </div>
@@ -437,43 +512,6 @@ export function garageHubMarkup() {
           <div class="sdh-stage-hint">DRAG TO ROTATE 360°</div>
         </div>
 
-        <aside class="sdh-tune-dyno" data-g="tuneDyno" aria-label="Dyno Telemetry &amp; Tuning Inspector" hidden>
-          <div class="sdh-dyno-hazard" aria-hidden="true"></div>
-          <div class="sdh-dyno-body">
-            <div class="sdh-dyno-head">
-              <span class="sdh-dyno-slot" data-tune="slotLabel">ENGINE &amp; TURBO</span>
-              <span class="sdh-dyno-stage sdh-num" data-tune="stageLabel">STOCK</span>
-            </div>
-            <div class="sdh-dyno-graph" data-tune="dynoGraph"></div>
-            <div class="sdh-dyno-controls">
-              <div class="sdh-dyno-switch is-info" title="Which wheels the engine drives">
-                <small>DRIVE</small>
-                <span class="sdh-rocker" data-tune="driveRocker"><i></i></span>
-                <b class="sdh-num" data-tune="driveState">RWD</b>
-              </div>
-              <button type="button" class="sdh-dyno-switch" data-act="tune-focus" data-slot="nitro" title="Nitrous: tank and thrust">
-                <small>N2O</small>
-                <span class="sdh-rocker" data-tune="nitroRocker"><i></i></span>
-                <b class="sdh-num" data-tune="nitroState">NOT FITTED</b>
-              </button>
-              <button type="button" class="sdh-dyno-dial" data-act="tune-focus" data-slot="engine" title="Power-to-weight: horsepower per tonne">
-                <small>POWER / WEIGHT</small>
-                <span class="sdh-dial-wrap" data-tune="dialWrap"></span>
-                <b class="sdh-num" data-tune="dialValue">150 HP/T</b>
-              </button>
-            </div>
-            <div class="sdh-dyno-bars" data-tune="dynoBars"></div>
-            <p class="sdh-dyno-effect" data-tune="stageEffect"></p>
-            <button type="button" class="sdh-dyno-equip" data-act="buy-upgrade" data-slot="engine" data-tune="equipBtn">
-              <span class="sdh-dyno-equip-cap" aria-hidden="true"></span>
-              <span class="sdh-dyno-equip-label"><span class="sdh-num" data-tune="equipLabel">EQUIP · 210 CR</span></span>
-              <span class="sdh-dyno-equip-cap" aria-hidden="true"></span>
-            </button>
-            <button type="button" class="sdh-btn sdh-btn-bonus sdh-ad-cr-btn" data-act="garage-ad-credits" hidden>
-              ${ICON.chai}<span>+150 CR (AD)</span>
-            </button>
-          </div>
-        </aside>
       </div>
 
       <div class="sdh-garage-bottom">
@@ -514,7 +552,10 @@ export function garageHubMarkup() {
           <div class="sdh-gtray-pane sdh-garage-upgrades" data-gtray="upgrades" data-gpanel="upgrades" hidden>
             <div class="sdh-gtray-head">
               <span class="sdh-gtray-k" data-g="upgradesTitle">TUNING · RALLY HATCH</span>
-              <span class="sdh-upgrades-cr"><b class="sdh-num" data-p="credits">150</b> CR</span>
+              <span class="sdh-upgrades-cr"><b class="sdh-num" data-p="credits">200</b> CR</span>
+              <button type="button" class="sdh-btn sdh-btn-bonus sdh-ad-cr-btn" data-act="garage-ad-credits" hidden>
+                ${ICON.chai}<span>+100 CR (AD)</span>
+              </button>
             </div>
             <div class="sdh-upgrades-list" data-g="upgradesList"></div>
           </div>
@@ -550,7 +591,7 @@ export function forzaMapHubMarkup() {
         <div class="sdh-forza-regions" role="group" aria-label="Regions">
           <div class="sdh-region-group" data-group="open">Unlocked</div>
           ${regions}
-          <div class="sdh-region-group" data-group="locked">Locked · level up to open</div>
+          <div class="sdh-region-group" data-group="locked">Locked · level &amp; credits to open</div>
         </div>
       </aside>
 
@@ -604,6 +645,7 @@ export function forzaMapHubMarkup() {
             <button type="button" class="sdh-btn sdh-btn-primary sdh-forza-start" data-act="forza-start">
               <span data-forza="startLabel">DRIVE STAGE</span><span class="sdh-home-chev" aria-hidden="true">&raquo;</span>
             </button>
+            <button type="button" class="sdh-btn sdh-btn-primary sdh-map-buy" data-act="map-buy" hidden></button>
             <button type="button" class="sdh-btn sdh-btn-primary sdh-map-go" data-act="map-go" hidden></button>
           </div>
         </div>
