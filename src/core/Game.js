@@ -1000,13 +1000,14 @@ export class Game {
     this.cameraRig.cockpitEye = next.cockpitEye;
     this.effects?.setExhaustTips?.(getCar(this.carId).exhaustTips || null);
     if (fresh) this.prewarmShaders(next.group); // only the new car: the world is already compiled
+    if (this.state === 'menu') this.warmGarageCars(); // the next ‹ › neighbours, while the player looks
   }
 
   /** Free every kept car except the one on screen (teardownMap disposes that one with the scene). */
   dropCarVisuals() {
     for (const visual of this.carVisuals?.values() || []) if (visual !== this.car) visual.dispose();
     this.carVisuals?.clear();
-    this.garageWarm = false;
+    this.warmToken = (this.warmToken || 0) + 1; // stop any build still queued for the old map
   }
 
   /**
@@ -1037,22 +1038,27 @@ export class Game {
   }
 
   /**
-   * Garage opened: download every car model, then build the cars not kept yet one per idle slot, so the
-   * ‹ › arrows swap instantly instead of downloading, building and compiling on the click.
+   * Garage: get the cars either side of the one on show (the ‹ › arrows) downloaded and built while the player
+   * looks, one per idle slot, so a switch is a swap. Only the neighbours: building every car stalled the main
+   * thread 30-200 ms each. Called on opening the garage and after each switch.
    */
   warmGarageCars() {
-    if (this.garageWarm || this.isLowQuality()) return;
-    this.garageWarm = true;
+    if (this.isLowQuality() || !this.hud.isGarageShowcaseActive?.()) return;
     this.carVisuals ??= new Map();
+    const order = this.hud.carsByLock?.(this.hud.garage?.favorites || []) || CARS;
+    const at = Math.max(0, order.findIndex((car) => car.id === this.carId));
+    const ids = [order[(at + 1) % order.length], order[(at - 1 + order.length) % order.length]]
+      .map((car) => car?.id).filter((id, k, all) => id && id !== this.carId && all.indexOf(id) === k);
+    if (!ids.length) return;
+    const token = (this.warmToken = (this.warmToken || 0) + 1);
     const idle = (fn) => (typeof requestIdleCallback === 'function' ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 250));
     const world = this.world;
-    loadCarModels().then(() => {
+    loadCarModels(ids).then(() => {
       const scratch = new Vehicle({ world, assists: this.settings });
-      const queue = CARS.map((car) => car.id);
       const step = () => {
-        // Stop if the map changed or the player left for a race: building mid-drive would stutter.
-        if (this.disposed || this.world !== world || !this.garageWarm || this.state !== 'menu') return;
-        const id = queue.shift();
+        // A newer switch, a map change or a race start makes this list stale.
+        if (token !== this.warmToken || this.disposed || this.world !== world || this.state !== 'menu') return;
+        const id = ids.shift();
         if (!id) return;
         if (hasCarModel(id)) {
           const car = getCar(id);
@@ -1068,7 +1074,7 @@ export class Game {
         idle(step);
       };
       idle(step);
-    }).catch(() => { this.garageWarm = false; });
+    }).catch(() => {});
   }
 
   /**
@@ -1951,6 +1957,8 @@ export class Game {
     }
     // The loading screen is opaque: drawing the world under it only costs frames. The live title is the exception.
     if (this.hud.loadingActive && !this.hud.titleLive) return;
+    // Same for Drive Now, whose region picture covers the whole view (it cost ~12 ms a frame for nothing).
+    if (this.state === 'menu' && this.hud.coversWorld?.()) return;
 
     this.car.setInteriorView(this.cameraRig.mode === 'cockpit' && (this.state === 'running' || this.state === 'countdown' || paused));
     this.car.sync(state, dt);

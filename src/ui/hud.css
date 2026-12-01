@@ -5041,3 +5041,21 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
 /* Tier badge: the plate clips its parts, so the marigold letter box follows the slanted edge instead of poking out. */
 .sdh .sdh-tier { overflow: hidden; align-items: stretch; }
 .sdh .sdh-tier b { padding: 0.2em 0.55em 0.1em 0.45em; }
+
+/* ==================================================================
+   PERFORMANCE (2026-12-01): nothing here may repaint every frame over the 3D view.
+   - backdrop-filter re-blurs the WebGL picture behind it on every frame: replaced by solid, darker fills.
+   - filter: blur on the HUD shadows re-ran whenever the timer or speed text changed: plain gradients now.
+   - box-shadow animations repaint each frame: the glows are static.
+   ================================================================== */
+.sdh *, .sdh *::before, .sdh *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.sdh .sdh-race .sdh-icon { background: rgba(10, 10, 11, 0.55); }
+.sdh[data-screen="race"] .sdh-toast, .sdh .sdh-cp, .sdh .sdh-slogan > span { background: rgba(10, 10, 11, 0.8); }
+.sdh-ad-veil { background: rgba(14, 12, 10, 0.92); }
+.sdh-race .sdh-main::before, .sdh-race .sdh-drift::before, .sdh-race .sdh-speedo::before {
+  filter: none;
+  background: radial-gradient(closest-side, rgba(8, 8, 9, 0.42), rgba(8, 8, 9, 0.2) 55%, rgba(8, 8, 9, 0.06) 80%, transparent);
+}
+.sdh .sdh-home-next.is-hot { animation: sdh-hn-in 0.55s 0.15s var(--snap) both; }
+.sdh-cd.is-active { animation: sdh-tile-in 0.35s var(--snap) both; box-shadow: 0 0 0 2px var(--marigold), 0 0 26px rgba(242, 176, 30, 0.55); }
+.sdh .sdh-checkin-claim { animation: none; box-shadow: 0 0 0 2px var(--marigold), 0 0 24px rgba(242, 176, 30, 0.5); }

@@ -1613,6 +1613,11 @@ export class Hud {
     this.el?.classList.toggle('is-3d-stage', this.stageMode === '3d');
   }
 
+  /** An opaque screen covers the 3D view (Drive Now's region picture): Game.js skips drawing the world. */
+  coversWorld() {
+    return this.screen === 'menu' && !this.sub && this.hubTab === 'map' && !this.loadingActive;
+  }
+
   /** Home is showing: Game.js frames the car on the right and turns it in place. */
   isHomeActive() {
     return this.screen === 'menu' && !this.sub && this.hubTab === 'home' && !this.loadingActive;
@@ -1838,9 +1843,23 @@ export class Hud {
   }
 
   showHowTo(on) {
-    this.q('.sdh-howto')?.classList.toggle('is-on', Boolean(on));
-    // Reduced motion: the Drift School scenes hold still on their first frame.
-    if (on && this.reducedMotion?.matches) this.el.querySelectorAll('.cc-scene').forEach((scene) => scene.pauseAnimations?.());
+    this.howToOn = Boolean(on);
+    this.q('.sdh-howto')?.classList.toggle('is-on', this.howToOn);
+    this.syncCoachScenes();
+  }
+
+  /**
+   * Only the Drift School scene on screen animates: the others, and all of them while the card is hidden,
+   * are paused so their SVG animations cost nothing during a run. Reduced motion holds the first frame.
+   */
+  syncCoachScenes() {
+    const cur = this.q('.sdh-coach')?.dataset.cur;
+    this.el.querySelectorAll('.sdh-coach-scene').forEach((box) => {
+      const svg = box.querySelector('svg');
+      if (!svg?.pauseAnimations) return;
+      if (this.howToOn && box.dataset.scene === cur && !this.reducedMotion?.matches) svg.unpauseAnimations();
+      else svg.pauseAnimations();
+    });
   }
 
   /** Drift school: steps before `index` are ticked, `index` is current; past the last step shows the wrap-up. */
@@ -1855,6 +1874,7 @@ export class Hud {
     });
     coach.classList.toggle('is-complete', index >= total);
     coach.dataset.cur = String(Math.min(index, total));
+    this.syncCoachScenes();
     coach.querySelectorAll('[data-pip]').forEach((pip) => pip.classList.toggle('is-done', Number(pip.dataset.pip) < index));
     this.q('.sdh-coach-count').textContent = index >= total ? 'DONE' : `${index + 1} / ${total}`;
   }
