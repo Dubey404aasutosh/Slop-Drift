@@ -15,9 +15,11 @@ import { trimCarModels } from '../src/render/ModelCar.js';
 import { patchCarPaint, setCarPaintUniforms, loadSkinTexture, computeCarPaintBounds, PAINT_MODES, SKIN_FINISHES } from '../src/render/carPaintShader.js';
 import { CARS } from '../src/vehicle/cars.js';
 import {
-  CAR_SORT_MODES, HUB_TABS, MAP_SUBTITLES, TITLE_BACKDROP_URL,
-  carRatingRows, driveUnitSvg, eventCategoryBadge, mapSubtitleMarkup, sortCars,
+  CAR_SORT_MODES, HUB_TABS, MAP_SUBTITLES, TITLE_BACKDROP_URL, boostDialSvg,
+  carRatingRows, driveUnitSvg, dynoGraphSvg, eventCategoryBadge, garageHubMarkup,
+  mapSubtitleMarkup, sortCars, tuningPartSvg,
 } from '../src/ui/GarageUi.js';
+import { computeDynoTelemetry } from '../src/vehicle/upgradeTuning.js';
 import { TitleFx, computeDriftPose, formatRecTime } from '../src/ui/TitleFx.js';
 import { buildHeroBoughs, buildTexturedGrassGeometry, buildTexturedShrubGeometry } from '../src/render/Scenery.js';
 import { classifyLandmarkSurface, Landmarks } from '../src/render/Landmarks.js';
@@ -188,6 +190,15 @@ test('GarageUi car metadata, sorting, ratings and drivetrain SVG', () => {
   }
   assert.equal(eventCategoryBadge(MODES.find((m) => m.id === 'drift')).tag, 'DRIFT ZONE');
   assert.equal(eventCategoryBadge(MODES.find((m) => m.id === 'roam')).tag, 'FREE ROAM');
+  for (const slot of ['engine', 'tires', 'nitro', 'chassis']) {
+    const partSvg = tuningPartSvg(slot, 1);
+    assert.ok(partSvg.includes('<svg') && partSvg.includes('sdh-part-svg'), `missing part svg for ${slot}`);
+  }
+  const tel = computeDynoTelemetry(CARS[0], { engine: 1, tires: 1, nitro: 0, chassis: 0 }, 'engine');
+  assert.ok(dynoGraphSvg(tel).includes('<svg') && dynoGraphSvg(tel).includes('TORQUE NM') && dynoGraphSvg(tel).includes('POWER HP'));
+  assert.ok(boostDialSvg(tel.switches.dialNorm).includes('<svg') && boostDialSvg(tel.switches.dialNorm).includes('sdh-dial-svg'));
+  const markup = garageHubMarkup();
+  assert.ok(markup.includes('GARAGE <em>//</em> TUNING') && markup.includes('data-g="tuneDyno"') && markup.includes('data-g="tunePins"'));
 });
 
 test('loading screen backdrop, map subtitles and 3D TitleFx drift helpers', () => {
@@ -466,4 +477,8 @@ test('hud.css and apex.css enforce mobile portrait and short landscape overflow 
 
   // Overlay containment in apex.css
   assert.ok(apexCss.includes('max-width:min(320px,calc(100vw - 24px))'), 'apex photo panel caps width within narrow mobile screens');
+
+  // Garage // Tuning Dyno rack, callout pins, showcase part cards, and mobile tuning breakpoints
+  assert.match(hudCss, /GARAGE \/\/ TUNING SHOP OVERHAUL[\s\S]*?\.sdh-tune-pin\.is-left[\s\S]*?\.sdh-tune-dyno[\s\S]*?\.sdh-dyno-equip[\s\S]*?\.sdh-upg-card/);
+  assert.match(hudCss, /@media \(max-width: 760px\), \(max-aspect-ratio: 1\/1\)[\s\S]*?\.sdh \.sdh-garage-view\.is-tuning \.sdh-tune-dyno/);
 });

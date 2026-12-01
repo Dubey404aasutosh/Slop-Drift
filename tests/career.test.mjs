@@ -8,7 +8,8 @@ import { trackKey, parseTrackKey, modeOfTrack } from '../src/meta/trackKey.js';
 import { MAPS } from '../src/world/maps.js';
 import { PAINT_OPTIONS, MODES, modesForWorld } from '../src/config.js';
 import { CARS, getCar } from '../src/vehicle/cars.js';
-import { applyCarUpgrades, effectiveCarRatings, effectiveClassInfo, hasCarNitro } from '../src/vehicle/upgradeTuning.js';
+import { resolveTuning } from '../src/vehicle/tuning.js';
+import { applyCarUpgrades, computeDynoTelemetry, effectiveCarRatings, effectiveClassInfo, hasCarNitro } from '../src/vehicle/upgradeTuning.js';
 import { DriftScorer } from '../src/vehicle/DriftScorer.js';
 import { RIVALS } from '../src/meta/catalog.js';
 import { Road } from '../src/world/Road.js';
@@ -172,6 +173,24 @@ check('upgrades boost physics torque, grip, mass and ratings', gtTuned.drivetrai
   && gtTuned.mass < getCar('gt').tuning.mass
   && effectiveClassInfo(getCar('gt'), career.carUpgrades('gt')).rank > getCar('gt').classRank
   && effectiveCarRatings(getCar('gt'), career.carUpgrades('gt')).acceleration > getCar('gt').ratings.acceleration);
+
+const baseTel = computeDynoTelemetry(getCar('hatch'), { engine: 0, tires: 0, nitro: 0, chassis: 0 }, 'engine');
+const maxedTel = computeDynoTelemetry(getCar('hatch'), { engine: 3, tires: 3, nitro: 3, chassis: 3 }, 'engine');
+const hatchTuning = resolveTuning(getCar('hatch').tuning);
+const maxTuning = resolveTuning(applyCarUpgrades(getCar('hatch'), { engine: 3, tires: 3, nitro: 3, chassis: 3 }));
+check('tuning telemetry reads the real physics: torque, redline, grip, lock and weight match the car',
+  baseTel.curveNow.peakTorqueNm === Math.round(hatchTuning.drivetrain.peakTorque)
+  && baseTel.curveNow.redlineRpm === hatchTuning.drivetrain.redlineRpm
+  && Math.max(...baseTel.curveNow.torque) <= hatchTuning.drivetrain.peakTorque + 1
+  && baseTel.now.grip === hatchTuning.tire.mu && baseTel.now.lockDeg === hatchTuning.steering.maxLockDeg
+  && baseTel.now.massKg === Math.round(hatchTuning.mass)
+  && maxedTel.now.peakTorqueNm === Math.round(maxTuning.drivetrain.peakTorque) && maxedTel.now.massKg === Math.round(maxTuning.mass));
+check('tuning telemetry previews the next stage and stops at max',
+  baseTel.previewSlot === 'engine'
+  && baseTel.curveNext && baseTel.curveNext.peakHp > baseTel.curveNow.peakHp && baseTel.bars[0].deltaLabel.startsWith('+')
+  && maxedTel.previewSlot === null && maxedTel.curveNext === null
+  && maxedTel.switches.nitroOn === hasCarNitro(getCar('hatch'), { engine: 3, tires: 3, nitro: 3, chassis: 3 })
+  && baseTel.bars.length === 4 && baseTel.bars.every((b) => b.now >= 0 && b.now <= 1));
 
 // --- cosmetics & smoke
 career = new Career({ storage: memoryStorage(), now });

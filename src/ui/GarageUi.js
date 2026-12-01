@@ -101,6 +101,142 @@ export function eventCategoryBadge(mode) {
   return { tag: 'CIRCUIT', cls: 'is-road' };
 }
 
+/** Mechanical blueprint/part SVGs rendered inside the Garage // Tuning showcase carousel cards. */
+export function tuningPartSvg(slotId, stage = 0) {
+  const accent = stage >= 3 ? '#6dff8b' : stage > 0 ? 'var(--marigold)' : '#9aa3ad';
+  if (slotId === 'tires') {
+    return `
+      <svg class="sdh-part-svg" viewBox="0 0 120 68" aria-hidden="true">
+        <ellipse cx="64" cy="36" rx="31" ry="26" fill="#181b20" stroke="#7d8792" stroke-width="2"/>
+        <ellipse cx="52" cy="36" rx="25" ry="25" fill="#232830" stroke="#c7d0da" stroke-width="2"/>
+        <ellipse cx="52" cy="36" rx="16" ry="16" fill="#101216" stroke="#8f9aa6" stroke-width="1.8"/>
+        <circle cx="52" cy="36" r="5" fill="${accent}" stroke="#0d0f12" stroke-width="1.4"/>
+        <path d="M52 20v11M52 41v11M38 28l9 5M57 39l9 5M38 44l9-5M57 33l9-5" stroke="#d9e0e8" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M72 13l11 4M78 20l11 4M81 28l11 3M81 36l11 2M79 44l11 1M74 52l10-1" stroke="#4f5863" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M59 24a12 12 0 0 1 6 12" fill="none" stroke="${accent}" stroke-width="3.2" stroke-linecap="round"/>
+      </svg>`;
+  }
+  if (slotId === 'nitro') {
+    return `
+      <svg class="sdh-part-svg" viewBox="0 0 120 68" aria-hidden="true">
+        <path d="M22 48c-8 0-12-8-6-17 4-6 14-5 19-10" fill="none" stroke="#8592a0" stroke-width="2.6" stroke-dasharray="3 2"/>
+        <rect x="34" y="21" width="54" height="24" rx="12" fill="#222a35" stroke="#b8c3cf" stroke-width="2"/>
+        <rect x="44" y="25" width="32" height="16" rx="2" fill="#14181f" stroke="${accent}" stroke-width="1.3"/>
+        <text x="60" y="36" text-anchor="middle" fill="${accent}" font-family="sans-serif" font-size="10" font-weight="800" font-style="italic">N2O</text>
+        <path d="M88 28h10v10H88z" fill="#c9a24b" stroke="#0f1114" stroke-width="1.5"/>
+        <circle cx="96" cy="18" r="7" fill="#111418" stroke="#d5dde6" stroke-width="1.8"/>
+        <path d="M96 18l3.5-3.5" stroke="${accent}" stroke-width="2" stroke-linecap="round"/>
+        <path d="M98 33h13l4-4" fill="none" stroke="#d9e0e8" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>`;
+  }
+  if (slotId === 'chassis') {
+    return `
+      <svg class="sdh-part-svg" viewBox="0 0 120 68" aria-hidden="true">
+        <circle cx="42" cy="36" r="21" fill="#20252d" stroke="#cdd6df" stroke-width="2"/>
+        <circle cx="42" cy="36" r="14" fill="none" stroke="#6d7885" stroke-width="1.4" stroke-dasharray="2 3"/>
+        <circle cx="42" cy="36" r="7" fill="#101216" stroke="#b2bcc7" stroke-width="1.8"/>
+        <path d="M51 17c8 3 13 10 13 19s-4 14-10 17l-6-7c4-2 6-6 6-10 0-5-2-9-7-11z" fill="${accent}" stroke="#0f1114" stroke-width="1.5"/>
+        <g transform="rotate(-18 90 34)">
+          <rect x="85" y="7" width="10" height="54" rx="3" fill="#2a3038" stroke="#c8d1db" stroke-width="1.7"/>
+          <path d="M80 19l20-3M80 25l20-3M80 31l20-3M80 37l20-3M80 43l20-3" stroke="${accent}" stroke-width="3" stroke-linecap="round"/>
+          <rect x="82" y="12" width="16" height="5" rx="1" fill="#8b96a3"/>
+          <rect x="82" y="47" width="16" height="5" rx="1" fill="#8b96a3"/>
+        </g>
+      </svg>`;
+  }
+  return `
+    <svg class="sdh-part-svg" viewBox="0 0 120 68" aria-hidden="true">
+      <path d="M18 46h28c7 0 12-5 14-12l4-10c2-6 7-10 15-10h22" fill="none" stroke="#a6b1bc" stroke-width="7" stroke-linecap="round"/>
+      <path d="M18 46h28c7 0 12-5 14-12l4-10c2-6 7-10 15-10h22" fill="none" stroke="#262c34" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="46" cy="34" r="18" fill="#1b2027" stroke="#cfd8e2" stroke-width="2.2"/>
+      <circle cx="46" cy="34" r="11" fill="#101317" stroke="${accent}" stroke-width="1.8"/>
+      <path d="M46 24v20M36 34h20M39 27l14 14M53 27 39 41" stroke="#b9c3ce" stroke-width="1.5"/>
+      <circle cx="46" cy="34" r="3" fill="${accent}"/>
+      <rect x="94" y="10" width="14" height="9" rx="2" fill="#2a313a" stroke="${accent}" stroke-width="1.6"/>
+    </svg>`;
+}
+
+function dynoSmoothPath(values, maxVal, x0 = 26, x1 = 216, y0 = 86, y1 = 10) {
+  const n = Math.max(2, values.length);
+  const pts = values.map((v, idx) => {
+    const x = x0 + ((x1 - x0) * idx) / (n - 1);
+    const y = y0 - ((y0 - y1) * Math.max(0, Math.min(1, v / maxVal)));
+    return [Number(x.toFixed(1)), Number(y.toFixed(1))];
+  });
+  let d = `M ${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 1; i < pts.length; i += 1) {
+    const [px, py] = pts[i - 1];
+    const [cx, cy] = pts[i];
+    const mx = ((px + cx) / 2).toFixed(1);
+    const my = ((py + cy) / 2).toFixed(1);
+    d += ` Q ${px} ${py} ${mx} ${my}`;
+  }
+  const [lx, ly] = pts[pts.length - 1];
+  d += ` L ${lx} ${ly}`;
+  return { line: d, area: `${d} L ${lx} ${y0} L ${pts[0][0]} ${y0} Z`, end: pts[pts.length - 1] };
+}
+
+/** Dual-curve SVG Torque / Horsepower dyno chart for the Garage Tuning inspector. */
+export function dynoGraphSvg(telemetry) {
+  const maxVal = telemetry?.maxDynoVal || 400;
+  const now = telemetry?.curveNow || { torque: [220, 310, 360, 340], hp: [110, 190, 290, 330] };
+  const next = telemetry?.curveNext || null;
+  const tqNow = dynoSmoothPath(now.torque, maxVal);
+  const hpNow = dynoSmoothPath(now.hp, maxVal);
+  const tqNext = next ? dynoSmoothPath(next.torque, maxVal) : null;
+  const hpNext = next ? dynoSmoothPath(next.hp, maxVal) : null;
+
+  const ticks = [1, 0.75, 0.5, 0.25, 0].map((f) => {
+    const y = (86 - (76 * f)).toFixed(1);
+    const val = Math.round(maxVal * f);
+    return `
+      <line x1="26" y1="${y}" x2="216" y2="${y}" stroke="rgba(244,241,232,0.12)" stroke-width="0.9"/>
+      <text x="22" y="${Number(y) + 2.5}" text-anchor="end" fill="rgba(244,241,232,0.52)" font-family="monospace" font-size="6.8">${val}</text>`;
+  }).join('');
+
+  return `
+    <svg class="sdh-dyno-svg" viewBox="0 0 224 100" aria-hidden="true">
+      <defs>
+        <linearGradient id="sdhDynoTqFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f2b01e" stop-opacity="0.34"/>
+          <stop offset="100%" stop-color="#f2b01e" stop-opacity="0.02"/>
+        </linearGradient>
+        <linearGradient id="sdhDynoHpFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#a8f028" stop-opacity="0.38"/>
+          <stop offset="100%" stop-color="#a8f028" stop-opacity="0.03"/>
+        </linearGradient>
+      </defs>
+      ${ticks}
+      <line x1="73" y1="10" x2="73" y2="86" stroke="rgba(244,241,232,0.08)" stroke-width="0.9"/>
+      <line x1="121" y1="10" x2="121" y2="86" stroke="rgba(244,241,232,0.08)" stroke-width="0.9"/>
+      <line x1="168" y1="10" x2="168" y2="86" stroke="rgba(244,241,232,0.08)" stroke-width="0.9"/>
+      <path d="${tqNow.area}" fill="url(#sdhDynoTqFill)"/>
+      <path d="${hpNow.area}" fill="url(#sdhDynoHpFill)"/>
+      <path d="${tqNow.line}" fill="none" stroke="#f2b01e" stroke-width="2" stroke-linecap="round"/>
+      <path d="${hpNow.line}" fill="none" stroke="#b6f536" stroke-width="2.2" stroke-linecap="round"/>
+      ${tqNext ? `<path d="${tqNext.line}" fill="none" stroke="#ffd86b" stroke-width="1.6" stroke-dasharray="4 3"/>` : ''}
+      ${hpNext ? `<path d="${hpNext.line}" fill="none" stroke="#53ecff" stroke-width="1.8" stroke-dasharray="4 3"/>` : ''}
+      <circle cx="${hpNow.end[0]}" cy="${hpNow.end[1]}" r="2.6" fill="#b6f536"/>
+      ${hpNext ? `<circle cx="${hpNext.end[0]}" cy="${hpNext.end[1]}" r="2.8" fill="#53ecff"/>` : ''}
+      <text x="28" y="96" fill="#f2b01e" font-family="monospace" font-size="6.6" letter-spacing="0.8">TORQUE NM</text><text x="80" y="96" fill="#b6f536" font-family="monospace" font-size="6.6" letter-spacing="0.8">POWER HP</text>
+      <text x="216" y="96" text-anchor="end" fill="#b6f536" font-family="monospace" font-size="6.8">${Math.round((now.redlineRpm || 7000) / 100) / 10}K RPM</text>
+    </svg>`;
+}
+
+/** Knurled rotary boost pressure dial SVG for the Dyno Rack switchplate. */
+export function boostDialSvg(dialNorm = 0.25) {
+  const angle = Math.round(-125 + Math.max(0, Math.min(1, dialNorm)) * 250);
+  return `
+    <svg class="sdh-dial-svg" viewBox="0 0 56 56" aria-hidden="true">
+      <circle cx="28" cy="28" r="23" fill="none" stroke="rgba(244,241,232,0.22)" stroke-width="3" stroke-dasharray="2.5 3.5"/>
+      <circle cx="28" cy="28" r="16" fill="#171a20" stroke="#7d8792" stroke-width="2"/>
+      <g transform="rotate(${angle} 28 28)">
+        <line x1="28" y1="28" x2="28" y2="14" stroke="var(--marigold)" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+      <circle cx="28" cy="28" r="3" fill="#c5cdd6"/>
+    </svg>`;
+}
+
 /** Top bar shared by every hub screen: back, logo, section tabs, credits, XP and driver. */
 export function hubHeaderMarkup(uid, chaiGlass) {
   const tabs = HUB_TABS.filter((t) => t.bar !== false).map((t) => `
@@ -236,6 +372,13 @@ export function garageHubMarkup() {
           </button>`;
   return `
     <section class="sdh-hub-view sdh-garage-view" data-hub-view="garage" aria-label="Garage">
+      <div class="sdh-tune-banner" data-g="tuneBanner" hidden>
+        <div class="sdh-tune-banner-row">
+          <span class="sdh-tune-banner-title">GARAGE <em>//</em> TUNING</span>
+          <span class="sdh-tune-banner-hazard" aria-hidden="true"></span>
+        </div>
+      </div>
+
       <div class="sdh-garage-main">
         <div class="sdh-garage-left">
           <div class="sdh-garage-inspect" data-gpanel="view">
@@ -265,6 +408,24 @@ export function garageHubMarkup() {
           <button type="button" class="sdh-stage-arrow is-prev" data-act="car-prev" aria-label="Previous car" title="Previous car (←)">${ICON.chevronLeft}</button>
           <button type="button" class="sdh-stage-arrow is-next" data-act="car-next" aria-label="Next car" title="Next car (→)">${ICON.chevronRight}</button>
           <div class="sdh-garage-lockmark" data-g="lockMark" hidden>${ICON.lock}<b data-g="lockLevel">LEVEL 6</b></div>
+          <div class="sdh-tune-pins" data-g="tunePins" hidden>
+            <button type="button" class="sdh-tune-pin is-left" data-act="tune-focus" data-slot="tires" title="Tyres: grip and steering lock">
+              <span class="sdh-tune-pin-box">
+                <small>TYRE GRIP</small>
+                <b class="sdh-num" data-tune="grip">1.12μ</b>
+                <em class="sdh-tune-pin-sub" data-tune="lock">LOCK 34°</em>
+              </span>
+              <span class="sdh-tune-leader" aria-hidden="true"><i></i></span>
+            </button>
+            <button type="button" class="sdh-tune-pin is-right" data-act="tune-focus" data-slot="engine" title="Engine: peak power and torque">
+              <span class="sdh-tune-leader" aria-hidden="true"><i></i></span>
+              <span class="sdh-tune-pin-box">
+                <small>PEAK POWER</small>
+                <b class="sdh-num" data-tune="power">250 HP</b>
+                <em class="sdh-tune-pin-sub" data-tune="torque">360 NM · 7.2K RPM</em>
+              </span>
+            </button>
+          </div>
           <div class="sdh-garage-lighting" role="group" aria-label="Preview lighting">
             <button type="button" class="sdh-light-btn" data-act="garage-time" data-time="dawn">DAWN</button>
             <button type="button" class="sdh-light-btn" data-act="garage-time" data-time="day">DAY</button>
@@ -275,6 +436,44 @@ export function garageHubMarkup() {
           <div class="sdh-garage-count sdh-num" data-g="carCount">1 / 8</div>
           <div class="sdh-stage-hint">DRAG TO ROTATE 360°</div>
         </div>
+
+        <aside class="sdh-tune-dyno" data-g="tuneDyno" aria-label="Dyno Telemetry &amp; Tuning Inspector" hidden>
+          <div class="sdh-dyno-hazard" aria-hidden="true"></div>
+          <div class="sdh-dyno-body">
+            <div class="sdh-dyno-head">
+              <span class="sdh-dyno-slot" data-tune="slotLabel">ENGINE &amp; TURBO</span>
+              <span class="sdh-dyno-stage sdh-num" data-tune="stageLabel">STOCK</span>
+            </div>
+            <div class="sdh-dyno-graph" data-tune="dynoGraph"></div>
+            <div class="sdh-dyno-controls">
+              <div class="sdh-dyno-switch is-info" title="Which wheels the engine drives">
+                <small>DRIVE</small>
+                <span class="sdh-rocker" data-tune="driveRocker"><i></i></span>
+                <b class="sdh-num" data-tune="driveState">RWD</b>
+              </div>
+              <button type="button" class="sdh-dyno-switch" data-act="tune-focus" data-slot="nitro" title="Nitrous: tank and thrust">
+                <small>N2O</small>
+                <span class="sdh-rocker" data-tune="nitroRocker"><i></i></span>
+                <b class="sdh-num" data-tune="nitroState">NOT FITTED</b>
+              </button>
+              <button type="button" class="sdh-dyno-dial" data-act="tune-focus" data-slot="engine" title="Power-to-weight: horsepower per tonne">
+                <small>POWER / WEIGHT</small>
+                <span class="sdh-dial-wrap" data-tune="dialWrap"></span>
+                <b class="sdh-num" data-tune="dialValue">150 HP/T</b>
+              </button>
+            </div>
+            <div class="sdh-dyno-bars" data-tune="dynoBars"></div>
+            <p class="sdh-dyno-effect" data-tune="stageEffect"></p>
+            <button type="button" class="sdh-dyno-equip" data-act="buy-upgrade" data-slot="engine" data-tune="equipBtn">
+              <span class="sdh-dyno-equip-cap" aria-hidden="true"></span>
+              <span class="sdh-dyno-equip-label"><span class="sdh-num" data-tune="equipLabel">EQUIP · 210 CR</span></span>
+              <span class="sdh-dyno-equip-cap" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="sdh-btn sdh-btn-bonus sdh-ad-cr-btn" data-act="garage-ad-credits" hidden>
+              ${ICON.chai}<span>+150 CR (AD)</span>
+            </button>
+          </div>
+        </aside>
       </div>
 
       <div class="sdh-garage-bottom">
@@ -282,7 +481,7 @@ export function garageHubMarkup() {
           ${tab('paint', ICON.paint, 'PAINT')}
           ${tab('rim', ICON.wheel, 'RIMS')}
           ${tab('neon', ICON.flame, 'NEON')}
-          ${tab('upgrades', ICON.spanner, 'UPGRADES')}
+          ${tab('upgrades', ICON.spanner, 'TUNING')}
         </div>
         <div class="sdh-gtray">
           <div class="sdh-gtray-pane" data-gtray="paint">
@@ -316,9 +515,6 @@ export function garageHubMarkup() {
             <div class="sdh-gtray-head">
               <span class="sdh-gtray-k" data-g="upgradesTitle">TUNING · RALLY HATCH</span>
               <span class="sdh-upgrades-cr"><b class="sdh-num" data-p="credits">150</b> CR</span>
-              <button type="button" class="sdh-btn sdh-btn-bonus sdh-ad-cr-btn" data-act="garage-ad-credits" hidden>
-                ${ICON.chai}<span>+150 CR (AD)</span>
-              </button>
             </div>
             <div class="sdh-upgrades-list" data-g="upgradesList"></div>
           </div>
@@ -365,28 +561,28 @@ export function forzaMapHubMarkup() {
             <h2 class="sdh-map-stage-name">Mussoorie</h2>
             <p class="sdh-map-stage-tag"></p>
           </header>
-          <div class="sdh-track-head">
-            <span class="sdh-section-label" data-forza="eventsTitle">SELECT TRACK</span>
+          <div class="sdh-stage-pick" role="group" aria-label="Choose stage">
+            <button type="button" class="sdh-stage-step" data-act="forza-step" data-dir="-1" aria-label="Previous stage">${ICON.chevronLeft}</button>
+            <div class="sdh-stage-plate" data-forza="plate" aria-live="polite"></div>
+            <button type="button" class="sdh-stage-step" data-act="forza-step" data-dir="1" aria-label="Next stage">${ICON.chevronRight}</button>
           </div>
-          <div class="sdh-forza-events" data-forza="events" role="group" aria-label="Tracks"></div>
-          <div class="sdh-track-detail" data-forza="info"></div>
-          <div class="sdh-forza-meta" data-forza="meta" hidden></div>
+          <div class="sdh-stage-pips" data-forza="pips" role="group" aria-label="Stages"></div>
+          <dl class="sdh-stage-rows" data-forza="rows"></dl>
+          <div class="sdh-stage-medals" data-forza="medals"></div>
         </div>
 
         <div class="sdh-forza-stage">
           <div class="sdh-forza-stage-tools">
-            <button type="button" class="sdh-subpill is-on" data-act="forza-view" data-fview="map">ROUTE MAP</button>
+            <button type="button" class="sdh-subpill is-on" data-act="forza-view" data-fview="map">ROUTE</button>
             <button type="button" class="sdh-subpill" data-act="forza-view" data-fview="drone">DRONE PREVIEW</button>
           </div>
           <div class="sdh-forza-canvas-wrap">
-            <canvas class="sdh-overview sdh-overview-forza" aria-label="Interactive route map"></canvas>
-            <div class="sdh-forza-pins" data-forza="pins"></div>
+            <div class="sdh-stage-route" data-forza="route"></div>
             <div class="sdh-map-frame sdh-forza-drone" hidden>
               <img class="sdh-map-shot" alt="" decoding="async">
               <video class="sdh-map-clip" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
             </div>
           </div>
-          <ul class="sdh-map-stage-chips"></ul>
           <div class="sdh-forza-row">
             <div class="sdh-forza-car-pill">
               <span>CAR</span>

@@ -1,6 +1,9 @@
 // Per-car performance upgrade definitions and tuning overrides.
 // Pure data + helpers: no DOM, no THREE, runs in Node tests and the browser.
 
+import { CARS } from './cars.js';
+import { resolveTuning } from './tuning.js';
+
 export const UPGRADE_SLOTS = Object.freeze([
   Object.freeze({
     id: 'engine',
@@ -175,4 +178,140 @@ export function effectiveClassInfo(car, upgrades = null) {
     prefix = 'B';
   }
   return { rank, band, code: `${prefix}${rank}` };
+}
+
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const round1 = (v) => Math.round(v * 10) / 10;
+const GRAVITY = 9.81;
+/** Metric horsepower from N·m and rpm: kW = T·rpm / 9549, hp = kW · 1.341. */
+const toHp = (nm, rpm) => (nm * rpm) / 7121;
+
+/** The engine's torque (N·m) at `rpm`, from the car's own curve (same lookup as Drivetrain.torqueAt). */
+function torqueAt(dt, rpm) {
+  const curve = dt.torqueCurve;
+  if (rpm <= curve[0][0]) return curve[0][1] * dt.peakTorque;
+  for (let i = 1; i < curve.length; i += 1) {
+    if (rpm <= curve[i][0]) {
+      const a = curve[i - 1];
+      const b = curve[i];
+      return (a[1] + (b[1] - a[1]) * ((rpm - a[0]) / (b[0] - a[0] || 1))) * dt.peakTorque;
+    }
+  }
+  return curve[curve.length - 1][1] * dt.peakTorque;
+}
+
+/** Everything the tuning screen shows, read from the physics the car actually drives with. */
+function measure(car, upgrades) {
+  const t = resolveTuning(applyCarUpgrades(car, upgrades));
+  const dt = t.drivetrain;
+  const rpms = Array.from({ length: 10 }, (_, i) => Math.round(dt.idleRpm + ((dt.redlineRpm - dt.idleRpm) * i) / 9));
+  const torque = rpms.map((rpm) => Math.round(torqueAt(dt, rpm)));
+  const hp = rpms.map((rpm, i) => Math.round(toHp(torque[i], rpm)));
+  const nitroFitted = hasCarNitro(car, upgrades);
+  const nitro = effectiveNitroStats(car?.nitro, upgrades);
+  const peakHp = Math.max(...hp);
+  return {
+    rpms, torque, hp,
+    peakHp,
+    peakTorqueNm: Math.round(dt.peakTorque),
+    redlineRpm: dt.redlineRpm,
+    massKg: Math.round(t.mass),
+    hpPerTonne: Math.round(peakHp / (t.mass / 1000)),
+    grip: t.tire.mu,
+    lockDeg: t.steering.maxLockDeg,
+    brakeG: round1(t.brakes.maxForce / (t.mass * GRAVITY)),
+    awd: Boolean(dt.awd),
+    nitroFitted,
+    nitroTank: nitroFitted ? nitro.capacity : 0,
+    nitroThrustPct: nitroFitted ? Math.round((nitro.forceMultiplier - 1) * 100) : 0,
+  };
+}
+
+let fleetRange = null;
+/** Lowest and highest of each stat across every car, stock and fully upgraded, so the bars compare fairly. */
+function fleet() {
+  if (fleetRange) return fleetRange;
+  const max = Object.fromEntries(UPGRADE_SLOTS.map((s) => [s.id, MAX_UPGRADE_STAGE]));
+  const all = CARS.flatMap((car) => [measure(car, null), measure(car, max)]);
+  const span = (key) => {
+    const values = all.map((m) => m[key]);
+    return [Math.min(...values), Math.max(...values)];
+  };
+  fleetRange = {
+    peakHp: span('peakHp'), grip: span('grip'), lockDeg: span('lockDeg'), brakeG: span('brakeG'),
+    hpPerTonne: span('hpPerTonne'), nitro: [0, Math.max(...all.map((m) => m.nitroTank * (1 + m.nitroThrustPct / 100)))],
+  };
+  return fleetRange;
+}
+const norm = (value, [lo, hi]) => (hi > lo ? clamp01(0.08 + 0.92 * ((value - lo) / (hi - lo))) : 0.5);
+
+/**
+ * The Garage // Tuning inspector from real physics: the engine's torque and power curves (car tuning +
+ * installed parts), grip and steering lock, nitrous tank and thrust, weight and braking. With `previewSlot`
+ * set, the same numbers for that part one stage up, so the screen can show what the next purchase buys.
+ */
+export function computeDynoTelemetry(car, upgrades = null, previewSlot = null) {
+  const u = normalizeCarUpgrades(upgrades);
+  const slotId = UPGRADE_SLOTS.some((s) => s.id === previewSlot) ? previewSlot : null;
+  const canPreview = Boolean(slotId && u[slotId] < MAX_UPGRADE_STAGE);
+  const nextU = canPreview ? { ...u, [slotId]: u[slotId] + 1 } : null;
+  const now = measure(car, u);
+  const next = nextU ? measure(car, nextU) : null;
+  const f = fleet();
+  const nitroScore = (m) => m.nitroTank * (1 + m.nitroThrustPct / 100);
+  const gain = (a, b, unit = '', digits = 0) => (b > a ? `+${(b - a).toFixed(digits)}${unit}` : '');
+
+  const bars = [
+    {
+      id: 'engine', label: 'POWER',
+      now: norm(now.peakHp, f.peakHp), next: next ? norm(next.peakHp, f.peakHp) : null,
+      display: `${now.peakHp} HP`, deltaLabel: next ? gain(now.peakHp, next.peakHp, ' HP') : '',
+    },
+    {
+      id: 'tires', label: 'GRIP · LOCK',
+      now: norm(now.grip, f.grip), next: next ? norm(next.grip, f.grip) : null,
+      display: `${now.grip.toFixed(2)}μ · ${now.lockDeg}°`,
+      deltaLabel: next ? [gain(now.grip, next.grip, 'μ', 2), gain(now.lockDeg, next.lockDeg, '°')].filter(Boolean).join(' ') : '',
+    },
+    {
+      id: 'nitro', label: 'NITROUS',
+      now: norm(nitroScore(now), f.nitro), next: next ? norm(nitroScore(next), f.nitro) : null,
+      display: now.nitroFitted ? `${now.nitroTank} TANK · +${now.nitroThrustPct}%` : 'NOT FITTED',
+      deltaLabel: next ? (next.nitroFitted && !now.nitroFitted ? 'FITTED' : gain(now.nitroTank, next.nitroTank, ' TANK')) : '',
+    },
+    {
+      id: 'chassis', label: 'WEIGHT · BRAKES',
+      now: norm(now.brakeG, f.brakeG), next: next ? norm(next.brakeG, f.brakeG) : null,
+      display: `${now.massKg} KG · ${now.brakeG}g`,
+      deltaLabel: next && next.massKg < now.massKg ? `${next.massKg - now.massKg} KG` : '',
+    },
+  ].map((bar) => ({ ...bar, next: bar.next ?? bar.now }));
+
+  return {
+    upgrades: u,
+    previewSlot: canPreview ? slotId : null,
+    maxDynoVal: Math.max(200, Math.ceil(Math.max(...(next || now).torque, ...(next || now).hp) / 100) * 100),
+    curveNow: { torque: now.torque, hp: now.hp, rpms: now.rpms, peakTorqueNm: now.peakTorqueNm, peakHp: now.peakHp, redlineRpm: now.redlineRpm },
+    curveNext: next ? { torque: next.torque, hp: next.hp, rpms: next.rpms, peakTorqueNm: next.peakTorqueNm, peakHp: next.peakHp, redlineRpm: next.redlineRpm } : null,
+    now,
+    next,
+    /** The two pins on the car: tyres (grip and lock) on the left, engine (power and torque) on the right. */
+    callouts: {
+      grip: now.grip, nextGrip: next ? next.grip : now.grip,
+      lockDeg: now.lockDeg, nextLockDeg: next ? next.lockDeg : now.lockDeg,
+      peakHp: now.peakHp, nextPeakHp: next ? next.peakHp : now.peakHp,
+      peakTorqueNm: now.peakTorqueNm, nextPeakTorqueNm: next ? next.peakTorqueNm : now.peakTorqueNm,
+      redlineRpm: now.redlineRpm,
+    },
+    /** The three plates under the dyno: drive layout, nitrous, power-to-weight. */
+    switches: {
+      drive: now.awd ? 'AWD' : 'RWD',
+      driveOn: now.awd,
+      nitroLabel: now.nitroFitted ? `ARMED · ${now.nitroTank}` : 'NOT FITTED',
+      nitroOn: now.nitroFitted,
+      hpPerTonne: now.hpPerTonne,
+      dialNorm: norm(now.hpPerTonne, f.hpPerTonne),
+    },
+    bars,
+  };
 }

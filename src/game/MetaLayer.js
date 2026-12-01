@@ -424,6 +424,7 @@ export class MetaLayer {
       canLogin: Boolean(this.game.platform?.userAvailable && !this.game.platformUser),
       weekendActive: Boolean(this.career.isWeekendEvent?.()),
       freeRoamUsed: { ...(this.career.profile.freeRoamUsed || {}) },
+      medals: { ...(this.career.profile.medals || {}) },
     });
     this.syncNetProfile();
   }

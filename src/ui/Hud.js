@@ -7,11 +7,11 @@ import {
   DEFAULT_SETTINGS, HANDLING_ASSISTS, MODES, QUALITY_PRESETS, TIME_OF_DAY, UI_ACCENTS, getMode, modesForWorld, normalizeSettings,
 } from '../config.js';
 import { CARS, getCar } from '../vehicle/cars.js';
-import { UPGRADE_SLOTS, MAX_UPGRADE_STAGE, effectiveCarRatings, effectiveClassInfo, hasCarNitro } from '../vehicle/upgradeTuning.js';
+import { UPGRADE_SLOTS, MAX_UPGRADE_STAGE, computeDynoTelemetry, effectiveCarRatings, effectiveClassInfo, hasCarNitro } from '../vehicle/upgradeTuning.js';
 import { ElevationStrip, Minimap } from './Minimap.js';
 import { CAR_UNLOCKS, MAP_UNLOCKS, MEDAL_LABELS, MEDAL_TARGETS, MEDAL_TIERS, medalTargets, raceTimeLimitFor, streakBoost } from '../meta/catalog.js';
 import { trackKey } from '../meta/trackKey.js';
-import { allTracksFinished, firstTrack, isRoamOpen, isTrackOpen, trackBefore } from '../meta/trackLock.js';
+import { allTracksFinished, firstTrack, isRoamOpen, isTrackFinished, isTrackOpen, trackBefore } from '../meta/trackLock.js';
 import { CHAI_GLASS, ICON } from './icons.js';
 import { RECORD_BADGE, medalBadge as cardMedalBadge, renderShareCard } from './shareCard.js';
 import { canvasToPng, shareCard } from './share.js';
@@ -21,9 +21,9 @@ import { OFF_TRACK_RESET } from '../game/RaceSession.js';
 import { COACH_SCENES, COACH_TITLES } from './coachScenes.js';
 import { isNameAllowed, NAME_PATTERN } from '../meta/nameFilter.js';
 import {
-  CAR_SORT_MODES, HUB_TABS, MAP_SUBTITLES, carRatingRows,
-  driveUnitSvg, eventCategoryBadge, forzaMapHubMarkup, garageHubMarkup, homeHubMarkup, hubHeaderMarkup,
-  mapSubtitleMarkup, sortCars,
+  CAR_SORT_MODES, HUB_TABS, MAP_SUBTITLES, boostDialSvg, carRatingRows,
+  driveUnitSvg, dynoGraphSvg, eventCategoryBadge, forzaMapHubMarkup, garageHubMarkup,
+  homeHubMarkup, hubHeaderMarkup, mapSubtitleMarkup, sortCars, tuningPartSvg,
 } from './GarageUi.js';
 import { DriftBackground } from './driftBackground.js';
 
@@ -377,6 +377,7 @@ export class Hud {
     this.lbWindow = 'all';
     this.lbNearMe = false;
     this.hoveredUpgradeSlot = null;
+    this.selectedUpgradeSlot = 'engine';
     this.bannerId = null;
     /** CrazyGames menu banner: Game.js manages active slot visibility via activeBannerId/onBannerVisible. */
     this.onBannerVisible = () => {};
@@ -659,6 +660,7 @@ export class Hud {
       </div>
       <div class="sdh-touch" aria-hidden="true"></div>
       <div class="sdh-veil"></div>
+      <div class="sdh-wipe" aria-hidden="true"><i></i><i></i><i></i></div>
       ${hubHeaderMarkup(this.uid, CHAI_GLASS)}
       ${this.menuMarkup()}
       ${this.pauseMarkup()}
@@ -1101,7 +1103,21 @@ export class Hud {
         case 'car-select': this.selectCarInGarage(target.dataset.car); break;
         case 'car-buy-early': this.onBuyCarEarly(this.selectedCarId()); break;
         case 'car-test-drive': this.onTestDriveCar(this.selectedCarId()); break;
-        case 'buy-upgrade': this.onBuyUpgrade(this.selectedCarId(), target.dataset.slot); break;
+        case 'tune-focus': {
+          const slot = target.dataset.slot;
+          if (slot && UPGRADE_SLOTS.some((s) => s.id === slot)) {
+            this.selectedUpgradeSlot = slot;
+            if (this.garageTray !== 'upgrades') this.setGarageMode('upgrades');
+            else this.renderGarageShowcase();
+          }
+          break;
+        }
+        case 'buy-upgrade': {
+          const slot = target.dataset.slot;
+          if (slot && UPGRADE_SLOTS.some((s) => s.id === slot)) this.selectedUpgradeSlot = slot;
+          this.onBuyUpgrade(this.selectedCarId(), slot);
+          break;
+        }
         case 'double-rewards': this.onDoubleRewards(); break;
         case 'finish-test-drive':
           this.onTestDriveCar(target.dataset.car);
@@ -1629,6 +1645,8 @@ export class Hud {
 
   setHubTab(tab) {
     const id = HUB_TABS.some((t) => t.id === tab) ? tab : 'home';
+    const from = this.sub && this.screen === 'menu' ? this.sub : this.hubTab;
+    if (from !== id || id === 'home') this.playTabTransition(id, from);
     if (id !== 'garage' && this.garage) {
       this.previewCarId = this.garage.trialCar || this.garage.selected?.car || 'hatch';
     }
@@ -1664,6 +1682,39 @@ export class Hud {
     this.onHubTabChange(id);
   }
 
+  /**
+   * Tab switch: a slanted marigold wipe crosses the screen and the new screen slides in from the side you
+   * are heading (later tabs from the right, earlier ones from the left). Event-time only: restarting the CSS
+   * animations needs one forced reflow per switch, never per frame. Reduced motion skips it.
+   */
+  playTabTransition(to, from) {
+    if (!this.el || this.reducedMotion?.matches) return;
+    const order = (id) => HUB_TABS.findIndex((t) => t.id === id);
+    this.el.dataset.tabDir = from && order(to) < order(from) ? 'back' : 'fwd';
+    const targets = [
+      from && from !== to ? this.q('.sdh-wipe') : null,
+      this.q(`[data-hub-view="${to}"]`) || this.q(`[data-panel="${to}"]`),
+    ].filter(Boolean);
+    for (const el of targets) el.classList.remove('is-enter');
+    void this.el.offsetWidth;
+    for (const el of targets) {
+      el.classList.add('is-enter');
+      clearTimeout(el._animTimer);
+      el._animTimer = setTimeout(() => el.classList.remove('is-enter'), 1100);
+    }
+  }
+
+  /** Restart a one-shot animation class on `el` (car swap, tray switch, region change). */
+  replayAnim(el, cls = 'is-swap') {
+    if (!el || this.reducedMotion?.matches) return;
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+    // One-shot: drop the class afterwards so later re-renders (hovering a part) do not replay it.
+    clearTimeout(el._animTimer);
+    el._animTimer = setTimeout(() => el.classList.remove(cls), 900);
+  }
+
   stepHubTab(delta) {
     const current = this.sub && this.screen === 'menu' ? this.sub : this.hubTab;
     const tabs = this.visibleHubTabs();
@@ -1678,8 +1729,8 @@ export class Hud {
     const heading = this.q('[data-hub="heading"]');
     if (crumb) crumb.textContent = tabMeta.crumb;
     if (heading) {
-      heading.textContent = activeTab === 'garage' && this.garageMode === 'customize'
-        ? 'GARAGE - SKINS & CUSTOMIZE'
+      heading.textContent = activeTab === 'garage'
+        ? (this.garageMode === 'upgrades' ? 'GARAGE // TUNING' : 'GARAGE - SKINS & CUSTOMIZE')
         : tabMeta.heading;
     }
     for (const btn of this.el.querySelectorAll('.sdh-hub-tab')) {
@@ -2557,6 +2608,8 @@ export class Hud {
   setTrack(track) {
     this.track = track;
     this.routeThumbs = new Map();
+    const routeEl = this.q('[data-forza="route"]');
+    if (routeEl) delete routeEl.dataset.route;
     if (this.modes?.length) this.setModes(this.modes); // event cards gain their route pictures
     this.minimap.setTrack(track);
     this.updateElevationRoad();
@@ -3222,6 +3275,7 @@ export class Hud {
   previewMap(mapId) {
     if (!MAPS[mapId] || this.previewMapId === mapId) return;
     this.previewMapId = mapId;
+    this.replayAnim(this.q('.sdh-forza-view'));
     this.renderMapStage();
     this.renderGarageShowcase();
   }
@@ -3237,25 +3291,95 @@ export class Hud {
     if (this.forzaView === 'map') this.drawOverviews();
   }
 
+  /** Pick a stage in the Drive Now carousel. Locked stages can be viewed (what it takes to open them), not started. */
   selectForzaMode(modeId) {
-    if (!this.modes.some((m) => m.id === modeId) || !this.trackOpen(modeId)) return;
-    this.forzaModeId = modeId;
-    const mode = getMode(modeId);
-    const wantedIndex = this.track?.routeRoads?.[mode.route] ?? 0;
-    const road = this.track?.roads?.[wantedIndex] || this.track?.roads?.[0];
-    if (road && this.previewMapId === this.mapId) {
-      this.setActiveRoad(road.id);
+    const map = MAPS[this.previewMapId] || MAPS[this.mapId];
+    if (!map) return;
+    if (map.id !== this.mapId) {
+      (this.forzaRemote ??= {})[map.id] = modeId;
+      this.renderForzaMap();
+      return;
     }
+    const mode = this.modes.find((m) => m.id === modeId);
+    if (!mode) return;
+    this.forzaModeId = modeId;
+    const roadId = this.track?.routeRoads?.[mode.route];
+    const road = this.track?.roads?.find((r) => r.id === roadId) || this.track?.roads?.[0];
+    if (road) this.setActiveRoad(road.id);
     this.renderForzaMap();
   }
 
-  /** Stage picker arrows: cycle the events of the loaded map. */
+  /** Stage arrows: step through the shown map's stages, wrapping around. */
   stepForzaMode(delta) {
-    if (this.previewMapId !== this.mapId || !this.modes.length) return;
-    const open = this.modes.filter((m) => this.trackOpen(m.id));
-    if (!open.length) return;
-    const idx = Math.max(0, open.findIndex((m) => m.id === this.forzaModeId));
-    this.selectForzaMode(open[(idx + delta + open.length) % open.length].id);
+    const map = MAPS[this.previewMapId] || MAPS[this.mapId];
+    const here = map?.id === this.mapId;
+    const modes = here && this.modes.length
+      ? this.modes
+      : modesForWorld({config:map.config,routes:Object.fromEntries((map.routes||[]).map(id=>[id,true]))});
+    const stages = modes.filter((m) => m.id !== 'roam');
+    if (stages.length < 2) return;
+    const current = here ? this.forzaModeId : this.forzaRemote?.[map.id];
+    const idx = Math.max(0, stages.findIndex((m) => m.id === current));
+    this.selectForzaMode(stages[(idx + delta + stages.length) % stages.length].id);
+  }
+
+  /** One lap of a stage's road, from the loaded map's road data (world units are metres). */
+  stageLengthKm(mode) {
+    const road = this.stageRoad(mode);
+    if (!road || road.points.length < 4) return null;
+    const p = road.points;
+    let d = 0;
+    for (let i = 2; i < p.length; i += 2) d += Math.hypot(p[i] - p[i - 2], p[i + 1] - p[i - 1]);
+    if (road.closed) d += Math.hypot(p[0] - p[p.length - 2], p[1] - p[p.length - 1]);
+    return d / 1000;
+  }
+
+  stageRoad(mode) {
+    const roadId = this.track?.routeRoads?.[mode?.route];
+    return this.track?.roads?.find((r) => r.id === roadId) || null;
+  }
+
+  /** The stage's road drawn big for the Drive Now route view: start ring, chequered finish, draws itself in. */
+  stageRouteSvg(mode) {
+    const road = this.stageRoad(mode);
+    if (!road || road.points.length < 4) return '';
+    const pts = road.points;
+    let minX = Infinity; let maxX = -Infinity; let minZ = Infinity; let maxZ = -Infinity;
+    for (let i = 0; i < pts.length; i += 2) {
+      minX = Math.min(minX, pts[i]); maxX = Math.max(maxX, pts[i]);
+      minZ = Math.min(minZ, pts[i + 1]); maxZ = Math.max(maxZ, pts[i + 1]);
+    }
+    const W = 400; const H = 300; const pad = 26;
+    const k = Math.min((W - pad * 2) / Math.max(1, maxX - minX), (H - pad * 2) / Math.max(1, maxZ - minZ));
+    const ox = (W - (maxX - minX) * k) / 2; const oz = (H - (maxZ - minZ) * k) / 2;
+    const step = Math.max(1, Math.floor(pts.length / 2 / 240)) * 2;
+    const xy = [];
+    for (let i = 0; i < pts.length; i += step) xy.push([ox + (pts[i] - minX) * k, oz + (pts[i + 1] - minZ) * k]);
+    const last = [ox + (pts[pts.length - 2] - minX) * k, oz + (pts[pts.length - 1] - minZ) * k];
+    xy.push(road.closed ? xy[0] : last);
+    const d = `M${xy.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')}`;
+    const [sx, sy] = xy[0];
+    const [fx, fy] = road.closed ? xy[0] : last;
+    const flag = `<g class="sdh-rt-flag" transform="translate(${(fx - 9).toFixed(1)} ${(fy - 26).toFixed(1)})">
+        <rect width="18" height="18" rx="3" fill="#fff"/>
+        <path d="M2 2h4.7v4.7H2zM11.3 2H16v4.7h-4.7zM6.7 6.7h4.6v4.6H6.7zM2 11.3h4.7V16H2zM11.3 11.3H16V16h-4.7z" fill="#111"/>
+      </g>`;
+    return `<svg class="sdh-route-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-label="${esc(mode.label)} route">
+      <path d="${d}" class="sdh-rt-shadow"/>
+      <path d="${d}" class="sdh-rt-line" pathLength="1"/>
+      <circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="7" class="sdh-rt-start"/>
+      ${flag}
+    </svg>`;
+  }
+
+  /** Region stars (0-3): the share of the region's tracks with a medal. */
+  regionStars(map) {
+    const modes = map.id === 'apex'
+      ? modesForWorld({config:map.config,routes:Object.fromEntries((map.routes||[]).map(id=>[id,true]))}).filter((m) => m.laps > 0)
+      : MODES.filter((m) => (map.routes || []).includes(m.route));
+    const ids = modes.map((m) => m.id).filter((id) => id !== 'roam');
+    const won = ids.filter((id) => this.profile?.medals?.[trackKey(map.id, id)]).length;
+    return won ? Math.max(1, Math.round((3 * won) / ids.length)) : 0;
   }
 
   /** Track lock (meta/trackLock.js) for the loaded map; the APEX park keeps its own session structure. */
@@ -3328,7 +3452,6 @@ export class Hud {
     const nameEl = this.q('.sdh-map-stage-name');
     if (nameEl) nameEl.textContent = map.label;
     const tagEl = this.q('.sdh-map-stage-tag');
-    if (tagEl) tagEl.innerHTML = `${esc(map.tagline || '')} <i>//</i> <b class="sdh-num">${this.eventCount(map)}</b> TRACKS`;
     const chipsEl = this.q('.sdh-map-stage-chips');
     if (chipsEl) {
       chipsEl.innerHTML = [
@@ -3353,33 +3476,28 @@ export class Hud {
       if (on && this.hubTab === 'map') tab.scrollIntoView?.({ inline: 'nearest', block: 'nearest' });
       const badge = tab.querySelector('[data-fmap-badge]');
       if (badge) {
-        const isLoaded = id === this.mapId;
-        badge.textContent = isLoaded ? 'DRIVING' : !mapUnlocked ? `LV ${mapLv}` : `${this.eventCount(MAPS[id])} EVENTS`;
-        badge.classList.toggle('is-loaded', isLoaded);
-        badge.classList.toggle('is-locked', !isLoaded && !mapUnlocked);
-        if (!isLoaded && !mapUnlocked) badge.innerHTML = `${ICON.lock}LV ${mapLv}`;
+        const locked = !mapUnlocked && id !== this.mapId;
+        const stars = locked ? 0 : this.regionStars(MAPS[id]);
+        badge.innerHTML = locked
+          ? `${ICON.lock}LV ${mapLv}`
+          : `<span class="sdh-stars" aria-label="${stars} of 3 stars">${'<i class="is-on">★</i>'.repeat(stars)}${'<i>★</i>'.repeat(3 - stars)}</span>`;
+        badge.classList.toggle('is-loaded', id === this.mapId);
+        badge.classList.toggle('is-locked', locked);
       }
     }
     const lockedHead = this.q('.sdh-region-group[data-group="locked"]');
     if (lockedHead) lockedHead.hidden = lockedMaps === 0;
 
-    // View toggle: vector road map is available for the currently loaded mountain.
+    // View toggle: the drawn route needs the loaded map's roads; other regions show their flyover.
     const showDrone = !here || this.forzaView === 'drone';
-    const canvasWrap = this.q('.sdh-overview-forza');
-    const pinsEl = this.q('[data-forza="pins"]');
+    const routeEl = this.q('[data-forza="route"]');
     const droneEl = this.q('.sdh-forza-drone');
-    if (canvasWrap) canvasWrap.hidden = showDrone;
-    if (pinsEl) pinsEl.hidden = showDrone;
+    if (routeEl) routeEl.hidden = showDrone;
     if (droneEl) droneEl.hidden = !showDrone;
     for (const btn of this.el.querySelectorAll('[data-act="forza-view"]')) {
       const fview = btn.dataset.fview;
       btn.disabled = !here && fview === 'map';
       btn.classList.toggle('is-on', showDrone ? fview === 'drone' : fview === 'map');
-    }
-    if (!showDrone) {
-      this.syncHubOffset();
-      if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => this.drawOverviews());
-      else this.drawOverviews();
     }
 
     // Active car reminder pill.
@@ -3387,124 +3505,108 @@ export class Hud {
     const carPill = this.q('[data-forza="activeCar"]');
     if (carPill && car) carPill.textContent = `${car.label.toUpperCase()} · ${car.classCode || ''}`;
 
-    // Selectable events on the previewed map.
+    // Stages of the shown map, one at a time (‹ STAGE 2 • NAME ›). Free roam has its own button.
     const mapModes = here && this.modes.length
       ? this.modes
       : modesForWorld({config:map.config,routes:Object.fromEntries((map.routes||[]).map(id=>[id,true]))});
-    if (here && (!mapModes.some((m) => m.id === this.forzaModeId) || !this.trackOpen(this.forzaModeId))) {
-      this.forzaModeId = firstTrack(mapModes)?.id || mapModes[0]?.id || 'sprint';
+    const stages = mapModes.filter((m) => m.id !== 'roam');
+    if (tagEl) tagEl.innerHTML = `${esc(map.tagline || '')} <i>//</i> <b class="sdh-num">${stages.length}</b> ${stages.length === 1 ? 'STAGE' : 'STAGES'}`;
+    const finished = (m) => here && isTrackFinished(this.records[m.id]);
+    const openStage = (m) => !here || this.trackOpen(m.id);
+    let pickId = here ? this.forzaModeId : this.forzaRemote?.[map.id];
+    if (!stages.some((m) => m.id === pickId)) {
+      // Land on the next goal: the first open stage not finished yet.
+      pickId = (stages.find((m) => openStage(m) && !finished(m)) || firstTrack(stages) || stages[0])?.id;
+      if (here) this.forzaModeId = pickId;
+      else (this.forzaRemote ??= {})[map.id] = pickId;
     }
-    if (pinsEl && here) {
-      pinsEl.innerHTML = mapModes.map((m) => {
-        const cat = eventCategoryBadge(m);
-        const active = m.id === this.forzaModeId;
-        return `
-          <button type="button" class="sdh-forza-pin ${cat.cls}${active ? ' is-selected' : ''}" data-act="forza-select-mode" data-fmode="${esc(m.id)}" aria-pressed="${active}">
-            <span class="sdh-pin-dot"></span><span>${esc(m.tab || m.label)}</span>
-          </button>`;
+    const pickIdx = Math.max(0, stages.findIndex((m) => m.id === pickId));
+    const pick = stages[pickIdx] || null;
+    const pickOpen = Boolean(pick && openStage(pick));
+    const pickKind = pick ? recordKind(pick) : 'none';
+    const pickKey = pick ? trackKey(map.id, pick.id) : '';
+    const plate = this.q('[data-forza="plate"]');
+    if (plate) {
+      const html = pick
+        ? `<span class="sdh-sp-num">STAGE ${pickIdx + 1}</span><i aria-hidden="true">•</i><b>${esc(pick.label)}</b>${pickOpen ? '' : `<span class="sdh-sp-lock">${ICON.lock}</span>`}`
+        : '<b>NO STAGES</b>';
+      if (plate.innerHTML !== html) {
+        plate.innerHTML = html;
+        this.replayAnim(plate, 'is-swap');
+      }
+      plate.classList.toggle('is-locked', !pickOpen);
+    }
+    for (const btn of this.el.querySelectorAll('[data-act="forza-step"]')) btn.disabled = stages.length < 2;
+    const pipsEl = this.q('[data-forza="pips"]');
+    if (pipsEl) {
+      pipsEl.innerHTML = stages.map((m, i) => {
+        const cls = [i === pickIdx ? 'is-on' : '', finished(m) ? 'is-done' : '', openStage(m) ? '' : 'is-locked'].filter(Boolean).join(' ');
+        return `<button type="button" class="sdh-stage-pip ${cls}" data-act="forza-select-mode" data-fmode="${esc(m.id)}" aria-label="Stage ${i + 1}: ${esc(m.label)}" aria-pressed="${i === pickIdx}"></button>`;
       }).join('');
     }
-    const eventsEl = this.q('[data-forza="events"]');
-    const eventsTitle = this.q('[data-forza="eventsTitle"]');
-    if (eventsTitle) eventsTitle.textContent = here ? `SELECT TRACK · ${mapModes.length}` : `TRACKS IN ${map.label.toUpperCase()} · ${mapModes.length}`;
-    if (eventsEl) {
-      let nextTagged = false;
-      eventsEl.innerHTML = mapModes.map((m) => {
-        const cat = eventCategoryBadge(m);
-        const active = here && m.id === this.forzaModeId;
-        const kind = recordKind(m);
-        const rec = here ? this.records[m.id] : null;
-        const best = kind === 'time' && Number.isFinite(rec?.time) ? formatTime(rec.time)
-          : kind === 'score' && Number.isFinite(rec?.score) ? `${formatInt(rec.score)} pts` : '';
-        const med = here && kind !== 'none' ? this.medals[m.id]?.medal : null;
-        const open = !here || this.trackOpen(m.id);
-        const isDaily = Boolean(open && here && this.daily && !this.daily.done && this.daily.modeId === m.id);
-        const isNext = open && !isDaily && here && !med && kind !== 'none' && !nextTagged;
-        if (isNext) nextTagged = true;
-        const roamTrial = here && m.id === 'roam' && open && !allTracksFinished(mapModes, this.records);
-        const tagHtml = !open
-          ? `<em class="sdh-fe-tag is-lock">${m.id === 'roam' ? 'FINISH EVERY TRACK' : `FINISH ${esc((trackBefore(mapModes, m.id)?.label || 'the track before').toUpperCase())} FIRST`}</em>`
-          : roamTrial ? '<em class="sdh-fe-tag">1 FREE RUN</em>'
-          : isDaily
-          ? '<em class="sdh-fe-tag is-daily">DAILY</em>'
-          : isNext ? '<em class="sdh-fe-tag">NEXT GOAL</em>' : '';
-        return `
-          <button type="button" class="sdh-forza-event${active ? ' is-selected' : ''}${open ? '' : ' is-locked'}" ${here && open ? `data-act="forza-select-mode" data-fmode="${esc(m.id)}" aria-pressed="${active}"` : 'disabled'}>
-            <span class="sdh-fe-thumb">${(here && this.routeThumb(m)) || ICON.map}</span>
-            <span class="sdh-fe-main">
-              <span class="sdh-fe-top"><span class="sdh-fe-cat ${cat.cls}">${esc(cat.tag)}</span>${tagHtml}</span>
-              <b>${esc(m.label)}</b>
-            </span>
-            <span class="sdh-fe-right">${open ? `${med ? medalBadge(med) : ''}<span class="sdh-num sdh-fe-best">${esc(best || (kind === 'none' ? '' : '—'))}</span>` : `<span class="sdh-fe-lock">${ICON.lock}</span>`}</span>
-          </button>`;
-      }).join('');
+    const rowsEl = this.q('[data-forza="rows"]');
+    if (rowsEl) {
+      const rows = [];
+      if (pick) {
+        const cat = eventCategoryBadge(pick);
+        const targets = medalTargets(pickKey);
+        const limit = raceTimeLimitFor(pickKey, this.carRank());
+        const km = here ? this.stageLengthKm(pick) : null;
+        const rec = here ? this.records[pick.id] : null;
+        const best = pickKind === 'time' && Number.isFinite(rec?.time) ? formatTime(rec.time)
+          : pickKind === 'score' && Number.isFinite(rec?.score) ? `${formatInt(rec.score)} pts` : '—';
+        rows.push(`<div class="sdh-sr-type"><dt>${ICON.flag}</dt><dd><span class="sdh-fe-cat ${cat.cls}">${esc(cat.tag)}</span>${esc(pickKind === 'score' ? 'DRIFT EVENT' : 'RACE EVENT')}</dd></div>`);
+        if (km) rows.push(`<div><dt>LENGTH</dt><dd class="sdh-num">${km.toFixed(1)} km${pick.laps > 1 ? ` <small>× ${pick.laps} LAPS</small>` : ''}</dd></div>`);
+        if (targets?.gold != null) rows.push(`<div><dt>TARGET</dt><dd class="sdh-num">${esc(formatTarget(targets.kind, targets.gold))}</dd></div>`);
+        if (limit) rows.push(`<div><dt>TIME LIMIT</dt><dd class="sdh-num">${Math.floor(limit / 60)}:${String(limit % 60).padStart(2, '0')} <small>${esc(this.carClassCode())}</small></dd></div>`);
+        if (!pickOpen) rows.push(`<div class="sdh-sr-lock"><dt>${ICON.lock}</dt><dd>FINISH ${esc((trackBefore(mapModes, pick.id)?.label || 'the stage before').toUpperCase())} TO UNLOCK</dd></div>`);
+        else if (here && pickKind !== 'none') rows.push(`<div><dt>YOUR BEST</dt><dd class="sdh-num">${esc(best)}</dd></div>`);
+        else if (!here) rows.push(`<div class="sdh-sr-lock"><dt>${ICON.map}</dt><dd>TRAVEL TO ${esc(map.label.toUpperCase())} TO RACE</dd></div>`);
+      }
+      rowsEl.innerHTML = rows.join('');
     }
-    // Selected track: target, time limit, your best and the three medal times, in one compact strip.
-    const pickMode = here ? mapModes.find((m) => m.id === this.forzaModeId) || mapModes[0] : null;
-    const infoEl = this.q('[data-forza="info"]');
-    if (infoEl) {
-      if (pickMode) {
-        const key = trackKey(map.id, pickMode.id);
-        const kind = recordKind(pickMode);
-        const targets = medalTargets(key);
-        const limit = raceTimeLimitFor(key, this.carRank());
-        const rec = this.records[pickMode.id];
-        const best = kind === 'time' && Number.isFinite(rec?.time) ? formatTime(rec.time)
-          : kind === 'score' && Number.isFinite(rec?.score) ? `${formatInt(rec.score)} pts` : '—';
-        const cells = [
-          targets?.gold != null ? ['TARGET', formatTarget(targets.kind, targets.gold)] : null,
-          limit ? [`LIMIT · ${this.carClassCode()}`, `${Math.floor(limit / 60)}:${String(limit % 60).padStart(2, '0')}`] : null,
-          pickMode.laps > 1 ? ['LAPS', String(pickMode.laps)] : null,
-          kind !== 'none' ? ['BEST', best] : null,
-        ].filter(Boolean);
-        const got = this.medals[pickMode.id]?.medal;
-        const medals = targets ? MEDAL_TIERS.filter((t) => t !== 'author' && Number.isFinite(targets[t])) : [];
-        infoEl.innerHTML = `
-          <b class="sdh-td-name">${esc(pickMode.label)}</b>
-          <div class="sdh-td-cells">${cells.map(([k, v]) => `<div><span>${esc(k)}</span><b class="sdh-num">${esc(v)}</b></div>`).join('')}</div>
-          ${medals.length ? `<div class="sdh-td-medals">${medals.map((t) => `<span class="sdh-td-medal${got === t ? ' is-won' : ''}">${medalBadge(t)}<b class="sdh-num">${esc(formatTarget(targets.kind, targets[t]))}</b></span>`).join('')}</div>` : ''}`;
-        infoEl.hidden = false;
-      } else {
-        infoEl.innerHTML = `<p class="sdh-td-note">Load ${esc(map.label)} to race its ${mapModes.length} tracks.</p>`;
-        infoEl.hidden = false;
+    const medalsEl = this.q('[data-forza="medals"]');
+    if (medalsEl) {
+      const targets = pick ? medalTargets(pickKey) : null;
+      const tiers = targets ? MEDAL_TIERS.filter((t) => t !== 'author' && Number.isFinite(targets[t])) : [];
+      const got = here && pick ? this.medals[pick.id]?.medal : null;
+      const gotIdx = got ? MEDAL_TIERS.indexOf(got) : -1;
+      medalsEl.innerHTML = tiers.length ? `
+        <span class="sdh-section-label">MEDAL REWARDS</span>
+        <div class="sdh-sm-row">${tiers.map((t) => `
+          <div class="sdh-sm-medal is-${t}${gotIdx >= MEDAL_TIERS.indexOf(t) ? ' is-won' : ''}">
+            <span class="sdh-sm-coin" aria-hidden="true">★</span>
+            <b class="sdh-num">${esc(formatTarget(targets.kind, targets[t]))}${targets.kind === 'score' && t === 'gold' ? '+' : ''}</b>
+            <small>${esc(MEDAL_LABELS[t] || t)}</small>
+          </div>`).join('')}</div>` : '';
+      medalsEl.hidden = !tiers.length;
+    }
+    if (routeEl && !showDrone) {
+      const svg = pick ? this.stageRouteSvg(pick) : '';
+      if (routeEl.dataset.route !== `${pick?.route}`) {
+        routeEl.innerHTML = svg || `<p class="sdh-td-note">Route map loads with ${esc(map.label)}.</p>`;
+        routeEl.dataset.route = `${pick?.route}`;
       }
     }
-    if (this.hubTab === 'map' && this.screen === 'menu') eventsEl?.querySelector('.is-selected')?.scrollIntoView?.({ block: 'nearest' });
     const startBtn = this.q('.sdh-forza-start');
     const startLbl = this.q('[data-forza="startLabel"]');
     const roamBtn = this.q('.sdh-forza-roam');
     const go = this.q('.sdh-map-go');
-    const metaEl = this.q('[data-forza="meta"]');
-    const picked = mapModes.find((m) => m.id === this.forzaModeId) || mapModes[0];
-    if (metaEl && picked) {
-      const key = trackKey(map.id, picked.id);
-      const targets = medalTargets(key);
-      const limit = raceTimeLimitFor(key, this.carRank());
-      const parts = [];
-      if (limit) parts.push(`<span>TIME LIMIT <b>${Math.floor(limit / 60)}:${String(limit % 60).padStart(2, '0')}</b></span>`);
-      if (targets?.kind === 'time') {
-        parts.push(`<span>GOLD <b>${esc(formatTarget('time', targets.gold))}</b></span>`);
-        parts.push(`<span>SILVER <b>${esc(formatTarget('time', targets.silver))}</b></span>`);
-        parts.push(`<span>BRONZE <b>${esc(formatTarget('time', targets.bronze))}</b></span>`);
-      } else if (targets?.kind === 'score') {
-        parts.push(`<span>GOLD <b>${esc(formatTarget('score', targets.gold))}</b></span>`);
-        parts.push(`<span>BRONZE <b>${esc(formatTarget('score', targets.bronze))}</b></span>`);
-      }
-      metaEl.innerHTML = parts.join('');
-      metaEl.hidden = parts.length === 0;
-    } else if (metaEl) {
-      metaEl.hidden = true;
-    }
     const mapGate = this.garage?.maps?.[map.id];
     const mapUnlocked = here || !mapGate || mapGate.unlocked;
-    if (startBtn) startBtn.hidden = !here;
+    if (startBtn) {
+      startBtn.hidden = !here;
+      startBtn.disabled = !pickOpen;
+    }
     if (roamBtn) {
       roamBtn.hidden = !here;
       const roamOk = this.trackOpen('roam');
       roamBtn.disabled = !roamOk;
       roamBtn.title = roamOk ? '' : `Finish every track on ${map.label} to open free roam`;
+      const roamTag = !roamOk ? 'LOCKED' : !allTracksFinished(mapModes, this.records) ? '1 FREE RUN' : '';
+      roamBtn.querySelector('span').innerHTML = `FREE ROAM${roamTag ? `<small>${roamTag}</small>` : ''}`;
     }
-    if (startLbl && picked) startLbl.textContent = picked.id === 'roam' ? 'DRIVE' : 'DRIVE STAGE';
+    if (startLbl) startLbl.textContent = pickOpen ? 'DRIVE STAGE' : 'LOCKED';
     if (go) {
       // A locked map can still be visited once on a test drive (a rewarded ad on CrazyGames), like a locked car.
       const loan = !mapUnlocked && this.profile?.testDriveReady !== false;
@@ -3708,9 +3810,13 @@ export class Hud {
   /** Garage tray under the PAINT / RIMS / NEON / UPGRADES tabs ('customize' and 'view' open Paint). */
   setGarageMode(mode) {
     const tray = GARAGE_TRAYS.includes(mode) ? mode : 'paint';
+    const changed = tray !== this.garageTray;
     this.garageTray = tray;
     this.garageMode = tray === 'upgrades' ? 'upgrades' : 'customize';
+    const isTuning = tray === 'upgrades';
+    this.q('.sdh-garage-view')?.classList.toggle('is-tuning', isTuning);
     for (const pane of this.el.querySelectorAll('[data-gtray]')) pane.hidden = pane.dataset.gtray !== tray;
+    if (changed) this.replayAnim(this.q(`[data-gtray="${tray}"]`), 'is-enter');
     for (const btn of this.el.querySelectorAll('[data-act="garage-mode"]')) {
       const on = btn.dataset.gmode === tray;
       btn.classList.toggle('is-on', on);
@@ -3725,6 +3831,7 @@ export class Hud {
       }
     }
     this.renderHubChrome(this.sub && this.screen === 'menu' ? this.sub : this.hubTab);
+    if (this.garage) this.renderGarageShowcase();
   }
 
   stepGarageTray(delta) {
@@ -3824,6 +3931,11 @@ export class Hud {
   renderGarageShowcase() {
     if (!this.el) return;
     const car = getCar(this.selectedCarId());
+    if (car.id !== this.shownCarId) {
+      // A different car: its name and stat bars sweep in (Hud.replayAnim, hud.css .is-swap).
+      if (this.shownCarId) this.replayAnim(this.q('.sdh-garage-view'));
+      this.shownCarId = car.id;
+    }
     const entry = this.garageCarEntry(car.id);
     const carUpgrades = entry?.upgrades || this.garage?.carUpgrades?.[car.id] || null;
     const unlocked = entry ? entry.unlocked : true;
@@ -3932,7 +4044,7 @@ export class Hud {
 
     const statsEl = this.q('[data-g="stats"]');
     if (statsEl) {
-      const hoverSlot = this.hoveredUpgradeSlot;
+      const hoverSlot = this.hoveredUpgradeSlot || (this.garageTray === 'upgrades' ? this.selectedUpgradeSlot : null);
       const stage = hoverSlot ? (carUpgrades[hoverSlot] || 0) : MAX_UPGRADE_STAGE;
       const previewRatings = unlocked && hoverSlot && stage < MAX_UPGRADE_STAGE
         ? effectiveCarRatings(car, { ...carUpgrades, [hoverSlot]: stage + 1 })
@@ -4034,42 +4146,182 @@ export class Hud {
 
   renderGarageUpgrades(car, upgrades, carUnlocked) {
     const list = this.q('[data-g="upgradesList"]');
-    if (!list) return;
+    const isTuning = this.garageTray === 'upgrades';
+    const banner = this.q('[data-g="tuneBanner"]');
+    const pinsEl = this.q('[data-g="tunePins"]');
+    const dynoEl = this.q('[data-g="tuneDyno"]');
+    if (banner) banner.hidden = !isTuning;
+    if (pinsEl) pinsEl.hidden = !isTuning || !carUnlocked;
+    if (dynoEl) dynoEl.hidden = !isTuning;
+
     const credits = this.garage?.credits ?? 0;
     const driverLv = this.garage?.level ?? this.profile?.level?.level ?? 1;
     const u = upgrades || { engine: 0, tires: 0, nitro: 0, chassis: 0 };
-    const adBtn = this.q('[data-act="garage-ad-credits"]');
+    const selectedSlot = UPGRADE_SLOTS.some((s) => s.id === this.selectedUpgradeSlot) ? this.selectedUpgradeSlot : 'engine';
+    const previewSlot = this.hoveredUpgradeSlot || selectedSlot;
     const adReady = Boolean(this.garage?.adCredits?.ready && this.garage?.rewardedReady !== false);
+    const earlyCost = CAR_UNLOCKS[car.id]?.earlyCost || 0;
+
+    if (pinsEl && isTuning && carUnlocked) {
+      const tPins = computeDynoTelemetry(car, u, previewSlot);
+      const c = tPins.callouts;
+      const set = (key, text) => { const el = pinsEl.querySelector(`[data-tune="${key}"]`); if (el) el.textContent = text; };
+      set('grip', `${c.grip.toFixed(2)}${c.nextGrip > c.grip ? ` → ${c.nextGrip.toFixed(2)}` : ''}μ`);
+      set('lock', `LOCK ${c.lockDeg}°${c.nextLockDeg > c.lockDeg ? ` → ${c.nextLockDeg}°` : ''}`);
+      set('power', `${c.peakHp}${c.nextPeakHp > c.peakHp ? ` → ${c.nextPeakHp}` : ''} HP`);
+      set('torque', `${formatInt(c.peakTorqueNm)} NM · ${(c.redlineRpm / 1000).toFixed(1)}K RPM`);
+      pinsEl.querySelector('.sdh-tune-pin.is-left')?.classList.toggle('is-highlighted', previewSlot === 'tires' || previewSlot === 'chassis');
+      pinsEl.querySelector('.sdh-tune-pin.is-right')?.classList.toggle('is-highlighted', previewSlot === 'engine' || previewSlot === 'nitro');
+    }
+
+    if (dynoEl && isTuning) {
+      const dynoTel = computeDynoTelemetry(car, u, carUnlocked ? previewSlot : null);
+      const slotMeta = UPGRADE_SLOTS.find((s) => s.id === previewSlot) || UPGRADE_SLOTS[0];
+      const previewStage = u[slotMeta.id] || 0;
+      const selectedMeta = UPGRADE_SLOTS.find((s) => s.id === selectedSlot) || UPGRADE_SLOTS[0];
+      const selStage = u[selectedSlot] || 0;
+      const selMaxed = selStage >= MAX_UPGRADE_STAGE;
+      const selNext = selMaxed ? null : selectedMeta.stages[selStage];
+      const selLvBlocked = selNext && driverLv < selNext.level;
+      const selCrBlocked = selNext && credits < selNext.cost;
+
+      const slotLbl = dynoEl.querySelector('[data-tune="slotLabel"]');
+      const stageLbl = dynoEl.querySelector('[data-tune="stageLabel"]');
+      if (slotLbl) slotLbl.textContent = slotMeta.label.toUpperCase();
+      if (stageLbl) {
+        stageLbl.textContent = previewStage >= MAX_UPGRADE_STAGE
+          ? 'STAGE 3 · MAX'
+          : previewStage === 0 ? 'STOCK → STG 1' : `STG ${previewStage} → STG ${previewStage + 1}`;
+      }
+      const graphBox = dynoEl.querySelector('[data-tune="dynoGraph"]');
+      if (graphBox) graphBox.innerHTML = dynoGraphSvg(dynoTel);
+
+      const sw = dynoTel.switches;
+      const setD = (key, text) => { const el = dynoEl.querySelector(`[data-tune="${key}"]`); if (el) el.textContent = text; };
+      setD('driveState', sw.drive);
+      dynoEl.querySelector('[data-tune="driveRocker"]')?.classList.toggle('is-on', sw.driveOn);
+      setD('nitroState', sw.nitroLabel);
+      dynoEl.querySelector('[data-tune="nitroRocker"]')?.classList.toggle('is-on', sw.nitroOn);
+      const dialWrap = dynoEl.querySelector('[data-tune="dialWrap"]');
+      if (dialWrap) dialWrap.innerHTML = boostDialSvg(sw.dialNorm);
+      setD('dialValue', `${sw.hpPerTonne} HP/T`);
+
+      dynoEl.querySelector('[data-act="tune-focus"][data-slot="tires"]')?.classList.toggle('is-focused', previewSlot === 'tires');
+      dynoEl.querySelector('[data-act="tune-focus"][data-slot="nitro"]')?.classList.toggle('is-focused', previewSlot === 'nitro');
+      dynoEl.querySelector('[data-act="tune-focus"][data-slot="engine"]')?.classList.toggle('is-focused', previewSlot === 'engine');
+
+      // Bars are built once and then only their widths and numbers change, so hovering a part or buying a
+      // stage slides them (CSS transitions) instead of redrawing the panel.
+      const barsBox = dynoEl.querySelector('[data-tune="dynoBars"]');
+      if (barsBox) {
+        if (barsBox.children.length !== dynoTel.bars.length) {
+          barsBox.innerHTML = dynoTel.bars.map((bar) => `
+            <div class="sdh-dbar-row" data-bar="${esc(bar.id)}">
+              <div class="sdh-dbar-head"><span>${esc(bar.label)}</span><b class="sdh-num"><span data-v></span> <em data-d></em></b></div>
+              <div class="sdh-dbar-track"><i class="sdh-dbar-next"></i><i class="sdh-dbar-cur"></i><i class="sdh-dbar-tick"></i></div>
+            </div>`).join('');
+        }
+        dynoTel.bars.forEach((bar, i) => {
+          const row = barsBox.children[i];
+          const cur = Math.round(bar.now * 100);
+          const nxt = Math.round(bar.next * 100);
+          const up = nxt > cur || Boolean(bar.deltaLabel);
+          row.classList.toggle('has-delta', up);
+          row.classList.toggle('is-focus', bar.id === previewSlot);
+          row.querySelector('[data-v]').textContent = bar.display;
+          row.querySelector('[data-d]').textContent = bar.deltaLabel || '';
+          row.querySelector('.sdh-dbar-cur').style.width = `${cur}%`;
+          row.querySelector('.sdh-dbar-next').style.width = `${Math.max(cur, nxt)}%`;
+          row.querySelector('.sdh-dbar-tick').style.left = `${up ? nxt : cur}%`;
+        });
+      }
+
+      const effectEl = dynoEl.querySelector('[data-tune="stageEffect"]');
+      if (effectEl) {
+        const previewNext = previewStage >= MAX_UPGRADE_STAGE ? null : slotMeta.stages[previewStage];
+        effectEl.textContent = !carUnlocked
+          ? `Unlock ${car.label} (${formatInt(earlyCost)} CR) to tune performance parts.`
+          : previewNext
+            ? `${previewNext.label.toUpperCase()} · ${previewNext.effect}`
+            : `${slotMeta.label.toUpperCase()} · MAXIMUM PERFORMANCE INSTALLED`;
+      }
+
+      const equipBtn = dynoEl.querySelector('[data-tune="equipBtn"]');
+      const equipLbl = dynoEl.querySelector('[data-tune="equipLabel"]');
+      if (equipBtn && equipLbl) {
+        equipBtn.dataset.slot = selectedSlot;
+        const canBuySel = carUnlocked && !selMaxed && !selLvBlocked && !selCrBlocked;
+        equipBtn.disabled = !canBuySel;
+        equipBtn.classList.toggle('is-buy', canBuySel);
+        equipBtn.classList.toggle('is-max', carUnlocked && selMaxed);
+        equipBtn.classList.toggle('is-locked', !carUnlocked || Boolean(selLvBlocked));
+        equipLbl.textContent = !carUnlocked
+          ? `UNLOCK · ${formatInt(earlyCost)} CR`
+          : selMaxed
+            ? 'STAGE 3 · MAXED'
+            : selLvBlocked
+              ? `LOCKED · LV ${selNext.level}`
+              : `${canBuySel ? 'EQUIP' : 'NEED'} STG ${selNext.stage} · ${formatInt(selNext.cost)} CR`;
+      }
+    }
+
+    if (!list) return;
     if (!carUnlocked) {
-      const earlyCost = CAR_UNLOCKS[car.id]?.earlyCost || 0;
-      list.innerHTML = `<div class="sdh-upgrade-locked">Unlock <b>${esc(car.label)}</b> first (${formatInt(CAR_UNLOCKS[car.id]?.earlyCost || 0)} CR) to install parts.</div>`;
-      if (adBtn) adBtn.hidden = !(adReady && earlyCost > credits);
+      list.innerHTML = `<div class="sdh-upgrade-locked">Unlock <b>${esc(car.label)}</b> first (${formatInt(earlyCost)} CR) to install parts.</div>`;
+      list._renderKey = '';
+      for (const btn of this.el.querySelectorAll('[data-act="garage-ad-credits"]')) {
+        btn.hidden = !(adReady && earlyCost > credits);
+      }
       return;
     }
+
     let needsMoreCr = false;
+    for (const slot of UPGRADE_SLOTS) {
+      const stage = u[slot.id] || 0;
+      const next = stage >= MAX_UPGRADE_STAGE ? null : slot.stages[stage];
+      if (next && driverLv >= next.level && credits < next.cost) needsMoreCr = true;
+    }
+    for (const btn of this.el.querySelectorAll('[data-act="garage-ad-credits"]')) {
+      btn.hidden = !(adReady && needsMoreCr);
+    }
+
+    const renderKey = `${car.id}|${UPGRADE_SLOTS.map((s) => u[s.id] || 0).join(',')}|${credits}|${driverLv}|${selectedSlot}`;
+    if (list._renderKey === renderKey) return;
+    list._renderKey = renderKey;
+
     list.innerHTML = UPGRADE_SLOTS.map((slot) => {
       const stage = u[slot.id] || 0;
       const maxed = stage >= MAX_UPGRADE_STAGE;
       const next = maxed ? null : slot.stages[stage];
       const lvBlocked = next && driverLv < next.level;
       const crBlocked = next && credits < next.cost;
-      if (!lvBlocked && crBlocked) needsMoreCr = true;
       const disabled = maxed || lvBlocked || crBlocked;
+      const isSelected = slot.id === selectedSlot;
       const pips = [1, 2, 3].map((n) => `<i class="${stage >= n ? 'is-on' : ''}"></i>`).join('');
       const btnLabel = maxed ? 'MAXED' : lvBlocked ? `LV ${next.level}` : `${formatInt(next.cost)} CR`;
+      const cardTitle = slot.id === 'nitro' ? 'NITROUS (N2O)'
+        : slot.id === 'tires' ? 'TIRES & ANGLE'
+          : slot.label.toUpperCase();
+      const stageTag = maxed ? 'STAGE 3 MAX' : `STAGE ${stage}/3`;
+      const effectText = next ? `${next.label} · ${next.effect}` : 'Maximum spec fitted';
       return `
-        <div class="sdh-upg-row${maxed ? ' is-max' : ''}" data-upg-slot="${esc(slot.id)}">
-          <div class="sdh-upg-head">
-            <b>${esc(slot.label)}</b>
-            <span class="sdh-upg-pips" aria-label="Stage ${stage} of ${MAX_UPGRADE_STAGE}">${pips}</span>
-          </div>
-          <small class="sdh-upg-desc">${esc(next ? `${next.label} · ${next.effect}` : 'Maximum performance installed')}</small>
-          <button type="button" class="sdh-subpill sdh-upg-btn${!disabled ? ' is-buy' : ''}" data-act="buy-upgrade" data-slot="${esc(slot.id)}"${disabled ? ' disabled' : ''}>
+        <div class="sdh-upg-card${isSelected ? ' is-selected' : ''}${maxed ? ' is-max' : ''}${!disabled ? ' is-ready' : ''}" data-upg-slot="${esc(slot.id)}">
+          <button type="button" class="sdh-upg-select" data-act="tune-focus" data-slot="${esc(slot.id)}" aria-pressed="${isSelected}">
+            <span class="sdh-upg-cap">
+              <b class="sdh-upg-title">${esc(cardTitle)}</b>
+              <span class="sdh-upg-pips" aria-label="Stage ${stage} of ${MAX_UPGRADE_STAGE}">${pips}</span>
+            </span>
+            <span class="sdh-upg-art">${tuningPartSvg(slot.id, stage)}</span>
+            <span class="sdh-upg-foot">
+              <small class="sdh-upg-stage sdh-num">${esc(stageTag)}</small>
+              <span class="sdh-upg-effect">${esc(effectText)}</span>
+            </span>
+          </button>
+          <button type="button" class="sdh-upg-cost${!disabled ? ' is-buy' : ''}" data-act="buy-upgrade" data-slot="${esc(slot.id)}"${disabled ? ' disabled' : ''}>
             ${lvBlocked ? ICON.lock : ''}<span class="sdh-num">${esc(btnLabel)}</span>
           </button>
         </div>`;
     }).join('');
-    if (adBtn) adBtn.hidden = !(adReady && needsMoreCr);
   }
 
   commitNumber() {

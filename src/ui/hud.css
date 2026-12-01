@@ -5827,3 +5827,1008 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
   .sdh-fin-tile.is-medal b { font-size: 1em; }
   .sdh-fin-tile.is-medal .sdh-medal { width: 1.6em; height: 1.6em; }
 }
+
+/* ==================================================================
+   GARAGE // TUNING SHOP OVERHAUL (2026-12)
+   Telemetry callout pins, live Dyno Curve & Boost Rack, hazard-stripe CTAs,
+   and illustrated mechanical showcase cards.
+   ================================================================== */
+
+.sdh .sdh-garage-view {
+  --tune-hazard: repeating-linear-gradient(
+    -55deg,
+    var(--marigold) 0 8px,
+    #121316 8px 16px
+  );
+  --tune-hatch: repeating-linear-gradient(
+    -45deg,
+    rgba(244, 241, 232, 0.05) 0 4px,
+    transparent 4px 8px
+  );
+}
+
+/* Sub-header caution bar when Tuning tab is active */
+.sdh-tune-banner {
+  flex: none;
+  margin-bottom: -0.25em;
+  pointer-events: none;
+}
+.sdh-tune-banner[hidden] { display: none !important; }
+.sdh-tune-banner-row {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+}
+.sdh-tune-banner-title {
+  font: italic 800 1.35em/1 var(--font-display);
+  letter-spacing: 0.06em;
+  color: var(--chalk);
+  white-space: nowrap;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+}
+.sdh-tune-banner-title em {
+  color: var(--marigold);
+  font-style: italic;
+}
+.sdh-tune-banner-hazard {
+  flex: 0 1 18em;
+  height: 0.44em;
+  transform: skewX(-24deg);
+  background: var(--tune-hazard);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Desktop Tuning composition: wide 3D stage on left + floating top-left header + Dyno rack on right */
+.sdh .sdh-garage-view.is-tuning .sdh-garage-main {
+  grid-template-columns: minmax(0, 1fr) minmax(18em, 21.5em);
+  gap: 0.9em;
+}
+.sdh .sdh-garage-view.is-tuning .sdh-garage-stage {
+  grid-column: 1;
+  grid-row: 1;
+  min-height: 15em;
+}
+.sdh .sdh-garage-view.is-tuning .sdh-garage-left {
+  grid-column: 1;
+  grid-row: 1;
+  z-index: 3;
+  align-self: start;
+  justify-self: start;
+  width: auto;
+  max-width: min(23em, 62%);
+  padding: 0.15em 0 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.sdh .sdh-garage-view.is-tuning .sdh-garage-cta-stack button { pointer-events: auto; }
+.sdh .sdh-garage-view.is-tuning:not(.is-locked-car) .sdh-stat-list { display: none; }
+.sdh .sdh-garage-view.is-tuning .sdh-car-hero { font-size: clamp(1.9em, 3.3vw, 2.9em); }
+.sdh .sdh-garage-view.is-tuning .sdh-garage-cta-stack { margin-top: 0.45em; }
+.sdh .sdh-garage-view.is-tuning .sdh-garage-cta-stack .sdh-btn { min-height: 2.25em; font-size: 0.92em; padding: 0.3em 0.9em; }
+
+/* 3D Car Blueprint Callout Pins (CAMBER / BOOST) */
+.sdh-tune-pins {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.sdh-tune-pins[hidden] { display: none !important; }
+.sdh-tune-pin {
+  position: absolute;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--chalk);
+  cursor: pointer;
+  pointer-events: auto;
+  text-align: left;
+  transition: transform 0.16s var(--snap), filter 0.16s ease;
+}
+.sdh-tune-pin:hover,
+.sdh-tune-pin:focus-visible { transform: translateY(-2px); outline: none; }
+.sdh-tune-pin.is-left { left: clamp(3.6em, 9%, 6.5em); top: 56%; }
+.sdh-tune-pin.is-right { right: clamp(3.6em, 9%, 6.5em); top: 24%; align-items: flex-start; }
+
+.sdh-tune-pin-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08em;
+  min-width: 7.4em;
+  padding: 0.42em 0.68em 0.36em;
+  border: 1px solid rgba(83, 236, 255, 0.38);
+  border-left: 3px solid var(--marigold);
+  background: linear-gradient(155deg, rgba(16, 20, 26, 0.92), rgba(9, 11, 15, 0.88));
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.sdh-tune-pin.is-highlighted .sdh-tune-pin-box {
+  border-color: rgba(242, 176, 30, 0.85);
+  box-shadow: 0 0 0 1px rgba(242, 176, 30, 0.4), 0 8px 24px rgba(242, 176, 30, 0.22);
+}
+.sdh-tune-pin-box small {
+  font: 700 0.64em/1 var(--font-ui);
+  letter-spacing: 0.18em;
+  color: #7eeeff;
+}
+.sdh-tune-pin-box b {
+  font: italic 800 1.38em/1 var(--font-display);
+  color: var(--chalk);
+  white-space: nowrap;
+}
+.sdh-tune-pin-sub {
+  font: 600 0.65em/1.1 var(--font-num);
+  font-style: normal;
+  color: var(--marigold);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.sdh-tune-leader {
+  position: relative;
+  width: 3.1em;
+  height: 2.2em;
+  pointer-events: none;
+}
+.sdh-tune-leader::before {
+  content: '';
+  position: absolute;
+  height: 1.5px;
+  background: linear-gradient(90deg, #53ecff, rgba(83, 236, 255, 0.5));
+}
+.sdh-tune-pin.is-left .sdh-tune-leader::before {
+  left: 0;
+  top: 0.65em;
+  width: 3em;
+  transform: rotate(28deg);
+  transform-origin: 0 50%;
+}
+.sdh-tune-pin.is-right .sdh-tune-leader::before {
+  right: 0;
+  top: 0.8em;
+  width: 3.1em;
+  transform: rotate(-32deg);
+  transform-origin: 100% 50%;
+}
+.sdh-tune-leader i {
+  position: absolute;
+  width: 0.56em;
+  height: 0.56em;
+  border-radius: 50%;
+  background: #53ecff;
+  border: 2px solid #0d1218;
+  box-shadow: 0 0 0 3px rgba(83, 236, 255, 0.35), 0 0 12px #53ecff;
+}
+.sdh-tune-pin.is-left .sdh-tune-leader i { right: 0; bottom: -0.1em; }
+.sdh-tune-pin.is-right .sdh-tune-leader i { left: -0.1em; bottom: -0.1em; }
+.sdh-tune-pin.is-highlighted .sdh-tune-leader i {
+  background: var(--marigold);
+  box-shadow: 0 0 0 3px rgba(242, 176, 30, 0.38), 0 0 12px var(--marigold);
+}
+
+/* Right-Hand Dyno Telemetry & Switchplate Rack */
+.sdh-tune-dyno {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-height: 100%;
+  border: 1px solid rgba(244, 241, 232, 0.22);
+  background: linear-gradient(172deg, rgba(20, 22, 26, 0.96) 0%, rgba(11, 12, 15, 0.96) 100%);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  pointer-events: auto;
+  overflow: hidden;
+}
+.sdh-tune-dyno[hidden] { display: none !important; }
+.sdh-dyno-hazard {
+  flex: none;
+  height: 0.52em;
+  background: var(--tune-hazard);
+  border-bottom: 1px solid #0b0c0e;
+}
+.sdh-dyno-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42em;
+  padding: 0.52em 0.7em 0.6em;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--mist) transparent;
+}
+.sdh-dyno-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4em;
+}
+.sdh-dyno-slot {
+  font: italic 800 0.96em/1 var(--font-display);
+  color: var(--chalk);
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sdh-dyno-stage {
+  flex: none;
+  padding: 0.16em 0.45em 0.1em;
+  background: rgba(242, 176, 30, 0.16);
+  border: 1px solid rgba(242, 176, 30, 0.5);
+  color: var(--marigold);
+  font-size: 0.68em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.sdh-dyno-graph {
+  flex: none;
+  padding: 0.25em 0.3em 0.15em;
+  border: 1px solid rgba(244, 241, 232, 0.14);
+  background: radial-gradient(circle at 60% 35%, rgba(168, 240, 40, 0.09), rgba(8, 10, 12, 0.92) 72%);
+}
+.sdh-dyno-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 6.2em;
+}
+
+/* Switchplate: Diff Lock rocker + Boost N2O rocker + Rotary Boost Gauge */
+.sdh-dyno-controls {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.15fr);
+  gap: 0.38em;
+  padding: 0.35em 0.4em;
+  border: 1px solid rgba(244, 241, 232, 0.12);
+  background: rgba(8, 9, 11, 0.72);
+}
+.sdh-dyno-switch,
+.sdh-dyno-dial {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.18em;
+  padding: 0.26em 0.25em;
+  border: 1px solid rgba(244, 241, 232, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--chalk);
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+.sdh-dyno-switch:hover,
+.sdh-dyno-dial:hover,
+.sdh-dyno-switch.is-focused,
+.sdh-dyno-dial.is-focused {
+  border-color: var(--marigold);
+  background: rgba(242, 176, 30, 0.09);
+}
+.sdh-dyno-switch small,
+.sdh-dyno-dial small {
+  font: 700 0.58em/1 var(--font-ui);
+  letter-spacing: 0.1em;
+  color: rgba(244, 241, 232, 0.72);
+}
+.sdh-dyno-switch b,
+.sdh-dyno-dial b {
+  font-size: 0.68em;
+  line-height: 1;
+  color: var(--chalk);
+}
+.sdh-dyno-dial b { color: var(--marigold); }
+.sdh-rocker {
+  position: relative;
+  width: 1.45em;
+  height: 2.05em;
+  border: 1.5px solid #6b7480;
+  border-radius: 3px;
+  background: #0d0f13;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+.sdh-rocker i {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  height: 0.82em;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #9ba5b0, #515963);
+  transition: transform 0.18s var(--snap), background 0.18s ease;
+}
+.sdh-rocker.is-on { border-color: var(--marigold); }
+.sdh-rocker.is-on i {
+  transform: translateY(-0.85em);
+  background: linear-gradient(180deg, #ffd466, var(--marigold));
+  box-shadow: 0 0 8px rgba(242, 176, 30, 0.65);
+}
+.sdh-dial-wrap { width: 2.4em; height: 2.4em; display: grid; place-items: center; }
+.sdh-dial-svg { width: 100%; height: 100%; display: block; }
+
+/* Segmented Calibration Sliders with Yellow Tick Markers */
+.sdh-dyno-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.34em;
+}
+.sdh-dbar-row { display: flex; flex-direction: column; gap: 0.14em; }
+.sdh-dbar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4em;
+  font-size: 0.68em;
+  letter-spacing: 0.08em;
+  color: rgba(244, 241, 232, 0.78);
+}
+.sdh-dbar-head b { font-size: 1.05em; color: var(--chalk); }
+.sdh-dbar-head b em { font-style: normal; color: #b6f536; margin-left: 0.25em; }
+.sdh-dbar-track {
+  position: relative;
+  height: 0.48em;
+  border: 1px solid rgba(244, 241, 232, 0.28);
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.07) 0 calc(20% - 2px),
+    rgba(0, 0, 0, 0.9) calc(20% - 2px) 20%
+  );
+  overflow: visible;
+}
+.sdh-dbar-cur,
+.sdh-dbar-next {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  transition: width 0.22s var(--snap);
+}
+.sdh-dbar-next { background: rgba(182, 245, 54, 0.48); }
+.sdh-dbar-cur { background: linear-gradient(90deg, #d7dde4, #ffffff); }
+.sdh-dbar-row.has-delta .sdh-dbar-cur { background: linear-gradient(90deg, #f2f4f7, #ffffff); }
+.sdh-dbar-tick {
+  position: absolute;
+  top: -0.2em;
+  bottom: -0.2em;
+  width: 2.5px;
+  margin-left: -1.2px;
+  background: var(--marigold);
+  box-shadow: 0 0 6px rgba(242, 176, 30, 0.8);
+  transition: left 0.22s var(--snap);
+}
+
+.sdh-dyno-effect {
+  margin: 0.08em 0 0;
+  font-size: 0.68em;
+  line-height: 1.25;
+  color: rgba(244, 241, 232, 0.8);
+  min-height: 1.25em;
+}
+
+/* Hazard-Striped Primary Upgrade Button */
+.sdh-dyno-equip {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.6em minmax(0, 1fr) 1.6em;
+  align-items: stretch;
+  width: 100%;
+  min-height: 2.75em;
+  padding: 0;
+  border: 1.5px solid var(--marigold);
+  background: #141518;
+  color: var(--ink);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.14s var(--snap), filter 0.14s ease;
+}
+.sdh-dyno-equip:enabled:hover { transform: translateY(-1px); filter: brightness(1.06); }
+.sdh-dyno-equip:enabled:active { transform: scale(0.985); }
+.sdh-dyno-equip:disabled {
+  border-color: rgba(244, 241, 232, 0.28);
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+.sdh-dyno-equip-cap {
+  background: var(--tune-hazard);
+}
+.sdh-dyno-equip:disabled:not(.is-max) .sdh-dyno-equip-cap {
+  filter: grayscale(0.85) opacity(0.5);
+}
+.sdh-dyno-equip-label {
+  display: grid;
+  place-items: center;
+  padding: 0.2em 0.6em;
+  background: var(--marigold);
+  color: var(--ink);
+  font: italic 800 1.05em/1 var(--font-display);
+  letter-spacing: 0.06em;
+}
+.sdh-dyno-equip.is-max { border-color: var(--signal-green); opacity: 1; }
+.sdh-dyno-equip.is-max .sdh-dyno-equip-label { background: var(--signal-green); color: var(--ink); }
+.sdh-dyno-equip:disabled:not(.is-max) .sdh-dyno-equip-label {
+  background: #22252b;
+  color: var(--chalk);
+}
+.sdh-tune-dyno .sdh-ad-cr-btn { margin-top: 0.2em; min-height: 2.2em; font-size: 0.85em; }
+
+/* Bottom Mechanical Showcase Part Cards */
+.sdh .sdh-garage-view.is-tuning .sdh-gtray {
+  min-height: 9.8em;
+  padding: 0.55em 1.2em 0.6em;
+}
+.sdh .sdh-garage-view.is-tuning .sdh-upgrades-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.7em;
+  overflow: visible;
+  padding: 0.15em 0 0;
+}
+.sdh-upg-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1.5px solid rgba(244, 241, 232, 0.22);
+  background:
+    var(--tune-hatch),
+    linear-gradient(180deg, rgba(30, 34, 41, 0.94) 0%, rgba(13, 15, 19, 0.97) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 18px rgba(0, 0, 0, 0.42);
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  transition: border-color 0.15s ease, transform 0.16s var(--snap), box-shadow 0.16s ease;
+}
+.sdh-upg-card:hover {
+  border-color: rgba(242, 176, 30, 0.72);
+  transform: translateY(-2px);
+}
+.sdh-upg-card.is-selected {
+  border-color: var(--marigold);
+  background:
+    var(--tune-hatch),
+    linear-gradient(180deg, rgba(46, 39, 18, 0.95) 0%, rgba(16, 16, 18, 0.98) 100%);
+  box-shadow: inset 0 2px 0 var(--marigold), 0 0 0 1px rgba(242, 176, 30, 0.45), 0 10px 22px rgba(0, 0, 0, 0.55);
+}
+.sdh-upg-card.is-max { border-color: rgba(109, 255, 139, 0.65); }
+.sdh-upg-card.is-selected.is-max { border-color: var(--signal-green); box-shadow: inset 0 2px 0 var(--signal-green); }
+
+.sdh-upg-select {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22em;
+  width: 100%;
+  padding: 0.46em 0.65em 0.3em;
+  border: 0;
+  background: transparent;
+  color: var(--chalk);
+  text-align: left;
+  cursor: pointer;
+}
+.sdh-upg-cap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4em;
+  min-width: 0;
+}
+.sdh-upg-title {
+  font: italic 800 0.88em/1.05 var(--font-display);
+  letter-spacing: 0.04em;
+  color: var(--chalk);
+  white-space: nowrap;
+}
+.sdh-upg-card.is-selected .sdh-upg-title { color: var(--marigold); }
+.sdh-upg-card .sdh-upg-pips {
+  display: inline-flex;
+  gap: 0.18em;
+  margin-left: auto;
+  flex: none;
+}
+.sdh-upg-card .sdh-upg-pips i {
+  width: 0.85em;
+  height: 0.3em;
+  background: rgba(244, 241, 232, 0.2);
+  transform: skewX(-18deg);
+}
+.sdh-upg-card .sdh-upg-pips i.is-on { background: var(--marigold); }
+.sdh-upg-card.is-max .sdh-upg-pips i.is-on { background: var(--signal-green); }
+
+.sdh-upg-art {
+  display: grid;
+  place-items: center;
+  height: 3.3em;
+  margin: 0.08em 0;
+  border-top: 1px solid rgba(244, 241, 232, 0.08);
+  border-bottom: 1px solid rgba(244, 241, 232, 0.08);
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.06) 0%, transparent 72%);
+}
+.sdh-part-svg { width: auto; height: 92%; max-width: 100%; display: block; filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.65)); }
+
+.sdh-upg-foot {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45em;
+  min-width: 0;
+  padding-right: 6.2em;
+}
+.sdh-upg-stage {
+  flex: none;
+  font-size: 0.66em;
+  color: var(--marigold);
+  white-space: nowrap;
+}
+.sdh-upg-card.is-max .sdh-upg-stage { color: var(--signal-green); }
+.sdh-upg-effect {
+  min-width: 0;
+  font-size: 0.68em;
+  color: rgba(244, 241, 232, 0.78);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sdh-upg-cost {
+  position: absolute;
+  right: 0.55em;
+  bottom: 0.34em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  padding: 0.18em 0.58em 0.12em;
+  border: 1px solid rgba(244, 241, 232, 0.28);
+  background: rgba(25, 28, 34, 0.92);
+  color: var(--chalk);
+  font: italic 800 0.74em/1 var(--font-display);
+  transform: skewX(var(--slant));
+  cursor: pointer;
+}
+.sdh-upg-cost > * { transform: skewX(var(--unslant)); }
+.sdh-upg-cost .sdh-ico { width: 0.85em; height: 0.85em; }
+.sdh-upg-cost.is-buy {
+  border-color: var(--ink);
+  background: var(--marigold);
+  color: var(--ink);
+  box-shadow: 0 2px 10px rgba(242, 176, 30, 0.35);
+}
+.sdh-upg-cost.is-buy:hover { background: var(--chalk); }
+.sdh-upg-card.is-max .sdh-upg-cost {
+  border-color: var(--signal-green);
+  color: var(--signal-green);
+  background: rgba(16, 26, 20, 0.9);
+}
+.sdh-upg-cost:disabled:not(:hover) { opacity: 0.7; cursor: default; }
+
+.sdh .sdh-garage-view.is-tuning.is-locked-car .sdh-tune-dyno {
+  opacity: 0.55;
+  filter: grayscale(0.8);
+}
+
+/* Responsive layouts for Garage // Tuning across tablet, portrait, and landscape phones */
+@media (max-width: 1080px) {
+  .sdh .sdh-garage-view.is-tuning .sdh-garage-main {
+    grid-template-columns: minmax(0, 1fr) minmax(16em, 18.5em);
+    gap: 0.65em;
+  }
+  .sdh .sdh-garage-view.is-tuning .sdh-upgrades-list {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.55em;
+    overflow-x: auto;
+    padding: 0.15em 0.05em 0.3em;
+    -webkit-overflow-scrolling: touch;
+  }
+  .sdh .sdh-upg-card { flex: 0 0 clamp(11.5em, 32vw, 14.5em); }
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .sdh .sdh-garage-view.is-tuning {
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+  .sdh .sdh-garage-view.is-tuning .sdh-garage-main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55em;
+    flex: 0 0 auto;
+  }
+  .sdh .sdh-garage-view.is-tuning .sdh-garage-left {
+    position: static;
+    order: 1;
+    width: 100%;
+    max-width: 100%;
+    pointer-events: auto;
+  }
+  .sdh .sdh-garage-view.is-tuning .sdh-garage-stage {
+    order: 2;
+    min-height: 13em;
+    max-height: 30dvh;
+  }
+  .sdh .sdh-garage-view.is-tuning .sdh-tune-dyno {
+    order: 3;
+    width: 100%;
+    max-height: none;
+  }
+  .sdh .sdh-garage-view.is-tuning .sdh-gtray {
+    min-height: auto;
+    padding: 0.5em 0.65em;
+  }
+  .sdh .sdh-tune-pin.is-left { left: 2.8em; top: 58%; }
+  .sdh .sdh-tune-pin.is-right { right: 2.8em; top: 23%; }
+  .sdh .sdh-tune-pin-box {
+    min-width: 5.8em;
+    padding: 0.28em 0.45em;
+    font-size: 0.85em;
+  }
+  .sdh .sdh-tune-leader { width: 1.8em; height: 1.5em; }
+  .sdh .sdh-upg-card { flex: 0 0 clamp(10.8em, 44vw, 13.5em); }
+}
+
+@media (max-height: 540px) and (min-aspect-ratio: 1/1) {
+  .sdh .sdh-tune-banner { display: none !important; }
+  .sdh .sdh-garage-view.is-tuning .sdh-garage-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(15.5em, 18.5em);
+    gap: 0.55em;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  .sdh .sdh-garage-view.is-tuning .sdh-garage-left {
+    display: flex !important;
+    grid-column: 1;
+    grid-row: 1;
+    width: auto;
+    max-width: 18em;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .sdh .sdh-garage-view.is-tuning .sdh-garage-stage {
+    grid-column: 1;
+    grid-row: 1;
+    min-height: 0;
+    max-height: none;
+  }
+  .sdh .sdh-garage-view.is-tuning .sdh-tune-dyno {
+    grid-column: 2;
+    grid-row: 1;
+    max-height: 100%;
+  }
+  .sdh .sdh-dyno-body { padding: 0.35em 0.55em; gap: 0.26em; }
+  .sdh .sdh-dyno-svg { max-height: 4.5em; }
+  .sdh .sdh-dyno-controls { padding: 0.22em 0.3em; }
+  .sdh .sdh-dial-wrap { width: 1.8em; height: 1.8em; }
+  .sdh .sdh-dyno-equip { min-height: 2.15em; }
+  .sdh .sdh-garage-view.is-tuning .sdh-gtray {
+    min-height: auto;
+    padding: 0.32em 0.65em;
+    margin-top: 0.35em;
+  }
+  .sdh .sdh-garage-view.is-tuning .sdh-upg-art { height: 2.1em; }
+  .sdh .sdh-garage-view.is-tuning .sdh-upg-select { padding: 0.32em 0.5em 0.22em; }
+  .sdh .sdh-tune-pin-box { font-size: 0.8em; min-width: 6em; }
+  .sdh .sdh-tune-leader { width: 2em; height: 1.5em; }
+}
+
+/* Tuning: bars slide to new values (hover a part, buy a stage); the next-stage curve flows on the dyno. */
+.sdh-dbar-cur, .sdh-dbar-next { transition: width 0.35s var(--snap); }
+.sdh-dbar-tick { transition: left 0.35s var(--snap); }
+.sdh-dbar-row.is-focus .sdh-dbar-head span { color: var(--marigold); }
+.sdh-dbar-head em:empty { display: none; }
+.sdh-dyno-svg path[stroke-dasharray] { animation: sdh-dyno-flow 1.2s linear infinite; }
+@keyframes sdh-dyno-flow { to { stroke-dashoffset: -14; } }
+.sdh-dyno-switch.is-info { cursor: default; }
+@media (prefers-reduced-motion: reduce) { .sdh-dyno-svg path[stroke-dasharray] { animation: none; } }
+
+/* ==================================================================
+   LANDSCAPE PHONES (max-height 540, wider than tall): tuning side by side, nothing runs off screen.
+   The (max-width: 760px) tablet rules above also match 740px-wide phones held sideways and stacked
+   the tuning screen like portrait; these come later and win.
+   ================================================================== */
+@media (max-height: 540px) and (min-aspect-ratio: 1/1) {
+  .sdh .sdh-garage-view.is-tuning { overflow: hidden; }
+  .sdh .sdh-garage-view.is-tuning .sdh-garage-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(14.5em, 16.5em);
+    gap: 0.5em;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  .sdh .sdh-garage-view.is-tuning .sdh-garage-left { position: absolute; order: 0; width: auto; max-width: 45%; }
+  .sdh .sdh-garage-view.is-tuning .sdh-garage-stage { order: 0; grid-column: 1; grid-row: 1; min-height: 0; max-height: none; }
+  .sdh .sdh-garage-view.is-tuning .sdh-tune-dyno { order: 0; grid-column: 2; grid-row: 1; width: auto; max-height: 100%; font-size: 0.82em; }
+  .sdh .sdh-tune-pins, .sdh .sdh-tune-banner, .sdh .sdh-garage-view.is-tuning .sdh-garage-lighting { display: none !important; }
+  .sdh .sdh-dyno-svg { height: 4.6em; }
+  .sdh .sdh-dyno-body { gap: 0.3em; padding: 0.35em 0.5em 0.45em; }
+  .sdh .sdh-dyno-controls { gap: 0.25em; }
+  .sdh .sdh-garage-view.is-tuning .sdh-gtray { padding: 0.3em 0.5em; }
+  .sdh .sdh-upg-art { display: none; }
+  .sdh .sdh-upg-card { flex: 0 0 11em; }
+  /* Paint / rims / neon: lighting tucks into the top-right corner instead of over the car. */
+  .sdh .sdh-garage-view .sdh-garage-lighting { top: 0.3em; right: 0.5em; left: auto; bottom: auto; transform: none; }
+  .sdh .sdh-garage-view .sdh-garage-lighting .sdh-light-btn { font-size: 0.68em; padding: 0.28em 0.5em 0.2em; }
+}
+@media (max-height: 540px) and (min-aspect-ratio: 1/1) {
+  .sdh .sdh-garage-view .sdh-garage-stage .sdh-garage-lighting { position: absolute; top: 0.3em; right: 0.5em; left: auto; bottom: auto; transform: none; }
+  .sdh .sdh-dyno-svg { height: 3.8em; }
+  /* EQUIP stays reachable while the panel scrolls. */
+  .sdh .sdh-dyno-equip { position: sticky; bottom: 0; z-index: 2; flex: none; }
+}
+@media (max-height: 540px) and (min-aspect-ratio: 1/1) {
+  .sdh .sdh-panel-sub[data-panel="achievements"] .sdh-title { font-size: 1.6em; }
+  .sdh .sdh-panel-sub[data-panel="achievements"] .sdh-ach-ring { width: 3em; height: 3em; }
+  .sdh .sdh-panel-sub[data-panel="achievements"] .sdh-ach-ring b { font-size: 0.75em; }
+  .sdh .sdh-ach-xp-earned, .sdh .sdh-award-tip { display: none; }
+  .sdh .sdh-award-tab { font-size: 0.8em; padding: 0.35em 0.7em 0.28em; }
+  .sdh .sdh-panel-sub[data-panel="achievements"] { gap: 0.4em; padding-top: 0.6em; }
+  .sdh .sdh-award-btn { padding: 0.4em 0.6em; }
+}
+
+/* ==================================================================
+   TRANSITIONS (2026-12-02): every tab and screen enters with its own move.
+   Hud.playTabTransition adds .is-enter (and the wipe); Hud.replayAnim adds .is-swap for in-place changes.
+   Transform and opacity only (composited, no repaint), all off with reduced motion.
+   ================================================================== */
+.sdh { --tab-dx: 3em; }
+.sdh[data-tab-dir="back"] { --tab-dx: -3em; }
+.sdh-wipe { position: fixed; inset: 0; z-index: 40; overflow: hidden; pointer-events: none; visibility: hidden; }
+.sdh-wipe i { position: absolute; top: -10%; bottom: -10%; left: 0; transform: translateX(-40vw) skewX(-18deg); }
+.sdh-wipe i:nth-child(1) { width: 7vw; background: var(--marigold); }
+.sdh-wipe i:nth-child(2) { width: 22vw; background: #0e0e0f; }
+.sdh-wipe i:nth-child(3) { width: 2.5vw; background: var(--marigold); opacity: 0.85; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---- the wipe: three slanted bands race across, direction follows the tab order */
+  .sdh-wipe.is-enter { visibility: visible; }
+  .sdh-wipe.is-enter i { animation: sdh-wipe-fwd 0.55s cubic-bezier(0.65, 0, 0.3, 1) both; }
+  .sdh-wipe.is-enter i:nth-child(2) { animation-delay: 0.035s; }
+  .sdh-wipe.is-enter i:nth-child(3) { animation-delay: 0.07s; }
+  .sdh[data-tab-dir="back"] .sdh-wipe.is-enter i { animation-name: sdh-wipe-back; }
+  @keyframes sdh-wipe-fwd { from { transform: translateX(-40vw) skewX(-18deg); } to { transform: translateX(135vw) skewX(-18deg); } }
+  @keyframes sdh-wipe-back { from { transform: translateX(135vw) skewX(-18deg); } to { transform: translateX(-40vw) skewX(-18deg); } }
+
+  /* ---- the active tab punches when it lights up */
+  .sdh .sdh-hub-tab.is-active { animation: sdh-tab-pop 0.32s var(--snap); }
+  @keyframes sdh-tab-pop { 0% { transform: skewX(var(--slant)) scale(0.85); } 60% { transform: skewX(var(--slant)) scale(1.12); } 100% { transform: skewX(var(--slant)); } }
+
+  /* ---- generic hub screens (World Tour / events): slide in from the travel direction */
+  .sdh-events-view.is-enter { animation: sdh-view-in 0.45s 0.08s var(--snap) both; }
+  @keyframes sdh-view-in { from { opacity: 0; transform: translateX(var(--tab-dx)); } to { opacity: 1; transform: none; } }
+
+  /* ---- Home: logo slams down, menu buttons shoot in one by one, footer cards rise */
+  .sdh-home-view.is-enter .sdh-home-hello { animation: sdh-rise 0.4s both; }
+  .sdh-home-view.is-enter .sdh-home-logo { animation: sdh-slam 0.6s 0.05s cubic-bezier(0.2, 1.3, 0.4, 1) both; }
+  .sdh-home-view.is-enter .sdh-home-tag { animation: sdh-rise 0.4s 0.18s both; }
+  .sdh-home-view.is-enter .sdh-home-btn { animation: sdh-btn-in 0.45s var(--snap) both; }
+  .sdh-home-view.is-enter .sdh-home-btn:nth-child(1) { animation-delay: 0.22s; }
+  .sdh-home-view.is-enter .sdh-home-btn:nth-child(2) { animation-delay: 0.28s; }
+  .sdh-home-view.is-enter .sdh-home-btn:nth-child(3) { animation-delay: 0.34s; }
+  .sdh-home-view.is-enter .sdh-home-btn:nth-child(4) { animation-delay: 0.4s; }
+  .sdh-home-view.is-enter .sdh-home-btn:nth-child(5) { animation-delay: 0.46s; }
+  .sdh-home-view.is-enter .sdh-home-foot > :not(.sdh-home-next) { animation: sdh-rise 0.45s 0.5s var(--snap) both; }
+  @keyframes sdh-slam { 0% { opacity: 0; transform: scale(1.6) translateY(-0.2em); } 60% { opacity: 1; transform: scale(0.96); } 100% { transform: none; } }
+  @keyframes sdh-btn-in { from { opacity: 0; transform: skewX(var(--slant)) translateX(-115%); } to { opacity: 1; transform: skewX(var(--slant)); } }
+  @keyframes sdh-rise { from { opacity: 0; transform: translateY(1em); } to { opacity: 1; transform: none; } }
+
+  /* ---- Garage: info slides in, tabs pop up in order; a new car sweeps its name and refills its bars */
+  .sdh-garage-view.is-enter .sdh-garage-left { animation: sdh-slide-l 0.45s 0.06s var(--snap) both; }
+  .sdh-garage-view.is-enter .sdh-gtab { animation: sdh-tab-rise 0.4s var(--snap) both; }
+  .sdh-garage-view.is-enter .sdh-gtab:nth-child(2) { animation-delay: 0.05s; }
+  .sdh-garage-view.is-enter .sdh-gtab:nth-child(3) { animation-delay: 0.1s; }
+  .sdh-garage-view.is-enter .sdh-gtab:nth-child(4) { animation-delay: 0.15s; }
+  .sdh-garage-view.is-enter .sdh-gtray, .sdh-garage-view.is-enter .sdh-tune-dyno { animation: sdh-rise 0.45s 0.18s var(--snap) both; }
+  .sdh-garage-view.is-enter .sdh-stage-arrow { animation: sdh-fade 0.5s 0.3s both; }
+  @keyframes sdh-slide-l { from { opacity: 0; transform: translateX(-2.5em); } to { opacity: 1; transform: none; } }
+  @keyframes sdh-slide-r { from { opacity: 0; transform: translateX(2.5em); } to { opacity: 1; transform: none; } }
+  @keyframes sdh-tab-rise { from { opacity: 0; transform: skewX(-22deg) translateY(1.2em); } to { opacity: 1; transform: skewX(-22deg); } }
+  @keyframes sdh-fade { from { opacity: 0; } to { opacity: 1; } }
+  .sdh-garage-view.is-swap .sdh-car-hero { animation: sdh-name-swap 0.5s var(--snap) both; }
+  .sdh-garage-view.is-swap .sdh-tier { animation: sdh-pop 0.45s 0.12s var(--snap) both; }
+  .sdh-garage-view.is-swap .sdh-car-sub { animation: sdh-fade 0.4s 0.1s both; }
+  .sdh-garage-view.is-swap .sdh-stat-bar i { transform-origin: 0 50%; animation: sdh-bar-fill 0.6s var(--snap) both; }
+  .sdh-garage-view.is-swap .sdh-stat-row:nth-child(2) .sdh-stat-bar i { animation-delay: 0.06s; }
+  .sdh-garage-view.is-swap .sdh-stat-row:nth-child(3) .sdh-stat-bar i { animation-delay: 0.12s; }
+  .sdh-garage-view.is-swap .sdh-stat-row:nth-child(4) .sdh-stat-bar i { animation-delay: 0.18s; }
+  .sdh-garage-view.is-swap .sdh-garage-lockmark { animation: sdh-pop 0.4s 0.1s var(--snap) both; }
+  @keyframes sdh-name-swap { 0% { opacity: 0; transform: translateX(1.2em) skewX(-14deg); } 55% { opacity: 1; transform: translateX(-0.15em) skewX(4deg); } 100% { transform: none; } }
+  @keyframes sdh-pop { 0% { opacity: 0; transform: skewX(var(--slant)) scale(0.4); } 70% { opacity: 1; transform: skewX(var(--slant)) scale(1.15); } 100% { transform: skewX(var(--slant)); } }
+  @keyframes sdh-bar-fill { from { transform: scaleX(0); } }
+  /* Tray switch (Paint / Rims / Neon / Tuning): the pane lifts in, swatches and part cards follow one by one */
+  .sdh-gtray-pane.is-enter { animation: sdh-rise 0.3s var(--snap) both; }
+  .sdh-gtray-pane.is-enter :is(.sdh-cos, .sdh-upg-card) { animation: sdh-chip-in 0.35s var(--snap) both; }
+  .sdh-gtray-pane.is-enter :is(.sdh-cos, .sdh-upg-card):nth-child(2) { animation-delay: 0.03s; }
+  .sdh-gtray-pane.is-enter :is(.sdh-cos, .sdh-upg-card):nth-child(3) { animation-delay: 0.06s; }
+  .sdh-gtray-pane.is-enter :is(.sdh-cos, .sdh-upg-card):nth-child(4) { animation-delay: 0.09s; }
+  .sdh-gtray-pane.is-enter :is(.sdh-cos, .sdh-upg-card):nth-child(5) { animation-delay: 0.12s; }
+  .sdh-gtray-pane.is-enter :is(.sdh-cos, .sdh-upg-card):nth-child(n + 6) { animation-delay: 0.15s; }
+  @keyframes sdh-chip-in { from { opacity: 0; transform: translateY(0.8em) scale(0.92); } to { opacity: 1; transform: none; } }
+
+  /* ---- Drive Now: the picture settles, regions and tracks cascade in; a new region swaps its name */
+  .sdh-forza-view.is-enter .sdh-forza-bgimg { animation: sdh-settle 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .sdh-forza-view.is-enter .sdh-tour-head, .sdh-forza-view.is-enter .sdh-forza-title { animation: sdh-slide-l 0.45s var(--snap) both; }
+  .sdh-forza-view.is-enter .sdh-forza-region { animation: sdh-slide-l 0.4s var(--snap) both; }
+  .sdh-forza-view.is-enter .sdh-forza-region:nth-child(3) { animation-delay: 0.04s; }
+  .sdh-forza-view.is-enter .sdh-forza-region:nth-child(4) { animation-delay: 0.08s; }
+  .sdh-forza-view.is-enter .sdh-forza-region:nth-child(5) { animation-delay: 0.12s; }
+  .sdh-forza-view.is-enter .sdh-forza-region:nth-child(n + 6) { animation-delay: 0.16s; }
+  .sdh-forza-view.is-enter .sdh-forza-event { animation: sdh-row-in 0.38s var(--snap) both; }
+  .sdh-forza-view.is-enter .sdh-forza-event:nth-child(2) { animation-delay: 0.05s; }
+  .sdh-forza-view.is-enter .sdh-forza-event:nth-child(3) { animation-delay: 0.1s; }
+  .sdh-forza-view.is-enter .sdh-forza-event:nth-child(4) { animation-delay: 0.15s; }
+  .sdh-forza-view.is-enter .sdh-forza-event:nth-child(5) { animation-delay: 0.2s; }
+  .sdh-forza-view.is-enter .sdh-forza-event:nth-child(n + 6) { animation-delay: 0.25s; }
+  .sdh-forza-view.is-enter .sdh-forza-stage, .sdh-forza-view.is-enter .sdh-track-detail { animation: sdh-slide-r 0.45s 0.12s var(--snap) both; }
+  .sdh-forza-view.is-swap .sdh-map-stage-name { animation: sdh-name-swap 0.45s var(--snap) both; }
+  .sdh-forza-view.is-swap .sdh-forza-bgimg { animation: sdh-settle 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .sdh-forza-view.is-swap .sdh-forza-event { animation: sdh-row-in 0.3s var(--snap) both; }
+  @keyframes sdh-settle { from { opacity: 0.2; transform: scale(1.12); } to { opacity: 1; transform: none; } }
+  @keyframes sdh-row-in { from { opacity: 0; transform: translateX(1.6em); } to { opacity: 1; transform: none; } }
+
+  /* ---- Panels over the hub (Challenges, Driver Club, Leaderboard, Settings): pop up and settle */
+  .sdh .sdh-panel.is-hub-docked.is-enter { animation: sdh-panel-in 0.42s var(--snap) both; }
+  @keyframes sdh-panel-in { from { opacity: 0; transform: translateX(-50%) translateY(1.4em) scale(0.96); } to { opacity: 1; transform: translateX(-50%); } }
+  .sdh-panel.is-enter .sdh-award-tab { animation: sdh-tab-rise 0.35s var(--snap) both; }
+}
+
+/* ==================================================================
+   DRIVE NOW v3 (2026-12-02): the World Tour layout. Regions on the left; region name, one stage at a time
+   (‹ STAGE 2 • NAME ›), its facts and medal rewards in the middle; the stage's road drawn over the scenery
+   on the right with DRIVE STAGE under it. Yellow on black, no boxes around the route.
+   ================================================================== */
+.sdh .sdh-forza-side { padding-right: 1.4em; border-right: 1px solid rgba(255, 255, 255, 0.1); }
+.sdh .sdh-forza-grid { grid-template-columns: minmax(20em, 27em) minmax(0, 1fr); gap: 1.6em; }
+.sdh .sdh-forza-info { gap: 0.85em; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; padding-bottom: 0.4em; }
+.sdh .sdh-forza-info .sdh-map-stage-name { font-size: clamp(2.6em, 4.4vw, 4.2em); line-height: 0.88; }
+.sdh .sdh-forza-info .sdh-map-stage-tag { font: italic 700 1em/1.3 var(--font-ui); letter-spacing: 0.1em; }
+
+/* Region rows: stars instead of an event count. */
+.sdh-stars { display: inline-flex; gap: 0.08em; font-style: normal; letter-spacing: 0; }
+.sdh-stars i { font-style: normal; font-size: 1.05em; color: rgba(255, 255, 255, 0.28); }
+.sdh-stars i.is-on { color: var(--marigold); }
+.sdh .sdh-forza-region.is-current .sdh-stars i { color: rgba(14, 14, 15, 0.35); }
+.sdh .sdh-forza-region.is-current .sdh-stars i.is-on { color: var(--ink); }
+.sdh .sdh-forza-region-badge.is-loaded { background: transparent; padding: 0; color: inherit; }
+
+/* Stage picker: chevrons either side of a slanted yellow plate. */
+.sdh-stage-pick { display: flex; align-items: center; gap: 0.5em; margin-top: 0.5em; }
+.sdh-stage-step {
+  flex: none; display: grid; place-items: center; width: 2.4em; height: 2.6em; padding: 0; border: 0; background: none; cursor: pointer;
+  color: var(--whitewash); transition: color 0.12s, transform 0.12s var(--snap);
+}
+.sdh-stage-step svg { width: 1.9em; height: 1.9em; stroke-width: 3.2; }
+.sdh-stage-step:hover:enabled { color: var(--marigold); }
+.sdh-stage-step[data-dir="-1"]:active:enabled { transform: translateX(-3px); }
+.sdh-stage-step[data-dir="1"]:active:enabled { transform: translateX(3px); }
+.sdh-stage-step:disabled { opacity: 0.25; cursor: default; }
+.sdh-stage-plate {
+  flex: 1 1 auto; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 0.6em;
+  padding: 0.5em 1.1em 0.38em; background: var(--marigold); color: var(--ink);
+  transform: skewX(var(--slant)); font: 1.45em/1 var(--font-display); text-transform: uppercase; white-space: nowrap;
+}
+.sdh-stage-plate > * { transform: skewX(var(--unslant)); }
+.sdh-stage-plate b { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: inherit; padding-right: 0.12em; }
+.sdh-stage-plate i { font-style: normal; opacity: 0.6; }
+.sdh-sp-num { flex: none; }
+.sdh-sp-lock { flex: none; display: inline-flex; }
+.sdh-sp-lock .sdh-ico, .sdh-sp-lock svg { width: 0.85em; height: 0.85em; }
+.sdh-stage-plate.is-locked { background: #2a2a2d; color: var(--chalk); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.16); }
+
+/* Pips: one per stage; filled when finished, outlined when open, dim when locked. */
+.sdh-stage-pips { display: flex; gap: 0.3em; padding: 0 2.6em; }
+.sdh-stage-pip {
+  flex: 1 1 0; max-width: 2.6em; height: 0.45em; padding: 0; border: 2px solid rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.08); transform: skewX(var(--slant)); cursor: pointer; transition: background 0.15s, transform 0.15s var(--snap);
+}
+.sdh-stage-pip.is-done { background: rgba(255, 255, 255, 0.55); border-color: transparent; }
+.sdh-stage-pip.is-locked { border-color: rgba(255, 255, 255, 0.16); background: transparent; }
+.sdh-stage-pip.is-on { background: var(--marigold); border-color: var(--marigold); transform: skewX(var(--slant)) scaleY(1.5); }
+
+/* Stage facts, a ruled table. */
+.sdh-stage-rows { margin: 0.2em 0 0; display: flex; flex-direction: column; }
+.sdh-stage-rows > div {
+  display: grid; grid-template-columns: 8.4em minmax(0, 1fr); align-items: baseline; gap: 0.6em;
+  padding: 0.6em 0.2em 0.5em; border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.sdh-stage-rows dt { font: 600 0.82em/1.2 var(--font-ui); letter-spacing: 0.14em; text-transform: uppercase; color: var(--chalk); opacity: 0.75; }
+.sdh-stage-rows dd { margin: 0; min-width: 0; font: 700 1.3em/1.15 var(--font-ui); color: var(--whitewash); overflow-wrap: anywhere; }
+.sdh-stage-rows dd small { font-size: 0.68em; letter-spacing: 0.1em; color: var(--marigold); }
+.sdh-stage-rows .sdh-sr-type { align-items: center; }
+.sdh-stage-rows .sdh-sr-type dt, .sdh-stage-rows .sdh-sr-lock dt { opacity: 1; color: var(--marigold); display: flex; }
+.sdh-stage-rows :is(.sdh-sr-type, .sdh-sr-lock) dt svg { width: 1.25em; height: 1.25em; }
+.sdh-stage-rows .sdh-sr-type dd { display: flex; align-items: center; gap: 0.6em; font-style: italic; letter-spacing: 0.06em; }
+.sdh-stage-rows .sdh-sr-lock dd { font-size: 0.9em; letter-spacing: 0.06em; color: var(--marigold); }
+
+/* Medal rewards: three coins with their targets, the won ones lit. */
+.sdh-stage-medals { display: flex; flex-direction: column; gap: 0.55em; margin-top: 0.3em; }
+.sdh-sm-row { display: flex; }
+.sdh-sm-medal { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 0.25em; padding: 0 0.4em; }
+.sdh-sm-medal + .sdh-sm-medal { border-left: 1px solid rgba(255, 255, 255, 0.14); }
+.sdh-sm-coin {
+  display: grid; place-items: center; width: 2.6em; height: 2.6em; border-radius: 50%;
+  font-size: 1.25em; color: rgba(0, 0, 0, 0.55); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25), inset 0 2px 0 rgba(255, 255, 255, 0.35);
+  filter: saturate(0.55) brightness(0.75); opacity: 0.8;
+}
+.sdh-sm-medal.is-bronze .sdh-sm-coin { background: radial-gradient(circle at 35% 30%, #e7a774, #a8612e 70%); }
+.sdh-sm-medal.is-silver .sdh-sm-coin { background: radial-gradient(circle at 35% 30%, #f4f6f8, #9aa3ad 70%); }
+.sdh-sm-medal.is-gold .sdh-sm-coin { background: radial-gradient(circle at 35% 30%, #ffe08a, #d59a12 70%); }
+.sdh-sm-medal.is-won .sdh-sm-coin { filter: none; opacity: 1; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25), inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 0 0 2px var(--marigold); }
+.sdh-sm-medal b { font: 700 1.2em/1 var(--font-ui); color: var(--whitewash); }
+.sdh-sm-medal small { font: 600 0.66em/1 var(--font-ui); letter-spacing: 0.16em; text-transform: uppercase; color: var(--chalk); opacity: 0.6; }
+
+/* The route: drawn straight onto the scenery, no box. */
+.sdh .sdh-forza-canvas-wrap { background: none; border: 0; box-shadow: none; min-height: 12em; }
+.sdh-stage-route { position: absolute; inset: 0; }
+.sdh-stage-route[hidden] { display: none; }
+.sdh-route-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.sdh-stage-route .sdh-td-note { position: absolute; inset: auto 0 40% 0; text-align: center; }
+/* Widths are in viewBox units (400 wide); no non-scaling-stroke, which would break the pathLength dash. */
+.sdh-rt-shadow, .sdh-rt-line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.sdh-rt-shadow { stroke: rgba(0, 0, 0, 0.5); stroke-width: 7.5; }
+.sdh-rt-line { stroke: #f4f1ea; stroke-width: 3.4; stroke-dasharray: 1 1; }
+.sdh-rt-start { fill: #141416; stroke: var(--marigold); stroke-width: 3; }
+.sdh-forza-roam > span small { display: block; margin-top: 0.15em; font: 700 0.62em/1 var(--font-ui); letter-spacing: 0.14em; color: var(--marigold); }
+.sdh .sdh-forza-start:disabled { background: #2a2a2d; color: var(--chalk); cursor: not-allowed; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sdh-rt-line { animation: sdh-route-draw 1s 0.1s cubic-bezier(0.5, 0, 0.2, 1) both; }
+  .sdh-rt-start { animation: sdh-route-dot 0.4s var(--snap) both; }
+  .sdh-rt-flag { animation: sdh-fade 0.3s 1s both; }
+  .sdh-stage-plate.is-swap > * { animation: sdh-plate-in 0.32s var(--snap) both; }
+  .sdh-stage-plate.is-swap { animation: sdh-plate-flash 0.32s both; }
+  @keyframes sdh-route-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes sdh-route-dot { from { opacity: 0; transform: scale(0); transform-box: fill-box; transform-origin: center; } to { opacity: 1; transform: none; transform-box: fill-box; transform-origin: center; } }
+  @keyframes sdh-plate-in { from { opacity: 0; transform: skewX(var(--unslant)) translateX(0.8em); } to { opacity: 1; transform: skewX(var(--unslant)); } }
+  @keyframes sdh-plate-flash { 0% { transform: skewX(var(--slant)) scale(0.96); } 60% { transform: skewX(var(--slant)) scale(1.03); } 100% { transform: skewX(var(--slant)); } }
+  .sdh-forza-view.is-enter :is(.sdh-stage-pick, .sdh-stage-pips, .sdh-stage-rows, .sdh-stage-medals) { animation: sdh-rise 0.4s var(--snap) both; }
+  .sdh-forza-view.is-enter .sdh-stage-pips { animation-delay: 0.05s; }
+  .sdh-forza-view.is-enter .sdh-stage-rows { animation-delay: 0.1s; }
+  .sdh-forza-view.is-enter .sdh-stage-medals { animation-delay: 0.15s; }
+}
+
+/* Tablets: regions above, info and route side by side. */
+@media (max-width: 1080px) {
+  .sdh .sdh-forza-side { padding-right: 0; border-right: 0; }
+  .sdh .sdh-forza-grid { grid-template-columns: minmax(0, 1fr); }
+  .sdh .sdh-forza-stage { min-height: 20em; }
+}
+/* Small laptops and landscape tablets: still room for facts and route side by side. */
+@media (min-width: 900px) and (max-width: 1080px) and (min-aspect-ratio: 1/1) and (min-height: 541px) {
+  .sdh .sdh-forza-view .sdh-forza-grid { grid-template-columns: minmax(18em, 1fr) minmax(0, 0.95fr); gap: 1em; overflow: hidden; }
+  .sdh .sdh-forza-view .sdh-forza-stage { min-height: 0; }
+  .sdh-stage-rows > div { grid-template-columns: 7em minmax(0, 1fr); }
+  .sdh-stage-plate { font-size: 1.2em; }
+}
+/* Phones, portrait: one column; the route gets a fixed height under the facts. */
+@media (max-aspect-ratio: 1/1), (max-width: 720px) {
+  .sdh .sdh-forza-info .sdh-map-stage-name { font-size: 2.3em; }
+  .sdh-stage-plate { font-size: 1.05em; padding: 0.5em 0.8em 0.36em; }
+  .sdh-stage-step { font-size: 0.85em; }
+  .sdh-stage-rows > div { grid-template-columns: 7em minmax(0, 1fr); padding: 0.4em 0.1em 0.32em; }
+  .sdh-stage-rows dd { font-size: 1em; }
+  /* The drawn route is a light SVG, so phones get it back (the old canvas map was hidden for speed). */
+  .sdh .sdh-forza-view .sdh-forza-canvas-wrap { display: flex; min-height: 13em; flex: none; height: 13em; }
+}
+/* Phones, landscape: info and route side by side, everything a step smaller. */
+@media (max-height: 540px) and (min-aspect-ratio: 1/1) {
+  .sdh .sdh-forza-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: 0.8em; }
+  .sdh .sdh-forza-info { gap: 0.4em; }
+  .sdh .sdh-forza-info .sdh-map-stage-name { font-size: 1.7em; }
+  .sdh .sdh-forza-info .sdh-map-stage-tag { font-size: 0.72em; }
+  .sdh-stage-pick { margin-top: 0.1em; }
+  .sdh-stage-plate { font-size: 0.9em; padding: 0.42em 0.7em 0.3em; }
+  .sdh-stage-step { font-size: 0.7em; }
+  .sdh-stage-pips { padding: 0 2em; }
+  .sdh-stage-rows > div { grid-template-columns: 6.4em minmax(0, 1fr); padding: 0.26em 0.1em 0.2em; }
+  .sdh-stage-rows dt { font-size: 0.68em; }
+  .sdh-stage-rows dd { font-size: 0.86em; }
+  .sdh-stage-medals { gap: 0.3em; }
+  .sdh-stage-medals .sdh-section-label { display: none; }
+  .sdh-sm-coin { width: 1.8em; height: 1.8em; font-size: 0.85em; }
+  .sdh-sm-medal b { font-size: 0.82em; }
+  .sdh-sm-medal small { display: none; }
+  .sdh .sdh-forza-view .sdh-forza-canvas-wrap { display: flex; flex: 1 1 auto; min-height: 5em; }
+}

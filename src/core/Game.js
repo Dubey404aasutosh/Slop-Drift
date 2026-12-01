@@ -2150,7 +2150,10 @@ export class Game {
   /** Preserve the native interface while reducing the 3D buffer under sustained load. */
   applyPixelRatio(quality = getQualityPreset(this.settings.quality, this.autoQuality)) {
     const scale = this.usesDynamicResolution() ? this.renderScale.scale : 1;
-    const dpr = Math.max(0.5, Math.min(window.devicePixelRatio || 1, quality.pixelRatio) * scale);
+    // Phones on Auto: one render pixel per CSS pixel at most. Their small dense screens hide the difference and
+    // their GPUs are the bottleneck; a quality the player picked by hand is left alone.
+    const cap = this.touchDevice && this.settings.quality === 'Auto' ? Math.min(1, quality.pixelRatio) : quality.pixelRatio;
+    const dpr = Math.max(0.5, Math.min(window.devicePixelRatio || 1, cap) * scale);
     if (Math.abs(this.renderer.getPixelRatio() - dpr) < 1e-3) return;
     this.renderer.setPixelRatio(dpr);
     this.onResize();
