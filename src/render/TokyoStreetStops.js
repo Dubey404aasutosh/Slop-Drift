@@ -1,20 +1,15 @@
 import * as T from 'three';
+import { DRIFT_SECTOR_ANCHORS, STREET_STOP_ANCHORS } from '../world/tokyoAnchors.js';
 
 // The kiosks face the driving lane. Keep the road side free so a driver can
 // pull alongside from either direction without getting trapped behind props.
-const stops = [
-  [0, 62, 'Arcade', '渋谷ゲーム館', 0x35cfff],
-  [0, 1720, 'Electric Town', '秋葉原電機', 0xef4c95],
-  [1, 1800, 'Lantern Alley', '新宿屋台', 0xff9945],
-  [0, 3760, 'Pit Lane', '深夜走行会', 0xaaf568],
-];
-
+// Positions live in tokyoAnchors.js so the sector manifest sees the same data.
 export function buildStreetStops(city){
   const bulb = new T.SphereGeometry(.18,10,8);
   city.beaconGeometry=bulb;
   city.world.tokyoSolids=city.solid;
   city.world.indexTokyoSolids();
-  return stops.map(([road,anchor,name,jp,color],index)=>{
+  return STREET_STOP_ANCHORS.map(({road,station:anchor,name,jp,color},index)=>{
     const r=city.world.roads[road],side=-(r.halfWidth[0]+3);
     let f,station;
     for(const delta of [0,8,-8,16,-16,24,-24,32,-32,48,-48,64,-64,80,-80]){
@@ -73,7 +68,7 @@ export function buildStreetStops(city){
 }
 
 export function buildDriftSectors(city){
-  return [[1,520,1150,'Neon Switchback'],[3,180,620,'Dockside Slide'],[0,3330,3830,'Meet Showcase']].map(([id,a,b,name])=>{
+  return DRIFT_SECTOR_ANCHORS.map(({road:id,from:a,to:b,name})=>{
     const road=city.world.roads[id];
     let best=a,curve=0;
     for(let s=a;s<b;s+=4){

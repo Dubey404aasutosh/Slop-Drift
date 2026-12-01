@@ -81,6 +81,10 @@ export async function buildTokyo(world,stage){
     deck.push([cx+u*(-gate.rx)+v*gate.tx,(level-2)*FLOOR_RISE,cz+u*(-gate.rz)+v*gate.tz]);
   }
   const garage=makeRoad(world,'Midnight Parkade',deck,8.1);
+  // The parkade has a real concrete parapet on its deck edge. Put the barrier
+  // collider on the parapet face instead of the usual gravel-shoulder offset,
+  // otherwise the car crosses the visible wall and hits a rail past the slab.
+  garage.railInset=1.185;
   makeRoad(world,'Parkade entrance',[[gate.x,0,gate.z],deck[256]],6.3);
   // Pin the long tour to real district junctions. Stretch only the port and
   // expressway outskirts to calibrate distance without moving those junctions.

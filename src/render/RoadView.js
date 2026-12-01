@@ -571,6 +571,9 @@ export class RoadView {
     const points = RAIL_PROFILE.length;
 
     for (const road of world.roads) {
+      // The parkade has a concrete parapet built by TokyoCity. Its generic
+      // road rail would float past the slab edge and read as broken metal.
+      if (road.id === 4) continue;
       const count = road.count;
       for (const side of [-1, 1]) {
         const flags = side < 0 ? road.railLeft : road.railRight;
