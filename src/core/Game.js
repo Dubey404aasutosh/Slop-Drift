@@ -144,13 +144,14 @@ export class Game {
     this.courseClips = [];
     this.courseTraps = [];
     // Frames stop in a background tab or iframe focus loss in solo runs; never auto-pause an active shared party race.
+    // CrazyGames: focus loss is the platform's to report, so these pauses send no gameplayStop (pause({ focusLoss })).
     this.onVisibility = () => {
       if (!document.hidden || this.partyRace?.runActive) return;
-      this.pause();
+      this.pause({ focusLoss: true });
     };
     this.onWindowBlur = () => {
       if (this.partyRace?.runActive) return;
-      this.pause();
+      this.pause({ focusLoss: true });
     };
   }
 
@@ -1443,9 +1444,13 @@ export class Game {
     if (target) this.hud.toast(`Beat ${challenge.by ? `${challenge.by}’s` : 'the'} ${target}`, 'info');
   }
 
-  pause() {
+  /**
+   * @param {{focusLoss?: boolean}} [opts]  focusLoss: the tab or iframe lost focus. The game still freezes, but
+   *   CrazyGames asks for no gameplayStop then; resuming re-sends nothing because the SDK still thinks play is on.
+   */
+  pause({ focusLoss = false } = {}) {
     if (this.state !== 'running' && this.state !== 'countdown') return;
-    this.platform?.gameplayStop();
+    if (!focusLoss) this.platform?.gameplayStop();
     this.pausedFrom = this.state;
     this.state = 'paused';
     this.input.setTouchStaged?.(false);
@@ -1542,21 +1547,30 @@ export class Game {
     this.startFinishReplay(this.meta.lastRunGhost, result?.laps);
   }
 
+  /**
+   * An ad is requested: block the UI and input until it ends. Sound is left alone here; CrazyGames wants it
+   * muted only once the ad really starts (onAdStarted) and back on when it finishes or fails (off: unmutes).
+   */
   setAdBlocking(on) {
     const flag = Boolean(on);
     if (this.adBlocking === flag) return;
     this.adBlocking = flag;
     this.hud?.setAdBlocking?.(flag);
     this.input?.setDrivingEnabled?.(!flag && this.state === 'running');
-    this.audio?.setAdMuted?.(flag);
     if (flag) {
-      this.audio?.silence?.();
       this.platform?.clearAllBanners?.();
       if (this.state === 'running') this.platform?.gameplayStop?.();
     } else {
+      this.audio?.setAdMuted?.(false);
       this.lastTime = performance.now();
       if (this.state === 'running') this.platform?.gameplayStart?.();
     }
+  }
+
+  /** The ad is playing (SDK adStarted): now mute. */
+  onAdStarted() {
+    this.setAdBlocking(true);
+    this.audio?.setAdMuted?.(true);
   }
 
   maybeShowMidgameAd(action, { allowFromMenu = false } = {}) {
@@ -1564,7 +1578,7 @@ export class Game {
     if (eligible && this.platform?.requestMidgameAd) {
       this.platform.requestMidgameAd({
         onBeforeRequest: () => this.setAdBlocking(true),
-        onStart: () => this.setAdBlocking(true),
+        onStart: () => this.onAdStarted(),
         onFinish: () => {
           this.setAdBlocking(false);
           action();
@@ -1589,7 +1603,7 @@ export class Game {
     }
     this.platform.requestRewardedAd({
       onBeforeRequest: () => this.setAdBlocking(true),
-      onStart: () => this.setAdBlocking(true),
+      onStart: () => this.onAdStarted(),
       onReward: () => {
         this.setAdBlocking(false);
         onReward?.();
@@ -1634,12 +1648,14 @@ export class Game {
    * "turn your phone" prompt covers it. Must run inside the tap that started the drive.
    */
   enterMobileLandscape() {
-    if (!globalThis.matchMedia?.('(pointer: coarse)').matches || document.fullscreenElement) return;
+    // CrazyGames sets the orientation itself and forbids the game taking over fullscreen.
+    if (IS_CRAZY_BUILD || !globalThis.matchMedia?.('(pointer: coarse)').matches || document.fullscreenElement) return;
     const request = document.documentElement.requestFullscreen?.({ navigationUI: 'hide' });
     request?.then(() => screen.orientation?.lock?.('landscape')).catch(() => {});
   }
 
   toggleFullscreen() {
+    if (IS_CRAZY_BUILD) return; // the F key too: fullscreen belongs to the CrazyGames page
     if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
     else document.exitFullscreen?.().catch(() => {});
   }

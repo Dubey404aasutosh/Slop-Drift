@@ -5,6 +5,9 @@ import { CARS } from '../vehicle/cars.js';
 import { MAPS } from '../world/maps.js';
 import { ICON } from './icons.js';
 
+// CrazyGames provides fullscreen itself and forbids in-game fullscreen buttons.
+const IS_CRAZY = typeof __CRAZYGAMES_BUILD__ !== 'undefined' && __CRAZYGAMES_BUILD__;
+
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export const escHtml = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ESC[c]);
 
@@ -378,7 +381,7 @@ export function hubHeaderMarkup(uid, chaiGlass) {
             <span class="sdh-lv-badge sdh-num" data-p="level">1</span>
           </div>
           <button type="button" class="sdh-hub-settings" data-act="hub-tab" data-hub-tab="settings" title="Settings">${ICON.sliders}<span>SETTINGS</span></button>
-          <button type="button" class="sdh-icon sdh-icon-plain sdh-fs" data-act="fullscreen" aria-label="Fullscreen" title="Fullscreen (F)">${ICON.expand}${ICON.shrink}</button>
+          ${IS_CRAZY ? '' : `<button type="button" class="sdh-icon sdh-icon-plain sdh-fs" data-act="fullscreen" aria-label="Fullscreen" title="Fullscreen (F)">${ICON.expand}${ICON.shrink}</button>`}
         </div>
       </div>
     </header>`;

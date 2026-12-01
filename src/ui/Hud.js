@@ -667,7 +667,7 @@ export class Hud {
           <div class="sdh-iconbar">
             <button type="button" class="sdh-icon" data-act="camera" aria-label="Change camera" title="Camera (C)">${ICON.camera}</button>
             <button type="button" class="sdh-icon" data-act="pause" aria-label="Pause" title="Pause (P)">${ICON.pause}</button>
-            <button type="button" class="sdh-icon sdh-fs" data-act="fullscreen" aria-label="Fullscreen" title="Fullscreen (F)">${ICON.expand}${ICON.shrink}</button>
+            ${IS_CRAZY_BUILD ? '' : `<button type="button" class="sdh-icon sdh-fs" data-act="fullscreen" aria-label="Fullscreen" title="Fullscreen (F)">${ICON.expand}${ICON.shrink}</button>`}
           </div>
           <div class="sdh-cam-chip"><span></span></div>
           <div class="sdh-race-chips">

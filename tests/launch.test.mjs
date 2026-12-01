@@ -195,5 +195,31 @@ check('mergeRecords picks fastest times and highest drift scores across devices'
 check('mergeSettings prefers valid primary settings copy', JSON.parse(mergeSettings(JSON.stringify({ units: 'mph' }), JSON.stringify({ units: 'kmh', traffic: false }))).units === 'mph');
 check('mergeLesson preserves completed status from either copy', JSON.parse(mergeLesson(JSON.stringify({ step: 1, runs: 2, done: false }), JSON.stringify({ step: 3, runs: 3, done: true }))).done === true);
 
+// ---- CrazyGames rules: focus loss sends no gameplayStop; sound mutes when the ad starts, not when requested
+{
+  const { Game } = await import('../src/core/Game.js');
+  const calls = [];
+  const fake = {
+    state: 'running', mode: { id: 'sprint' },
+    platform: { gameplayStop: () => calls.push('stop'), gameplayStart: () => calls.push('start'), clearAllBanners() {} },
+    input: { setTouchStaged() {}, setDrivingEnabled() {} },
+    audio: { silence() {}, setAdMuted: (m) => calls.push(m ? 'mute' : 'unmute') },
+    hud: { showPause() {}, setAdBlocking() {} },
+  };
+  fake.setAdBlocking = Game.prototype.setAdBlocking;
+  Game.prototype.pause.call(fake, { focusLoss: true });
+  check('tab switch or blur pauses the game without a gameplayStop', fake.state === 'paused' && !calls.includes('stop'));
+  fake.state = 'running';
+  Game.prototype.pause.call(fake);
+  check('a real pause (P, pause button) still sends gameplayStop', calls.includes('stop'));
+  calls.length = 0; fake.state = 'menu'; fake.adBlocking = false;
+  Game.prototype.setAdBlocking.call(fake, true);
+  check('requesting an ad blocks the UI but does not mute yet', fake.adBlocking && !calls.includes('mute'));
+  Game.prototype.onAdStarted.call(fake);
+  check('the ad starting mutes the game', calls.includes('mute'));
+  Game.prototype.setAdBlocking.call(fake, false);
+  check('the ad ending unmutes it', calls.at(-1) === 'unmute');
+}
+
 console.log(`\n${passes} passed, ${failures} failed`);
 if (failures > 0) process.exit(1);

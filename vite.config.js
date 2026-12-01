@@ -26,6 +26,9 @@ export default defineConfig({
   base: './',
   define: {
     __CRAZYGAMES_BUILD__: JSON.stringify(isCrazyGames),
+    // CrazyGames ads: off unless CG_ADS=1. Basic Launch runs with ads disabled and rejects ad buttons that do
+    // nothing, so the default CrazyGames build offers no ads at all; the Full Launch build sets CG_ADS=1.
+    __CG_ADS__: JSON.stringify(process.env.CG_ADS === '1'),
   },
   plugins: [crazygamesHtmlPlugin()],
   server: {

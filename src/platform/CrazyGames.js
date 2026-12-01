@@ -8,6 +8,12 @@
  */
 import { track } from '../net/telemetry.js';
 
+/**
+ * Ads switch (vite.config.js, CG_ADS=1). Off for the Basic Launch upload, where CrazyGames disables ads and
+ * rejects ad buttons that do nothing: no rewarded offers, no midgame breaks, no banners. On for Full Launch.
+ */
+export const ADS_ENABLED = typeof __CG_ADS__ === 'undefined' ? true : Boolean(__CG_ADS__);
+
 export class CrazyGamesPlatform {
   constructor() {
     this.sdk = null;
@@ -197,7 +203,7 @@ export class CrazyGamesPlatform {
 
   /** Rewarded ads can be offered: on CrazyGames, with no ad blocker seen and ads not disabled. */
   get rewardedAvailable() {
-    return this.initialized && this.environment !== 'disabled' && !this.adsBlocked && typeof this.sdk?.ad?.requestAd === 'function';
+    return ADS_ENABLED && this.initialized && this.environment !== 'disabled' && !this.adsBlocked && typeof this.sdk?.ad?.requestAd === 'function';
   }
 
   /** Whether CrazyGames user accounts are available in this session. */
@@ -282,7 +288,7 @@ export class CrazyGamesPlatform {
       this.hideBanner(this.bannerWanted);
     }
     this.bannerWanted = id;
-    if (!this.initialized || this.environment === 'disabled' || this.adActive || typeof this.sdk?.banner?.requestResponsiveBanner !== 'function') return;
+    if (!ADS_ENABLED || !this.initialized || this.environment === 'disabled' || this.adActive || typeof this.sdk?.banner?.requestResponsiveBanner !== 'function') return;
     const wait = (this.bannerAt || -Infinity) + 20000 - Date.now();
     clearTimeout(this.bannerTimer);
     if (wait > 0) {
@@ -350,7 +356,7 @@ export class CrazyGamesPlatform {
   async requestMidgameAd({ onBeforeRequest, onStart, onFinish } = {}) {
     const now = Date.now();
     // Enforce cooldown and verify initialization
-    if (!this.initialized || this.environment === 'disabled' || !this.sdk?.ad?.requestAd) {
+    if (!ADS_ENABLED || !this.initialized || this.environment === 'disabled' || !this.sdk?.ad?.requestAd) {
       onFinish?.();
       return;
     }
