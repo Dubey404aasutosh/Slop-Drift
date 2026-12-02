@@ -13,7 +13,7 @@ removed globally, so this file is the source of truth for what has actually ship
 
 ## Accepted sectors (verdicts in `artifacts/tokyo/sectors/<ID>/verdict.md`)
 
-C10, C11, D11, D12, C12, D10, D09, C09, E09, E10, E12, F12, F13, G13, H13, F11, F10, G11, G12, H12, H11, E11, G10, G09, H10, F09 — twenty-six sectors (24 active + the E11 and H10 backdrops).
+C10, C11, D11, D12, C12, D10, D09, C09, C08, E09, E10, E12, F12, F13, G13, H13, F11, F10, G11, G12, H12, H11, E11, G10, G09, H10, F09 — twenty-seven sectors (25 active + the E11 and H10 backdrops).
 
 F11 joins the set as the north rim of the accepted F12 frontage: 11 stations on
 the Grand Tokyo Tour (23.8 m in-sector), 0 obstacle hits, 0 barriers, 0 gaps,
@@ -287,7 +287,7 @@ records the exact `top` and `overview` poses.
 
 ## Still to do
 
-- Phase 1 is complete: twenty-six sectors accepted (24 active + E11 and H10
+- Phase 1 is complete: twenty-seven sectors accepted (25 active + E11 and H10
   backdrops), all
   19 junction corners paved, regression gate green, FR-003 and void evidence recorded.
 - Phase 2 is complete (`027c4bc`): luminance-keyed facade emissive, night tiers,
@@ -358,4 +358,20 @@ records the exact `top` and `overview` poses.
   regression is PASS; the 41-seam stitch is 6,355/6,355 covered, 0 voids,
   0 sinks; FR-003 9,037/9,037 solids, 214/214 colliders. Its other edges face
   unbuilt B09/C08.
-- Beyond that: the remaining 92 active sectors still need individual passes.
+- C08 is accepted as the deep Grand Tokyo Tour bore and its surface backlot:
+  no source change, one seam (`z@-960 C08/C09`). 160 stations on the
+  underground tour (y -8.18 … -4.1), 0 obstacle hits, 0 barriers, 0 wheel-line
+  gaps, 0 height mismatches, 0.00 m sink, 0 off-road, no slots; 289/289 void
+  rays hit (202 coarse ground at -0.35 m, 76 base city floor at -0.38 m, 11
+  cut-and-cover roof/portal cells at -0.03 … 2.0 m), 0 voids, 0 sinks;
+  top 119 / 236,668, overview 59 / 194,784 (the lightest accepted sector).
+  The 1 clear sightline from 142 stations is the surface plain seen from
+  road 0 outside the sector, hidden behind the D09 frontage in the still; the
+  4 blocked visible points are the tunnel roof. The ceiling-lit bore, wall
+  light band, rails and portals carry the visual gate; the surface plain is
+  the accepted E11/F11/F12/G11/G12/H11/H12/C09 exposed-floor backdrop, read
+  as a dark band below the skyline from the parkade. The 27-sector regression
+  is PASS; the 42-seam stitch is 6,510/6,510 covered, 0 voids, 0 sinks;
+  FR-003 9,037/9,037 solids, 214/214 colliders. Its other edges face unbuilt
+  B08/D08/C07.
+- Beyond that: the remaining 91 active sectors still need individual passes.

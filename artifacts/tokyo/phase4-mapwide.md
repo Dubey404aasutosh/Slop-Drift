@@ -163,3 +163,22 @@ The integrated evidence was re-measured at the 26-sector state:
   `z@−640 C09/C10` (−0.38 … −0.35), 155 rays each; its other edges face
   unbuilt B09/C08. The union plates are unchanged at 2,405 / 1,296,892 (top)
   and 3,743 / 1,807,468 (overview), because C09 adds no geometry.
+
+## C08 addendum (27 sectors)
+
+C08 was accepted after the C09 addendum. It adds no source change, so the road
+sweep and the benchmark poses are unchanged in coverage. The integrated
+evidence was re-measured at the 27-sector state:
+
+- regression `compare` → **overall PASS** for 27 sectors; C08 119 / 236,668 top
+  and 59 / 194,784 overview, frozen at those counts and the lightest accepted
+  sector. Every previously accepted row is unchanged (26 baseline entries
+  byte-identical); all deltas are inside the ±5% gate.
+- FR-003: **9,037 / 9,037** indexed solids, 8,758 answer as themselves, 279
+  masked, **0** no answer; **214 / 214** declared colliders answer;
+  `physicalCount === solidCount === 9,037`.
+- stitch: **42 seams · 6,510 / 6,510 rays covered · 0 voids · 0 sinks**
+  (y −1.37 … 111.63). C08 adds `z@−960 C08/C09` (−0.38 … 2.72), 155 rays;
+  its other edges face unbuilt B08/D08/C07. The union plates are unchanged at
+  2,405 / 1,296,892 (top) and 3,743 / 1,807,468 (overview), because C08 adds
+  no geometry.
