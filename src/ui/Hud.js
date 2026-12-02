@@ -4,7 +4,7 @@
 
 import { MAPS } from '../world/maps.js';
 import {
-  DEFAULT_SETTINGS, HANDLING_ASSISTS, MODES, QUALITY_PRESETS, TIME_OF_DAY, UI_ACCENTS, getMode, modesForWorld, normalizeSettings,
+  DEFAULT_SETTINGS, HANDLING_ASSISTS, MODES, MULTIPLAYER_COMING_SOON, QUALITY_PRESETS, TIME_OF_DAY, UI_ACCENTS, getMode, modesForWorld, normalizeSettings,
 } from '../config.js';
 import { CARS, getCar } from '../vehicle/cars.js';
 import { UPGRADE_SLOTS, MAX_UPGRADE_STAGE, computeDynoTelemetry, effectiveCarRatings, effectiveClassInfo, hasCarNitro } from '../vehicle/upgradeTuning.js';
@@ -618,7 +618,7 @@ export class Hud {
 
   build() {
     const el = document.createElement('div');
-    el.className = 'sdh';
+    el.className = MULTIPLAYER_COMING_SOON ? 'sdh is-mp-soon' : 'sdh';
     // Hidden until hud.css applies (it overrides this with !important), so no unstyled flash on first paint.
     el.style.visibility = 'hidden';
     el.innerHTML = `
@@ -980,9 +980,9 @@ export class Hud {
                 <div class="sdh-quests-head"><span class="sdh-section-label" data-q="title">Map Adventures</span><em class="sdh-num" data-q="summary"></em></div>
                 <ul class="sdh-quest-list" data-quests></ul>
               </section>
-              <button type="button" class="sdh-party-entry" data-act="party">
+              <button type="button" class="sdh-party-entry${MULTIPLAYER_COMING_SOON ? ' is-soon' : ''}" data-act="party">
                 <span class="sdh-party-entry-ico">${ICON.party}</span>
-                <span class="sdh-party-entry-main"><b>Race with friends</b><small data-p="partyLine">Share a 5-letter code. Up to 8 drivers.</small></span>
+                <span class="sdh-party-entry-main"><b>Race with friends${MULTIPLAYER_COMING_SOON ? ' <em class="sdh-soon-badge">SOON</em>' : ''}</b><small data-p="partyLine">${MULTIPLAYER_COMING_SOON ? 'Multiplayer lobbies &amp; party races are coming soon.' : 'Share a 5-letter code. Up to 8 drivers.'}</small></span>
                 <span class="sdh-party-entry-code sdh-num" data-p="partyCode" hidden></span>
               </button>
               <div class="sdh-menu-actions">
@@ -991,7 +991,7 @@ export class Hud {
                 <button type="button" class="sdh-btn sdh-btn-tile" data-act="achievements">${ICON.medal}<span>Awards</span></button>
                 <button type="button" class="sdh-btn sdh-btn-tile" data-act="settings">${ICON.sliders}<span>Settings</span></button>
               </div>
-              <details class="sdh-players" open>
+              <details class="sdh-players"${MULTIPLAYER_COMING_SOON ? ' hidden' : ' open'}>
                 <summary><i class="sdh-dot"></i><span data-p="playersTitle">Online players</span><span class="sdh-players-count sdh-num" data-p="playersCount"></span></summary>
                 <ul class="sdh-players-list"></ul>
               </details>
@@ -1348,17 +1348,20 @@ export class Hud {
       this.confirmName();
     });
     const partyInput = this.q('.sdh-party-input');
-    partyInput.addEventListener('input', () => {
-      const clean = normalizePartyCode(partyInput.value);
-      if (clean !== partyInput.value) partyInput.value = clean;
-      this.q('.sdh-party-join').disabled = !isPartyCode(clean);
-    });
-    this.q('.sdh-party-form').addEventListener('submit', (event) => {
-      event.preventDefault();
-      const code = normalizePartyCode(partyInput.value);
-      if (isPartyCode(code)) this.onPartyJoin?.(code);
-      else partyInput.focus();
-    });
+    const partyJoin = this.q('.sdh-party-join');
+    if (partyInput && partyJoin) {
+      partyInput.addEventListener('input', () => {
+        const clean = normalizePartyCode(partyInput.value);
+        if (clean !== partyInput.value) partyInput.value = clean;
+        partyJoin.disabled = !isPartyCode(clean);
+      });
+      this.q('.sdh-party-form')?.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const code = normalizePartyCode(partyInput.value);
+        if (isPartyCode(code)) this.onPartyJoin?.(code);
+        else partyInput.focus();
+      });
+    }
     // The door-number field left the garage; the car keeps its saved number.
     const numberInput = this.q('.sdh-number-input');
     numberInput?.addEventListener('change', () => this.commitNumber());
@@ -2322,6 +2325,25 @@ export class Hud {
   // ---------------------------------------------------------------- party (race with friends)
 
   partyMarkup() {
+    if (MULTIPLAYER_COMING_SOON) {
+      return `
+      <aside class="sdh-panel sdh-panel-party" data-panel="party" aria-label="Driver Club — Coming soon">
+        <header class="sdh-panel-head sdh-panel-head-row">
+          <button type="button" class="sdh-icon sdh-icon-plain" data-act="sub-back" aria-label="Back">${ICON.back}</button>
+          <h2 class="sdh-title">Driver Club</h2>
+        </header>
+        <div class="sdh-party-soon">
+          <span class="sdh-soon-badge is-lg">COMING SOON</span>
+          <h3>Multiplayer &amp; Party Races</h3>
+          <p class="sdh-copy">Private 5-letter party lobbies, invite links, and live 8-player mountain battles are currently in development.</p>
+          <p class="sdh-copy is-muted">Play timed events, climb global leaderboards, unlock cars &amp; wraps, and challenge rival ghosts right now.</p>
+          <div class="sdh-party-soon-actions">
+            <button type="button" class="sdh-btn sdh-btn-primary" data-act="hub-tab" data-hub-tab="map">${ICON.play}<span>Drive Solo</span></button>
+            <button type="button" class="sdh-btn" data-act="sub-back">${ICON.back}<span>Back</span></button>
+          </div>
+        </div>
+      </aside>`;
+    }
     return `
       <aside class="sdh-panel sdh-panel-party" data-panel="party" aria-label="Race with friends">
         <header class="sdh-panel-head sdh-panel-head-row">
@@ -2349,7 +2371,11 @@ export class Hud {
     if (this.loadingActive) this.hideLoading();
     this.renderParty();
     this.openSub('party', this.screen === 'party-results' ? 'party-results' : 'menu');
-    if (this.q('.sdh-party-start').hidden === false) {
+    if (MULTIPLAYER_COMING_SOON) {
+      this.q('[data-panel="party"] .sdh-btn-primary')?.focus({ preventScroll: true });
+      return;
+    }
+    if (this.q('.sdh-party-start')?.hidden === false) {
       this.q('.sdh-party-input')?.focus({ preventScroll: true });
     }
   }
@@ -2372,10 +2398,12 @@ export class Hud {
   }
 
   renderParty() {
+    if (MULTIPLAYER_COMING_SOON) return;
     const v = this.party;
     const start = this.q('.sdh-party-start');
     const room = this.q('.sdh-party-room');
     const entry = this.q('.sdh-party-entry');
+    if (!start || !room || !entry) return;
     const line = entry.querySelector('[data-p="partyLine"]');
     const codeChip = entry.querySelector('[data-p="partyCode"]');
     const key = JSON.stringify([v, Boolean(this.partyResults)]);

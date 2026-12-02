@@ -377,6 +377,9 @@ export function loadRecords(mapId = LEGACY_MAP) {
  * @param {Object<string, object>} records  Keyed by plain mode id.
  * @param {string} [mapId]  Defaults to the Alpine map.
  */
+/** Multiplayer (Driver Club / Party Lobbies) feature toggle while preparing solo/leaderboard launch. */
+export const MULTIPLAYER_COMING_SOON = true;
+
 export function saveRecords(records, mapId = LEGACY_MAP) {
   const all = readAllRecords();
   for (const [modeId, record] of Object.entries(records || {})) all[trackKey(mapId, modeId)] = record;

@@ -1,6 +1,7 @@
 // Pure markup and data helpers for the Wreckfest-inspired Garage, Forza-style Map Chooser,
 // and Title/Loading Start Gate. Kept DOM-free so tests can exercise sorting and formatting in Node.
 
+import { MULTIPLAYER_COMING_SOON } from '../config.js';
 import { CARS } from '../vehicle/cars.js';
 import { MAPS } from '../world/maps.js';
 import { ICON } from './icons.js';
@@ -19,7 +20,7 @@ export const HUB_TABS = Object.freeze([
   // Off the bar too: the daily / contracts / rivals board, opened from the challenge rows on Drive Now.
   Object.freeze({ id: 'events', label: 'EVENTS', crumb: 'EVENTS & DAILY', heading: 'EVENTS', bar: false }),
   Object.freeze({ id: 'achievements', label: 'CHALLENGES', crumb: 'DRIVER LOG', heading: 'CHALLENGES' }),
-  Object.freeze({ id: 'party', label: 'DRIVER CLUB', crumb: 'CONVOY LOBBY', heading: 'DRIVER CLUB' }),
+  Object.freeze({ id: 'party', label: 'DRIVER CLUB', crumb: MULTIPLAYER_COMING_SOON ? 'COMING SOON' : 'CONVOY LOBBY', heading: 'DRIVER CLUB' }),
   // Off the tab bar (bar: false): Leaderboard opens from World Tour and results, Options from the gear.
   Object.freeze({ id: 'leaderboard', label: 'LEADERBOARD', crumb: 'TIME SHEETS', heading: 'LEADERBOARD', bar: false }),
   Object.freeze({ id: 'settings', label: 'OPTIONS', crumb: 'TUNING & SETUP', heading: 'OPTIONS', bar: false }),
@@ -319,8 +320,9 @@ export function boostDialSvg(dialNorm = 0.25) {
 /** Top bar shared by every hub screen: back, logo, section tabs, credits, XP and driver. */
 export function hubHeaderMarkup(uid, chaiGlass) {
   const tabs = HUB_TABS.filter((t) => t.bar !== false).map((t) => `
-    <button type="button" class="sdh-hub-tab" data-act="hub-tab" data-hub-tab="${escHtml(t.id)}" aria-selected="false">
+    <button type="button" class="sdh-hub-tab${t.id === 'party' && MULTIPLAYER_COMING_SOON ? ' is-soon' : ''}" data-act="hub-tab" data-hub-tab="${escHtml(t.id)}" aria-selected="false">
       <span>${escHtml(t.label)}</span>
+      ${t.id === 'party' && MULTIPLAYER_COMING_SOON ? '<em class="sdh-soon-badge">SOON</em>' : ''}
       <i class="sdh-tab-count sdh-num" data-tab-count="${escHtml(t.id)}" hidden></i>
     </button>`).join('');
   return `
@@ -340,11 +342,11 @@ export function hubHeaderMarkup(uid, chaiGlass) {
           <div class="sdh-hub-tabs" role="tablist">${tabs}</div>
           <button type="button" class="sdh-hub-bumper" data-act="hub-next" aria-label="Next section" title="Next tab (E)"><kbd>E</kbd></button>
         </nav>
-        <button type="button" class="sdh-hub-convoy" data-act="hub-tab" data-hub-tab="party" title="Online drivers & Party">
+        ${MULTIPLAYER_COMING_SOON ? '' : `<button type="button" class="sdh-hub-convoy" data-act="hub-tab" data-hub-tab="party" title="Online drivers & Party">
           <span class="sdh-hub-convoy-dots" data-hub="convoyDots"></span>
           <span class="sdh-hub-convoy-plus">+</span>
           <span class="sdh-hub-convoy-txt"><i class="sdh-dot"></i><span data-p="connText">Offline</span></span>
-        </button>
+        </button>`}
         <div class="sdh-hub-pills">
           <button type="button" class="sdh-hub-stat sdh-hub-mapstat" data-act="hub-tab" data-hub-tab="map" title="Current region">
             ${ICON.map}<span class="sdh-num" data-hub="mapName">MUSSOORIE</span>
@@ -406,7 +408,7 @@ export function homeHubMarkup() {
           </button>
           ${btn('garage', ICON.spanner, 'MY GARAGE')}
           ${btn('achievements', ICON.flag || ICON.trophy, 'CHALLENGES', ' is-veteran')}
-          ${btn('party', ICON.party, 'DRIVER CLUB', ' is-veteran')}
+          ${btn('party', ICON.party, MULTIPLAYER_COMING_SOON ? 'DRIVER CLUB <em class="sdh-soon-badge">SOON</em>' : 'DRIVER CLUB', MULTIPLAYER_COMING_SOON ? ' is-veteran is-soon' : ' is-veteran')}
           ${btn('settings', ICON.sliders, 'SETTINGS', ' is-minor')}
         </nav>
       </div>

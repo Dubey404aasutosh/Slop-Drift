@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import {
-  CONFIG, MODES, SURFACE_PROPS, detectInitialQuality, getMode, getQualityPreset, modesForWorld, neonLevel, nextAutoQuality,
+  CONFIG, MODES, MULTIPLAYER_COMING_SOON, SURFACE_PROPS, detectInitialQuality, getMode, getQualityPreset, modesForWorld, neonLevel, nextAutoQuality,
   attachCloudStores, loadRecords, loadSettings, normalizeSettings, saveRecords, saveSettings,
 } from '../config.js';
 import { clamp } from './math.js';
@@ -206,7 +206,7 @@ export class Game {
       if (!this._cloudAttached) this.useCloudSave();
       this.usePlatformName();
       this.meta?.refreshAll?.();
-      if (this.platform.isInstantMultiplayer && this.state === 'menu' && !this.partyRace?.inParty && !this.linkedChallenge) {
+      if (!MULTIPLAYER_COMING_SOON && this.platform.isInstantMultiplayer && this.state === 'menu' && !this.partyRace?.inParty && !this.linkedChallenge) {
         if (this.partyRace?.net && this.partyRace.createParty?.()) this.hud.openParty?.();
       }
     });
@@ -249,7 +249,7 @@ export class Game {
     this.hud.showLoading(1, 'Ready');
     await nextFrame();
     this.platform.loadingStop();
-    const partyBooted = this.partyRace?.boot();
+    const partyBooted = MULTIPLAYER_COMING_SOON ? false : this.partyRace?.boot();
     // After loading: Home, the car turning in place behind the main menu. Its "next" card carries the title
     // intent (a friend's challenge, a new player's first race, today's challenge or the next event).
     this.hud.setTitleIntent?.(this.titleIntent());
@@ -366,7 +366,7 @@ export class Game {
       this.apexMeeting = new ApexMeeting(this);
     }
     this.buildCourseProps();
-    if (!this.net) this.createNetwork();
+    if (!this.leaderboard) this.createNetwork();
     else this.partyRace?.setMap?.(this.map.id);
     this.applyActiveVehicleTuning();
     this.applySettings(this.settings, { save: false });
@@ -548,8 +548,16 @@ export class Game {
   createNetwork() {
     const host = import.meta.env?.VITE_API_HOST || '';
     const profile = this.meta.publicProfile();
-    this.net = new NetClient({ host, profile });
     this.leaderboard = new Leaderboard({ host, profile });
+    if (MULTIPLAYER_COMING_SOON) {
+      this.net = null;
+      this.remotePlayers = null;
+      this.meta.attachNetwork({ net: null, leaderboard: this.leaderboard });
+      this.netExtras = { braking: false, boosting: false, drifting: false };
+      this.partyRace = null;
+      return;
+    }
+    this.net = new NetClient({ host, profile });
     this.remotePlayers = new RemotePlayers({ scene: this.scene, net: this.net, wheelLayout: this.vehicle.wheelLayout });
     this.remotePlayers.setNeonLevel(neonLevel(this.settings.timeOfDay));
     this.meta.attachNetwork({ net: this.net, leaderboard: this.leaderboard });
@@ -1738,7 +1746,7 @@ export class Game {
     extras.braking = state.brake > 0.05;
     extras.boosting = boosting;
     extras.drifting = drifting;
-    this.net.sendState(state, extras, performance.now());
+    this.net?.sendState(state, extras, performance.now());
   }
 
   updateRunning(dt, input) {
@@ -2061,10 +2069,10 @@ export class Game {
     const camera = photoCamera || this.cameraRig.camera;
     if(this.map.id==='tokyo')this.renderer.toneMappingExposure=this.atmosphere.preset.exposure*(photoCamera?Number(this.adventure.exposure.value):1);
     if (this.state !== 'running') this.meta.idle(camera, state.position);
-    if (!paused) this.remotePlayers.update(dt, camera, performance.now());
+    if (!paused) this.remotePlayers?.update(dt, camera, performance.now());
     underglowFrame.begin();
     underglowFrame.push(this.car.model);
-    this.remotePlayers.pushUnderglow(underglowFrame, camera.position);
+    this.remotePlayers?.pushUnderglow(underglowFrame, camera.position);
     underglowFrame.end();
     if (!paused) {
       this.effects.update(dt);
