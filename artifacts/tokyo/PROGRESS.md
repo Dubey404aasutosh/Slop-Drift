@@ -1,0 +1,107 @@
+# Tokyo — After Hours: quality-pass progress
+
+Plain build-mode record. The `.swarm/` plan and settlements are historical: swarm was
+removed globally, so this file is the source of truth for what has actually shipped.
+
+## Where the code is
+
+- Repo: `Slop-drift`, branch `feat/tokyo-quality-pass`
+- Baseline (pre-pass): `b211ef1`, annotated tag `tokyo-pre-quality-pass`
+- Remote: `fork` = https://github.com/RiyanRajak25/Slop-Drift
+- Sector grid: 320 x 320 m, 14 x 17 = 238 sectors (`A01`..`N17`), 116 active,
+  12 water, 110 backdrop; 45.592 km of road; 0 out-of-envelope samples.
+
+## Accepted sectors (verdicts in `artifacts/tokyo/sectors/<ID>/verdict.md`)
+
+C10, C11, D11, D12, C12, D10, E10, E12, F12, F13, G13, H13 — twelve sectors.
+
+H13 joins the set after the 17x17 void grid: 473 stations, 0 obstacle hits,
+0 barrier intrusions, 0 wheel-line gaps, 0 height mismatches, 0 off-road,
+0.00 m sink, 17 parking slots at 0.00 m gap; 289/289 void rays hit (bay water
+at -1.37 m, base floor -0.38 m, deck 0.00 m), 0 voids, 0 sinks; top 280 draws /
+323,214 tris, overview 534 / 540,984.
+
+The eleven earlier sectors were re-surveyed after the placement changes and pass
+the regression gate: worst draw delta +2.0% (F13), all structure clean, content
+drops covered by the two named apron removals.
+
+## Shipped in the placement-integrity pass
+
+| commit | change |
+|---|---|
+| `c9b1daa` | `src/world/tokyoPlacement.js`: dependency-free prop registry + height-aware road-intrusion audit; `TokyoCity` registers 9 prop sites, exposes `auditPlacementIntrusions`/`roadIntrusions` |
+| `e7dd315` | street-lamp clusters guarded as one prop |
+| `53707fb` | `districtInfill` guarded against roads and the bay basin |
+| `129c13f` | monorail piers (2.1 x 2.5, h 13.2) tested against every road at margin 0 and given collision only when kept; route lamps (0.2 x 0.2, h 6.4) tested with road 0 excepted. 3 of 16 piers drop, worst gap 2 consecutive = 108 m span; beam and train unchanged |
+| `968834e` | kiosk stops keep a record when no station is clear: anchor record + beacon only, no kiosk/glow/solid; `city.skippedKiosks` |
+| `e65c66a` | constructor ends with `this.quality`, `tokyoSolids = solid + parkSolids` and one `indexTokyoSolids()`; `sectorReport()` reports `physicalCount`, `solidCount`, `registeredCount`, `registeredPhysicalCount`, `skippedKiosks`. Landmark guards: sign posts (+/-4.2 m), bay gantries as one prop (+/-8.5 m, whole gantry dropped), catenary poles (side 8.1). Meet-car loop untouched — its 4 m margin point test is stronger than a footprint test |
+| `34b38e7` | `tests/tokyo-placement.test.mjs` (registry, margin, height band, intruder catch/clear, fail-closed); survey writes a `placement` block; `npm test` includes the new file |
+| `317fb22` | Street lamps test their own road too: two on the Grand Tokyo Tour switchback were over a lane and drop. `clearsDisc()` probes a circle instead of a box; corner aprons are built only when every road is at its kerb, except the pad's own junction pair whose lap is bounded at `KERB_RETURN = 1.6 m`. 17 of 19 aprons stay (measured 0.34-1.39 m); one in F13 (2.73 m) and one in G13 (3.21 m) are no longer built. Corner furniture declares `exceptRoadIds:[A,B]`, so the audit reaches 0 without a blanket allowance. Container gantry tests both post bases. Survey reports `cornerAprons`/`corners` and dumps apron centres; `apron-clearance.mjs` re-measures every lap |
+| `382d01d` | Registry states collision: `collides` defaults false, set only at the three `block()` sites (utility poles, traffic signals, gateway posts); `registeredCollidableCount` in `sectorReport`. Solid probe proves bucket membership (8,917/8,917) and declared-collidable ownership (214/214, 0 failing); 277 masked solids are a depth-contest artefact. `regression.cjs` gains the `physicalCount === solidCount` invariant, the 5% content-drop rule with named removals, an FR-003 section and `REGRESSION_MODE=compare`; `void-probe.cjs` fires 17x17 rays at meshes only. H13 accepted as the twelfth sector |
+
+### Measured no-op (do not "fix" again)
+
+Parkade / meet cars: wheel centre `0.35`, wheel height `0.66` -> wheel bottom `+0.02 m`
+proud of the deck; body bottom `-0.065 m`. Lowering the group makes the body worse
+(`-0.085 m`). Threshold is `0.03 m`, so the current 0.02 m passes. Bays stay at
+`side 6.6`: a 1.86 m car reaches 7.53 m inside the 8.1 m half-width.
+
+## Known open items
+
+1. **Bay gantry foot plates.** `TokyoCity` ~`:1605` puts the post at `up 4.55, h 6.5`
+   (base `f.y + 1.3`) with a foot plate at `1.28..1.44`. No 1.3 m plinth exists at
+   `side +/-8.5`, so this is a candidate floating prop. Verify visually, then either
+   drop the post base to `f.y` or add a plinth.
+2. **Two corner aprons dropped (F13, G13).** Measured kerb laps of 2.73 m and 3.21 m
+   (the accepted 17 sit at 0.34-1.39 m). The two quadrants now have the chamfered
+   block but no paved apron or bollards. Sign this off in the 1.10 stills; if a bare
+   strip reads badly, a bespoke clipped apron is a Phase 3 job, not a reason to
+   restore a slab across the lane.
+3. **Six batch instances at `x = -984`**, 24 m west of the sector envelope. Decide:
+   move inside, or declare global backdrop in the manifest.
+4. **Tokyo Tower** is visible in the D10/E10/E12/F12 overview plates but has no
+   in-sector landmark record, so landmark QA cannot see it.
+5. **Blocked-stop beacon** floats at `point.y + 3.4` with no kiosk (by design). If a
+   stop ever blocks, consider `blocked: true` and a ground-level marker.
+6. **Profile mismatch.** `artifacts/tokyo/baseline-sectors.json` is Low / 942x504;
+   per-sector `survey.json` is High / 1280x720. Do not compare them directly.
+7. **Meet bay: resolved, no change.** The meet "cars" are parking *slots*; only four
+   of the seven draw a car (density RNG), and each drawn car gets its own 1.48 m
+   collider in `setParking`. One drawn car at `(930.5, 530.4)` sits 1.3 m inside the
+   18.7 x 13.9 m workshop block, but `meet-look.jpg` shows that block's ground floor
+   is an open, lit showroom with cars under the canopy — the whole-block collider is
+   correct and the car is set dressing, not a clip. Slots the RNG leaves empty are
+   not geometry. The 4 m point guard in the loop is unchanged.
+8. **Old `streetLamps()` builds a collider but never registers it** (`:321` vs the
+   registered boulevard lamps at `:820`). The road-intrusion audit therefore cannot
+   see those lamps. The 1.05 m drive probe covers the driving envelope (0 hits), so
+   the blind spot is measured; register them only if the audit must be exhaustive.
+
+## How to verify
+
+```
+node tests/tokyo.test.mjs
+node tests/tokyo-sectors.test.mjs
+node tests/tokyo-placement.test.mjs
+npm run build
+node artifacts/tokyo/sector-survey.cjs <SECTOR>     # High 1280x720, self-contained
+node artifacts/tokyo/apron-clearance.mjs <SECTOR>   # every apron's measured kerb lap
+node artifacts/tokyo/solid-probe.cjs                # FR-003: index + query, map-wide
+node artifacts/tokyo/void-probe.cjs <SECTOR>        # 17x17 downward rays, 19 m inset
+node artifacts/tokyo/regression.cjs                 # full: snapshot + re-survey + compare
+REGRESSION_MODE=compare node artifacts/tokyo/regression.cjs   # compare only, no render
+```
+
+The regression baseline lives at `artifacts/tokyo/regression/accepted-baseline.json`
+and is written once from the accepted survey files; `compare` never re-derives it.
+Draw counts are pose-bound, so the report records the exact `top` and `overview`
+poses.
+
+## Still to do
+
+- Phase 1 is complete: twelve sectors accepted, regression gate green, FR-003 and
+  void evidence recorded. `accepted-regression.md` is compare-only and PASS.
+- Phase 2: night realism (exposure/tone mapping, tiered emissive, roughness/envMapIntensity,
+  puddle-vs-asphalt contrast, anisotropy caps).
+- Phase 3: finish the remaining near sectors; Phase 4: stitch and global regression.
+- Beyond that: the remaining ~104 active sectors still need individual passes.
