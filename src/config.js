@@ -233,7 +233,8 @@ export const DEFAULT_SETTINGS = Object.freeze({
   driftAssist: true,
   abs: true,
   transmission: 'auto',
-  volume: 0.8,
+  volume: 1,
+  musicVolume: 0.35,
   // Mix under the master volume: engine, tyres (skids, gravel, road) and ambience (weather, crowd, city).
   engineVolume: 1,
   tyreVolume: 1,
@@ -329,6 +330,7 @@ export function normalizeSettings(input = {}) {
     abs: Boolean(merged.abs),
     transmission: merged.transmission === 'manual' ? 'manual' : 'auto',
     volume: clamp01(merged.volume, DEFAULT_SETTINGS.volume),
+    musicVolume: clamp01(merged.musicVolume, DEFAULT_SETTINGS.musicVolume),
     engineVolume: clamp01(merged.engineVolume, 1),
     tyreVolume: clamp01(merged.tyreVolume, 1),
     ambientVolume: clamp01(merged.ambientVolume, 1),

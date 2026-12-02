@@ -176,11 +176,12 @@ function buildBank(ctx, engineBuf, loopsBuf, sfxBuf) {
 }
 
 export class AudioEngine {
-  constructor({ volume = 0.8 } = {}) {
+  constructor({ volume = 1, musicVolume = 0.35, muted = false } = {}) {
     this.ctx = null;
     this._g = null; // graph nodes
-    this._volume = saturate(finite(volume, 0.8));
-    this._muted = false;
+    this._volume = saturate(finite(volume, 1));
+    this._musicVolume = saturate(finite(musicVolume, 0.35));
+    this._muted = Boolean(muted);
     this._platformMuted = false;
     this._adMuted = false;
     this._disposed = false;
@@ -234,6 +235,13 @@ export class AudioEngine {
         }
         this._watchVisibility();
       }
+      // Start the streaming element in the gesture itself (before awaiting resume).
+      if (!this.music && typeof Audio === 'function' && this.ctx.createMediaElementSource) {
+        this.music = new Audio(new URL('../assets/audio/midnight-touge.mp3', import.meta.url).href);
+        this.music.loop = true;
+        this.ctx.createMediaElementSource(this.music).connect(this._g.musicBus);
+      }
+      if (this.music?.paused && !globalThis.document?.hidden) this.music.play().catch(() => {});
       if (this.ctx.state === 'suspended' && typeof this.ctx.resume === 'function') {
         try {
           await this.ctx.resume();
@@ -286,6 +294,12 @@ export class AudioEngine {
     const v = Number(value);
     if (!Number.isFinite(v)) return;
     this._volume = saturate(v);
+    this._applyOutput();
+  }
+
+  setMusicVolume(value) {
+    if (!Number.isFinite(value)) return;
+    this._musicVolume = saturate(value);
     this._applyOutput();
   }
 
@@ -536,6 +550,7 @@ export class AudioEngine {
       const now = this.ctx.currentTime;
       g.cancelScheduledValues(now);
       g.setTargetAtTime(this.muted ? 0 : this._volume, now, 0.05);
+      this._g.musicBus.gain.setTargetAtTime(this.muted ? 0 : this._musicVolume, now, 0.05);
     } catch {
       // ignore
     }
@@ -563,6 +578,12 @@ export class AudioEngine {
   }
 
   _teardown() {
+    if (this.music) {
+      this.music.pause();
+      this.music.removeAttribute('src');
+      this.music.load();
+      this.music = null;
+    }
     const doc = globalThis.document;
     if (this._onVisibility && doc && typeof doc.removeEventListener === 'function') {
       try {
@@ -630,6 +651,7 @@ export class AudioEngine {
 
     // Master chain.
     const output = gain(this.muted ? 0 : this._volume, ctx.destination);
+    const musicBus = gain(this.muted ? 0 : this._musicVolume, ctx.destination);
     const limiter = compressor(-2, 0, 20, 0.002, 0.12, output);
     const glue = compressor(-18, 10, 3, 0.008, 0.25, limiter);
     const mix = gain(0.9, glue);
@@ -812,7 +834,7 @@ export class AudioEngine {
     );
 
     this._g = {
-      output, sfxBus, envBus, engineBus, tireBus, noiseBuffer, sources, beds,
+      output, musicBus, sfxBus, envBus, engineBus, tireBus, noiseBuffer, sources, beds,
       engineAmp, limiterGate, body, tone, driveMix, onBus, offBus, intakeGain, intakeFilter,
       fallbackGain, fallbackTone, fallbackOsc, clatterLevel, clatterOsc, turboGain, turboOsc,
       synthLevel, synthLp, synthPeak, synthClean, synthDriveMix, synthToIntake, synthLow, synthHigh, oscLow, oscHigh,
