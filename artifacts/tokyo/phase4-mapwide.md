@@ -1,6 +1,6 @@
 # Phase 4 map-wide verification
 
-Date 2026-12-02 · Tokyo night · same build as the 18-sector stitch (`HEAD` after H11).
+Date 2026-12-02 · Tokyo night · same build as the 19-sector stitch (`HEAD` after H11; E11 was added later as evidence only and changed no source).
 
 ## Drive-line clearance and scene stills
 
@@ -47,6 +47,10 @@ Full tables: `solid-probe.md` / `solid-probe.json`.
 
 ## Stitch
 
-The 24-seam stitch is reported in `stitch-probe.md` / `stitch.json` and
-summarised in `accepted-regression.md`: **3,720 / 3,720 rays covered, 0 voids,
-0 sinks**, surface y −1.37 (harbour sheen) … 111.63.
+The 28-seam stitch is reported in `stitch-probe.md` / `stitch.json` and
+summarised in `accepted-regression.md`: **4,340 / 4,340 rays covered, 0 voids,
+0 sinks**, surface y −1.37 (harbour sheen) … 111.63. The four E11 seams added by
+the nineteenth sector are `x@320 D11/E11`, `z@−320 E10/E11`, `z@0 E11/E12` and
+`x@640 E11/F11`; all 155 rays each. The two empty-edge seams are interior floor
+(−0.38 m), not road frontage. The `stitch-top.jpg` / `stitch-overview.jpg`
+plates are unchanged because the acceptance changed no rendered content.

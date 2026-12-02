@@ -1,4 +1,4 @@
-// Re-gate the eighteen accepted sectors after the Phase 3 stitch.
+// Re-gate the nineteen accepted sectors after the Phase 4 stitch (E11 added).
 //
 // Modes (REGRESSION_MODE):
 //   full     snapshot the accepted survey files, re-run every sector survey at
@@ -7,6 +7,8 @@
 //            without re-snapshotting it
 //   compare  compare the current survey files against the saved baseline without
 //            re-rendering
+//   accept   add newly accepted sectors to the frozen baseline from their
+//            current survey files, then compare without re-rendering
 //   dry      snapshot and compare the same files to themselves (report self-test)
 //
 // The baseline is written once, from the accepted survey files, and never
@@ -33,7 +35,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const SECTORS = [
-  'C10', 'C11', 'C12', 'D10', 'D11', 'D12', 'E10', 'E12', 'F10',
+  'C10', 'C11', 'C12', 'D10', 'D11', 'D12', 'E10', 'E11', 'E12', 'F10',
   'F11', 'F12', 'F13', 'G11', 'G12', 'G13', 'H11', 'H12', 'H13',
 ];
 const TOLERANCE = 0.05;
@@ -43,6 +45,7 @@ const CONTENT_LIMIT = 0.05;
 const MODE = process.env.REGRESSION_MODE || 'full';
 const DRY = MODE === 'dry';
 const RECHECK = MODE === 'recheck';
+const ACCEPT = MODE === 'accept';
 const ROOT = path.join(__dirname, '..', '..');
 const REGRESSION = path.join(__dirname, 'regression');
 const BASELINE = path.join(REGRESSION, 'accepted-baseline.json');
@@ -69,6 +72,7 @@ function acceptedAudit(id) {
       cwd: ROOT,
       encoding: 'utf8',
       maxBuffer: 1 << 28,
+      stdio: ['ignore', 'pipe', 'ignore'],
     });
     return JSON.parse(text).audit || null;
   } catch {
@@ -139,6 +143,25 @@ if (MODE === 'full' || DRY) {
   }
   fs.writeFileSync(BASELINE, JSON.stringify(before, null, 2));
   console.log(`snapshotted ${SECTORS.length} accepted sectors -> ${path.relative(ROOT, BASELINE)}`);
+} else if (ACCEPT) {
+  // Additive only: a newly accepted sector is appended from its survey file,
+  // while every already-frozen sector keeps its acceptance-time numbers. This
+  // is the only mode that may grow the baseline without re-rendering.
+  before = JSON.parse(fs.readFileSync(BASELINE, 'utf8'));
+  const added = [];
+  for (const id of SECTORS) {
+    if (before[id]) continue;
+    const m = metrics(readSector(id));
+    m.audit = acceptedAudit(id) || m.audit;
+    before[id] = m;
+    added.push(id);
+  }
+  if (!added.length) {
+    console.log('baseline already covers every requested sector');
+  } else {
+    fs.writeFileSync(BASELINE, JSON.stringify(before, null, 2));
+    console.log(`added ${added.join(', ')} to ${path.relative(ROOT, BASELINE)}`);
+  }
 } else {
   before = JSON.parse(fs.readFileSync(BASELINE, 'utf8'));
   console.log(`read baseline ${path.relative(ROOT, BASELINE)}`);
@@ -257,7 +280,7 @@ for (const id of SECTORS) {
 if (!collisionPass) pass = false;
 
 const md = [];
-md.push('# Accepted-sector regression - Phase 4 stitch', '');
+md.push('# Accepted-sector regression - 19 sectors', '');
 md.push(`Generated ${new Date().toISOString()} · mode \`${MODE}\`${MODE === 'compare' ? ' (data from the last full re-survey)' : ''} · profile High 1280×720 (same as acceptance).`);
 md.push('');
 md.push('Gate: top and overview draw calls and triangles within **±5%** (two-sided); the');
@@ -354,7 +377,7 @@ if (!collision) {
 const stitchPath = path.join(__dirname, 'stitch.json');
 if (fs.existsSync(stitchPath)) {
   const st = JSON.parse(fs.readFileSync(stitchPath, 'utf8'));
-  md.push('## Phase 4 stitch', '');
+  md.push('## Stitch', '');
   md.push(`- ${st.seams} seams · ${fmt(st.probes)} rays · ${fmt(st.hits)} covered · ${st.voids.length} voids · ${st.sinks.length} sinks at ${st.step} m spacing, offsets ${st.offsets.join(' / ')} m across each seam; surface y ${st.minY} … ${st.maxY}.`);
   if (st.minSurface) {
     md.push(`- Lowest surface: ${st.minSurface.name} at (${st.minSurface.x}, ${st.minSurface.z}), y ${st.minY} — water, not a sink; highest: ${st.maxSurface.name} at y ${st.maxY}.`);

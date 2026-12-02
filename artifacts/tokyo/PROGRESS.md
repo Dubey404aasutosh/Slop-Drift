@@ -13,7 +13,7 @@ removed globally, so this file is the source of truth for what has actually ship
 
 ## Accepted sectors (verdicts in `artifacts/tokyo/sectors/<ID>/verdict.md`)
 
-C10, C11, D11, D12, C12, D10, E10, E12, F12, F13, G13, H13, F11, F10, G11, G12, H12, H11 — eighteen sectors.
+C10, C11, D11, D12, C12, D10, E10, E12, F12, F13, G13, H13, F11, F10, G11, G12, H12, H11, E11 — nineteen sectors.
 
 F11 joins the set as the north rim of the accepted F12 frontage: 11 stations on
 the Grand Tokyo Tour (23.8 m in-sector), 0 obstacle hits, 0 barriers, 0 gaps,
@@ -76,6 +76,18 @@ H13 joins the set after the 17x17 void grid: 473 stations, 0 obstacle hits,
 0.00 m sink, 17 parking slots at 0.00 m gap; 289/289 void rays hit (bay water
 at -1.37 m, base floor -0.38 m, deck 0.00 m), 0 voids, 0 sinks; top 280 draws /
 323,214 tris, overview 534 / 540,984.
+
+E11 joins the set as the backdrop block between E10/E12 and D11/F11: no
+carriageway in-sector (0 stations), 0 obstacle hits, 0 barriers, 0 wheel-line
+gaps, 0 height mismatches, 0.00 m sink, 0 off-road, 0 parking slots; 289/289 void
+rays hit (base floor -0.38 m, coarse ground -0.35 m), 0 voids, 0 sinks; top
+259 draws / 330,212 tris, overview 359 / 388,290 — 62 instanced meshes / 25,366
+triangles of its own. The eye-height sightline audit (272 stations within 300 m,
+36-point floor grid) finds 19/36 points visible through narrow alley slots; 2 are
+stopped by collision solids at wheel height and the rest read as a dark backlot
+behind continuous frontage. Exposed floor behind frontage is the accepted
+F11/F12/G11/G12/H11/H12 backdrop treatment, not a driveable void: no road enters
+E11 and all six solids cross the boundary.
 
 The eleven earlier sectors were re-surveyed after the corner-apron fix and pass
 the regression gate: worst draw delta +2.5% (F13), all structure clean, content
@@ -184,27 +196,31 @@ node artifacts/tokyo/solid-probe.cjs                # FR-003: index + query, map
 node artifacts/tokyo/void-probe.cjs <SECTOR>        # 17x17 downward rays, 19 m inset
 node artifacts/tokyo/regression.cjs                 # full: snapshot + re-survey + compare
 REGRESSION_MODE=compare node artifacts/tokyo/regression.cjs   # compare only, no render
+REGRESSION_MODE=accept node artifacts/tokyo/regression.cjs    # add a newly accepted sector only
+node artifacts/tokyo/stitch-probe.cjs                # every seam across the accepted union
 node artifacts/tokyo/night-tune.cjs                 # Phase 2 night poses + pixel stats
 ```
 
 The regression baseline lives at `artifacts/tokyo/regression/accepted-baseline.json`
 and is written once from the accepted survey files; `compare` never re-derives it.
-Draw counts are pose-bound, so the report records the exact `top` and `overview`
-poses.
+`accept` is additive only: it appends sectors the baseline does not yet cover and
+leaves every frozen entry byte-identical. Draw counts are pose-bound, so the report
+records the exact `top` and `overview` poses.
 
 ## Still to do
 
-- Phase 1 is complete: eighteen sectors accepted, all 19 junction corners paved,
+- Phase 1 is complete: nineteen sectors accepted, all 19 junction corners paved,
   regression gate green, FR-003 and void evidence recorded.
 - Phase 2 is complete (`027c4bc`): luminance-keyed facade emissive, night tiers,
   Tokyo-only exposure 0.66 and preset-driven anisotropy. Evidence in
   `night-quality.md`; the accepted-sector recheck is PASS with unchanged counts.
 - Phase 3 is complete (F10, F11, G11, G12, H12 and H11 accepted): the near
   sector ring is fully verified.
-- Phase 4 is complete: the 18-sector regression against `b211ef1` is PASS
-  (`accepted-regression.md`), the 24-seam stitch probe is 3,720/3,720 covered
+- Phase 4 is complete: the 19-sector regression against `b211ef1` is PASS
+  (`accepted-regression.md`), the 28-seam stitch probe is 4,340/4,340 covered
   with 0 voids and 0 sinks (`stitch-probe.md`), and the map-wide verify and
-  FR-003 probes pass (8,923/8,923 solids, 214/214 colliders). The only content
-  drift is F11's +3 dressing instances / +1 door light from the F10 frontage
-  fix shifting the shared seal-gap RNG; documented in the F11 verdict.
-- Beyond that: the remaining ~104 active sectors still need individual passes.
+  FR-003 probes pass (8,923/8,923 solids, 214/214 colliders). E11 joins the set
+  as a backdrop block with no source change; its four seams add 620 rays. The
+  only content drift is F11's +3 dressing instances / +1 door light from the F10
+  frontage fix shifting the shared seal-gap RNG; documented in the F11 verdict.
+- Beyond that: the remaining 98 active sectors still need individual passes.
