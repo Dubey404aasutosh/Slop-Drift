@@ -222,3 +222,22 @@ evidence was re-measured at the 29-sector state:
   its other edges face unbuilt G08/I08/H07. The union plates remain
   2,405 / 1,296,892 (top) and 3,743 / 1,807,468 (overview); H08 lies north of
   the top pose's fixed frame, so the counts do not change.
+
+## H07 addendum (30 sectors)
+
+H07 was accepted after the H08 addendum. It adds no source change, so the road
+sweep and the benchmark poses are unchanged in coverage. The integrated
+evidence was re-measured at the 30-sector state:
+
+- regression `compare` → **overall PASS** for 30 sectors; H07 265 / 271,170 top
+  and 283 / 292,482 overview, frozen at those counts and the lightest of the
+  accepted tour/highway group. Every previously accepted row is unchanged
+  (29 baseline entries byte-identical); all deltas are inside the ±5% gate.
+- FR-003: **9,037 / 9,037** indexed solids, 8,758 answer as themselves, 279
+  masked, **0** no answer; **214 / 214** declared colliders answer;
+  `physicalCount === solidCount === 9,037`.
+- stitch: **46 seams · 7,130 / 7,130 rays covered · 0 voids · 0 sinks**
+  (y −1.37 … 111.63). H07 adds `z@−1280 H07/H08` (−0.35 … 61.71), 155 rays;
+  its other edges face unbuilt G07/I07/H06. The union plates remain
+  2,405 / 1,296,892 (top) and 3,743 / 1,807,468 (overview); H07 lies north of
+  the top pose's fixed frame, so the counts do not change.

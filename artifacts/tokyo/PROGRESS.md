@@ -13,7 +13,7 @@ removed globally, so this file is the source of truth for what has actually ship
 
 ## Accepted sectors (verdicts in `artifacts/tokyo/sectors/<ID>/verdict.md`)
 
-C10, C11, D11, D12, C12, D10, D09, C09, C08, E09, E10, E12, F12, F13, G13, H13, F11, F10, G11, G12, H12, H11, E11, G10, G09, H10, F09, H09, H08 — twenty-nine sectors (27 active + the E11 and H10 backdrops).
+C10, C11, D11, D12, C12, D10, D09, C09, C08, E09, E10, E12, F12, F13, G13, H13, F11, F10, G11, G12, H12, H11, E11, G10, G09, H10, F09, H09, H08, H07 — thirty sectors (28 active + the E11 and H10 backdrops).
 
 F11 joins the set as the north rim of the accepted F12 frontage: 11 stations on
 the Grand Tokyo Tour (23.8 m in-sector), 0 obstacle hits, 0 barriers, 0 gaps,
@@ -287,7 +287,7 @@ records the exact `top` and `overview` poses.
 
 ## Still to do
 
-- Phase 1 is complete: twenty-nine sectors accepted (27 active + E11 and H10
+- Phase 1 is complete: thirty sectors accepted (28 active + E11 and H10
   backdrops), all
   19 junction corners paved, regression gate green, FR-003 and void evidence recorded.
 - Phase 2 is complete (`027c4bc`): luminance-keyed facade emissive, night tiers,
@@ -405,4 +405,19 @@ records the exact `top` and `overview` poses.
   PASS; the 45-seam stitch is 6,975/6,975 covered, 0 voids, 0 sinks; FR-003
   9,037/9,037 solids, 214/214 colliders. Its other edges face unbuilt
   G08/I08/H07.
-- Beyond that: the remaining 89 active sectors still need individual passes.
+- H07 is accepted as the diagonal district-link climb to the tour deck over a
+  dense frontage block: no source change, one seam (`z@-1280 H07/H08`). 320
+  stations on two roads (District link at y 3.98 … 5.29, Grand Tokyo Tour at
+  y 12.51 … 14.67), 0 obstacle hits, 0 barriers, 0 wheel-line gaps, 0 height
+  mismatches, 0.00 m sink, 0 off-road, no slots; 289/289 void rays hit (203
+  ground at -0.35 m, 18 base floor at -0.38 m, 14 district-link deck at
+  4.06 … 5.23 m, 17 tour deck at 12.62 … 14.56 m, 37 roofs at 25.97 …
+  98.39 m), 0 voids, 0 sinks; top 265 / 271,170, overview 283 / 292,482 (the
+  lightest of the accepted tour/highway group). The sightline audit from 289
+  stations finds 0 visible / 0 clear: continuous frontage encloses both decks.
+  The 12 glows are deck/street lights; the signage towers and the lit
+  `overview` skyline carry the visual gate. The 30-sector regression is PASS;
+  the 46-seam stitch is 7,130/7,130 covered, 0 voids, 0 sinks; FR-003
+  9,037/9,037 solids, 214/214 colliders. Its other edges face unbuilt
+  G07/I07/H06.
+- Beyond that: the remaining 88 active sectors still need individual passes.
