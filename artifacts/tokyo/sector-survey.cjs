@@ -162,7 +162,20 @@ function writeImage(name, data) {
     };
     scramble.nearestJunction = nearest(scramble.x, scramble.z);
     for (const l of landmarks) if (l.x !== undefined) l.nearestJunction = nearest(l.x, l.z);
-    return { record, audit, anchors, landmarks, scramble, junctions };
+    // Street-furniture placement contract: registry population, indexed solid
+    // count and the road intrusions the audit still reports, plus the subset
+    // that physically lands inside this sector.
+    const placementReport = g.scenery.sectorReport();
+    const placement = {
+      registered: placementReport.registeredCount,
+      registeredPhysical: placementReport.registeredPhysicalCount,
+      physicalCount: placementReport.physicalCount,
+      solidCount: placementReport.solidCount,
+      skippedKiosks: placementReport.skippedKiosks,
+      roadIntrusions: placementReport.roadIntrusions.length,
+      sectorIntrusions: placementReport.roadIntrusions.filter(r => S.sectorIdAt(r.x, r.z) === '${SECTOR}').length,
+    };
+    return { record, audit, anchors, landmarks, scramble, junctions, placement };
   })()`);
 
   // Exact content owned by the sector, plus the tile/mesh cost that currently
@@ -445,6 +458,7 @@ function writeImage(name, data) {
     scramble: sector.scramble,
     junctions: sector.junctions,
     audit: sector.audit,
+    placement: sector.placement,
     content,
     probes,
     terminals: terminalEnds,
