@@ -13,7 +13,7 @@ removed globally, so this file is the source of truth for what has actually ship
 
 ## Accepted sectors (verdicts in `artifacts/tokyo/sectors/<ID>/verdict.md`)
 
-C10, C11, D11, D12, C12, D10, E10, E12, F12, F13, G13, H13, F11, F10, G11, G12, H12, H11, E11 — nineteen sectors.
+C10, C11, D11, D12, C12, D10, E10, E12, F12, F13, G13, H13, F11, F10, G11, G12, H12, H11, E11, G10 — twenty sectors (19 active + the E11 backdrop).
 
 F11 joins the set as the north rim of the accepted F12 frontage: 11 stations on
 the Grand Tokyo Tour (23.8 m in-sector), 0 obstacle hits, 0 barriers, 0 gaps,
@@ -88,6 +88,21 @@ stopped by collision solids at wheel height and the rest read as a dark backlot
 behind continuous frontage. Exposed floor behind frontage is the accepted
 F11/F12/G11/G12/H11/H12 backdrop treatment, not a driveable void: no road enters
 E11 and all six solids cross the boundary.
+
+G10 joins the set as the Akihabara core superblock and the Electric Town
+landmark: 350 stations on three roads (182 circuit, 162 District link, 6 tour),
+0 obstacle hits, 0 barriers, 0 wheel-line gaps, 0 height mismatches, 0.00 m sink,
+0 off-road, 5 same-height junction overlaps (1 link, 4 tour, all owned by road 0
+at grade), 10 parking slots with 0 blocked; 289/289 void rays hit (built surfaces
+to 108.86 m), 0 voids, 0 sinks; top 507 / 441,632, overview 643 / 508,570. The
+original interior was a ~150 x 250 m bare-floor plain visible from the circuit;
+`fillBackBlocks()` now builds 14 checked back blocks in four rows (22-88 m) plus
+four service-alley clusters, with ground bands, roof plant, signs, entrance glows
+and full colliders. The eye-height audit drops from 14 clear floor points to 1,
+a 448 m ray from the still-unbuilt H09 that lands on the -0.35 m base apron
+behind the District-link frontage (covered ground, not driveable; E11 backdrop
+treatment; closes when H09 is built). FR-003
+8,945/8,945 solids, 214/214 colliders, 0 no answer.
 
 The eleven earlier sectors were re-surveyed after the corner-apron fix and pass
 the regression gate: worst draw delta +2.5% (F13), all structure clean, content
@@ -209,18 +224,19 @@ records the exact `top` and `overview` poses.
 
 ## Still to do
 
-- Phase 1 is complete: nineteen sectors accepted, all 19 junction corners paved,
-  regression gate green, FR-003 and void evidence recorded.
+- Phase 1 is complete: twenty sectors accepted (19 active + E11 backdrop), all 19
+  junction corners paved, regression gate green, FR-003 and void evidence recorded.
 - Phase 2 is complete (`027c4bc`): luminance-keyed facade emissive, night tiers,
   Tokyo-only exposure 0.66 and preset-driven anisotropy. Evidence in
   `night-quality.md`; the accepted-sector recheck is PASS with unchanged counts.
 - Phase 3 is complete (F10, F11, G11, G12, H12 and H11 accepted): the near
   sector ring is fully verified.
-- Phase 4 is complete: the 19-sector regression against `b211ef1` is PASS
-  (`accepted-regression.md`), the 28-seam stitch probe is 4,340/4,340 covered
+- Phase 4 is complete: the 20-sector regression against `b211ef1` is PASS
+  (`accepted-regression.md`), the 30-seam stitch probe is 4,650/4,650 covered
   with 0 voids and 0 sinks (`stitch-probe.md`), and the map-wide verify and
-  FR-003 probes pass (8,923/8,923 solids, 214/214 colliders). E11 joins the set
-  as a backdrop block with no source change; its four seams add 620 rays. The
-  only content drift is F11's +3 dressing instances / +1 door light from the F10
+  FR-003 probes pass (8,945/8,945 solids, 214/214 colliders). E11 joined as a
+  backdrop block with no source change; its four seams add 620 rays. G10 adds
+  14 back blocks and two seams (`x@960 F10/G10`, `z@-320 G10/G11`). The only
+  content drift is F11's +3 dressing instances / +1 door light from the F10
   frontage fix shifting the shared seal-gap RNG; documented in the F11 verdict.
-- Beyond that: the remaining 98 active sectors still need individual passes.
+- Beyond that: the remaining 97 active sectors still need individual passes.

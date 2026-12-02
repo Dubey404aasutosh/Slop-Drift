@@ -36,7 +36,7 @@ const path = require('node:path');
 
 const SECTORS = [
   'C10', 'C11', 'C12', 'D10', 'D11', 'D12', 'E10', 'E11', 'E12', 'F10',
-  'F11', 'F12', 'F13', 'G11', 'G12', 'G13', 'H11', 'H12', 'H13',
+  'F11', 'F12', 'F13', 'G10', 'G11', 'G12', 'G13', 'H11', 'H12', 'H13',
 ];
 const TOLERANCE = 0.05;
 const SINK_LIMIT = 0.005; // acceptance is "0.00 m" at two decimals
@@ -280,7 +280,7 @@ for (const id of SECTORS) {
 if (!collisionPass) pass = false;
 
 const md = [];
-md.push('# Accepted-sector regression - 19 sectors', '');
+md.push(`# Accepted-sector regression - ${SECTORS.length} sectors`, '');
 md.push(`Generated ${new Date().toISOString()} · mode \`${MODE}\`${MODE === 'compare' ? ' (data from the last full re-survey)' : ''} · profile High 1280×720 (same as acceptance).`);
 md.push('');
 md.push('Gate: top and overview draw calls and triangles within **±5%** (two-sided); the');

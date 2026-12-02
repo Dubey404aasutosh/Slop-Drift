@@ -1,6 +1,6 @@
-# Accepted-sector regression - 19 sectors
+# Accepted-sector regression - 20 sectors
 
-Generated 2026-12-02T17:46:30.646Z · mode `compare` (data from the last full re-survey) · profile High 1280×720 (same as acceptance).
+Generated 2026-12-02T18:31:55.296Z · mode `compare` (data from the last full re-survey) · profile High 1280×720 (same as acceptance).
 
 Gate: top and overview draw calls and triangles within **±5%** (two-sided); the
 FR-003 drive probe (1.05 m radius at wheel height) finds no obstacle, barrier,
@@ -32,14 +32,15 @@ Every number is from a fixed survey pose, so runs are comparable:
 | E10 | 377 → 378 | +0.3% | 373,714 → 373,752 | +0.0% | 443 → 446 | +0.7% | 429,758 → 430,154 | +0.1% |
 | E11 | 259 → 259 | +0.0% | 330,212 → 330,212 | +0.0% | 359 → 359 | +0.0% | 388,290 → 388,290 | +0.0% |
 | E12 | 321 → 321 | +0.0% | 318,080 → 318,044 | -0.0% | 376 → 376 | +0.0% | 402,910 → 402,910 | +0.0% |
-| F10 | 472 → 472 | +0.0% | 431,588 → 431,588 | +0.0% | 500 → 500 | +0.0% | 467,946 → 467,946 | +0.0% |
+| F10 | 472 → 476 | +0.8% | 431,588 → 435,952 | +1.0% | 500 → 504 | +0.8% | 467,946 → 487,410 | +4.2% |
 | F11 | 338 → 341 | +0.9% | 374,544 → 376,160 | +0.4% | 352 → 354 | +0.6% | 430,098 → 431,118 | +0.2% |
 | F12 | 259 → 259 | +0.0% | 298,868 → 299,036 | +0.1% | 422 → 423 | +0.2% | 467,830 → 467,878 | +0.0% |
 | F13 | 451 → 452 | +0.2% | 378,420 → 378,840 | +0.1% | 499 → 500 | +0.2% | 486,106 → 486,670 | +0.1% |
+| G10 | 507 → 507 | +0.0% | 441,632 → 441,632 | +0.0% | 643 → 643 | +0.0% | 508,570 → 508,570 | +0.0% |
 | G11 | 481 → 481 | +0.0% | 433,732 → 433,732 | +0.0% | 466 → 466 | +0.0% | 496,770 → 496,770 | +0.0% |
 | G12 | 371 → 371 | +0.0% | 376,044 → 376,044 | +0.0% | 469 → 469 | +0.0% | 522,296 → 522,296 | +0.0% |
 | G13 | 474 → 474 | +0.0% | 394,364 → 394,700 | +0.1% | 606 → 607 | +0.2% | 550,314 → 550,566 | +0.0% |
-| H11 | 410 → 410 | +0.0% | 401,668 → 401,668 | +0.0% | 487 → 487 | +0.0% | 490,646 → 490,646 | +0.0% |
+| H11 | 410 → 411 | +0.2% | 401,668 → 404,708 | +0.8% | 487 → 487 | +0.0% | 490,646 → 490,646 | +0.0% |
 | H12 | 341 → 341 | +0.0% | 351,588 → 351,588 | +0.0% | 544 → 544 | +0.0% | 540,864 → 540,864 | +0.0% |
 | H13 | 280 → 282 | +0.7% | 323,214 → 323,538 | +0.1% | 534 → 537 | +0.6% | 540,984 → 541,224 | +0.0% |
 
@@ -60,6 +61,7 @@ Every number is from a fixed survey pose, so runs are comparable:
 | F11 | 11 | 0 | 0 | 0 | 0 | 0.00 m | 0 | 0 | 0.00 m |
 | F12 | 106 | 0 | 0 | 0 | 0 | 0.00 m | 0 | 7 | 0.00 m |
 | F13 | 308 | 0 | 0 | 0 | 0 | 0.00 m | 0 | 13 | 0.15 m |
+| G10 | 350 | 0 | 0 | 0 | 0 | 0.00 m | 0 | 10 | 0.00 m |
 | G11 | 302 | 0 | 0 | 0 | 0 | 0.00 m | 0 | 7 | 0.00 m |
 | G12 | 67 | 0 | 0 | 0 | 0 | 0.00 m | 0 | 0 | 0.00 m |
 | G13 | 345 | 0 | 0 | 0 | 0 | 0.00 m | 0 | 7 | 0.37 m |
@@ -80,14 +82,15 @@ Every number is from a fixed survey pose, so runs are comparable:
 | E10 | 2,132 → 2,139 | +0.3% | 131 → 131 | +0.0% | 64 → 63 | -1.6% | 19/19 | 0 | 8,923/8,923 |
 | E11 | 50 → 50 | +0.0% | 6 → 6 | +0.0% | 0 → 0 | +0.0% | 19/19 | 0 | 8,923/8,923 |
 | E12 | 2,049 → 2,049 | +0.0% | 160 → 160 | +0.0% | 39 → 39 | +0.0% | 19/19 | 0 | 8,923/8,923 |
-| F10 | 3,788 → 3,788 | +0.0% | 222 → 222 | +0.0% | 97 → 97 | +0.0% | 19/19 | 0 | 8,923/8,923 |
+| F10 | 3,788 → 3,788 | +0.0% | 222 → 222 | +0.0% | 97 → 97 | +0.0% | 19/19 | 0 | 8,945/8,945 |
 | F11 | 257 → 260 | +1.2% | 19 → 19 | +0.0% | 4 → 5 | +25.0% | 19/19 | 0 | 8,923/8,923 |
 | F12 | 1,600 → 1,600 | +0.0% | 129 → 129 | +0.0% | 30 → 30 | +0.0% | 19/19 | 0 | 8,923/8,923 |
 | F13 | 3,827 → 3,827 | +0.0% | 239 → 239 | +0.0% | 89 → 89 | +0.0% | 19/19 | 0 | 8,923/8,923 |
+| G10 | 4,233 → 4,233 | +0.0% | 258 → 258 | +0.0% | 107 → 107 | +0.0% | 19/19 | 0 | 8,945/8,945 |
 | G11 | 3,439 → 3,439 | +0.0% | 216 → 216 | +0.0% | 93 → 93 | +0.0% | 19/19 | 0 | 8,923/8,923 |
 | G12 | 1,021 → 1,021 | +0.0% | 58 → 58 | +0.0% | 21 → 21 | +0.0% | 19/19 | 0 | 8,923/8,923 |
 | G13 | 2,575 → 2,541 | -1.3% | 169 → 169 | +0.0% | 65 → 64 | -1.5% | 19/19 | 0 | 8,923/8,923 |
-| H11 | 2,534 → 2,534 | +0.0% | 193 → 193 | +0.0% | 48 → 48 | +0.0% | 19/19 | 0 | 8,923/8,923 |
+| H11 | 2,534 → 2,534 | +0.0% | 193 → 193 | +0.0% | 48 → 48 | +0.0% | 19/19 | 0 | 8,945/8,945 |
 | H12 | 3,403 → 3,403 | +0.0% | 215 → 215 | +0.0% | 70 → 70 | +0.0% | 19/19 | 0 | 8,923/8,923 |
 | H13 | 2,287 → 2,276 | -0.5% | 144 → 144 | +0.0% | 33 → 34 | +3.0% | 19/19 | 0 | 8,923/8,923 |
 
@@ -111,11 +114,11 @@ deliberate content drops.
 
 ## FR-003 collision contract
 
-- indexed solids: **8,923**, in their collision bucket **8,923**, answering as self **8,644**, masked by a neighbour **279**, no answer **0**
+- indexed solids: **8,945**, in their collision bucket **8,945**, answering as self **8,666**, masked by a neighbour **279**, no answer **0**
 - registered prop footprints: **1,163**, declared `collides` **214**, visual-only **949**
 - declared-collidable footprints with an answering solid: **214**, failing **0**
 - visual-only footprints that happen to stand on a solid: **9** (informational — proximity is not a collider)
-- collider count: `physicalCount` **8,923**, `solidCount` **8,923**, indexed **8,923**, `registeredCollidable` **214**
+- collider count: `physicalCount` **8,945**, `solidCount` **8,945**, indexed **8,945**, `registeredCollidable` **214**
 
 | Category | Footprints | Declared collidable | With solid | Visual-only | Matched solids |
 |---|---:|---:|---:|---:|---:|
@@ -132,7 +135,7 @@ deliberate content drops.
 
 ## Stitch
 
-- 28 seams · 4,340 rays · 4,340 covered · 0 voids · 0 sinks at 10 m spacing, offsets 0 / -9 / 9 / -19 / 19 m across each seam; surface y -1.37 … 111.63.
+- 30 seams · 4,650 rays · 4,650 covered · 0 voids · 0 sinks at 10 m spacing, offsets 0 / -9 / 9 / -19 / 19 m across each seam; surface y -1.37 … 111.63.
 - Lowest surface: Tokyo Bay sheen at (1440, 329), y -1.37 — water, not a sink; highest: Mesh at y 111.63.
 - `stitch-top.jpg` and `stitch-overview.jpg` cover the accepted union; the per-seam table is in `stitch-probe.md`.
 
@@ -155,6 +158,7 @@ Map-wide scene stills, benchmarks and the drive-line sweep are recorded in `phas
 - **F11 — PASS**
 - **F12 — PASS**
 - **F13 — PASS**
+- **G10 — PASS**
 - **G11 — PASS**
 - **G12 — PASS**
 - **G13 — PASS**

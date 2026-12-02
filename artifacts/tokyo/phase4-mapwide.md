@@ -1,6 +1,6 @@
 # Phase 4 map-wide verification
 
-Date 2026-12-02 · Tokyo night · same build as the 19-sector stitch (`HEAD` after H11; E11 was added later as evidence only and changed no source).
+Date 2026-12-02 · Tokyo night · same build as the 20-sector stitch (`HEAD` after G10; E11 was added as evidence only and changed no source).
 
 ## Drive-line clearance and scene stills
 
@@ -36,21 +36,23 @@ Both medians sit at the 60 fps frame budget (16.7 ms); the p95 stays under
 
 `node artifacts/tokyo/solid-probe.cjs`:
 
-- indexed solids **8,923 / 8,923** in their collision bucket;
-- **8,644** answer as themselves, **279** are masked by a neighbour at the same
+- indexed solids **8,945 / 8,945** in their collision bucket;
+- **8,666** answer as themselves, **279** are masked by a neighbour at the same
   point (depth contest), **0** no answer;
 - registered prop footprints **1,163**, declared `collides` **214**, visual-only
   **949**; **214 / 214** declared colliders own an answering solid, 0 failing;
-- `physicalCount === solidCount === indexed === 8,923`.
+- `physicalCount === solidCount === indexed === 8,945`.
 
 Full tables: `solid-probe.md` / `solid-probe.json`.
 
 ## Stitch
 
-The 28-seam stitch is reported in `stitch-probe.md` / `stitch.json` and
-summarised in `accepted-regression.md`: **4,340 / 4,340 rays covered, 0 voids,
-0 sinks**, surface y −1.37 (harbour sheen) … 111.63. The four E11 seams added by
-the nineteenth sector are `x@320 D11/E11`, `z@−320 E10/E11`, `z@0 E11/E12` and
-`x@640 E11/F11`; all 155 rays each. The two empty-edge seams are interior floor
+The 30-seam stitch is reported in `stitch-probe.md` / `stitch.json` and
+summarised in `accepted-regression.md`: **4,650 / 4,650 rays covered, 0 voids,
+0 sinks**, surface y −1.37 (harbour sheen) … 111.63. G10 adds two seams,
+`x@960 F10/G10` (−0.35 … 76.08) and `z@−320 G10/G11` (−0.35 … 93.54); all 155
+rays each. The four E11 seams remain `x@320 D11/E11`, `z@−320 E10/E11`,
+`z@0 E11/E12` and `x@640 E11/F11`. The empty-edge seams are interior floor
 (−0.38 m), not road frontage. The `stitch-top.jpg` / `stitch-overview.jpg`
-plates are unchanged because the acceptance changed no rendered content.
+plates now include G10's 14 back blocks (2,380 / 1,288,624 and
+3,703 / 1,794,676).

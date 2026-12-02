@@ -1767,5 +1767,88 @@
       "sectorIntrusions": 0,
       "skippedKiosks": 0
     }
+  },
+  "G10": {
+    "quality": "High",
+    "size": [
+      1280,
+      720
+    ],
+    "views": {
+      "top": {
+        "calls": 507,
+        "triangles": 441632
+      },
+      "clay": {
+        "calls": 505,
+        "triangles": 440880
+      },
+      "plan": {
+        "calls": 507,
+        "triangles": 441632
+      },
+      "overview": {
+        "calls": 643,
+        "triangles": 508570
+      },
+      "road-0-1910": {
+        "calls": 417,
+        "triangles": 433286
+      },
+      "road-8-163": {
+        "calls": 536,
+        "triangles": 476914
+      },
+      "landmark-0-1730": {
+        "calls": 554,
+        "triangles": 521194
+      },
+      "street-forward": {
+        "calls": 538,
+        "triangles": 476242
+      },
+      "street-back": {
+        "calls": 469,
+        "triangles": 456432
+      },
+      "street-left": {
+        "calls": 593,
+        "triangles": 560688
+      },
+      "street-right": {
+        "calls": 283,
+        "triangles": 350750
+      }
+    },
+    "probes": {
+      "samples": 350,
+      "obstacles": 0,
+      "barriers": 0,
+      "edgeGaps": 0,
+      "heights": 0,
+      "junctions": 5,
+      "sinkMax": 0,
+      "offRoad": 0
+    },
+    "slots": {
+      "probed": 10,
+      "maxGap": 0
+    },
+    "audit": {
+      "instances": 4233,
+      "solids": 258,
+      "glows": 107
+    },
+    "placement": {
+      "registered": 1163,
+      "registeredPhysical": 1163,
+      "physicalCount": 8945,
+      "solidCount": 8945,
+      "cornerAprons": 19,
+      "corners": 19,
+      "roadIntrusions": 0,
+      "sectorIntrusions": 0,
+      "skippedKiosks": 0
+    }
   }
 }

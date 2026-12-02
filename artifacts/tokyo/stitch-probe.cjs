@@ -22,7 +22,7 @@ const WIDTH = Number(process.env.TOKYO_SURVEY_WIDTH || 1280);
 const HEIGHT = Number(process.env.TOKYO_SURVEY_HEIGHT || 720);
 const ACCEPTED = [
   'C10', 'C11', 'C12', 'D10', 'D11', 'D12', 'E10', 'E11', 'E12', 'F10',
-  'F11', 'F12', 'F13', 'G11', 'G12', 'G13', 'H11', 'H12', 'H13',
+  'F11', 'F12', 'F13', 'G10', 'G11', 'G12', 'G13', 'H11', 'H12', 'H13',
 ];
 const STEP = 10;
 const OFFSETS = [0, -9, 9, -19, 19];
@@ -334,7 +334,7 @@ function writeImage(name, data) {
   console.log(`stitch-overview: ${overview.calls} calls / ${overview.triangles} tris`);
 
   const md = [];
-  md.push('# Stitch probe - 19 accepted sectors', '');
+  md.push(`# Stitch probe - ${ACCEPTED.length} accepted sectors`, '');
   md.push(`Profile ${QUALITY} ${WIDTH}x${HEIGHT} · ${summary.seams} seams · ${STEP} m along the seam · offsets ${OFFSETS.join(', ')} m · from y ${TOP} · ${summary.generated}`, '');
   md.push('The per-sector void grids stop 19 m short of every edge. This probe walks');
   md.push('every seam between two accepted sectors at 10 m spacing and casts down at');

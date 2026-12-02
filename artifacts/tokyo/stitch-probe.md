@@ -1,13 +1,13 @@
-# Stitch probe - 19 accepted sectors
+# Stitch probe - 20 accepted sectors
 
-Profile High 1280x720 · 28 seams · 10 m along the seam · offsets 0, -9, 9, -19, 19 m · from y 300 · 2026-12-02T17:46:07.940Z
+Profile High 1280x720 · 30 seams · 10 m along the seam · offsets 0, -9, 9, -19, 19 m · from y 300 · 2026-12-02T18:24:32.180Z
 
 The per-sector void grids stop 19 m short of every edge. This probe walks
 every seam between two accepted sectors at 10 m spacing and casts down at
 0, ±9 and ±19 m across it, so the unprobed boundary band is covered. A cell
 is a void when no visible surface answers; a sink is a top surface below -1.5 m.
 
-**28 seams · 4340 rays · 4340 covered · 0 voids · 0 sinks · y -1.37 … 111.63**
+**30 seams · 4650 rays · 4650 covered · 0 voids · 0 sinks · y -1.37 … 111.63**
 
 Lowest surface: Tokyo Bay sheen (MeshBasicMaterial) at (1440, 329), y -1.37.
 Highest surface: Mesh (MeshStandardMaterial) at (1430, -19), y 111.63.
@@ -30,12 +30,14 @@ The harbour sheen is water and is expected below 0 m; only a surface below the s
 | z @ 0 | E11 / E12 | 4 | 457 | 155 | 155 | 0 | 0 | -0.38 … -0.38 |
 | x @ 640 | E11 / F11 | 5 | 485 | 155 | 155 | 0 | 0 | -0.38 … -0.35 |
 | x @ 640 | E12 / F12 | 8 | 586 | 155 | 155 | 0 | 0 | -0.38 … 82.79 |
-| z @ -320 | F10 / F11 | 9 | 614 | 155 | 155 | 0 | 0 | -0.35 … 68.56 |
+| z @ -320 | F10 / F11 | 9 | 615 | 155 | 155 | 0 | 0 | -0.35 … 68.56 |
+| x @ 960 | F10 / G10 | 11 | 728 | 155 | 155 | 0 | 0 | -0.35 … 76.08 |
 | z @ 0 | F11 / F12 | 5 | 490 | 155 | 155 | 0 | 0 | -0.38 … -0.38 |
 | x @ 960 | F11 / G11 | 9 | 605 | 155 | 155 | 0 | 0 | -0.38 … 89.63 |
 | z @ 320 | F12 / F13 | 9 | 628 | 155 | 155 | 0 | 0 | -0.35 … 108.44 |
 | x @ 960 | F12 / G12 | 8 | 563 | 155 | 155 | 0 | 0 | -0.38 … -0.35 |
 | x @ 960 | F13 / G13 | 12 | 728 | 155 | 155 | 0 | 0 | -0.35 … 87.3 |
+| z @ -320 | G10 / G11 | 10 | 701 | 155 | 155 | 0 | 0 | -0.35 … 93.54 |
 | z @ 0 | G11 / G12 | 6 | 583 | 155 | 155 | 0 | 0 | -0.35 … 93.77 |
 | x @ 1280 | G11 / H11 | 9 | 648 | 155 | 155 | 0 | 0 | -0.38 … 94.47 |
 | z @ 320 | G12 / G13 | 8 | 598 | 155 | 155 | 0 | 0 | -0.38 … -0.35 |
@@ -46,7 +48,7 @@ The harbour sheen is water and is expected below 0 m; only a surface below the s
 
 ## Stitched plates
 
-- `stitch-top.jpg` — 1920x1280 orthographic plan of the accepted union, 2375 calls / 1284248 tris.
-- `stitch-overview.jpg` — 1600x1000 oblique of the same union, 3698 calls / 1790300 tris.
+- `stitch-top.jpg` — 1920x1280 orthographic plan of the accepted union, 2380 calls / 1288624 tris.
+- `stitch-overview.jpg` — 1600x1000 oblique of the same union, 3703 calls / 1794676 tris.
 
 **Stitch: PASS**

@@ -233,6 +233,7 @@ export class TokyoCity {
     this.buildSky();
     this.buildGround();
     this.buildStreets();
+    this.fillBackBlocks();
     this.kit.layered=true;
     this.buildParkade();
     this.kit.layered=false;
@@ -948,6 +949,155 @@ export class TokyoCity {
     this.part(f,0,side*(front-.8),3.95,run*.86,.09,.15,this.lit,cityColors[2]);
     this.part(f,0,side*(r.halfWidth[0]-1.65),.034,run*.7,1,3,this.reflect,cityColors[2],'plane');
     this.glow(f,0,side*(front-2),3.6,cityColors[2],64);
+  }
+  // G10 is a 320 m superblock bounded by the Midnight Circuit (west and
+  // south), the Grand Tokyo Tour (north-west) and the District link (east).
+  // All four frontages sit just outside the sector or squeeze along its edge,
+  // so buildStreets() only lined the two vertical roads with 20-30 m strips
+  // and left a ~150 x 250 m bare core. From the circuit that read as an open
+  // black plain behind the shops, and the inward side of the block was fully
+  // drivable. Fill it with a real back block: deep buildings on a fixed grid,
+  // 3-18 m service alleys, a frontage row on the tour side and a stepped
+  // skyline. The footprints are fixed because this is a one-off superblock,
+  // but every lot is still checked against the live road corridors and every
+  // collider before it is built, so a future change can only remove a lot,
+  // never push one into a carriageway.
+  fillBackBlocks(){
+    const lots=[
+      // x, z, width, depth, height, facade, detail seed
+      [1042,-602,34,28,26,'shops',2],
+      [1082,-605,40,28,44,'office',5],
+      [1130,-605,42,28,58,'office',8],
+      [1048,-560,38,40,36,'electric',11],
+      [1102,-560,44,40,88,'office',14],
+      [1138,-560,20,40,22,'flats',17],
+      [1048,-505,38,36,30,'shops',20],
+      [1102,-505,44,36,72,'office',23],
+      [1138,-505,20,36,30,'flats',26],
+      [1048,-452,38,38,24,'shops',29],
+      [1102,-452,44,38,56,'electric',32],
+      [1136,-452,20,38,34,'flats',35],
+      [1048,-405,38,32,22,'flats',38],
+      [1102,-410,44,30,40,'office',41],
+    ];
+    for(const [x,z,w,d,h,style,seed] of lots){
+      const f={x,y:0,z,tx:1,tz:0,rx:0,rz:1};
+      if(x-w/2<966||x+w/2>1274||z-d/2<-634||z+d/2>-326)continue;
+      if(!this.clearsRoads(f,0,w,d,h)||!this.basinClear(f,0,w+.4,d+.4))continue;
+      if(!this.backBlockClear(x,z,w,d,1.1))continue;
+      this.backBlock(x,z,w,d,h,style,seed);
+    }
+    // Service-alley clutter. Every cluster sits in a gap between the new
+    // blocks, not in a street, and is collision-checked against the massing
+    // that was actually built rather than the nominal lot list.
+    const alleys=[[1022,-568],[1073,-535],[1023,-476],[1073,-430]];
+    for(let i=0;i<alleys.length;i++){
+      const [x,z]=alleys[i];
+      if(!this.backBlockClear(x,z,3.6,2.6,.35))continue;
+      const f={x,y:0,z,tx:1,tz:0,rx:0,rz:1};
+      this.part(f,-.4,0,.78,2.4,1.55,1.3,this.steel,0x3e4a44);
+      this.part(f,-.45,0,1.58,2.2,.14,1.2,this.steel,0x68736b);
+      this.part(f,1.55,-.25,1.0,1.0,2.0,.85,this.steel,0xa83932);
+      this.part(f,1.55,-.25,1.04,1.02,.86,.06,this.lit,0xf6dfb8);
+      this.block(f,-.4,0,0,2.4,1.7,1.3);
+      this.block(f,1.55,-.25,0,1.0,2.1,.85);
+      this.glow(f,.4,0,3.4,[0xffd2a0,0xcfe6ff][i%2],64);
+    }
+  }
+  // True when an axis-aligned new footprint clears every existing collider.
+  // Existing box solids are oriented, so use a four-axis separating test
+  // instead of a radius that would reject every close-packed Tokyo lot.
+  backBlockClear(x,z,w,d,pad=1){
+    const hw=w/2+pad,hd=d/2+pad;
+    for(const s of this.solid){
+      if(s.box){
+        const ux=s.box.tx,uz=s.box.tz,vx=-uz,vz=ux,dx=x-s.p.x,dz=z-s.p.z;
+        let separated=false;
+        for(const [ax,az] of [[1,0],[0,1],[ux,uz],[vx,vz]]){
+          const ra=Math.abs(ax)*hw+Math.abs(az)*hd;
+          const rb=Math.abs(ax*ux+az*uz)*s.box.length+Math.abs(ax*vx+az*vz)*s.box.width;
+          if(Math.abs(dx*ax+dz*az)>ra+rb){separated=true;break;}
+        }
+        if(!separated)return false;
+      }else if(s.r&&Math.hypot(s.p.x-x,s.p.z-z)<s.r+Math.hypot(hw,hd))return false;
+    }
+    return true;
+  }
+  // A single back-block building. Towers step in at 70% height; the lower
+  // mass keeps the full footprint so the alleys stay narrow at ground level
+  // while the skyline gets a crown instead of another flat slab.
+  backBlock(x,z,w,d,h,style,seed){
+    const f={x,y:0,z,tx:1,tz:0,rx:0,rz:1};
+    const rand=createRandom(0x6b1000+seed),base=-.45;
+    const skin=this.skin[style]||this.skin.office;
+    const split=h>62?h*.70:h,topW=split<h?w*.84:w,topD=split<h?d*.84:d;
+    this.part(f,0,0,(split+base)/2,w,split-base,d,skin);
+    if(split<h)this.part(f,0,0,(h+split)/2,topW,h-split,topD,skin);
+    // Ground floor: a deeper service/retail base for the low blocks, a glazed
+    // lobby band for the towers. The lit strip wraps all four faces because
+    // the alleys, not a single street, are what these buildings front.
+    const baseH=h>40?7.1:5.4,baseY=h>40?6.75:4.98;
+    this.part(f,0,0,baseH/2,w+.72,baseH,d+.72,h>40?this.skin.office:this.skin.market);
+    for(const s of [-1,1]){
+      this.part(f,0,s*(d/2+.44),baseY,w*.78,.12,.14,this.lit,cityColors[seed%6]);
+      this.part(f,s*(w/2+.44),0,baseY,.14,.12,d*.78,this.lit,cityColors[seed%6]);
+    }
+    this.part(f,0,0,baseH+.16,w+.95,.22,d+.95,this.steel,0x4b525b);
+    // Flat dark roof cap hides the facade texture on the top face and gives
+    // the roof plant something to sit on.
+    this.part(f,0,0,h+.27,topW+.55,.54,topD+.55,this.concrete,0x383d44);
+    if(split<h)this.part(f,0,0,split+.26,w+.5,.52,d+.5,this.steel,0x555d66);
+    const ry=h+.55;
+    this.part(f,topW*.16,topD*.08,ry+1.55,topW*.28,3.1,topD*.30,this.concrete,0x626870);
+    const units=2+seed%3;
+    for(let k=0;k<units;k++){
+      const ux=(rand()*2-1)*Math.max(0,topW/2-3),uz=(rand()*2-1)*Math.max(0,topD/2-3);
+      this.part(f,ux,uz,ry+.5,1.3+rand()*1.4,.9+rand()*.8,1.1+rand()*1.1,this.steel,0x686e76);
+    }
+    if(h>34){
+      this.part(f,-topW*.27,-topD*.18,ry+1.35,2.2,2.7,2.2,this.concrete,0x8a8c8f,'round');
+      this.part(f,-topW*.27,-topD*.18,ry+2.75,.95,.14,.95,this.steel,0x5b6066,'round');
+    }
+    if(h>48){
+      const mast=7+seed%4;
+      this.kit.beam(this.steel,at(f,topW*.31,0,ry),at(f,topW*.31,0,ry+mast),.08,0x3c4045);
+      this.part(f,topW*.31,0,ry+mast+.15,.24,.24,.24,this.lit,0xef493b,'lamp');
+    }
+    // Lit crown on the tall towers, kept to a thin band so the roof does not
+    // turn into a glowing slab at distance.
+    if(h>55){
+      for(const s of [-1,1]){
+        this.part(f,0,s*(topD/2+.10),h-1.2,topW+.22,.16,.18,this.lit,0xffd7a0);
+        this.part(f,s*(topW/2+.10),0,h-1.2,.18,.16,topD+.22,this.lit,0xffd7a0);
+      }
+    }
+    if(style==='office'){
+      for(const ax of [-1,1])for(const az of [-1,1]){
+        this.part(f,ax*(w/2-.18),az*(d/2-.18),split/2,.36,split,.36,this.steel,0x4a525c);
+        if(split<h)this.part(f,ax*(topW/2-.12),az*(topD/2-.12),(h+split)/2,.24,h-split,.24,this.steel,0x4a525c);
+      }
+      for(const s of [-1,1])for(const k of [.36,.66]){
+        this.part(f,0,s*(d/2+.14),split*k,w*.92,.22,.34,this.concrete,0x707784);
+      }
+    }
+    // A lit blade on the alley side, and one large poster high on the face
+    // that looks toward the nearest carriageway.
+    if(h>24&&seed%2===0){
+      const sx=seed%4<2?1:-1,sh=Math.min(9,split*.34);
+      this.part(f,sx*(w/2+.08),0,split*.62,.2,sh,1.5,this.steel,0x4a4f57);
+      this.part(f,sx*(w/2+.34),0,split*.62,.46,sh,1.9,this.sign(seed,true));
+    }
+    if(h>30&&seed%3===0){
+      const ad=this.skin['ad'+seed%4],face=z<-580?-1:1;
+      const fw=split<h?topW:w,fy=split<h?split+(h-split)*.55:h*.64,fz=split<h?topD/2:d/2;
+      const bh=Math.min(11,h*.24);
+      this.part(f,0,face*(fz+.30),fy,fw*.58,bh,.44,ad);
+      this.part(f,0,face*(fz+.08),fy,fw*.58,bh,.14,this.steel,0x3b4047);
+    }
+    // One warm entrance light per building. It only becomes one of the three
+    // recycled point lights inside the block, never from the circuit.
+    this.glow(f,0,0,3.2,cityColors[seed%6],seed%2?55:72);
+    this.block(f,0,0,0,w,h,d);
   }
   sealFrontages(){
     for(const [key,lots] of this.lots){

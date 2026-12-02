@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02T17:46:07.940Z",
+  "generated": "2026-12-02T18:24:32.180Z",
   "profile": "High 1280x720",
   "accepted": [
     "C10",
@@ -15,6 +15,7 @@
     "F11",
     "F12",
     "F13",
+    "G10",
     "G11",
     "G12",
     "G13",
@@ -30,9 +31,9 @@
     -19,
     19
   ],
-  "seams": 28,
-  "probes": 4340,
-  "hits": 4340,
+  "seams": 30,
+  "probes": 4650,
+  "hits": 4650,
   "voids": [],
   "sinks": [],
   "minY": -1.37,
@@ -21253,7 +21254,7 @@
       "a": "F10",
       "b": "F11",
       "tiles": 9,
-      "targets": 614,
+      "targets": 615,
       "probes": 155,
       "hits": 155,
       "voids": [],
@@ -22654,6 +22655,1419 @@
           "hit": true,
           "y": 0,
           "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        }
+      ]
+    },
+    {
+      "axis": "x",
+      "at": 960,
+      "from": -640,
+      "to": -320,
+      "a": "F10",
+      "b": "G10",
+      "tiles": 11,
+      "targets": 728,
+      "probes": 155,
+      "hits": 155,
+      "voids": [],
+      "sinks": [],
+      "minY": -0.35,
+      "maxY": 76.08,
+      "cells": [
+        {
+          "x": 960,
+          "z": -630,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 951,
+          "z": -630,
+          "offset": -9,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 969,
+          "z": -630,
+          "offset": 9,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 941,
+          "z": -630,
+          "offset": -19,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 979,
+          "z": -630,
+          "offset": 19,
+          "hit": true,
+          "y": 0.19,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 960,
+          "z": -620,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 951,
+          "z": -620,
+          "offset": -9,
+          "hit": true,
+          "y": -0.01,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 969,
+          "z": -620,
+          "offset": 9,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 941,
+          "z": -620,
+          "offset": -19,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 979,
+          "z": -620,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 960,
+          "z": -610,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 951,
+          "z": -610,
+          "offset": -9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 969,
+          "z": -610,
+          "offset": 9,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 941,
+          "z": -610,
+          "offset": -19,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 979,
+          "z": -610,
+          "offset": 19,
+          "hit": true,
+          "y": 33.45,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 960,
+          "z": -600,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 951,
+          "z": -600,
+          "offset": -9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 969,
+          "z": -600,
+          "offset": 9,
+          "hit": true,
+          "y": 0.03,
+          "name": "Mesh",
+          "material": "MeshBasicMaterial"
+        },
+        {
+          "x": 941,
+          "z": -600,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 979,
+          "z": -600,
+          "offset": 19,
+          "hit": true,
+          "y": 33.45,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 960,
+          "z": -590,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 951,
+          "z": -590,
+          "offset": -9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 969,
+          "z": -590,
+          "offset": 9,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 941,
+          "z": -590,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 979,
+          "z": -590,
+          "offset": 19,
+          "hit": true,
+          "y": 33.45,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 960,
+          "z": -580,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 951,
+          "z": -580,
+          "offset": -9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 969,
+          "z": -580,
+          "offset": 9,
+          "hit": true,
+          "y": 0.03,
+          "name": "Mesh",
+          "material": "MeshBasicMaterial"
+        },
+        {
+          "x": 941,
+          "z": -580,
+          "offset": -19,
+          "hit": true,
+          "y": 33.63,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 979,
+          "z": -580,
+          "offset": 19,
+          "hit": true,
+          "y": 27.9,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 960,
+          "z": -570,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 951,
+          "z": -570,
+          "offset": -9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 969,
+          "z": -570,
+          "offset": 9,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 941,
+          "z": -570,
+          "offset": -19,
+          "hit": true,
+          "y": 33.63,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 979,
+          "z": -570,
+          "offset": 19,
+          "hit": true,
+          "y": 30.05,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 960,
+          "z": -560,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 951,
+          "z": -560,
+          "offset": -9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 969,
+          "z": -560,
+          "offset": 9,
+          "hit": true,
+          "y": 0.03,
+          "name": "Mesh",
+          "material": "MeshBasicMaterial"
+        },
+        {
+          "x": 941,
+          "z": -560,
+          "offset": -19,
+          "hit": true,
+          "y": 31.63,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 979,
+          "z": -560,
+          "offset": 19,
+          "hit": true,
+          "y": 47.72,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 960,
+          "z": -550,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 951,
+          "z": -550,
+          "offset": -9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 969,
+          "z": -550,
+          "offset": 9,
+          "hit": true,
+          "y": 0.03,
+          "name": "Mesh",
+          "material": "MeshBasicMaterial"
+        },
+        {
+          "x": 941,
+          "z": -550,
+          "offset": -19,
+          "hit": true,
+          "y": 33.78,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 979,
+          "z": -550,
+          "offset": 19,
+          "hit": true,
+          "y": 49.87,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 960,
+          "z": -540,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 951,
+          "z": -540,
+          "offset": -9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 969,
+          "z": -540,
+          "offset": 9,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 941,
+          "z": -540,
+          "offset": -19,
+          "hit": true,
+          "y": 72,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 979,
+          "z": -540,
+          "offset": 19,
+          "hit": true,
+          "y": 48.2,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 960,
+          "z": -530,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 951,
+          "z": -530,
+          "offset": -9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 969,
+          "z": -530,
+          "offset": 9,
+          "hit": true,
+          "y": 0.03,
+          "name": "Mesh",
+          "material": "MeshBasicMaterial"
+        },
+        {
+          "x": 941,
+          "z": -530,
+          "offset": -19,
+          "hit": true,
+          "y": 74.15,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 979,
+          "z": -530,
+          "offset": 19,
+          "hit": true,
+          "y": 50.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 960,
+          "z": -520,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 951,
+          "z": -520,
+          "offset": -9,
+          "hit": true,
+          "y": -0.23,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 969,
+          "z": -520,
+          "offset": 9,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 941,
+          "z": -520,
+          "offset": -19,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 979,
+          "z": -520,
+          "offset": 19,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 960,
+          "z": -510,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 951,
+          "z": -510,
+          "offset": -9,
+          "hit": true,
+          "y": -0.01,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 969,
+          "z": -510,
+          "offset": 9,
+          "hit": true,
+          "y": 0.03,
+          "name": "Mesh",
+          "material": "MeshBasicMaterial"
+        },
+        {
+          "x": 941,
+          "z": -510,
+          "offset": -19,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 979,
+          "z": -510,
+          "offset": 19,
+          "hit": true,
+          "y": 60.27,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 960,
+          "z": -500,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 951,
+          "z": -500,
+          "offset": -9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 969,
+          "z": -500,
+          "offset": 9,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 941,
+          "z": -500,
+          "offset": -19,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 979,
+          "z": -500,
+          "offset": 19,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 960,
+          "z": -490,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 951,
+          "z": -490,
+          "offset": -9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 969,
+          "z": -490,
+          "offset": 9,
+          "hit": true,
+          "y": 0.03,
+          "name": "Mesh",
+          "material": "MeshBasicMaterial"
+        },
+        {
+          "x": 941,
+          "z": -490,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 979,
+          "z": -490,
+          "offset": 19,
+          "hit": true,
+          "y": 42.53,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 960,
+          "z": -480,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 951,
+          "z": -480,
+          "offset": -9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 969,
+          "z": -480,
+          "offset": 9,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 941,
+          "z": -480,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 979,
+          "z": -480,
+          "offset": 19,
+          "hit": true,
+          "y": 42.53,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 960,
+          "z": -470,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 951,
+          "z": -470,
+          "offset": -9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 969,
+          "z": -470,
+          "offset": 9,
+          "hit": true,
+          "y": 0.03,
+          "name": "Mesh",
+          "material": "MeshBasicMaterial"
+        },
+        {
+          "x": 941,
+          "z": -470,
+          "offset": -19,
+          "hit": true,
+          "y": 28.37,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 979,
+          "z": -470,
+          "offset": 19,
+          "hit": true,
+          "y": 63.93,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 960,
+          "z": -460,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 951,
+          "z": -460,
+          "offset": -9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 969,
+          "z": -460,
+          "offset": 9,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 941,
+          "z": -460,
+          "offset": -19,
+          "hit": true,
+          "y": 28.37,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 979,
+          "z": -460,
+          "offset": 19,
+          "hit": true,
+          "y": 63.93,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 960,
+          "z": -450,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 951,
+          "z": -450,
+          "offset": -9,
+          "hit": true,
+          "y": 4.24,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 969,
+          "z": -450,
+          "offset": 9,
+          "hit": true,
+          "y": 0.03,
+          "name": "Mesh",
+          "material": "MeshBasicMaterial"
+        },
+        {
+          "x": 941,
+          "z": -450,
+          "offset": -19,
+          "hit": true,
+          "y": 27.86,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 979,
+          "z": -450,
+          "offset": 19,
+          "hit": true,
+          "y": 38.24,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 960,
+          "z": -440,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 951,
+          "z": -440,
+          "offset": -9,
+          "hit": true,
+          "y": 4.24,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 969,
+          "z": -440,
+          "offset": 9,
+          "hit": true,
+          "y": 0.03,
+          "name": "Mesh",
+          "material": "MeshBasicMaterial"
+        },
+        {
+          "x": 941,
+          "z": -440,
+          "offset": -19,
+          "hit": true,
+          "y": 76.08,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 979,
+          "z": -440,
+          "offset": 19,
+          "hit": true,
+          "y": 40.39,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 960,
+          "z": -430,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 951,
+          "z": -430,
+          "offset": -9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 969,
+          "z": -430,
+          "offset": 9,
+          "hit": true,
+          "y": 0.03,
+          "name": "Mesh",
+          "material": "MeshBasicMaterial"
+        },
+        {
+          "x": 941,
+          "z": -430,
+          "offset": -19,
+          "hit": true,
+          "y": 34.25,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 979,
+          "z": -430,
+          "offset": 19,
+          "hit": true,
+          "y": 56.48,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 960,
+          "z": -420,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 951,
+          "z": -420,
+          "offset": -9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 969,
+          "z": -420,
+          "offset": 9,
+          "hit": true,
+          "y": 0.03,
+          "name": "Mesh",
+          "material": "MeshBasicMaterial"
+        },
+        {
+          "x": 941,
+          "z": -420,
+          "offset": -19,
+          "hit": true,
+          "y": 36.4,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 979,
+          "z": -420,
+          "offset": 19,
+          "hit": true,
+          "y": 58.63,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 960,
+          "z": -410,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 951,
+          "z": -410,
+          "offset": -9,
+          "hit": true,
+          "y": 4.24,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 969,
+          "z": -410,
+          "offset": 9,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 941,
+          "z": -410,
+          "offset": -19,
+          "hit": true,
+          "y": 36.53,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 979,
+          "z": -410,
+          "offset": 19,
+          "hit": true,
+          "y": 27.96,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 960,
+          "z": -400,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 951,
+          "z": -400,
+          "offset": -9,
+          "hit": true,
+          "y": 4.24,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 969,
+          "z": -400,
+          "offset": 9,
+          "hit": true,
+          "y": 0.03,
+          "name": "Mesh",
+          "material": "MeshBasicMaterial"
+        },
+        {
+          "x": 941,
+          "z": -400,
+          "offset": -19,
+          "hit": true,
+          "y": 36.53,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 979,
+          "z": -400,
+          "offset": 19,
+          "hit": true,
+          "y": 30.11,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 960,
+          "z": -390,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 951,
+          "z": -390,
+          "offset": -9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 969,
+          "z": -390,
+          "offset": 9,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 941,
+          "z": -390,
+          "offset": -19,
+          "hit": true,
+          "y": 15.95,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 979,
+          "z": -390,
+          "offset": 19,
+          "hit": true,
+          "y": 29.91,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 960,
+          "z": -380,
+          "offset": 0,
+          "hit": true,
+          "y": 0.05,
+          "name": "Mesh",
+          "material": "MeshBasicMaterial"
+        },
+        {
+          "x": 951,
+          "z": -380,
+          "offset": -9,
+          "hit": true,
+          "y": 59.92,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 969,
+          "z": -380,
+          "offset": 9,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 941,
+          "z": -380,
+          "offset": -19,
+          "hit": true,
+          "y": 59.92,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 979,
+          "z": -380,
+          "offset": 19,
+          "hit": true,
+          "y": 29.91,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 960,
+          "z": -370,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 951,
+          "z": -370,
+          "offset": -9,
+          "hit": true,
+          "y": 62.07,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 969,
+          "z": -370,
+          "offset": 9,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 941,
+          "z": -370,
+          "offset": -19,
+          "hit": true,
+          "y": 6.7,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 979,
+          "z": -370,
+          "offset": 19,
+          "hit": true,
+          "y": 4.24,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 960,
+          "z": -360,
+          "offset": 0,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 951,
+          "z": -360,
+          "offset": -9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 969,
+          "z": -360,
+          "offset": 9,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 941,
+          "z": -360,
+          "offset": -19,
+          "hit": true,
+          "y": 3.79,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 979,
+          "z": -360,
+          "offset": 19,
+          "hit": true,
+          "y": 0.03,
+          "name": "Mesh",
+          "material": "MeshBasicMaterial"
+        },
+        {
+          "x": 960,
+          "z": -350,
+          "offset": 0,
+          "hit": true,
+          "y": 7.28,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 951,
+          "z": -350,
+          "offset": -9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 969,
+          "z": -350,
+          "offset": 9,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 941,
+          "z": -350,
+          "offset": -19,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 979,
+          "z": -350,
+          "offset": 19,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 960,
+          "z": -340,
+          "offset": 0,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 951,
+          "z": -340,
+          "offset": -9,
+          "hit": true,
+          "y": 3.79,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 969,
+          "z": -340,
+          "offset": 9,
+          "hit": true,
+          "y": 60.75,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 941,
+          "z": -340,
+          "offset": -19,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 979,
+          "z": -340,
+          "offset": 19,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 960,
+          "z": -330,
+          "offset": 0,
+          "hit": true,
+          "y": 60.75,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 951,
+          "z": -330,
+          "offset": -9,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 969,
+          "z": -330,
+          "offset": 9,
+          "hit": true,
+          "y": 60.75,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 941,
+          "z": -330,
+          "offset": -19,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 979,
+          "z": -330,
+          "offset": 19,
+          "hit": true,
+          "y": 60.75,
+          "name": "Mesh",
           "material": "MeshStandardMaterial"
         }
       ]
@@ -29718,6 +31132,1419 @@
           "offset": 19,
           "hit": true,
           "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        }
+      ]
+    },
+    {
+      "axis": "z",
+      "at": -320,
+      "from": 960,
+      "to": 1280,
+      "a": "G10",
+      "b": "G11",
+      "tiles": 10,
+      "targets": 701,
+      "probes": 155,
+      "hits": 155,
+      "voids": [],
+      "sinks": [],
+      "minY": -0.35,
+      "maxY": 93.54,
+      "cells": [
+        {
+          "x": 970,
+          "z": -320,
+          "offset": 0,
+          "hit": true,
+          "y": 60.75,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 970,
+          "z": -329,
+          "offset": -9,
+          "hit": true,
+          "y": 60.75,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 970,
+          "z": -311,
+          "offset": 9,
+          "hit": true,
+          "y": 8.77,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 970,
+          "z": -339,
+          "offset": -19,
+          "hit": true,
+          "y": 60.75,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 970,
+          "z": -301,
+          "offset": 19,
+          "hit": true,
+          "y": 3.79,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 980,
+          "z": -320,
+          "offset": 0,
+          "hit": true,
+          "y": 60.75,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 980,
+          "z": -329,
+          "offset": -9,
+          "hit": true,
+          "y": 60.75,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 980,
+          "z": -311,
+          "offset": 9,
+          "hit": true,
+          "y": 15.7,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 980,
+          "z": -339,
+          "offset": -19,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 980,
+          "z": -301,
+          "offset": 19,
+          "hit": true,
+          "y": 65.29,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 990,
+          "z": -320,
+          "offset": 0,
+          "hit": true,
+          "y": 53.57,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 990,
+          "z": -329,
+          "offset": -9,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 990,
+          "z": -311,
+          "offset": 9,
+          "hit": true,
+          "y": 89.75,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 990,
+          "z": -339,
+          "offset": -19,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 990,
+          "z": -301,
+          "offset": 19,
+          "hit": true,
+          "y": 89.75,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1000,
+          "z": -320,
+          "offset": 0,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1000,
+          "z": -329,
+          "offset": -9,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1000,
+          "z": -311,
+          "offset": 9,
+          "hit": true,
+          "y": 89.75,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1000,
+          "z": -339,
+          "offset": -19,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1000,
+          "z": -301,
+          "offset": 19,
+          "hit": true,
+          "y": 93.54,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1010,
+          "z": -320,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1010,
+          "z": -329,
+          "offset": -9,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1010,
+          "z": -311,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1010,
+          "z": -339,
+          "offset": -19,
+          "hit": true,
+          "y": 37.12,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1010,
+          "z": -301,
+          "offset": 19,
+          "hit": true,
+          "y": 8.85,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1020,
+          "z": -320,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1020,
+          "z": -329,
+          "offset": -9,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1020,
+          "z": -311,
+          "offset": 9,
+          "hit": true,
+          "y": 4.24,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1020,
+          "z": -339,
+          "offset": -19,
+          "hit": true,
+          "y": 49.93,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1020,
+          "z": -301,
+          "offset": 19,
+          "hit": true,
+          "y": 66.32,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1030,
+          "z": -320,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1030,
+          "z": -329,
+          "offset": -9,
+          "hit": true,
+          "y": 0.03,
+          "name": "Mesh",
+          "material": "MeshBasicMaterial"
+        },
+        {
+          "x": 1030,
+          "z": -311,
+          "offset": 9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1030,
+          "z": -339,
+          "offset": -19,
+          "hit": true,
+          "y": 52.08,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1030,
+          "z": -301,
+          "offset": 19,
+          "hit": true,
+          "y": 14.14,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1040,
+          "z": -320,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1040,
+          "z": -329,
+          "offset": -9,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1040,
+          "z": -311,
+          "offset": 9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1040,
+          "z": -339,
+          "offset": -19,
+          "hit": true,
+          "y": 49.93,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1040,
+          "z": -301,
+          "offset": 19,
+          "hit": true,
+          "y": 24.88,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1050,
+          "z": -320,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1050,
+          "z": -329,
+          "offset": -9,
+          "hit": true,
+          "y": 0.15,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1050,
+          "z": -311,
+          "offset": 9,
+          "hit": true,
+          "y": 0.04,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1050,
+          "z": -339,
+          "offset": -19,
+          "hit": true,
+          "y": 50.97,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1050,
+          "z": -301,
+          "offset": 19,
+          "hit": true,
+          "y": 27.03,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1060,
+          "z": -320,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1060,
+          "z": -329,
+          "offset": -9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1060,
+          "z": -311,
+          "offset": 9,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1060,
+          "z": -339,
+          "offset": -19,
+          "hit": true,
+          "y": 65.18,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1060,
+          "z": -301,
+          "offset": 19,
+          "hit": true,
+          "y": 40.81,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1070,
+          "z": -320,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1070,
+          "z": -329,
+          "offset": -9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1070,
+          "z": -311,
+          "offset": 9,
+          "hit": true,
+          "y": 0.03,
+          "name": "Mesh",
+          "material": "MeshBasicMaterial"
+        },
+        {
+          "x": 1070,
+          "z": -339,
+          "offset": -19,
+          "hit": true,
+          "y": 67.33,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1070,
+          "z": -301,
+          "offset": 19,
+          "hit": true,
+          "y": 42.96,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1080,
+          "z": -320,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1080,
+          "z": -329,
+          "offset": -9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1080,
+          "z": -311,
+          "offset": 9,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1080,
+          "z": -339,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1080,
+          "z": -301,
+          "offset": 19,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1090,
+          "z": -320,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1090,
+          "z": -329,
+          "offset": -9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1090,
+          "z": -311,
+          "offset": 9,
+          "hit": true,
+          "y": 0.03,
+          "name": "Mesh",
+          "material": "MeshBasicMaterial"
+        },
+        {
+          "x": 1090,
+          "z": -339,
+          "offset": -19,
+          "hit": true,
+          "y": 32.86,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1090,
+          "z": -301,
+          "offset": 19,
+          "hit": true,
+          "y": 51.14,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1100,
+          "z": -320,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1100,
+          "z": -329,
+          "offset": -9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1100,
+          "z": -311,
+          "offset": 9,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1100,
+          "z": -339,
+          "offset": -19,
+          "hit": true,
+          "y": 57.09,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1100,
+          "z": -301,
+          "offset": 19,
+          "hit": true,
+          "y": 3.58,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1110,
+          "z": -320,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1110,
+          "z": -329,
+          "offset": -9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1110,
+          "z": -311,
+          "offset": 9,
+          "hit": true,
+          "y": 0.03,
+          "name": "Mesh",
+          "material": "MeshBasicMaterial"
+        },
+        {
+          "x": 1110,
+          "z": -339,
+          "offset": -19,
+          "hit": true,
+          "y": 57.09,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1110,
+          "z": -301,
+          "offset": 19,
+          "hit": true,
+          "y": 40.37,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1120,
+          "z": -320,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1120,
+          "z": -329,
+          "offset": -9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1120,
+          "z": -311,
+          "offset": 9,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1120,
+          "z": -339,
+          "offset": -19,
+          "hit": true,
+          "y": 59.24,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1120,
+          "z": -301,
+          "offset": 19,
+          "hit": true,
+          "y": 40.37,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1130,
+          "z": -320,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1130,
+          "z": -329,
+          "offset": -9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1130,
+          "z": -311,
+          "offset": 9,
+          "hit": true,
+          "y": 0.03,
+          "name": "Mesh",
+          "material": "MeshBasicMaterial"
+        },
+        {
+          "x": 1130,
+          "z": -339,
+          "offset": -19,
+          "hit": true,
+          "y": 58.2,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1130,
+          "z": -301,
+          "offset": 19,
+          "hit": true,
+          "y": 59.67,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1140,
+          "z": -320,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1140,
+          "z": -329,
+          "offset": -9,
+          "hit": true,
+          "y": 0,
+          "name": "RoadShouldersAndVerges sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1140,
+          "z": -311,
+          "offset": 9,
+          "hit": true,
+          "y": 0.03,
+          "name": "Mesh",
+          "material": "MeshBasicMaterial"
+        },
+        {
+          "x": 1140,
+          "z": -339,
+          "offset": -19,
+          "hit": true,
+          "y": 60.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1140,
+          "z": -301,
+          "offset": 19,
+          "hit": true,
+          "y": 61.82,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1150,
+          "z": -320,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1150,
+          "z": -329,
+          "offset": -9,
+          "hit": true,
+          "y": 0.03,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1150,
+          "z": -311,
+          "offset": 9,
+          "hit": true,
+          "y": 0.03,
+          "name": "Mesh",
+          "material": "MeshBasicMaterial"
+        },
+        {
+          "x": 1150,
+          "z": -339,
+          "offset": -19,
+          "hit": true,
+          "y": 0.08,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1150,
+          "z": -301,
+          "offset": 19,
+          "hit": true,
+          "y": 33.64,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1160,
+          "z": -320,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1160,
+          "z": -329,
+          "offset": -9,
+          "hit": true,
+          "y": 0.05,
+          "name": "Mesh",
+          "material": "MeshBasicMaterial"
+        },
+        {
+          "x": 1160,
+          "z": -311,
+          "offset": 9,
+          "hit": true,
+          "y": 0.03,
+          "name": "Mesh",
+          "material": "MeshBasicMaterial"
+        },
+        {
+          "x": 1160,
+          "z": -339,
+          "offset": -19,
+          "hit": true,
+          "y": 0.08,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1160,
+          "z": -301,
+          "offset": 19,
+          "hit": true,
+          "y": 35.79,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1170,
+          "z": -320,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1170,
+          "z": -329,
+          "offset": -9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1170,
+          "z": -311,
+          "offset": 9,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1170,
+          "z": -339,
+          "offset": -19,
+          "hit": true,
+          "y": 62.97,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1170,
+          "z": -301,
+          "offset": 19,
+          "hit": true,
+          "y": 66.31,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1180,
+          "z": -320,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1180,
+          "z": -329,
+          "offset": -9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1180,
+          "z": -311,
+          "offset": 9,
+          "hit": true,
+          "y": 0.03,
+          "name": "Mesh",
+          "material": "MeshBasicMaterial"
+        },
+        {
+          "x": 1180,
+          "z": -339,
+          "offset": -19,
+          "hit": true,
+          "y": 65.12,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1180,
+          "z": -301,
+          "offset": 19,
+          "hit": true,
+          "y": 68.46,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1190,
+          "z": -320,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1190,
+          "z": -329,
+          "offset": -9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1190,
+          "z": -311,
+          "offset": 9,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1190,
+          "z": -339,
+          "offset": -19,
+          "hit": true,
+          "y": 68.61,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1190,
+          "z": -301,
+          "offset": 19,
+          "hit": true,
+          "y": 31.19,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1200,
+          "z": -320,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1200,
+          "z": -329,
+          "offset": -9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1200,
+          "z": -311,
+          "offset": 9,
+          "hit": true,
+          "y": 0.03,
+          "name": "Mesh",
+          "material": "MeshBasicMaterial"
+        },
+        {
+          "x": 1200,
+          "z": -339,
+          "offset": -19,
+          "hit": true,
+          "y": 68.61,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1200,
+          "z": -301,
+          "offset": 19,
+          "hit": true,
+          "y": 31.19,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1210,
+          "z": -320,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1210,
+          "z": -329,
+          "offset": -9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1210,
+          "z": -311,
+          "offset": 9,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1210,
+          "z": -339,
+          "offset": -19,
+          "hit": true,
+          "y": 68.61,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1210,
+          "z": -301,
+          "offset": 19,
+          "hit": true,
+          "y": 31.19,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1220,
+          "z": -320,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1220,
+          "z": -329,
+          "offset": -9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1220,
+          "z": -311,
+          "offset": 9,
+          "hit": true,
+          "y": 0.03,
+          "name": "Mesh",
+          "material": "MeshBasicMaterial"
+        },
+        {
+          "x": 1220,
+          "z": -339,
+          "offset": -19,
+          "hit": true,
+          "y": 60.19,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1220,
+          "z": -301,
+          "offset": 19,
+          "hit": true,
+          "y": 38.12,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1230,
+          "z": -320,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1230,
+          "z": -329,
+          "offset": -9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1230,
+          "z": -311,
+          "offset": 9,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1230,
+          "z": -339,
+          "offset": -19,
+          "hit": true,
+          "y": 62.34,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1230,
+          "z": -301,
+          "offset": 19,
+          "hit": true,
+          "y": 40.27,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1240,
+          "z": -320,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1240,
+          "z": -329,
+          "offset": -9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1240,
+          "z": -311,
+          "offset": 9,
+          "hit": true,
+          "y": 0.03,
+          "name": "Mesh",
+          "material": "MeshBasicMaterial"
+        },
+        {
+          "x": 1240,
+          "z": -339,
+          "offset": -19,
+          "hit": true,
+          "y": 71.08,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1240,
+          "z": -301,
+          "offset": 19,
+          "hit": true,
+          "y": 57.93,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1250,
+          "z": -320,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1250,
+          "z": -329,
+          "offset": -9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1250,
+          "z": -311,
+          "offset": 9,
+          "hit": true,
+          "y": 0.03,
+          "name": "Mesh",
+          "material": "MeshBasicMaterial"
+        },
+        {
+          "x": 1250,
+          "z": -339,
+          "offset": -19,
+          "hit": true,
+          "y": 73.23,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1250,
+          "z": -301,
+          "offset": 19,
+          "hit": true,
+          "y": 60.08,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1260,
+          "z": -320,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1260,
+          "z": -329,
+          "offset": -9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1260,
+          "z": -311,
+          "offset": 9,
+          "hit": true,
+          "y": 0.03,
+          "name": "Mesh",
+          "material": "MeshBasicMaterial"
+        },
+        {
+          "x": 1260,
+          "z": -339,
+          "offset": -19,
+          "hit": true,
+          "y": 30.97,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1260,
+          "z": -301,
+          "offset": 19,
+          "hit": true,
+          "y": 32.99,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1270,
+          "z": -320,
+          "offset": 0,
+          "hit": true,
+          "y": 0,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1270,
+          "z": -329,
+          "offset": -9,
+          "hit": true,
+          "y": 0.16,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1270,
+          "z": -311,
+          "offset": 9,
+          "hit": true,
+          "y": 0.03,
+          "name": "Mesh",
+          "material": "MeshBasicMaterial"
+        },
+        {
+          "x": 1270,
+          "z": -339,
+          "offset": -19,
+          "hit": true,
+          "y": 33.12,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1270,
+          "z": -301,
+          "offset": 19,
+          "hit": true,
+          "y": 33.04,
           "name": "Mesh",
           "material": "MeshStandardMaterial"
         }
@@ -61937,6 +64764,1401 @@
       "material": "MeshStandardMaterial"
     },
     {
+      "x": 960,
+      "z": -630,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 951,
+      "z": -630,
+      "offset": -9,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 969,
+      "z": -630,
+      "offset": 9,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 941,
+      "z": -630,
+      "offset": -19,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 979,
+      "z": -630,
+      "offset": 19,
+      "hit": true,
+      "y": 0.19,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 960,
+      "z": -620,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 951,
+      "z": -620,
+      "offset": -9,
+      "hit": true,
+      "y": -0.01,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 969,
+      "z": -620,
+      "offset": 9,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 941,
+      "z": -620,
+      "offset": -19,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 979,
+      "z": -620,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 960,
+      "z": -610,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 951,
+      "z": -610,
+      "offset": -9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 969,
+      "z": -610,
+      "offset": 9,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 941,
+      "z": -610,
+      "offset": -19,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 979,
+      "z": -610,
+      "offset": 19,
+      "hit": true,
+      "y": 33.45,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 960,
+      "z": -600,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 951,
+      "z": -600,
+      "offset": -9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 969,
+      "z": -600,
+      "offset": 9,
+      "hit": true,
+      "y": 0.03,
+      "name": "Mesh",
+      "material": "MeshBasicMaterial"
+    },
+    {
+      "x": 941,
+      "z": -600,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 979,
+      "z": -600,
+      "offset": 19,
+      "hit": true,
+      "y": 33.45,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 960,
+      "z": -590,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 951,
+      "z": -590,
+      "offset": -9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 969,
+      "z": -590,
+      "offset": 9,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 941,
+      "z": -590,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 979,
+      "z": -590,
+      "offset": 19,
+      "hit": true,
+      "y": 33.45,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 960,
+      "z": -580,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 951,
+      "z": -580,
+      "offset": -9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 969,
+      "z": -580,
+      "offset": 9,
+      "hit": true,
+      "y": 0.03,
+      "name": "Mesh",
+      "material": "MeshBasicMaterial"
+    },
+    {
+      "x": 941,
+      "z": -580,
+      "offset": -19,
+      "hit": true,
+      "y": 33.63,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 979,
+      "z": -580,
+      "offset": 19,
+      "hit": true,
+      "y": 27.9,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 960,
+      "z": -570,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 951,
+      "z": -570,
+      "offset": -9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 969,
+      "z": -570,
+      "offset": 9,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 941,
+      "z": -570,
+      "offset": -19,
+      "hit": true,
+      "y": 33.63,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 979,
+      "z": -570,
+      "offset": 19,
+      "hit": true,
+      "y": 30.05,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 960,
+      "z": -560,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 951,
+      "z": -560,
+      "offset": -9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 969,
+      "z": -560,
+      "offset": 9,
+      "hit": true,
+      "y": 0.03,
+      "name": "Mesh",
+      "material": "MeshBasicMaterial"
+    },
+    {
+      "x": 941,
+      "z": -560,
+      "offset": -19,
+      "hit": true,
+      "y": 31.63,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 979,
+      "z": -560,
+      "offset": 19,
+      "hit": true,
+      "y": 47.72,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 960,
+      "z": -550,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 951,
+      "z": -550,
+      "offset": -9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 969,
+      "z": -550,
+      "offset": 9,
+      "hit": true,
+      "y": 0.03,
+      "name": "Mesh",
+      "material": "MeshBasicMaterial"
+    },
+    {
+      "x": 941,
+      "z": -550,
+      "offset": -19,
+      "hit": true,
+      "y": 33.78,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 979,
+      "z": -550,
+      "offset": 19,
+      "hit": true,
+      "y": 49.87,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 960,
+      "z": -540,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 951,
+      "z": -540,
+      "offset": -9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 969,
+      "z": -540,
+      "offset": 9,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 941,
+      "z": -540,
+      "offset": -19,
+      "hit": true,
+      "y": 72,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 979,
+      "z": -540,
+      "offset": 19,
+      "hit": true,
+      "y": 48.2,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 960,
+      "z": -530,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 951,
+      "z": -530,
+      "offset": -9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 969,
+      "z": -530,
+      "offset": 9,
+      "hit": true,
+      "y": 0.03,
+      "name": "Mesh",
+      "material": "MeshBasicMaterial"
+    },
+    {
+      "x": 941,
+      "z": -530,
+      "offset": -19,
+      "hit": true,
+      "y": 74.15,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 979,
+      "z": -530,
+      "offset": 19,
+      "hit": true,
+      "y": 50.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 960,
+      "z": -520,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 951,
+      "z": -520,
+      "offset": -9,
+      "hit": true,
+      "y": -0.23,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 969,
+      "z": -520,
+      "offset": 9,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 941,
+      "z": -520,
+      "offset": -19,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 979,
+      "z": -520,
+      "offset": 19,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 960,
+      "z": -510,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 951,
+      "z": -510,
+      "offset": -9,
+      "hit": true,
+      "y": -0.01,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 969,
+      "z": -510,
+      "offset": 9,
+      "hit": true,
+      "y": 0.03,
+      "name": "Mesh",
+      "material": "MeshBasicMaterial"
+    },
+    {
+      "x": 941,
+      "z": -510,
+      "offset": -19,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 979,
+      "z": -510,
+      "offset": 19,
+      "hit": true,
+      "y": 60.27,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 960,
+      "z": -500,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 951,
+      "z": -500,
+      "offset": -9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 969,
+      "z": -500,
+      "offset": 9,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 941,
+      "z": -500,
+      "offset": -19,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 979,
+      "z": -500,
+      "offset": 19,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 960,
+      "z": -490,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 951,
+      "z": -490,
+      "offset": -9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 969,
+      "z": -490,
+      "offset": 9,
+      "hit": true,
+      "y": 0.03,
+      "name": "Mesh",
+      "material": "MeshBasicMaterial"
+    },
+    {
+      "x": 941,
+      "z": -490,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 979,
+      "z": -490,
+      "offset": 19,
+      "hit": true,
+      "y": 42.53,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 960,
+      "z": -480,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 951,
+      "z": -480,
+      "offset": -9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 969,
+      "z": -480,
+      "offset": 9,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 941,
+      "z": -480,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 979,
+      "z": -480,
+      "offset": 19,
+      "hit": true,
+      "y": 42.53,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 960,
+      "z": -470,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 951,
+      "z": -470,
+      "offset": -9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 969,
+      "z": -470,
+      "offset": 9,
+      "hit": true,
+      "y": 0.03,
+      "name": "Mesh",
+      "material": "MeshBasicMaterial"
+    },
+    {
+      "x": 941,
+      "z": -470,
+      "offset": -19,
+      "hit": true,
+      "y": 28.37,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 979,
+      "z": -470,
+      "offset": 19,
+      "hit": true,
+      "y": 63.93,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 960,
+      "z": -460,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 951,
+      "z": -460,
+      "offset": -9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 969,
+      "z": -460,
+      "offset": 9,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 941,
+      "z": -460,
+      "offset": -19,
+      "hit": true,
+      "y": 28.37,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 979,
+      "z": -460,
+      "offset": 19,
+      "hit": true,
+      "y": 63.93,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 960,
+      "z": -450,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 951,
+      "z": -450,
+      "offset": -9,
+      "hit": true,
+      "y": 4.24,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 969,
+      "z": -450,
+      "offset": 9,
+      "hit": true,
+      "y": 0.03,
+      "name": "Mesh",
+      "material": "MeshBasicMaterial"
+    },
+    {
+      "x": 941,
+      "z": -450,
+      "offset": -19,
+      "hit": true,
+      "y": 27.86,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 979,
+      "z": -450,
+      "offset": 19,
+      "hit": true,
+      "y": 38.24,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 960,
+      "z": -440,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 951,
+      "z": -440,
+      "offset": -9,
+      "hit": true,
+      "y": 4.24,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 969,
+      "z": -440,
+      "offset": 9,
+      "hit": true,
+      "y": 0.03,
+      "name": "Mesh",
+      "material": "MeshBasicMaterial"
+    },
+    {
+      "x": 941,
+      "z": -440,
+      "offset": -19,
+      "hit": true,
+      "y": 76.08,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 979,
+      "z": -440,
+      "offset": 19,
+      "hit": true,
+      "y": 40.39,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 960,
+      "z": -430,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 951,
+      "z": -430,
+      "offset": -9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 969,
+      "z": -430,
+      "offset": 9,
+      "hit": true,
+      "y": 0.03,
+      "name": "Mesh",
+      "material": "MeshBasicMaterial"
+    },
+    {
+      "x": 941,
+      "z": -430,
+      "offset": -19,
+      "hit": true,
+      "y": 34.25,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 979,
+      "z": -430,
+      "offset": 19,
+      "hit": true,
+      "y": 56.48,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 960,
+      "z": -420,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 951,
+      "z": -420,
+      "offset": -9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 969,
+      "z": -420,
+      "offset": 9,
+      "hit": true,
+      "y": 0.03,
+      "name": "Mesh",
+      "material": "MeshBasicMaterial"
+    },
+    {
+      "x": 941,
+      "z": -420,
+      "offset": -19,
+      "hit": true,
+      "y": 36.4,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 979,
+      "z": -420,
+      "offset": 19,
+      "hit": true,
+      "y": 58.63,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 960,
+      "z": -410,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 951,
+      "z": -410,
+      "offset": -9,
+      "hit": true,
+      "y": 4.24,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 969,
+      "z": -410,
+      "offset": 9,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 941,
+      "z": -410,
+      "offset": -19,
+      "hit": true,
+      "y": 36.53,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 979,
+      "z": -410,
+      "offset": 19,
+      "hit": true,
+      "y": 27.96,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 960,
+      "z": -400,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 951,
+      "z": -400,
+      "offset": -9,
+      "hit": true,
+      "y": 4.24,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 969,
+      "z": -400,
+      "offset": 9,
+      "hit": true,
+      "y": 0.03,
+      "name": "Mesh",
+      "material": "MeshBasicMaterial"
+    },
+    {
+      "x": 941,
+      "z": -400,
+      "offset": -19,
+      "hit": true,
+      "y": 36.53,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 979,
+      "z": -400,
+      "offset": 19,
+      "hit": true,
+      "y": 30.11,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 960,
+      "z": -390,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 951,
+      "z": -390,
+      "offset": -9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 969,
+      "z": -390,
+      "offset": 9,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 941,
+      "z": -390,
+      "offset": -19,
+      "hit": true,
+      "y": 15.95,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 979,
+      "z": -390,
+      "offset": 19,
+      "hit": true,
+      "y": 29.91,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 960,
+      "z": -380,
+      "offset": 0,
+      "hit": true,
+      "y": 0.05,
+      "name": "Mesh",
+      "material": "MeshBasicMaterial"
+    },
+    {
+      "x": 951,
+      "z": -380,
+      "offset": -9,
+      "hit": true,
+      "y": 59.92,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 969,
+      "z": -380,
+      "offset": 9,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 941,
+      "z": -380,
+      "offset": -19,
+      "hit": true,
+      "y": 59.92,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 979,
+      "z": -380,
+      "offset": 19,
+      "hit": true,
+      "y": 29.91,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 960,
+      "z": -370,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 951,
+      "z": -370,
+      "offset": -9,
+      "hit": true,
+      "y": 62.07,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 969,
+      "z": -370,
+      "offset": 9,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 941,
+      "z": -370,
+      "offset": -19,
+      "hit": true,
+      "y": 6.7,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 979,
+      "z": -370,
+      "offset": 19,
+      "hit": true,
+      "y": 4.24,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 960,
+      "z": -360,
+      "offset": 0,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 951,
+      "z": -360,
+      "offset": -9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 969,
+      "z": -360,
+      "offset": 9,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 941,
+      "z": -360,
+      "offset": -19,
+      "hit": true,
+      "y": 3.79,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 979,
+      "z": -360,
+      "offset": 19,
+      "hit": true,
+      "y": 0.03,
+      "name": "Mesh",
+      "material": "MeshBasicMaterial"
+    },
+    {
+      "x": 960,
+      "z": -350,
+      "offset": 0,
+      "hit": true,
+      "y": 7.28,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 951,
+      "z": -350,
+      "offset": -9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 969,
+      "z": -350,
+      "offset": 9,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 941,
+      "z": -350,
+      "offset": -19,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 979,
+      "z": -350,
+      "offset": 19,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 960,
+      "z": -340,
+      "offset": 0,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 951,
+      "z": -340,
+      "offset": -9,
+      "hit": true,
+      "y": 3.79,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 969,
+      "z": -340,
+      "offset": 9,
+      "hit": true,
+      "y": 60.75,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 941,
+      "z": -340,
+      "offset": -19,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 979,
+      "z": -340,
+      "offset": 19,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 960,
+      "z": -330,
+      "offset": 0,
+      "hit": true,
+      "y": 60.75,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 951,
+      "z": -330,
+      "offset": -9,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 969,
+      "z": -330,
+      "offset": 9,
+      "hit": true,
+      "y": 60.75,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 941,
+      "z": -330,
+      "offset": -19,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 979,
+      "z": -330,
+      "offset": 19,
+      "hit": true,
+      "y": 60.75,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
       "x": 650,
       "z": 0,
       "offset": 0,
@@ -68908,6 +73130,1401 @@
       "offset": 19,
       "hit": true,
       "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 970,
+      "z": -320,
+      "offset": 0,
+      "hit": true,
+      "y": 60.75,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 970,
+      "z": -329,
+      "offset": -9,
+      "hit": true,
+      "y": 60.75,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 970,
+      "z": -311,
+      "offset": 9,
+      "hit": true,
+      "y": 8.77,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 970,
+      "z": -339,
+      "offset": -19,
+      "hit": true,
+      "y": 60.75,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 970,
+      "z": -301,
+      "offset": 19,
+      "hit": true,
+      "y": 3.79,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 980,
+      "z": -320,
+      "offset": 0,
+      "hit": true,
+      "y": 60.75,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 980,
+      "z": -329,
+      "offset": -9,
+      "hit": true,
+      "y": 60.75,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 980,
+      "z": -311,
+      "offset": 9,
+      "hit": true,
+      "y": 15.7,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 980,
+      "z": -339,
+      "offset": -19,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 980,
+      "z": -301,
+      "offset": 19,
+      "hit": true,
+      "y": 65.29,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 990,
+      "z": -320,
+      "offset": 0,
+      "hit": true,
+      "y": 53.57,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 990,
+      "z": -329,
+      "offset": -9,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 990,
+      "z": -311,
+      "offset": 9,
+      "hit": true,
+      "y": 89.75,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 990,
+      "z": -339,
+      "offset": -19,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 990,
+      "z": -301,
+      "offset": 19,
+      "hit": true,
+      "y": 89.75,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1000,
+      "z": -320,
+      "offset": 0,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1000,
+      "z": -329,
+      "offset": -9,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1000,
+      "z": -311,
+      "offset": 9,
+      "hit": true,
+      "y": 89.75,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1000,
+      "z": -339,
+      "offset": -19,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1000,
+      "z": -301,
+      "offset": 19,
+      "hit": true,
+      "y": 93.54,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1010,
+      "z": -320,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1010,
+      "z": -329,
+      "offset": -9,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1010,
+      "z": -311,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1010,
+      "z": -339,
+      "offset": -19,
+      "hit": true,
+      "y": 37.12,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1010,
+      "z": -301,
+      "offset": 19,
+      "hit": true,
+      "y": 8.85,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1020,
+      "z": -320,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1020,
+      "z": -329,
+      "offset": -9,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1020,
+      "z": -311,
+      "offset": 9,
+      "hit": true,
+      "y": 4.24,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1020,
+      "z": -339,
+      "offset": -19,
+      "hit": true,
+      "y": 49.93,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1020,
+      "z": -301,
+      "offset": 19,
+      "hit": true,
+      "y": 66.32,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1030,
+      "z": -320,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1030,
+      "z": -329,
+      "offset": -9,
+      "hit": true,
+      "y": 0.03,
+      "name": "Mesh",
+      "material": "MeshBasicMaterial"
+    },
+    {
+      "x": 1030,
+      "z": -311,
+      "offset": 9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1030,
+      "z": -339,
+      "offset": -19,
+      "hit": true,
+      "y": 52.08,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1030,
+      "z": -301,
+      "offset": 19,
+      "hit": true,
+      "y": 14.14,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1040,
+      "z": -320,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1040,
+      "z": -329,
+      "offset": -9,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1040,
+      "z": -311,
+      "offset": 9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1040,
+      "z": -339,
+      "offset": -19,
+      "hit": true,
+      "y": 49.93,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1040,
+      "z": -301,
+      "offset": 19,
+      "hit": true,
+      "y": 24.88,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1050,
+      "z": -320,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1050,
+      "z": -329,
+      "offset": -9,
+      "hit": true,
+      "y": 0.15,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1050,
+      "z": -311,
+      "offset": 9,
+      "hit": true,
+      "y": 0.04,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1050,
+      "z": -339,
+      "offset": -19,
+      "hit": true,
+      "y": 50.97,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1050,
+      "z": -301,
+      "offset": 19,
+      "hit": true,
+      "y": 27.03,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1060,
+      "z": -320,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1060,
+      "z": -329,
+      "offset": -9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1060,
+      "z": -311,
+      "offset": 9,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1060,
+      "z": -339,
+      "offset": -19,
+      "hit": true,
+      "y": 65.18,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1060,
+      "z": -301,
+      "offset": 19,
+      "hit": true,
+      "y": 40.81,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1070,
+      "z": -320,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1070,
+      "z": -329,
+      "offset": -9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1070,
+      "z": -311,
+      "offset": 9,
+      "hit": true,
+      "y": 0.03,
+      "name": "Mesh",
+      "material": "MeshBasicMaterial"
+    },
+    {
+      "x": 1070,
+      "z": -339,
+      "offset": -19,
+      "hit": true,
+      "y": 67.33,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1070,
+      "z": -301,
+      "offset": 19,
+      "hit": true,
+      "y": 42.96,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1080,
+      "z": -320,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1080,
+      "z": -329,
+      "offset": -9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1080,
+      "z": -311,
+      "offset": 9,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1080,
+      "z": -339,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1080,
+      "z": -301,
+      "offset": 19,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1090,
+      "z": -320,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1090,
+      "z": -329,
+      "offset": -9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1090,
+      "z": -311,
+      "offset": 9,
+      "hit": true,
+      "y": 0.03,
+      "name": "Mesh",
+      "material": "MeshBasicMaterial"
+    },
+    {
+      "x": 1090,
+      "z": -339,
+      "offset": -19,
+      "hit": true,
+      "y": 32.86,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1090,
+      "z": -301,
+      "offset": 19,
+      "hit": true,
+      "y": 51.14,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1100,
+      "z": -320,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1100,
+      "z": -329,
+      "offset": -9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1100,
+      "z": -311,
+      "offset": 9,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1100,
+      "z": -339,
+      "offset": -19,
+      "hit": true,
+      "y": 57.09,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1100,
+      "z": -301,
+      "offset": 19,
+      "hit": true,
+      "y": 3.58,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1110,
+      "z": -320,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1110,
+      "z": -329,
+      "offset": -9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1110,
+      "z": -311,
+      "offset": 9,
+      "hit": true,
+      "y": 0.03,
+      "name": "Mesh",
+      "material": "MeshBasicMaterial"
+    },
+    {
+      "x": 1110,
+      "z": -339,
+      "offset": -19,
+      "hit": true,
+      "y": 57.09,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1110,
+      "z": -301,
+      "offset": 19,
+      "hit": true,
+      "y": 40.37,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1120,
+      "z": -320,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1120,
+      "z": -329,
+      "offset": -9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1120,
+      "z": -311,
+      "offset": 9,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1120,
+      "z": -339,
+      "offset": -19,
+      "hit": true,
+      "y": 59.24,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1120,
+      "z": -301,
+      "offset": 19,
+      "hit": true,
+      "y": 40.37,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1130,
+      "z": -320,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1130,
+      "z": -329,
+      "offset": -9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1130,
+      "z": -311,
+      "offset": 9,
+      "hit": true,
+      "y": 0.03,
+      "name": "Mesh",
+      "material": "MeshBasicMaterial"
+    },
+    {
+      "x": 1130,
+      "z": -339,
+      "offset": -19,
+      "hit": true,
+      "y": 58.2,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1130,
+      "z": -301,
+      "offset": 19,
+      "hit": true,
+      "y": 59.67,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1140,
+      "z": -320,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1140,
+      "z": -329,
+      "offset": -9,
+      "hit": true,
+      "y": 0,
+      "name": "RoadShouldersAndVerges sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1140,
+      "z": -311,
+      "offset": 9,
+      "hit": true,
+      "y": 0.03,
+      "name": "Mesh",
+      "material": "MeshBasicMaterial"
+    },
+    {
+      "x": 1140,
+      "z": -339,
+      "offset": -19,
+      "hit": true,
+      "y": 60.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1140,
+      "z": -301,
+      "offset": 19,
+      "hit": true,
+      "y": 61.82,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1150,
+      "z": -320,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1150,
+      "z": -329,
+      "offset": -9,
+      "hit": true,
+      "y": 0.03,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1150,
+      "z": -311,
+      "offset": 9,
+      "hit": true,
+      "y": 0.03,
+      "name": "Mesh",
+      "material": "MeshBasicMaterial"
+    },
+    {
+      "x": 1150,
+      "z": -339,
+      "offset": -19,
+      "hit": true,
+      "y": 0.08,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1150,
+      "z": -301,
+      "offset": 19,
+      "hit": true,
+      "y": 33.64,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1160,
+      "z": -320,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1160,
+      "z": -329,
+      "offset": -9,
+      "hit": true,
+      "y": 0.05,
+      "name": "Mesh",
+      "material": "MeshBasicMaterial"
+    },
+    {
+      "x": 1160,
+      "z": -311,
+      "offset": 9,
+      "hit": true,
+      "y": 0.03,
+      "name": "Mesh",
+      "material": "MeshBasicMaterial"
+    },
+    {
+      "x": 1160,
+      "z": -339,
+      "offset": -19,
+      "hit": true,
+      "y": 0.08,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1160,
+      "z": -301,
+      "offset": 19,
+      "hit": true,
+      "y": 35.79,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1170,
+      "z": -320,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1170,
+      "z": -329,
+      "offset": -9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1170,
+      "z": -311,
+      "offset": 9,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1170,
+      "z": -339,
+      "offset": -19,
+      "hit": true,
+      "y": 62.97,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1170,
+      "z": -301,
+      "offset": 19,
+      "hit": true,
+      "y": 66.31,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1180,
+      "z": -320,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1180,
+      "z": -329,
+      "offset": -9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1180,
+      "z": -311,
+      "offset": 9,
+      "hit": true,
+      "y": 0.03,
+      "name": "Mesh",
+      "material": "MeshBasicMaterial"
+    },
+    {
+      "x": 1180,
+      "z": -339,
+      "offset": -19,
+      "hit": true,
+      "y": 65.12,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1180,
+      "z": -301,
+      "offset": 19,
+      "hit": true,
+      "y": 68.46,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1190,
+      "z": -320,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1190,
+      "z": -329,
+      "offset": -9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1190,
+      "z": -311,
+      "offset": 9,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1190,
+      "z": -339,
+      "offset": -19,
+      "hit": true,
+      "y": 68.61,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1190,
+      "z": -301,
+      "offset": 19,
+      "hit": true,
+      "y": 31.19,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1200,
+      "z": -320,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1200,
+      "z": -329,
+      "offset": -9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1200,
+      "z": -311,
+      "offset": 9,
+      "hit": true,
+      "y": 0.03,
+      "name": "Mesh",
+      "material": "MeshBasicMaterial"
+    },
+    {
+      "x": 1200,
+      "z": -339,
+      "offset": -19,
+      "hit": true,
+      "y": 68.61,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1200,
+      "z": -301,
+      "offset": 19,
+      "hit": true,
+      "y": 31.19,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1210,
+      "z": -320,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1210,
+      "z": -329,
+      "offset": -9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1210,
+      "z": -311,
+      "offset": 9,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1210,
+      "z": -339,
+      "offset": -19,
+      "hit": true,
+      "y": 68.61,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1210,
+      "z": -301,
+      "offset": 19,
+      "hit": true,
+      "y": 31.19,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1220,
+      "z": -320,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1220,
+      "z": -329,
+      "offset": -9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1220,
+      "z": -311,
+      "offset": 9,
+      "hit": true,
+      "y": 0.03,
+      "name": "Mesh",
+      "material": "MeshBasicMaterial"
+    },
+    {
+      "x": 1220,
+      "z": -339,
+      "offset": -19,
+      "hit": true,
+      "y": 60.19,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1220,
+      "z": -301,
+      "offset": 19,
+      "hit": true,
+      "y": 38.12,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1230,
+      "z": -320,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1230,
+      "z": -329,
+      "offset": -9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1230,
+      "z": -311,
+      "offset": 9,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1230,
+      "z": -339,
+      "offset": -19,
+      "hit": true,
+      "y": 62.34,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1230,
+      "z": -301,
+      "offset": 19,
+      "hit": true,
+      "y": 40.27,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1240,
+      "z": -320,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1240,
+      "z": -329,
+      "offset": -9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1240,
+      "z": -311,
+      "offset": 9,
+      "hit": true,
+      "y": 0.03,
+      "name": "Mesh",
+      "material": "MeshBasicMaterial"
+    },
+    {
+      "x": 1240,
+      "z": -339,
+      "offset": -19,
+      "hit": true,
+      "y": 71.08,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1240,
+      "z": -301,
+      "offset": 19,
+      "hit": true,
+      "y": 57.93,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1250,
+      "z": -320,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1250,
+      "z": -329,
+      "offset": -9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1250,
+      "z": -311,
+      "offset": 9,
+      "hit": true,
+      "y": 0.03,
+      "name": "Mesh",
+      "material": "MeshBasicMaterial"
+    },
+    {
+      "x": 1250,
+      "z": -339,
+      "offset": -19,
+      "hit": true,
+      "y": 73.23,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1250,
+      "z": -301,
+      "offset": 19,
+      "hit": true,
+      "y": 60.08,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1260,
+      "z": -320,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1260,
+      "z": -329,
+      "offset": -9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1260,
+      "z": -311,
+      "offset": 9,
+      "hit": true,
+      "y": 0.03,
+      "name": "Mesh",
+      "material": "MeshBasicMaterial"
+    },
+    {
+      "x": 1260,
+      "z": -339,
+      "offset": -19,
+      "hit": true,
+      "y": 30.97,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1260,
+      "z": -301,
+      "offset": 19,
+      "hit": true,
+      "y": 32.99,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1270,
+      "z": -320,
+      "offset": 0,
+      "hit": true,
+      "y": 0,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1270,
+      "z": -329,
+      "offset": -9,
+      "hit": true,
+      "y": 0.16,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1270,
+      "z": -311,
+      "offset": 9,
+      "hit": true,
+      "y": 0.03,
+      "name": "Mesh",
+      "material": "MeshBasicMaterial"
+    },
+    {
+      "x": 1270,
+      "z": -339,
+      "offset": -19,
+      "hit": true,
+      "y": 33.12,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1270,
+      "z": -301,
+      "offset": 19,
+      "hit": true,
+      "y": 33.04,
       "name": "Mesh",
       "material": "MeshStandardMaterial"
     },
