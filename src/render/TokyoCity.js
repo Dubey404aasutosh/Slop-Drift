@@ -225,6 +225,9 @@ export class TokyoCity {
       if(this.disposed){scene.traverse(n=>{n.geometry?.dispose();n.material?.dispose()});return}
       scene.position.set(world.tower.x,0,world.tower.z);this.group.add(scene);this.tower=scene;
     });
+    this.quality=quality;
+    this.world.tokyoSolids=[...this.solid,...(this.parkSolids||[])];
+    this.world.indexTokyoSolids();
   }
   material(params,basic=false){
     const m=basic?new T.MeshBasicMaterial(params):new T.MeshStandardMaterial(params);
@@ -1593,6 +1596,9 @@ export class TokyoCity {
     for(const s of [1560,1810]){
       const f=roads[3].frameAt(s,{});
       if(f.y<4)continue;
+      // One prop: if either post base is blocked the whole gantry goes, so the
+      // beam can never be left floating over a carriageway.
+      if(![-1,1].every(k=>this.clearsRoads(f,k*8.5,.5,.5,7.8,roads[3],null,0)))continue;
       for(const side of [-1,1]){
         this.part(f,0,side*8.5,4.55,.34,6.5,.34,this.steel,0x7d8488);
         registerProp(this.placement,{x:f.x+side*8.5*f.rx,z:f.z+side*8.5*f.rz,radius:.25,height:7.8,category:'gantry-post',baseY:f.y,exceptRoadId:roads[3].id});
@@ -1620,6 +1626,7 @@ export class TokyoCity {
         // parapet. They used to sit 1.9 m outboard of the deck and float.
         const p=at(f,0,side*8.1);
         const top=16-8*Math.abs(Math.sin((s-1350)*Math.PI/140));
+        if(!this.clearsRoads(f,side*8.1,.25,.25,top,roads[3],null,0))continue;
         registerProp(this.placement,{x:p.x,z:p.z,radius:.13,height:top,category:'catenary-pole',baseY:p.y,exceptRoadId:roads[3].id});
         this.part(f,0,side*8.1,top/2,.11,top,.11,this.steel,0xe5d5ac);
         this.kit.put('lamp',this.lit,p.x,p.y+top,p.z,.4,.4,.4,0,0xffd69b);
@@ -1643,6 +1650,8 @@ export class TokyoCity {
     }
     for(const i of [4,5,6]){
       const site=this.world.tokyoSites[i];
+      const posts=[-4.2,4.2].map(a=>at(site,a,16));
+      if(!posts.every(p=>this.clearsRoads({...site,x:p.x,z:p.z},0,.4,.4,3.3,null,null,0)))continue;
       this.part(site,0,16,3.5,8,1.55,.38,this.sign(14));
       this.part(site,-4.2,16,1.65,.2,3.3,.2,this.steel);
       this.part(site,4.2,16,1.65,.2,3.3,.2,this.steel);
@@ -1738,7 +1747,16 @@ export class TokyoCity {
   }
   sectorReport(){
     const audit=this.sectorAudit||this.refreshSectorAudit();
-    return {map:this.sectorMap,audit,roadIntrusions:audit.roadIntrusions};
+    const placement=this.placement.entries;
+    // physicalCount counts the colliders actually in the spatial index;
+    // solidCount counts the colliders that exist. They match unless a block()
+    // was added after the last indexTokyoSolids(), which is the staleness check.
+    return {map:this.sectorMap,audit,roadIntrusions:audit.roadIntrusions,
+      physicalCount:this.world.tokyoSolids.length,
+      solidCount:this.solid.length+(this.parkSolids?.length||0),
+      registeredCount:placement.length,
+      registeredPhysicalCount:placement.filter(e=>e.physical!==false).length,
+      skippedKiosks:this.skippedKiosks||0};
   }
   setQuality(q){this.radius=q?.shadowMapSize===0?420:650;}
   update(pos,dt=0,night=true,driver=pos){
