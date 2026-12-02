@@ -35,6 +35,7 @@ export const CARS = Object.freeze([
     }),
     model: null,
     cockpit: 'drift',
+    exhaustTips: Object.freeze([[-0.42, 0.33, 2.185], [0.42, 0.33, 2.185]]),
     // A built drift car with a nitrous bottle. The road cars have none, as in real life.
     nitro: true,
     // Rally2-style 1.6 turbo inline-four (even 180 deg firing, 2nd-order note) through a tubular manifold:

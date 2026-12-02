@@ -3,6 +3,7 @@
 // light with the headlights or at night; brake lamps are about 5x the tails; reversing lamps light white.
 import * as THREE from 'three';
 import { CarLights } from '../src/render/CarLights.js';
+import { NitroJets } from '../src/render/NitroJets.js';
 
 let failures = 0;
 let passes = 0;
@@ -71,6 +72,31 @@ lights.setHeadlights(0);
 run({ ...idle, night: true });
 check('at night the tails stay lit with the headlights off', tail.emissiveIntensity > 0.8);
 lights.dispose();
+
+// Hold the kit on for half a second. A paired discharge has a visible dark gap
+// before its second flash. Sampling at different frame rates must give the same count.
+for (const fps of [20, 60, 120]) {
+  for (const [randomValue, expected] of [[.25, 2], [.75, 1]]) {
+    const jets = new NitroJets([[0, .35, 2]], () => randomValue);
+    let pulses = 0;
+    for (let frame = 0; frame < fps / 2; frame++) {
+      const visible = jets.visible;
+      jets.update(1 / fps, true);
+      if (!visible && jets.visible) pulses++;
+    }
+    check(`held boost gives ${expected} distinct flash(es) at ${fps} FPS`, pulses === expected);
+    for (let frame = 0; frame < fps; frame++) {
+      jets.update(1 / fps, false);
+      if (frame > fps * .12 && jets.visible) throw Error('A released kit fired again');
+    }
+    jets.update(1 / fps, true);
+    check('boost re-engages immediately after release', jets.visible);
+    const age = jets.material.uniforms.age.value;
+    jets.update(0, true);
+    check('paused exhaust holds its phase', jets.material.uniforms.age.value === age);
+    jets.dispose();
+  }
+}
 
 console.log(`\n${passes} passed, ${failures} failed`);
 if (failures > 0) process.exit(1);

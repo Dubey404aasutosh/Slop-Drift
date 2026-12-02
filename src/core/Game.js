@@ -1047,7 +1047,6 @@ export class Game {
     }
     this.damage?.attach(next);
     this.cameraRig.cockpitEye = next.cockpitEye;
-    this.effects?.setExhaustTips?.(getCar(this.carId).exhaustTips || null);
     if (fresh) this.prewarmShaders(next.group); // only the new car: the world is already compiled
     if (this.state === 'menu') this.warmGarageCars(); // the next ‹ › neighbours, while the player looks
   }
@@ -2038,7 +2037,7 @@ export class Game {
     if (this.state === 'menu' && this.hud.coversWorld?.()) return;
 
     this.car.setInteriorView(this.cameraRig.mode === 'cockpit' && (this.state === 'running' || this.state === 'countdown' || paused));
-    this.car.sync(state, dt);
+    this.car.sync(state, paused ? 0 : dt);
     if (this.state === 'menu') {
       if (this.hud.isHomeActive?.()) {
         // Home: camera fixed straight up the road (always clear of roadside buildings), car framed right of

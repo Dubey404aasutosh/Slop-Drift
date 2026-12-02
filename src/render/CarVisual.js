@@ -29,11 +29,7 @@ export class CarVisual {
     this.group = this.model;
     this.carId = this.model.carDef ? carId : 'hatch';
 
-    if (this.carId === 'hatch') {
-      this.nitroJets = new NitroJets();
-      this.model.add(this.nitroJets);
-      this.model.materials.push(this.nitroJets.material);
-    }
+    this.nitroJets = NitroJets.attachTo(this.model, getCar(this.carId).exhaustTips);
     // Headlights (off / low / high), tail, brake, high-mounted stop and reversing lamps, fitted to the model.
     this.lights = new CarLights(this.model, this.carId);
     this.night = false;
@@ -98,7 +94,7 @@ export class CarVisual {
     this.interior = on;
     this.cockpit.visible = on;
     for (const child of this.model.chassis.children) {
-      if (child !== this.cockpit && child !== this.model.bodyMesh) child.visible = !on;
+      if (child !== this.cockpit && child !== this.model.bodyMesh && child !== this.nitroJets) child.visible = !on;
     }
     for (const pivot of this.model.wheelPivots.values()) pivot.visible = !on;
     this.model.applyUnderglow(); // the loop above would have shown the tubes even when switched off
@@ -182,7 +178,7 @@ export class CarVisual {
     else bodyPoseTarget(state.wheels, this.poseGeometry, this.bodyPoseTarget);
     smoothBodyPose(this.bodyPose, this.bodyPoseTarget, dt);
     this.model.setBodyDynamics?.(this.bodyPose);
-    this.nitroJets?.update(dt, state.boosting);
+    this.nitroJets.update(dt, state.boosting);
     if (this.interior) this.cockpit.update(state, dt);
 
     let grounded = 0;
@@ -213,6 +209,7 @@ export class CarVisual {
   }
 
   dispose() {
+    this.nitroJets.dispose();
     this.lights.dispose();
     this.cockpit.dispose();
     this.contactShadow.geometry.dispose();
