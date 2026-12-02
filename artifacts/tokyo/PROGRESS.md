@@ -13,7 +13,7 @@ removed globally, so this file is the source of truth for what has actually ship
 
 ## Accepted sectors (verdicts in `artifacts/tokyo/sectors/<ID>/verdict.md`)
 
-C10, C11, D11, D12, C12, D10, E10, E12, F12, F13, G13, H13, F11, F10, G11 — fifteen sectors.
+C10, C11, D11, D12, C12, D10, E10, E12, F12, F13, G13, H13, F11, F10, G11, G12 — sixteen sectors.
 
 F11 joins the set as the north rim of the accepted F12 frontage: 11 stations on
 the Grand Tokyo Tour (23.8 m in-sector), 0 obstacle hits, 0 barriers, 0 gaps,
@@ -41,6 +41,15 @@ at -0.35 m, 13 asphalt, 14 sidewalk, built surfaces to 93.54 m), 0 voids,
 0 sinks; top 481 / 433,732, overview 466 / 496,770. The interior block behind
 the continuous tour/main frontage is the accepted backdrop treatment; the
 L-shaped mass is a solid backdrop roof, not a hole.
+
+G12 joins the set as the short tour sector north of G11: 67 stations on the
+Grand Tokyo Tour (135.99 m, s 13912.8-14045.4), 0 obstacle hits, 0 barriers,
+0 wheel-line gaps, 0 height mismatches, 0.00 m sink, 0 off-road, 0 junction
+overlaps, 0 parking slots; 289/289 void rays hit (138 base floor at -0.38 m,
+129 coarse ground at -0.35 m, 5 asphalt, built surfaces to 93.77 m), 0 voids,
+0 sinks; top 371 / 376,044, overview 469 / 522,296. The base-floor plain is
+behind the continuous tour frontage; the only clear sightline is the elevated
+overview, the same backdrop treatment accepted in F11.
 
 H13 joins the set after the 17x17 void grid: 473 stations, 0 obstacle hits,
 0 barrier intrusions, 0 wheel-line gaps, 0 height mismatches, 0 off-road,
@@ -165,12 +174,12 @@ poses.
 
 ## Still to do
 
-- Phase 1 is complete: fifteen sectors accepted, all 19 junction corners paved,
+- Phase 1 is complete: sixteen sectors accepted, all 19 junction corners paved,
   regression gate green, FR-003 and void evidence recorded.
   `accepted-regression.md` is the latest eleven-sector recheck and PASS.
 - Phase 2 is complete (`027c4bc`): luminance-keyed facade emissive, night tiers,
   Tokyo-only exposure 0.66 and preset-driven anisotropy. Evidence in
   `night-quality.md`; the accepted-sector recheck is PASS with unchanged counts.
-- Phase 3: finish the remaining near sectors (F10, F11 and G11 accepted; next
-  G12/H12/H11); Phase 4: stitch and global regression.
+- Phase 3: finish the remaining near sectors (F10, F11, G11 and G12 accepted;
+  next H12/H11); Phase 4: stitch and global regression.
 - Beyond that: the remaining ~104 active sectors still need individual passes.
