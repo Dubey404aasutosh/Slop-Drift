@@ -509,6 +509,29 @@ test('PartyRace: a party on another map stores the code and switches the map', a
   delete globalThis.sessionStorage;
 });
 
+test('PartyRace: isInstantMultiplayer auto-creates a room unless a party invite link takes priority', () => {
+  const hud = fakeHud();
+  const net = fakeNet('me#1');
+  const game = {
+    state: 'menu', mode: { id: 'sprint' }, world: fakeWorld(), settings: { map: 'mussoorie' },
+    modes: [{ id: 'sprint' }], platform: { isInstantMultiplayer: true },
+  };
+  const race = new PartyRace({ game, net, hud, meta: null, mapId: 'mussoorie' });
+  const booted = race.boot();
+  assert(booted === true, 'instant multiplayer boot returns true');
+  assert(net.joined[0]?.[1]?.party?.intent === 'create', 'creates party room automatically');
+  assert(hud.calls.opened === 1, 'opens party drawer on boot');
+  race.dispose();
+
+  const hud2 = fakeHud();
+  const net2 = fakeNet('me#2');
+  game.platform.getInviteParam = (k) => (k === 'party' ? 'M9P4Q' : null);
+  const raceInvite = new PartyRace({ game, net: net2, hud: hud2, meta: null, mapId: 'mussoorie' });
+  assert(raceInvite.boot() === true, 'invite boot returns true');
+  assert(net2.joined[0]?.[0] === 'party.M9P4Q' && net2.joined[0]?.[1]?.party?.intent === 'join', 'invite takes priority over instant multiplayer create');
+  raceInvite.dispose();
+});
+
 test('PartyRace: with an in-place switchMap the party stays connected and replays the newest state', async () => {
   const hud = fakeHud();
   const net = fakeNet('me#1');

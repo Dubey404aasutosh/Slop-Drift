@@ -206,6 +206,9 @@ export class Game {
       if (!this._cloudAttached) this.useCloudSave();
       this.usePlatformName();
       this.meta?.refreshAll?.();
+      if (this.platform.isInstantMultiplayer && this.state === 'menu' && !this.partyRace?.inParty && !this.linkedChallenge) {
+        if (this.partyRace?.net && this.partyRace.createParty?.()) this.hud.openParty?.();
+      }
     });
     // CrazyGames delivers challenge links as invite params, which exist only once its SDK is up.
     const invited = takeChallenge(this.platform);
@@ -1667,10 +1670,12 @@ export class Game {
     if (input.mute) {
       // Saved with the settings so a reload stays quiet.
       const muted = !this.settings.muted;
-      this.settings = { ...this.settings, muted };
-      saveSettings(this.settings);
-      this.audio.setMuted(muted);
-      this.hud.toast(muted ? 'Sound muted · M to unmute' : 'Sound on', 'info');
+      this.applySettings({ ...this.settings, muted });
+      if (this.audio._platformMuted) {
+        this.hud.toast(muted ? 'Game muted · CrazyGames audio also muted' : 'CrazyGames host audio is muted', 'info');
+      } else {
+        this.hud.toast(muted ? 'Sound muted · M to unmute' : 'Sound on', 'info');
+      }
     }
     if (input.debug) {
       this.debugVisible = !this.debugVisible;

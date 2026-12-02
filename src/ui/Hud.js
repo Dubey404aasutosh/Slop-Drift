@@ -29,6 +29,7 @@ import { DriftBackground } from './driftBackground.js';
 
 // CrazyGames shows its own privacy policy and discourages outbound links, so the legal footer is web-only.
 const IS_CRAZY_BUILD = typeof __CRAZYGAMES_BUILD__ !== 'undefined' && __CRAZYGAMES_BUILD__;
+const IS_CG_ADS = typeof __CG_ADS__ === 'undefined' ? true : Boolean(__CG_ADS__);
 /** Hub tabs a newcomer does not see until their first finished race (setRookie). */
 const ROOKIE_HIDDEN_TABS = Object.freeze(['party', 'leaderboard', 'achievements']);
 /** Garage tabs, in order (Hud.setGarageMode). */
@@ -994,7 +995,7 @@ export class Hud {
                 <summary><i class="sdh-dot"></i><span data-p="playersTitle">Online players</span><span class="sdh-players-count sdh-num" data-p="playersCount"></span></summary>
                 <ul class="sdh-players-list"></ul>
               </details>
-              ${IS_CRAZY_BUILD ? '<div class="sdh-banner-slot" id="sd-menu-banner" aria-label="Advertisement"></div>' : ''}
+              ${IS_CRAZY_BUILD && IS_CG_ADS ? '<div class="sdh-banner-slot" id="sd-menu-banner" aria-label="Advertisement"></div>' : ''}
             </div>
             <div class="sdh-events-right">
               <div class="sdh-events-board-head">
@@ -1087,6 +1088,7 @@ export class Hud {
           ${seg('quality', 'Quality', ['Auto', ...Object.keys(QUALITY_PRESETS)].map((k) => ({ value: k, label: k })), 'Auto lowers detail by itself if the game runs slowly.')}
           ${this.mapId === 'apex' ? '' : seg('timeOfDay', 'Time of day', TIME_OF_DAY.map((k) => ({ value: k, label: cap(k) })))}
           <div class="sdh-group-label">Sound &amp; display</div>
+          ${toggle('muted', 'Mute audio', 'Or press M anywhere in game')}
           ${slider('volume', 'Volume')}
           ${slider('engineVolume', 'Engine')}
           ${slider('tyreVolume', 'Tyres')}
@@ -1862,7 +1864,7 @@ export class Hud {
 
   /** Which CrazyGames banner container should currently be active, or null when banners must stay hidden. */
   activeBannerId() {
-    if (!IS_CRAZY_BUILD || this.adBlocking || this.loadingActive || this.dialogOpen || this.checkinOpen) return null;
+    if (!IS_CRAZY_BUILD || !IS_CG_ADS || this.adBlocking || this.loadingActive || this.dialogOpen || this.checkinOpen) return null;
     if (this.screen === 'menu') {
       if (this.sub === 'leaderboard') return 'sd-banner-leaderboard';
       if (this.sub === 'achievements') return 'sd-banner-awards';
@@ -2594,6 +2596,8 @@ export class Hud {
       const group = n(key);
       if (group) group.value = String(s[key]);
     }
+    const mutedEl = n('muted');
+    if (mutedEl) mutedEl.checked = s.muted;
     n('driftAssist').checked = s.driftAssist;
     n('volume').value = String(Math.round(s.volume * 100));
     for (const key of ['engineVolume', 'tyreVolume', 'ambientVolume']) n(key).value = String(Math.round(s[key] * 100));
@@ -2624,6 +2628,8 @@ export class Hud {
       const v = n(key)?.value;
       if (v) out[key] = v;
     }
+    const mutedEl = n('muted');
+    if (mutedEl) out.muted = mutedEl.checked;
     out.driftAssist = n('driftAssist').checked;
     out.volume = Number(n('volume').value) / 100;
     for (const key of ['engineVolume', 'tyreVolume', 'ambientVolume']) out[key] = Number(n(key).value) / 100;
@@ -3032,7 +3038,7 @@ export class Hud {
         </div>
         <div class="sdh-lb-status" role="status"></div>
         <ol class="sdh-lb-list"></ol>
-        ${IS_CRAZY_BUILD ? '<div class="sdh-banner-slot sdh-banner-slot-wide" id="sd-banner-leaderboard" aria-label="Advertisement"></div>' : ''}
+        ${IS_CRAZY_BUILD && IS_CG_ADS ? '<div class="sdh-banner-slot sdh-banner-slot-wide" id="sd-banner-leaderboard" aria-label="Advertisement"></div>' : ''}
       </aside>`;
   }
 
@@ -3053,7 +3059,7 @@ export class Hud {
         </nav>
         <p class="sdh-award-tip">Tap a challenge to see how to earn it.</p>
         <div class="sdh-awards"></div>
-        ${IS_CRAZY_BUILD ? '<div class="sdh-banner-slot sdh-banner-slot-wide" id="sd-banner-awards" aria-label="Advertisement"></div>' : ''}
+        ${IS_CRAZY_BUILD && IS_CG_ADS ? '<div class="sdh-banner-slot sdh-banner-slot-wide" id="sd-banner-awards" aria-label="Advertisement"></div>' : ''}
       </aside>`;
   }
 

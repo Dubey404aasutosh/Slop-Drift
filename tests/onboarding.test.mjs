@@ -208,6 +208,31 @@ check('storage blocked: the lesson still works for the session', (() => {
     const disabledPlatform = new CrazyGamesPlatform();
     await disabledPlatform.init();
     check('disabled SDK environment isolates safely', !disabledPlatform.initialized && disabledPlatform.adsBlocked && !disabledPlatform.rewardedAvailable);
+
+    // SDK v3 async isUserAccountAvailable() and game.isInstantMultiplayer handling
+    let asyncAuthCalls = 0;
+    globalThis.window.CrazyGames.SDK = {
+      environment: 'crazygames',
+      init: async () => {},
+      game: { isInstantMultiplayer: true },
+      user: {
+        isUserAccountAvailable: async () => false,
+        addAuthListener: () => { asyncAuthCalls += 1; },
+      },
+    };
+    const noAccountPlatform = new CrazyGamesPlatform();
+    await noAccountPlatform.init();
+    noAccountPlatform.addAuthListener(() => {});
+    check('async isUserAccountAvailable() returning false disables account actions and reads isInstantMultiplayer',
+      noAccountPlatform.userAvailable === false && asyncAuthCalls === 0 && noAccountPlatform.isInstantMultiplayer === true);
+
+    globalThis.window.CrazyGames.SDK.user.isUserAccountAvailable = async () => true;
+    const yesAccountPlatform = new CrazyGamesPlatform();
+    await yesAccountPlatform.init();
+    yesAccountPlatform.addAuthListener(() => {});
+    check('async isUserAccountAvailable() returning true enables auth listener',
+      yesAccountPlatform.userAvailable === true && asyncAuthCalls === 1);
+
     if (prevWindow === undefined) delete globalThis.window;
     else globalThis.window = prevWindow;
   }

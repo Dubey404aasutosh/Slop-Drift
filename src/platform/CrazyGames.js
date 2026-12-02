@@ -33,6 +33,7 @@ export class CrazyGamesPlatform {
     // Ad blocker found or ads disabled for this player: rewarded buttons hide instead of failing silently.
     this.adsBlocked = false;
     this.adActive = false;
+    this._userAccountAvailable = null;
     this._muteListeners = new Set();
     this._authListeners = new Set();
     this._sdkAuthListener = null;
@@ -67,6 +68,18 @@ export class CrazyGamesPlatform {
       console.info('[CrazyGames] Initialized. Environment:', this.environment);
       // Detection is best effort (the docs say so); the game works either way, rewarded buttons just hide.
       Promise.resolve(this.sdk.ad?.hasAdblock?.()).then((blocked) => { if (blocked === true) { this.adsBlocked = true; this.onAdblock?.(); } }).catch(() => {});
+
+      // SDK v3 exposes user.isUserAccountAvailable() asynchronously (fallback to boolean for test mocks).
+      const accountCheck = this.sdk.user?.isUserAccountAvailable;
+      if (typeof accountCheck === 'function') {
+        try {
+          this._userAccountAvailable = Boolean(await accountCheck.call(this.sdk.user));
+        } catch {
+          this._userAccountAvailable = false;
+        }
+      } else {
+        this._userAccountAvailable = accountCheck !== undefined ? Boolean(accountCheck) : false;
+      }
 
       // Flush deferred lifecycle events if init completed after startup/menu calls.
       if (this._loadingState === 'start') {
@@ -206,9 +219,22 @@ export class CrazyGamesPlatform {
     return ADS_ENABLED && this.initialized && this.environment !== 'disabled' && !this.adsBlocked && typeof this.sdk?.ad?.requestAd === 'function';
   }
 
+  /** Whether CrazyGames ads are enabled in this build (false for Basic Launch). */
+  get adsEnabled() {
+    return ADS_ENABLED;
+  }
+
   /** Whether CrazyGames user accounts are available in this session. */
   get userAvailable() {
-    return Boolean(this.initialized && this.environment !== 'disabled' && this.sdk?.user?.isUserAccountAvailable);
+    if (!this.initialized || this.environment === 'disabled') return false;
+    if (this._userAccountAvailable !== null) return Boolean(this._userAccountAvailable);
+    const flag = this.sdk?.user?.isUserAccountAvailable;
+    return typeof flag === 'function' ? false : Boolean(flag);
+  }
+
+  /** Whether CrazyGames launched the game in instant multiplayer mode. */
+  get isInstantMultiplayer() {
+    return Boolean(this.initialized && this.environment !== 'disabled' && this.sdk?.game?.isInstantMultiplayer);
   }
 
   _normalizeUser(user) {

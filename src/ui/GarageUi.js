@@ -7,6 +7,7 @@ import { ICON } from './icons.js';
 
 // CrazyGames provides fullscreen itself and forbids in-game fullscreen buttons.
 const IS_CRAZY = typeof __CRAZYGAMES_BUILD__ !== 'undefined' && __CRAZYGAMES_BUILD__;
+const IS_CG_ADS = typeof __CG_ADS__ === 'undefined' ? true : Boolean(__CG_ADS__);
 
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export const escHtml = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ESC[c]);
@@ -634,7 +635,7 @@ export function forzaMapHubMarkup() {
               <button type="button" class="sdh-subpill" data-act="hub-tab" data-hub-tab="garage">CHANGE</button>
             </div>
           </div>
-          ${typeof __CRAZYGAMES_BUILD__ !== 'undefined' && __CRAZYGAMES_BUILD__ ? '<div class="sdh-banner-slot sdh-banner-slot-wide" id="sd-banner-map" aria-label="Advertisement"></div>' : ''}
+          ${IS_CRAZY && IS_CG_ADS ? '<div class="sdh-banner-slot sdh-banner-slot-wide" id="sd-banner-map" aria-label="Advertisement"></div>' : ''}
           <div class="sdh-forza-launch">
             <button type="button" class="sdh-btn sdh-forza-roam" data-act="forza-roam">
               ${ICON.compass || ICON.map}<span>FREE ROAM</span>

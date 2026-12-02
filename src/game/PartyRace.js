@@ -276,6 +276,10 @@ export class PartyRace {
       this.hud.openParty?.();
       return true;
     }
+    if (this.game?.platform?.isInstantMultiplayer && this.net && this.createParty()) {
+      this.hud.openParty?.();
+      return true;
+    }
     return false;
   }
 

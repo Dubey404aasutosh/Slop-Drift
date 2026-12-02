@@ -506,9 +506,14 @@ test('hud.css and apex.css enforce mobile portrait and short landscape overflow 
 
   // CrazyGames ad veil is outside .sdh-loading and Events grid maintains >=300px banner column on tablet
   const hudSrc = fs.readFileSync(path.join(rootDir, 'src/ui/Hud.js'), 'utf8');
+  const garageSrc = fs.readFileSync(path.join(rootDir, 'src/ui/GarageUi.js'), 'utf8');
   const loadingEnd = hudSrc.indexOf('</div>\n      <div class="sdh-ad-veil"');
   assert.ok(loadingEnd !== -1, 'sdh-ad-veil sits outside .sdh-loading wrapper');
   assert.ok(hudCss.includes('minmax(328px, 0.9fr)'), 'Events left panel preserves >=300px inner width for 300x250 banner');
+  assert.ok(hudSrc.includes('IS_CG_ADS') && garageSrc.includes('IS_CG_ADS'), 'all banner slots gate on IS_CG_ADS (__CG_ADS__)');
+  assert.ok(hudSrc.includes("toggle('muted', 'Mute audio'"), 'settings includes clickable mute audio toggle');
+  assert.match(hudCss, /\.sdh \.sdh-banner-slot\s*\{[\s\S]*?max-width:\s*min\(100%,\s*300px\);[\s\S]*?height:\s*250px;[\s\S]*?flex:\s*none;/);
+  assert.match(hudCss, /@media \(max-width: 760px\), \(max-height: 560px\)\s*\{[\s\S]*?\.sdh \.sdh-banner-slot,[\s\S]*?height:\s*50px;/);
 });
 
 test('Hud.applyScreen syncs banner only after panel is marked open and views updated', () => {
