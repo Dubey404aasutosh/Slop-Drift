@@ -219,6 +219,45 @@ check('mergeLesson preserves completed status from either copy', JSON.parse(merg
   check('the ad starting mutes the game', calls.includes('mute'));
   Game.prototype.setAdBlocking.call(fake, false);
   check('the ad ending unmutes it', calls.at(-1) === 'unmute');
+
+  // Calling useCloudSave / applySettings before buildMapViews (no atmosphere/car built yet) must not throw.
+  const { attachCloudStores } = await import('../src/config.js');
+  const cloudStore = memory({
+    'slop-drift-settings-v2': JSON.stringify({ units: 'mph', timeOfDay: 'sunset', quality: 'Medium' }),
+  });
+  const bootFake = {
+    disposed: false,
+    _cloudAttached: false,
+    state: 'loading',
+    map: { id: 'mussoorie' },
+    settings: { map: 'mussoorie', quality: 'Auto', timeOfDay: 'day', units: 'kmh' },
+    autoQuality: 'High',
+    platform: { dataStorage: cloudStore },
+    career: {
+      storage: memory(),
+      run: null,
+      save() {},
+      load() {},
+      progressionUnlockedIds: () => [],
+    },
+    hud: { setRecords() {}, setSettings(s) { this.lastSettings = s; }, syncGarageLightsButton() {} },
+    meta: { refreshProfile() {}, refreshAll() {}, applyLook() {} },
+    applyQuality: Game.prototype.applyQuality,
+    usesDynamicResolution: Game.prototype.usesDynamicResolution,
+    applyPixelRatio: Game.prototype.applyPixelRatio,
+    setLiveBloom() {},
+    applySettings: Game.prototype.applySettings,
+    onResize: Game.prototype.onResize,
+  };
+  let bootErr = null;
+  try {
+    Game.prototype.useCloudSave.call(bootFake);
+  } catch (err) {
+    bootErr = err;
+  } finally {
+    attachCloudStores(null);
+  }
+  check('useCloudSave applies synced settings safely before atmosphere/car are built', !bootErr && bootFake.settings.units === 'mph' && bootFake.settings.timeOfDay === 'sunset', bootErr?.message || '');
 }
 
 console.log(`\n${passes} passed, ${failures} failed`);

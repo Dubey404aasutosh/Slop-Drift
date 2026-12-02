@@ -720,36 +720,46 @@ export class Game {
       return;
     }
     this.applyQuality();
-    this.atmosphere.setTimeOfDay(this.map.id === 'tokyo' ? 'night' : (this.map.id === 'fujimi' || this.world.apex) ? 'day' : this.settings.timeOfDay);
-    if (this.world.apex) this.atmosphere.sky.material.uniforms.cloudCoverage.value = 0;
-    this.roads.setNight?.(this.atmosphere.isNight);
-    this.landmarks?.setNight(this.atmosphere.isNight, this.atmosphere.timeOfDay === 'sunset' || this.atmosphere.timeOfDay === 'dawn');
-    this.terrain?.setSun?.(this.atmosphere.sunDirection, this.atmosphere.sunColor, this.atmosphere.ambientColor);
-    if (this.atmosphere.isNight) {
-      this.water.setSun(this.atmosphere.sunDirection, this.atmosphere.sunColor, this.atmosphere.ambientColor);
-    } else {
-      this.water.setSun();
+    if (this.atmosphere) {
+      this.atmosphere.setTimeOfDay(this.map?.id === 'tokyo' ? 'night' : (this.map?.id === 'fujimi' || this.world?.apex) ? 'day' : this.settings.timeOfDay);
+      if (this.world?.apex && this.atmosphere.sky?.material?.uniforms?.cloudCoverage) {
+        this.atmosphere.sky.material.uniforms.cloudCoverage.value = 0;
+      }
     }
-    this.meta?.applyLook(this.car);
-    // At night the low beams come on by themselves; the driver can still pick high beam (H).
-    this.car.setHeadlights(this.headlightsWanted || (this.atmosphere.isNight ? 1 : 0));
-    this.car.setNight(this.atmosphere.isNight);
-    this.liveBloom?.setNight(this.atmosphere.isNight);
+    const isNight = Boolean(this.atmosphere?.isNight);
+    const timeOfDay = this.atmosphere?.timeOfDay;
+    this.roads?.setNight?.(isNight);
+    this.landmarks?.setNight?.(isNight, timeOfDay === 'sunset' || timeOfDay === 'dawn');
+    if (this.atmosphere) {
+      this.terrain?.setSun?.(this.atmosphere.sunDirection, this.atmosphere.sunColor, this.atmosphere.ambientColor);
+      if (isNight) {
+        this.water?.setSun?.(this.atmosphere.sunDirection, this.atmosphere.sunColor, this.atmosphere.ambientColor);
+      } else {
+        this.water?.setSun?.();
+      }
+    }
+    if (this.car) {
+      this.meta?.applyLook(this.car);
+      // At night the low beams come on by themselves; the driver can still pick high beam (H).
+      this.car.setHeadlights(this.headlightsWanted || (isNight ? 1 : 0));
+      this.car.setNight(isNight);
+      this.car.setNeon({ level: neonLevel(this.settings.timeOfDay) });
+    }
+    this.liveBloom?.setNight?.(isNight);
     if (this.hud) {
-      this.hud.headlightsOn = this.car.headlightsOn;
+      this.hud.headlightsOn = Boolean(this.car?.headlightsOn);
       this.hud.syncGarageLightsButton?.();
     }
-    this.car.setNeon({ level: neonLevel(this.settings.timeOfDay) });
-    this.remotePlayers?.setNeonLevel(neonLevel(this.settings.timeOfDay));
-    this.remotePlayers?.setNight?.(this.atmosphere.isNight || this.atmosphere.timeOfDay === 'sunset' || this.atmosphere.timeOfDay === 'dawn');
-    this.vehicle.setAssists(this.settings);
-    this.input.setManualShift(this.settings.transmission === 'manual');
-    this.input.setTouchSteer?.(this.settings.touchSteer);
-    this.audio.setVolume(this.settings.volume);
-    this.audio.setMix(this.settings);
-    this.audio.setMuted(this.settings.muted);
-    this.cameraRig.shakeEnabled = this.settings.cameraShake;
-    this.hud.setSettings(this.settings);
+    this.remotePlayers?.setNeonLevel?.(neonLevel(this.settings.timeOfDay));
+    this.remotePlayers?.setNight?.(isNight || timeOfDay === 'sunset' || timeOfDay === 'dawn');
+    this.vehicle?.setAssists?.(this.settings);
+    this.input?.setManualShift?.(this.settings.transmission === 'manual');
+    this.input?.setTouchSteer?.(this.settings.touchSteer);
+    this.audio?.setVolume?.(this.settings.volume);
+    this.audio?.setMix?.(this.settings);
+    this.audio?.setMuted?.(this.settings.muted);
+    if (this.cameraRig) this.cameraRig.shakeEnabled = this.settings.cameraShake;
+    this.hud?.setSettings?.(this.settings);
     this.onResize();
   }
 
@@ -1165,7 +1175,7 @@ export class Game {
     this.meta?.refreshProfile?.();
     if (!this.career.run) {
       this.career.knownUnlocks = this.career.progressionUnlockedIds();
-      if (this.meta && this.state === 'menu') {
+      if (this.meta && this.car && this.state === 'menu') {
         this.meta.refreshAll();
         this.meta.applyLook(this.car);
         this.applyActiveVehicleTuning();
@@ -2160,10 +2170,12 @@ export class Game {
   /** The graphics preset (settings.quality, or the level Auto resolved to) applied to every view. */
   applyQuality() {
     const quality = getQualityPreset(this.settings.quality, this.autoQuality);
-    this.speedBlur.uniforms.economical.value = quality.shadowMapSize === 0;
+    if (this.speedBlur?.uniforms?.economical) {
+      this.speedBlur.uniforms.economical.value = quality.shadowMapSize === 0;
+    }
     this.applyPixelRatio(quality);
     const shadows = quality.shadowMapSize > 0;
-    if (this.renderer.shadowMap.enabled !== shadows) {
+    if (this.renderer && this.renderer.shadowMap.enabled !== shadows) {
       this.renderer.shadowMap.enabled = shadows;
     }
     underglowFrame.setMaxCars(quality.underglowCars ?? 6);
@@ -2207,12 +2219,13 @@ export class Game {
 
   usesDynamicResolution() {
     return this.settings.quality === 'Auto' ||
-      (this.map.id === 'apex' && ['Low','Medium'].includes(this.settings.quality));
+      (this.map?.id === 'apex' && ['Low','Medium'].includes(this.settings.quality));
   }
 
   /** Preserve the native interface while reducing the 3D buffer under sustained load. */
   applyPixelRatio(quality = getQualityPreset(this.settings.quality, this.autoQuality)) {
-    const scale = this.usesDynamicResolution() ? this.renderScale.scale : 1;
+    if (!this.renderer) return;
+    const scale = this.usesDynamicResolution() ? (this.renderScale?.scale ?? 1) : 1;
     // Phones on Auto: one render pixel per CSS pixel at most. Their small dense screens hide the difference and
     // their GPUs are the bottleneck; a quality the player picked by hand is left alone.
     const cap = this.touchDevice && this.settings.quality === 'Auto' ? Math.min(1, quality.pixelRatio) : quality.pixelRatio;
@@ -2253,6 +2266,7 @@ export class Game {
   }
 
   onResize() {
+    if (!this.renderer || !this.root) return;
     const width = Math.max(1, this.root.clientWidth || window.innerWidth);
     const height = Math.max(1, this.root.clientHeight || window.innerHeight);
     this.renderer.setSize(width, height, false);

@@ -2023,9 +2023,9 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
   inset: 0;
   top: 0;
   width: 100%;
-  font-size: max(var(--u), 11.5px);
+  font-size: max(var(--u), 10.5px);
   padding:
-    calc(var(--hub-top-h, 10.6em) + 0.65em)
+    calc(var(--hub-top-h, 6.2em) + 0.55em)
     max(1.6em, env(safe-area-inset-right))
     max(0.8em, env(safe-area-inset-bottom))
     max(1.6em, env(safe-area-inset-left));
@@ -3713,11 +3713,11 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
   position: relative;
   display: flex;
   align-items: center;
-  gap: 0.6em;
-  width: 82%;
-  min-height: 2.5em;
-  margin-left: -2.2em;
-  padding: 0.18em 1em 0.08em 2.9em;
+  gap: 0.55em;
+  width: calc(84% + 1.4em);
+  min-height: 2.35em;
+  margin-left: -1.6em;
+  padding: 0.18em 1.05em 0.1em 2.3em;
   border: 0;
   border-left: 4px solid transparent;
   background: var(--sd-cream);
@@ -3732,9 +3732,9 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
   transition: transform 0.14s var(--snap), background 0.12s steps(2);
 }
 .sdh-home-btn > * { transform: skewX(var(--unslant)); }
-.sdh-home-ico { display: inline-grid; place-items: center; width: 1em; }
+.sdh-home-ico { display: inline-grid; place-items: center; width: 1em; flex: none; }
 .sdh-home-ico .sdh-ico { width: 0.9em; height: 0.9em; }
-.sdh-home-btn.is-primary { width: 100%; min-height: 2.2em; padding-top: 0.12em; background: var(--marigold); font-size: 2.6em; }
+.sdh-home-btn.is-primary { width: calc(100% + 1.4em); min-height: 2.15em; gap: 0.45em; padding-top: 0.12em; background: var(--marigold); font-size: 2.6em; }
 .sdh-home-chev { margin-left: auto; font: italic 800 1em/1 var(--font-display); }
 .sdh-home-btn kbd { font-size: 0.32em; font-style: normal; border-color: var(--ink); color: var(--ink); }
 .sdh-home-btn:hover, .sdh-home-btn:focus-visible { transform: skewX(var(--slant)) translateX(0.35em); border-left-color: var(--ink); }
@@ -4012,27 +4012,25 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
 
 /* ---------------------------------------------------------------- smaller screens */
 @media (max-width: 1080px) {
-  .sdh-home-view { grid-template-columns: minmax(16em, 26em) minmax(0, 1fr); }
+  .sdh-home-view { grid-template-columns: clamp(16em, 34vw, 24em) minmax(0, 1fr); }
   .sdh .sdh-forza-grid { grid-template-columns: minmax(0, 1fr); overflow-y: auto; }
   .sdh .sdh-forza-stage { min-height: 22em; }
 }
-@media (max-aspect-ratio: 1/1), (max-width: 720px) {
+@media (max-aspect-ratio: 1/1), (max-width: 539px) {
   .sdh-home-view { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(8em, 1fr) auto; overflow-y: auto; }
   .sdh-home-left { grid-area: 1 / 1; }
   .sdh-home-stage { grid-area: 2 / 1; }
   .sdh-home-foot { grid-area: 3 / 1; flex-wrap: wrap; }
   .sdh-home-car { margin-left: 0; }
+}
+@media (max-aspect-ratio: 1/1), (max-width: 720px) {
   .sdh .sdh-forza-view { grid-template-columns: minmax(0, 1fr); overflow-y: auto; }
   .sdh .sdh-forza-regions { flex-direction: row; overflow-x: auto; overflow-y: hidden; }
   .sdh .sdh-forza-region { flex: 0 0 15em; }
   .sdh .sdh-region-group { display: none; }
 }
 @media (max-height: 540px) {
-  .sdh-home-logo { font-size: 3em; }
-  .sdh-home-tag { margin: 0.3em 0 0.5em; }
-  .sdh-home-btn { font-size: 1.25em; min-height: 2.1em; }
-  .sdh-home-btn.is-primary { font-size: 1.8em; }
-  .sdh-home-region b { font-size: 1.8em; }
+  .sdh-home-region b { font-size: 1.75em; }
   .sdh-tour-title { font-size: 2.2em; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -4041,19 +4039,25 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
 .sdh .sdh-finish-body .sdh-compare { font: italic 700 1.05em/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--mist); }
 .sdh .sdh-finish-body .sdh-compare b { color: var(--chalk); font-size: 1.2em; }
 .sdh .sdh-finish-body .sdh-compare .is-good { color: var(--marigold); }
-.sdh-home-label { white-space: nowrap; }
-.sdh .sdh-home-btn { font-size: clamp(1.2em, 2.1vw, 1.75em); }
-.sdh .sdh-home-btn.is-primary { font-size: clamp(1.7em, 3.2vw, 2.6em); }
-/* Short screens (phone landscape): the bar already carries the logo, so Home keeps only the menu and footer. */
+.sdh-home-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.sdh .sdh-home-btn { font-size: clamp(1.05em, min(1.85vw, 3.2vh), 1.72em); }
+.sdh .sdh-home-btn.is-primary { font-size: clamp(1.45em, min(2.7vw, 4.7vh), 2.55em); }
+/* Short screens (desktop embeds & landscape phones): compact 1-line logo so menu, car and footer all fit cleanly. */
 @media (max-height: 540px) {
-  .sdh-home-hello, .sdh-home-logo, .sdh-home-tag, .sdh-home-region small, .sdh-home-next small, .sdh-home-stage .sdh-stage-hint { display: none; }
-  .sdh-home-view { gap: 0.4em 1em; }
-  .sdh-home-menu { gap: 0.32em; }
-  .sdh .sdh-home-btn { font-size: 1.15em; min-height: 2em; }
-  .sdh .sdh-home-btn.is-primary { font-size: 1.6em; min-height: 1.9em; }
+  .sdh-home-tag, .sdh-home-region small, .sdh-home-next small, .sdh-home-stage .sdh-stage-hint { display: none; }
+  .sdh .sdh-home-logo { flex-direction: row; align-items: baseline; gap: 0.22em; font-size: clamp(1.8em, 5.4vh, 3em); line-height: 0.92; margin: 0.05em 0 0.25em; }
+  .sdh .sdh-home-logo em { padding-left: 0; }
+  .sdh-home-view { gap: 0.4em 1.2em; }
+  .sdh-home-menu { gap: 0.34em; }
+  .sdh .sdh-home-btn { font-size: clamp(1.02em, min(1.85vw, 3.1vh), 1.45em); min-height: 2em; }
+  .sdh .sdh-home-btn.is-primary { font-size: clamp(1.38em, min(2.6vw, 4.4vh), 2em); min-height: 1.95em; }
+  .sdh .sdh-home-btn kbd { display: none; }
   .sdh-home-region b { font-size: 1.5em; }
   .sdh-home-car b { font-size: 1.2em; }
   .sdh-home-next { min-width: 12em; padding: 0.4em 1em; }
+}
+@media (max-height: 450px) {
+  .sdh-home-hello { display: none; }
 }
 @media (max-height: 540px) {
   .sdh .sdh-forza-view { grid-template-columns: minmax(0, 1fr); overflow-y: auto; gap: 0.6em; }
@@ -4240,7 +4244,7 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
 .sdh-hub-settings .sdh-ico { width: 1.1em; height: 1.1em; }
 .sdh-hub-settings:hover { background: var(--marigold); border-color: var(--marigold); color: var(--ink); }
 .sdh .sdh-hub-pills .sdh-fs { color: var(--chalk); }
-.sdh-home-btn.is-minor { width: 62%; min-height: 2em; background: rgba(237, 230, 211, 0.12); color: var(--chalk); font-size: clamp(1em, 1.6vw, 1.3em) !important; box-shadow: none; }
+.sdh-home-btn.is-minor { width: calc(64% + 1.4em); min-height: 2em; background: rgba(237, 230, 211, 0.14); color: var(--chalk); font-size: clamp(0.95em, min(1.5vw, 2.5vh), 1.3em) !important; box-shadow: none; }
 .sdh-home-btn.is-minor:hover { background: var(--sd-cream); color: var(--ink); }
 @media (max-width: 1250px) { .sdh-hub-settings span { display: none; } }
 
@@ -4348,10 +4352,11 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
 .sdh .sdh-toggle input:checked::after { background: var(--ink); }
 .sdh .sdh-xp-total { color: var(--chalk); }
 /* Home: the logo shrinks with window height so the menu, Settings and footer always fit. */
-.sdh .sdh-home-logo { font-size: clamp(2.6em, min(7vw, 9.5vh), 6.2em); }
-.sdh .sdh-home-tag { margin: 0.5em 0 min(1em, 1.6vh); }
+.sdh .sdh-home-logo { font-size: clamp(2.2em, min(6.6vw, 8.6vh), 6em); }
+.sdh .sdh-home-tag { margin: 0.45em 0 min(0.9em, 1.5vh); }
 .sdh .sdh-home-menu { gap: min(0.5em, 0.9vh); }
-.sdh .sdh-home-left { max-height: 100%; overflow: hidden; }
+.sdh .sdh-home-left { max-height: 100%; overflow: visible; }
+.sdh .sdh-home-foot { padding-bottom: 0.4em; }
 .sdh .sdh-overview { outline: 0; border: 0; background-color: rgba(10, 10, 11, 0.6); box-shadow: inset 0 0 0 1px var(--sd-edge); }
 
 /* ---------------------------------------------------------------- Results v2: race result card on the right, replay plays on the left */
@@ -5298,58 +5303,6 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
     overflow: hidden;
   }
 
-  /* Home v2 portrait stack */
-  .sdh .sdh-home-view {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.8em;
-    align-content: start;
-    overflow-y: auto;
-    overflow-x: hidden;
-    -webkit-overflow-scrolling: touch;
-  }
-  .sdh .sdh-home-left {
-    overflow: visible;
-    gap: 0.5em;
-    padding-right: 0;
-  }
-  .sdh .sdh-home-right {
-    justify-self: stretch;
-    align-self: start;
-  }
-  .sdh .sdh-home-tag,
-  .sdh .sdh-home-hello {
-    letter-spacing: 0.12em;
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
-  .sdh .sdh-home-logo {
-    font-size: clamp(2.1em, 11vw, 3.2em);
-    line-height: 0.94;
-    overflow-wrap: anywhere;
-  }
-  .sdh .sdh-home-btn,
-  .sdh .sdh-home-btn.is-minor {
-    width: 100%;
-    max-width: 100%;
-    margin-left: 0;
-    padding: 0.34em 0.9em;
-    transform: none;
-    font-size: clamp(1.05em, 4.2vw, 1.3em) !important;
-    min-height: 2.2em;
-  }
-  .sdh .sdh-home-btn > *,
-  .sdh .sdh-home-btn.is-veteran::after {
-    transform: none;
-  }
-  .sdh .sdh-home-btn:hover,
-  .sdh .sdh-home-btn:focus-visible,
-  .sdh .sdh-home-btn:active {
-    transform: none;
-  }
-  .sdh .sdh-home-btn.is-primary {
-    font-size: clamp(1.35em, 5.5vw, 1.75em) !important;
-    min-height: 2.15em;
-  }
   .sdh .sdh-home-next {
     min-width: 0;
     width: 100%;
@@ -5571,10 +5524,10 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
   .sdh .sdh-panel-party-results .sdh-finish-foot { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Short phone landscape screens */
+/* Short screens (desktop embeds & landscape phones) */
 @media (max-height: 540px) {
   .sdh[data-screen="menu"] .sdh-panel-menu {
-    padding-top: calc(var(--hub-top-h, 5.4em) + 0.4em);
+    padding-top: calc(var(--hub-top-h, 4.2em) + 0.45em);
     padding-bottom: max(0.45em, env(safe-area-inset-bottom));
   }
   .sdh .sdh-hub-top {
@@ -5590,40 +5543,46 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
   .sdh .sdh-home-view {
     overflow-y: auto;
     overflow-x: hidden;
+    scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
   }
+  .sdh .sdh-home-view::-webkit-scrollbar,
+  .sdh .sdh-home-left::-webkit-scrollbar { display: none; }
   .sdh .sdh-home-left {
     overflow-y: auto;
     overflow-x: hidden;
+    scrollbar-width: none;
     max-height: 100%;
-    padding-right: 0.25em;
-    gap: 0.4em;
+    margin-left: -1.8em;
+    padding: 0.1em 0.4em 0.25em 1.8em;
+    gap: 0.28em;
   }
-  .sdh .sdh-home-logo { font-size: clamp(1.7em, 4.2vw, 2.4em); }
-  .sdh .sdh-home-tag,
-  .sdh .sdh-home-hello { letter-spacing: 0.14em; }
-  .sdh .sdh-home-btn,
-  .sdh .sdh-home-btn.is-minor {
-    width: 100%;
-    margin-left: 0;
-    padding: 0.25em 0.85em;
-    transform: none;
-    font-size: 1.02em !important;
-    min-height: 2em;
+  .sdh .sdh-home-hello {
+    font-size: 0.8em;
+    letter-spacing: 0.2em;
   }
-  .sdh .sdh-home-btn > *,
-  .sdh .sdh-home-btn.is-veteran::after { transform: none; }
-  .sdh .sdh-home-btn:hover,
-  .sdh .sdh-home-btn:focus-visible,
-  .sdh .sdh-home-btn:active { transform: none; }
+  .sdh .sdh-home-btn {
+    width: calc(86% + 1.2em);
+    max-width: calc(100% + 1.2em);
+    margin-left: -1.4em;
+    padding: 0.16em 0.9em 0.1em 2em;
+    font-size: clamp(1em, min(1.8vw, 3.05vh), 1.38em) !important;
+    min-height: 1.92em;
+  }
   .sdh .sdh-home-btn.is-primary {
-    font-size: 1.4em !important;
+    width: calc(100% + 1.2em);
+    font-size: clamp(1.32em, min(2.45vw, 4.1vh), 1.9em) !important;
     min-height: 1.9em;
+  }
+  .sdh .sdh-home-btn.is-minor {
+    width: calc(64% + 1.2em);
+    font-size: clamp(0.88em, min(1.45vw, 2.4vh), 1.12em) !important;
+    min-height: 1.82em;
   }
   .sdh .sdh-home-next {
     min-width: 0;
     max-width: 100%;
-    padding: 0.6em 0.75em;
+    padding: 0.55em 0.85em 0.5em 1.1em;
   }
 
   .sdh .sdh-forza-grid { overflow-y: auto; overflow-x: hidden; }
@@ -5666,10 +5625,14 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
   .sdh .sdh-checkin-grand { font-size: 0.88em; }
 }
 
-/* Landscape phones wide enough for 2-column HUD menus & 4x2 check-in grid */
+/* Landscape phones & embeds wide enough for 2-column HUD menus & 4x2 check-in grid */
 @media (max-height: 540px) and (min-width: 540px) {
   .sdh .sdh-home-view {
-    grid-template-columns: minmax(14em, 1.05fr) minmax(0, 0.95fr);
+    grid-template-columns: clamp(16em, 34vw, 24em) minmax(0, 1fr);
+    overflow: visible;
+  }
+  .sdh .sdh-home-foot {
+    padding-bottom: 0.4em;
   }
   .sdh .sdh-forza-grid {
     grid-template-columns: minmax(14em, 1fr) minmax(0, 1.05fr);
@@ -5766,13 +5729,50 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
   .sdh .sdh-hub-tab { font-size: 0.9em; padding: 0.4em 0.65em 0.3em; }
 }
 
-/* ---- Home on portrait: menu up top, car in the middle, the cards at the bottom */
-@media (max-aspect-ratio: 1/1) {
-  .sdh .sdh-home-logo { font-size: 2.6em; }
-  .sdh .sdh-home-btn { width: 100%; }
-  .sdh .sdh-home-btn.is-minor { width: 60%; }
-  .sdh-home-foot { gap: 0.6em; }
+/* ---- Home on portrait or ultra-narrow (<540px): menu up top, car in the middle, cards at bottom */
+@media (max-aspect-ratio: 1/1), (max-width: 539px) {
+  .sdh .sdh-home-view {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(8em, 1fr) auto;
+    gap: 0.65em;
+    align-content: stretch;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .sdh .sdh-home-view::-webkit-scrollbar { display: none; }
+  .sdh .sdh-home-left {
+    margin-left: 0;
+    padding: 0;
+    overflow: visible;
+    gap: 0.35em;
+  }
+  .sdh .sdh-home-logo { font-size: clamp(2.1em, 10vw, 3em); line-height: 0.92; flex-direction: column; margin: 0.05em 0; }
+  .sdh .sdh-home-tag,
+  .sdh .sdh-home-hello { letter-spacing: 0.14em; white-space: normal; overflow-wrap: anywhere; }
+  .sdh .sdh-home-btn {
+    width: 88%;
+    max-width: 100%;
+    margin-left: -0.65em;
+    padding: 0.28em 0.9em 0.2em 1.45em;
+    font-size: clamp(1.02em, 3.8vw, 1.3em) !important;
+    min-height: 2.15em;
+  }
+  .sdh .sdh-home-btn.is-primary {
+    width: calc(100% + 0.65em);
+    font-size: clamp(1.3em, 5vw, 1.75em) !important;
+    min-height: 2.15em;
+  }
+  .sdh .sdh-home-btn.is-minor {
+    width: 62%;
+    font-size: clamp(0.92em, 3.3vw, 1.15em) !important;
+    min-height: 2em;
+  }
   .sdh .sdh-home-next { min-width: 0; max-width: none; width: 100%; }
+  .sdh .sdh-home-next-meta,
+  .sdh .sdh-home-next-name { min-width: 0; overflow-wrap: anywhere; }
+  .sdh-home-foot { gap: 0.6em; padding-bottom: 0.45em; }
   .sdh-home-region small { display: none; }
 }
 
@@ -5814,7 +5814,7 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
   .sdh .sdh-garage-view .sdh-garage-left { order: 1; }
   .sdh .sdh-garage-view .sdh-garage-stage { order: 2; position: relative; inset: auto; min-height: 13em; }
   .sdh .sdh-garage-view .sdh-car-hero { font-size: 1.8em; line-height: 0.9; }
-  .sdh-home-view { overflow: hidden; }
+  .sdh-home-view { overflow-y: auto; overflow-x: hidden; }
   .sdh-home-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "next next" "region car"; align-items: end; gap: 0.5em; }
   .sdh .sdh-home-next { grid-area: next; }
   .sdh-home-region { grid-area: region; }

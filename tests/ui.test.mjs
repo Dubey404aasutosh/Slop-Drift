@@ -519,6 +519,8 @@ test('hud.css and apex.css enforce mobile portrait and short landscape overflow 
   // Short phone landscape menu scrolling & side-by-side layout when wide enough
   assert.match(tail, /@media \(max-height: 540px\)[\s\S]*?\.sdh \.sdh-home-left[\s\S]*?overflow-y:\s*auto;/);
   assert.match(tail, /@media \(max-height: 540px\) and \(min-width: 540px\)/);
+  assert.match(tail, /@media \(max-aspect-ratio: 1\/1\), \(max-width: 539px\)[\s\S]*?\.sdh \.sdh-home-view[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1fr\)/);
+  assert.doesNotMatch(hudCss, /@media \(max-height: 540px\)\s*\{[^}]*\.sdh-home-logo[^}]*display:\s*none/);
 
   // Overlay containment in apex.css
   assert.ok(apexCss.includes('max-width:min(320px,calc(100vw - 24px))'), 'apex photo panel caps width within narrow mobile screens');
