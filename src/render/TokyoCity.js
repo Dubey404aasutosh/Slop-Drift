@@ -6,6 +6,7 @@ import { createRandom } from '../world/noise.js';
 import { FLOOR_NAMES, FLOOR_RISE } from '../world/Tokyo.js';
 import { buildSectorMap, sectorIdAt, sectorsForSolid } from '../world/tokyoSectors.js';
 import { CityBatch, cityColors, reflectionTexture, signTexture } from './tokyoKit.js';
+import { createPlacementRegistry, registerProp, auditRoadIntrusions as auditPlacementIntrusions } from '../world/tokyoPlacement.js';
 
 const towerUrl=new URL('../assets/maps/tokyo-tower.glb',import.meta.url).href;
 const facades={
@@ -152,6 +153,7 @@ export class TokyoCity {
     this.materials=[];this.textures=[];this.sources=[];this.slots=[];this.solid=[];this.time=0;
     this.lots=new Map();this.junctionSites=[];this.gapStats={sealed:0,cross:0,corners:0,signals:0,crossings:0,shops:0,wide:0,shopMiss:0};
     this.world.tokyoPavements=[];
+    this.placement=createPlacementRegistry();
     this.concrete=this.material({color:0xffffff,roughness:.78});
     this.steel=this.material({color:0xffffff,roughness:.39,metalness:.54});
     this.lit=this.material({color:0xffffff},true);
@@ -348,6 +350,7 @@ export class TokyoCity {
       const f=r.frameAt(s,{});
       if(Math.abs(f.y)>1.6||!this.clearsRoads(f,off,.7,.7,10,r)){prev=null;continue;}
       const base={...f};
+      registerProp(this.placement,{x:base.x+off*base.rx,z:base.z+off*base.rz,radius:.12,height:9.2,category:'utility-pole',baseY:base.y});
       this.part(base,0,off,4.6,.20,9.2,.20,this.concrete,0x64615a,'round');
       this.part(base,0,off,7.7,.12,.14,2.5,this.steel,0x4a4640);
       this.part(base,0,off,8.25,.12,.14,2.0,this.steel,0x4a4640);
@@ -787,6 +790,7 @@ export class TokyoCity {
         }
         if(mid.y>=-1.8 && s%45===0){
           const side=s%90===0?1:-1;
+          registerProp(this.placement,{x:mid.x+side*(roadWidth+1.6)*mid.rx,z:mid.z+side*(roadWidth+1.6)*mid.rz,radius:.1,height:8.9,category:'street-lamp',baseY:mid.y});
           this.part(mid,0,side*(roadWidth+1.6),4.45,.18,8.9,.18,this.steel,0xaeb0aa);
           this.part(mid,0,side*roadWidth,8.8,.17,.18,3.4,this.steel);
           this.part(mid,0,side*(roadWidth-.9),8.6,.55,.13,1.6,this.lit,0xffdfb7);
@@ -1227,9 +1231,11 @@ export class TokyoCity {
       for(const t of [-1,1]){
         this.part(pf,t*1.9,1.65,.46,.14,.92,.14,this.steel,0x555a5d,'round');
         this.part(pf,t*1.9,1.65,.8,.11,.13,.11,this.lit,0xffe0a8);
+        registerProp(this.placement,{x:pf.x+t*1.9*pf.tx+1.65*pf.rx,z:pf.z+t*1.9*pf.tz+1.65*pf.rz,radius:.1,height:.92,category:'corner-furniture',baseY:pf.y});
       }
       if(rand()>.55){
         this.part(pf,1.7,1.65,1.9,.11,3.7,.11,this.steel,0x5d6264,'round');
+        registerProp(this.placement,{x:pf.x+1.7*pf.tx+1.65*pf.rx,z:pf.z+1.7*pf.tz+1.65*pf.rz,radius:.06,height:3.7,category:'corner-furniture',baseY:pf.y});
         this.part(pf,1.7,1.65,3.75,.7,.7,.07,this.steel,0xc7d0d0);
         this.part(pf,1.7,1.65,3.75,.58,.58,.03,this.steel,0x6d7b80);
         this.part(pf,1.7,1.65,4.15,.1,.5,.1,this.steel,0x4c5052);
@@ -1279,6 +1285,7 @@ export class TokyoCity {
         if(this.signalKeys.has(key))continue;
         this.signalKeys.add(key);
         this.part(f,0,pole,2.9,.17,5.8,.17,this.steel,0x5b6064,'round');
+        registerProp(this.placement,{x:f.x+pole*f.rx,z:f.z+pole*f.rz,radius:.09,height:5.8,category:'traffic-signal',baseY:f.y});
         this.part(f,0,pole,.28,.34,.56,.34,this.concrete,0x767970);
         const head=side*half*.42;
         this.part(f,0,(pole+head)/2,5.74,.13,.11,Math.abs(pole-head),this.steel,0x555a5e);
@@ -1437,6 +1444,7 @@ export class TokyoCity {
       if(![-span,span].every(side=>this.clearsRoads(f,side,.55,.55,7)))continue;
       for(const side of [-span,span]){
         this.part(f,0,side,3.7,.5,7.4,.5,this.steel,0x443e43);
+        registerProp(this.placement,{x:f.x+side*f.rx,z:f.z+side*f.rz,radius:.2,height:7.4,category:'gateway-post',baseY:f.y});
         this.block(f,0,side,0,.5,7.4,.5);
         this.part(f,0,side,4.4,.54,4.7,.54,this.lit,color);
       }
@@ -1583,6 +1591,7 @@ export class TokyoCity {
       if(f.y<4)continue;
       for(const side of [-1,1]){
         this.part(f,0,side*8.5,4.55,.34,6.5,.34,this.steel,0x7d8488);
+        registerProp(this.placement,{x:f.x+side*8.5*f.rx,z:f.z+side*8.5*f.rz,radius:.25,height:7.8,category:'gantry-post',baseY:f.y,exceptRoadId:roads[3].id});
         this.part(f,0,side*8.5,1.36,.7,.16,.7,this.concrete,0x8e918e);
       }
       this.part(f,0,0,7.65,.42,.42,17.4,this.steel,0x8b9298);
@@ -1607,6 +1616,7 @@ export class TokyoCity {
         // parapet. They used to sit 1.9 m outboard of the deck and float.
         const p=at(f,0,side*8.1);
         const top=16-8*Math.abs(Math.sin((s-1350)*Math.PI/140));
+        registerProp(this.placement,{x:p.x,z:p.z,radius:.13,height:top,category:'catenary-pole',baseY:p.y,exceptRoadId:roads[3].id});
         this.part(f,0,side*8.1,top/2,.11,top,.11,this.steel,0xe5d5ac);
         this.kit.put('lamp',this.lit,p.x,p.y+top,p.z,.4,.4,.4,0,0xffd69b);
       }
@@ -1638,6 +1648,7 @@ export class TokyoCity {
       const f=roads[0].frameAt(3700+i*7,{});
       const slot=at(f,0,-14),q={};
       if(roads.some(other=>other.id!==0&&other.locate(slot.x,slot.z,q,0)&&Math.abs(q.y)<3&&q.distance<q.halfWidth+4))continue;
+      registerProp(this.placement,{x:slot.x,z:slot.z,radius:2.2,height:1.5,category:'meet-car',baseY:f.y});
       this.part(f,0,-15,-.08,7.2,.25,11,this.concrete,0x78787d);
       // Register the apron with the ground sampler like the alley and corner
       // platforms: without this the slab is visible but the wheels fall to the
@@ -1706,16 +1717,24 @@ export class TokyoCity {
     for(const entry of sectors.values()){
       for(const key of ['instances','solids','crossingSolids','glows','slots','stops','drift'])totals[key]+=entry[key];
     }
+    const roadIntrusions=this.auditRoadIntrusions(0);
     this.sectorAudit={
       totals,
       sectors:[...sectors.values()].sort((a,b)=>a.sector.localeCompare(b.sector)),
       batches:{city,parking},
       outsideSamples:[...city.outsideSamples,...(parking?.outsideSamples||[])],
+      roadIntrusions:{count:roadIntrusions.length,first:roadIntrusions.slice(0,10)},
     };
     return this.sectorAudit;
   }
+  // Height-aware, all-roads clearance over every registered prop footprint.
+  // Uses the same probe rule as clearsRoads() but reports instead of gating.
+  auditRoadIntrusions(margin=0){
+    return auditPlacementIntrusions(this.placement,this.world.roads,{margin});
+  }
   sectorReport(){
-    return {map:this.sectorMap,audit:this.sectorAudit||this.refreshSectorAudit()};
+    const audit=this.sectorAudit||this.refreshSectorAudit();
+    return {map:this.sectorMap,audit,roadIntrusions:audit.roadIntrusions};
   }
   setQuality(q){this.radius=q?.shadowMapSize===0?420:650;}
   update(pos,dt=0,night=true,driver=pos){
