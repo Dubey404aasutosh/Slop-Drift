@@ -258,7 +258,7 @@ if (!collisionPass) pass = false;
 
 const md = [];
 md.push('# Accepted-sector regression - Phase 4 stitch', '');
-md.push(`Generated ${new Date().toISOString()} · mode \`${MODE}\` · profile High 1280×720 (same as acceptance).`);
+md.push(`Generated ${new Date().toISOString()} · mode \`${MODE}\`${MODE === 'compare' ? ' (data from the last full re-survey)' : ''} · profile High 1280×720 (same as acceptance).`);
 md.push('');
 md.push('Gate: top and overview draw calls and triangles within **±5%** (two-sided); the');
 md.push('FR-003 drive probe (1.05 m radius at wheel height) finds no obstacle, barrier,');

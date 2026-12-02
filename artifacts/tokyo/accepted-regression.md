@@ -1,6 +1,6 @@
 # Accepted-sector regression - Phase 4 stitch
 
-Generated 2026-12-02T15:36:02.379Z · mode `compare` · profile High 1280×720 (same as acceptance).
+Generated 2026-12-02T15:38:34.192Z · mode `compare` (data from the last full re-survey) · profile High 1280×720 (same as acceptance).
 
 Gate: top and overview draw calls and triangles within **±5%** (two-sided); the
 FR-003 drive probe (1.05 m radius at wheel height) finds no obstacle, barrier,
