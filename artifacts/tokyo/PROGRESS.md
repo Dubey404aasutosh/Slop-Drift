@@ -13,7 +13,7 @@ removed globally, so this file is the source of truth for what has actually ship
 
 ## Accepted sectors (verdicts in `artifacts/tokyo/sectors/<ID>/verdict.md`)
 
-C10, C11, D11, D12, C12, D10, E10, E12, F12, F13, G13, H13, F11, F10, G11, G12, H12, H11, E11, G10, G09, H10, F09 — twenty-three sectors (21 active + the E11 and H10 backdrops).
+C10, C11, D11, D12, C12, D10, E09, E10, E12, F12, F13, G13, H13, F11, F10, G11, G12, H12, H11, E11, G10, G09, H10, F09 — twenty-four sectors (22 active + the E11 and H10 backdrops).
 
 F11 joins the set as the north rim of the accepted F12 frontage: 11 stations on
 the Grand Tokyo Tour (23.8 m in-sector), 0 obstacle hits, 0 barriers, 0 gaps,
@@ -287,7 +287,7 @@ records the exact `top` and `overview` poses.
 
 ## Still to do
 
-- Phase 1 is complete: twenty-three sectors accepted (21 active + E11 and H10
+- Phase 1 is complete: twenty-four sectors accepted (22 active + E11 and H10
   backdrops), all
   19 junction corners paved, regression gate green, FR-003 and void evidence recorded.
 - Phase 2 is complete (`027c4bc`): luminance-keyed facade emissive, night tiers,
@@ -316,4 +316,17 @@ records the exact `top` and `overview` poses.
   top and 414 / 434,882 overview; the 35-seam stitch is 5,425/5,425 covered,
   0 voids, 0 sinks; FR-003 9,037/9,037 solids, 214/214 colliders. Its other
   edges face unbuilt E09/F08.
-- Beyond that: the remaining 95 active sectors still need individual passes.
+- E09 is accepted as the Minato landmark ground (Tokyo Tower forecourt and the
+  open night plaza): no source change, two seams (`x@640 E09/F09`,
+  `z@-640 E09/E10`). 261 stations on three roads, 0 obstacle hits, 0 barriers,
+  0 wheel-line gaps, 0 height mismatches, 0.00 m sink, 0 off-road, 10 slots
+  with 0 blocked; 289/289 void rays hit (180 coarse ground at -0.35 m, 38 base
+  floor at -0.38 m, built surfaces to 92.28 m), 0 voids, 0 sinks; top
+  449 / 361,932, overview 448 / 371,528. The 25 clear sightline points from 430
+  stations are all the designed tower forecourt/plaza seen down the open
+  ground from the circuit approach and the underpass; the plaza is enclosed by
+  kerbs, low walls and frontage, and the street corridors are dense and
+  continuous. The 24-sector regression is PASS; the 37-seam stitch is
+  5,735/5,735 covered, 0 voids, 0 sinks; FR-003 9,037/9,037 solids, 214/214
+  colliders. Its other edges face unbuilt D09/E08.
+- Beyond that: the remaining 94 active sectors still need individual passes.

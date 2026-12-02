@@ -1,6 +1,6 @@
-# Accepted-sector regression - 23 sectors
+# Accepted-sector regression - 24 sectors
 
-Generated 2026-12-02T21:12:02.034Z · mode `compare` (data from the last full re-survey) · profile High 1280×720 (same as acceptance).
+Generated 2026-12-02T21:28:03.539Z · mode `accept` · profile High 1280×720 (same as acceptance).
 
 Gate: top and overview draw calls and triangles within **±5%** (two-sided); the
 FR-003 drive probe (1.05 m radius at wheel height) finds no obstacle, barrier,
@@ -29,6 +29,7 @@ Every number is from a fixed survey pose, so runs are comparable:
 | D10 | 383 → 382 | -0.3% | 408,066 → 408,042 | -0.0% | 515 → 517 | +0.4% | 475,786 → 475,930 | +0.0% |
 | D11 | 503 → 500 | -0.6% | 476,420 → 476,324 | -0.0% | 486 → 486 | +0.0% | 443,138 → 443,246 | +0.0% |
 | D12 | 397 → 397 | +0.0% | 376,908 → 376,884 | -0.0% | 525 → 525 | +0.0% | 479,540 → 479,732 | +0.0% |
+| E09 | 449 → 449 | +0.0% | 361,932 → 361,932 | +0.0% | 448 → 448 | +0.0% | 371,528 → 371,528 | +0.0% |
 | E10 | 377 → 378 | +0.3% | 373,714 → 373,752 | +0.0% | 443 → 446 | +0.7% | 429,758 → 430,154 | +0.1% |
 | E11 | 259 → 259 | +0.0% | 330,212 → 330,212 | +0.0% | 359 → 359 | +0.0% | 388,290 → 388,290 | +0.0% |
 | E12 | 321 → 321 | +0.0% | 318,080 → 318,044 | -0.0% | 376 → 376 | +0.0% | 402,910 → 402,910 | +0.0% |
@@ -57,6 +58,7 @@ Every number is from a fixed survey pose, so runs are comparable:
 | D10 | 190 | 0 | 0 | 0 | 0 | 0.00 m | 0 | 11 | 0.00 m |
 | D11 | 236 | 0 | 0 | 0 | 0 | 0.00 m | 0 | 5 | 0.00 m |
 | D12 | 233 | 0 | 0 | 0 | 0 | 0.00 m | 0 | 13 | 0.00 m |
+| E09 | 261 | 0 | 0 | 0 | 0 | 0.00 m | 0 | 10 | 0.00 m |
 | E10 | 165 | 0 | 0 | 0 | 0 | 0.00 m | 0 | 0 | 0.00 m |
 | E11 | 0 | 0 | 0 | 0 | 0 | 0.00 m | 0 | 0 | 0.00 m |
 | E12 | 164 | 0 | 0 | 0 | 0 | 0.00 m | 0 | 10 | 0.00 m |
@@ -85,6 +87,7 @@ Every number is from a fixed survey pose, so runs are comparable:
 | D10 | 2,574 → 2,580 | +0.2% | 186 → 186 | +0.0% | 47 → 48 | +2.1% | 19/19 | 0 | 8,923/8,923 |
 | D11 | 2,443 → 2,431 | -0.5% | 164 → 164 | +0.0% | 62 → 60 | -3.2% | 19/19 | 0 | 8,923/8,923 |
 | D12 | 2,710 → 2,710 | +0.0% | 190 → 190 | +0.0% | 46 → 46 | +0.0% | 19/19 | 0 | 8,923/8,923 |
+| E09 | 2,966 → 2,966 | +0.0% | 185 → 185 | +0.0% | 58 → 58 | +0.0% | 19/19 | 0 | 9,037/9,037 |
 | E10 | 2,132 → 2,139 | +0.3% | 131 → 131 | +0.0% | 64 → 63 | -1.6% | 19/19 | 0 | 8,923/8,923 |
 | E11 | 50 → 50 | +0.0% | 6 → 6 | +0.0% | 0 → 0 | +0.0% | 19/19 | 0 | 8,923/8,923 |
 | E12 | 2,049 → 2,049 | +0.0% | 160 → 160 | +0.0% | 39 → 39 | +0.0% | 19/19 | 0 | 8,923/8,923 |
@@ -144,7 +147,7 @@ deliberate content drops.
 
 ## Stitch
 
-- 33 seams · 5,115 rays · 5,115 covered · 0 voids · 0 sinks at 10 m spacing, offsets 0 / -9 / 9 / -19 / 19 m across each seam; surface y -1.37 … 111.63.
+- 35 seams · 5,425 rays · 5,425 covered · 0 voids · 0 sinks at 10 m spacing, offsets 0 / -9 / 9 / -19 / 19 m across each seam; surface y -1.37 … 111.63.
 - Lowest surface: Tokyo Bay sheen at (1440, 329), y -1.37 — water, not a sink; highest: Mesh at y 111.63.
 - `stitch-top.jpg` and `stitch-overview.jpg` cover the accepted union; the per-seam table is in `stitch-probe.md`.
 
@@ -160,6 +163,7 @@ Map-wide scene stills, benchmarks and the drive-line sweep are recorded in `phas
 - **D10 — PASS**
 - **D11 — PASS**
 - **D12 — PASS**
+- **E09 — PASS**
 - **E10 — PASS**
 - **E11 — PASS**
 - **E12 — PASS**

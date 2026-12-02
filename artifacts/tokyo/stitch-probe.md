@@ -1,13 +1,13 @@
-# Stitch probe - 23 accepted sectors
+# Stitch probe - 24 accepted sectors
 
-Profile High 1280x720 · 35 seams · 10 m along the seam · offsets 0, -9, 9, -19, 19 m · from y 300 · 2026-12-02T21:13:05.599Z
+Profile High 1280x720 · 37 seams · 10 m along the seam · offsets 0, -9, 9, -19, 19 m · from y 300 · 2026-12-02T21:29:10.472Z
 
 The per-sector void grids stop 19 m short of every edge. This probe walks
 every seam between two accepted sectors at 10 m spacing and casts down at
 0, ±9 and ±19 m across it, so the unprobed boundary band is covered. A cell
 is a void when no visible surface answers; a sink is a top surface below -1.5 m.
 
-**35 seams · 5425 rays · 5425 covered · 0 voids · 0 sinks · y -1.37 … 111.63**
+**37 seams · 5735 rays · 5735 covered · 0 voids · 0 sinks · y -1.37 … 111.63**
 
 Lowest surface: Tokyo Bay sheen (MeshBasicMaterial) at (1440, 329), y -1.37.
 Highest surface: Mesh (MeshStandardMaterial) at (1430, -19), y 111.63.
@@ -25,6 +25,8 @@ The harbour sheen is water and is expected below 0 m; only a surface below the s
 | z @ 0 | D11 / D12 | 6 | 532 | 155 | 155 | 0 | 0 | -0.38 … 95.01 |
 | x @ 320 | D11 / E11 | 8 | 594 | 155 | 155 | 0 | 0 | -0.38 … 92.88 |
 | x @ 320 | D12 / E12 | 10 | 617 | 155 | 155 | 0 | 0 | -0.38 … 110.06 |
+| z @ -640 | E09 / E10 | 10 | 630 | 155 | 155 | 0 | 0 | -0.38 … -0.35 |
+| x @ 640 | E09 / F09 | 11 | 653 | 155 | 155 | 0 | 0 | -0.38 … 86.78 |
 | z @ -320 | E10 / E11 | 6 | 582 | 155 | 155 | 0 | 0 | -0.35 … 100.19 |
 | x @ 640 | E10 / F10 | 7 | 582 | 155 | 155 | 0 | 0 | -0.38 … 77.64 |
 | z @ 0 | E11 / E12 | 4 | 457 | 155 | 155 | 0 | 0 | -0.38 … -0.38 |

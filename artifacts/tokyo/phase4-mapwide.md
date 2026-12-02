@@ -103,3 +103,23 @@ The integrated evidence was re-measured at the 23-sector state:
   `x@960 F09/G09` (−0.35 … 111.3), 155 rays each; its other edges face
   unbuilt E09/F08. The union plates are unchanged at 2,405 / 1,296,892 (top)
   and 3,743 / 1,807,468 (overview), because F09 adds no geometry.
+
+## E09 addendum (24 sectors)
+
+E09 was accepted after the F09 addendum. It also adds no source change, so the
+road sweep and the parkade/roam benchmark poses are unchanged in coverage.
+The integrated evidence was re-measured at the 24-sector state:
+
+- regression `compare` → **overall PASS** for 24 sectors; E09 449 / 361,932 top
+  and 448 / 371,528 overview, frozen at those counts. The H10-era neighbour
+  deltas remain (E10 +0.3% top draws, +0.7% overview draws, +0.1% overview
+  triangles, content +0.3% instances / −1.6% glows; G10, H11 and F10 unchanged
+  from the F09 record); all are inside the ±5% gate.
+- FR-003: **9,037 / 9,037** indexed solids, 8,758 answer as themselves, 279
+  masked, **0** no answer; **214 / 214** declared colliders answer;
+  `physicalCount === solidCount === 9,037`.
+- stitch: **37 seams · 5,735 / 5,735 rays covered · 0 voids · 0 sinks**
+  (y −1.37 … 111.63). E09 adds `x@640 E09/F09` (−0.38 … 86.78) and
+  `z@−640 E09/E10` (−0.38 … −0.35), 155 rays each; its other edges face
+  unbuilt D09/E08. The union plates are unchanged at 2,405 / 1,296,892 (top)
+  and 3,743 / 1,807,468 (overview), because E09 adds no geometry.
