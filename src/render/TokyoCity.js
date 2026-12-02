@@ -32,7 +32,7 @@ const yawOf=f=>Math.atan2(-f.tz,f.tx);
 // Weathered concrete-block walls for the service alleys and corner compounds.
 // Cinder courses, damp staining and a couple of patched panels keep the backs
 // of the city from reading as untextured grey slabs.
-function wallTexture(){
+function wallTexture(aniso=4){
   const c=document.createElement('canvas');c.width=256;c.height=256;
   const ctx=c.getContext('2d'),rand=createRandom(3187);
   ctx.fillStyle='#55544f';ctx.fillRect(0,0,256,256);
@@ -61,7 +61,7 @@ function wallTexture(){
     ctx.fillRect(x,y,1+rand()*3,1+rand()*8);
   }
   const tex=new T.CanvasTexture(c);
-  tex.colorSpace=T.SRGBColorSpace;tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.anisotropy=4;
+  tex.colorSpace=T.SRGBColorSpace;tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.anisotropy=aniso;
   return tex;
 }
 
@@ -69,7 +69,7 @@ function wallTexture(){
 // reflections from the far shore. The sheet is tileable in both axes so the
 // basin fill never shows a seam, and the streaks run across it rather than
 // reading as painted slabs when the camera looks along the quay.
-function waterTexture(){
+function waterTexture(aniso=8){
   const c=document.createElement('canvas');c.width=512;c.height=512;
   const ctx=c.getContext('2d'),rand=createRandom(90210);
   ctx.fillStyle='#1d3447';ctx.fillRect(0,0,512,512);
@@ -108,13 +108,13 @@ function waterTexture(){
     ctx.fillRect(0,y,512,1);
   }
   const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;
-  tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.anisotropy=8;
+  tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.anisotropy=aniso;
   return tex;
 }
 
 // Interlocking concrete pavers with grime in the joints and a few wet patches.
 // One texture covers a 9 m street section, so each paver reads about 55 cm.
-function pavementTexture(){
+function pavementTexture(aniso=4){
   const c=document.createElement('canvas');c.width=512;c.height=256;
   const ctx=c.getContext('2d'),rand=createRandom(4471);
   ctx.fillStyle='#585754';ctx.fillRect(0,0,512,256);
@@ -141,8 +141,28 @@ function pavementTexture(){
     ctx.fillRect(rand()*512,rand()*256,1.2,1.2);
   }
   const tex=new T.CanvasTexture(c);
-  tex.colorSpace=T.SRGBColorSpace;tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.anisotropy=4;
+  tex.colorSpace=T.SRGBColorSpace;tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.anisotropy=aniso;
   return tex;
+}
+
+// A whole-albedo emissive map turns every lit wall, awning and tiled frontage
+// into a light source, so at night the facades glow like lightboxes and the
+// windows lose their shape. Keying the emissive to luminance keeps the neon,
+// window interiors and signage that actually emit, and leaves brick, tile and
+// concrete to be lit by the street instead. The ramp is deliberately wide so
+// the transition reads as a lit room rather than a hard cut-out.
+function facadeEmissive(source,office){
+  const c=document.createElement('canvas');c.width=source.width;c.height=source.height;
+  const ctx=c.getContext('2d');ctx.drawImage(source,0,0);
+  const data=ctx.getImageData(0,0,c.width,c.height),d=data.data;
+  const lo=office?.24:.20,hi=office?.62:.58;
+  for(let i=0;i<d.length;i+=4){
+    const l=(.2126*d[i]+.7152*d[i+1]+.0722*d[i+2])/255;
+    let t=(l-lo)/(hi-lo);t=t<0?0:t>1?1:t;t=t*t*(3-2*t);
+    d[i]*=t;d[i+1]*=t;d[i+2]*=t;
+  }
+  ctx.putImageData(data,0,0);
+  return c;
 }
 
 
@@ -151,6 +171,10 @@ export class TokyoCity {
     this.world=world;this.group=new T.Group();this.group.name='Tokyo After Hours';
     this.kit=new CityBatch(this.group);this.rand=createRandom(81086);
     this.materials=[];this.textures=[];this.sources=[];this.slots=[];this.solid=[];this.time=0;
+    // Match texture filtering to the selected preset instead of paying for 8x
+    // anisotropy on Low/Medium. High and Ultra keep the current 8x.
+    this.anisotropy=Math.max(1,quality?.anisotropy||4);
+    this.emissiveMasks={};
     this.lots=new Map();this.junctionSites=[];this.gapStats={sealed:0,cross:0,corners:0,signals:0,crossings:0,shops:0,wide:0,shopMiss:0};
     this.world.tokyoPavements=[];
     this.placement=createPlacementRegistry();
@@ -167,17 +191,17 @@ export class TokyoCity {
     // The harbour basin itself. Unlike the asphalt, this is deliberately
     // unlit: at night the bay only carries the reflected shore, and a
     // standard material with three point lights turns it into a grey slab.
-    const bayTex=this.texture(waterTexture());
+    const bayTex=this.texture(waterTexture(this.anisotropy));
     this.bayTex=bayTex;
     this.bayLevel=-1.40;
     this.bayPoly=null;
     this.bay=this.material({map:bayTex,color:0xa9bccb},true);
-    this.pavement=this.material({map:this.texture(pavementTexture()),roughness:.6,metalness:.06,envMapIntensity:.95});
+    this.pavement=this.material({map:this.texture(pavementTexture(this.anisotropy)),roughness:.6,metalness:.06,envMapIntensity:.95});
     // The working pier is floodlit all night; a faint emissive lift keeps its
     // apron from collapsing into the same black as the water at distance.
     this.pierDeck=this.material({color:0x5a6067,roughness:.9,metalness:.03,
       emissive:0x20262c,emissiveIntensity:.8});
-    const wallTex=this.texture(wallTexture());
+    const wallTex=this.texture(wallTexture(this.anisotropy));
     this.wall=this.material({map:wallTex,color:0xd6d2c8,emissive:0xffffff,emissiveMap:wallTex,
       emissiveIntensity:.30,roughness:.86,metalness:.02,envMapIntensity:.3});
     // Road paint is not a light source. A matte standard material keeps zebra
@@ -187,14 +211,19 @@ export class TokyoCity {
       polygonOffset:true,polygonOffsetFactor:-1});
     this.signs=new Map();this.skin={};
     for(const [key,url] of Object.entries(facades)){
-      const tex=this.texture(new T.TextureLoader().load(url));
-      tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;
+      const ad=key.startsWith('ad');
+      // Billboards are self-lit posters: their whole albedo stays emissive. A
+      // painted frontage is not, so its emissive copy is built from the lit
+      // parts of the albedo once the image decodes.
+      const tex=this.texture(new T.TextureLoader().load(url,ad?undefined:()=>this.maskFacade(key)));
+      tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=this.anisotropy;
       this.skin[key]=this.material({map:tex,emissiveMap:tex,emissive:0xffffff,
         emissiveIntensity:key==='office'?.68:.85,roughness:.52,metalness:.11});
     }
     this.advertTextures=Array.from({length:4},(_,i)=>this.skin['ad'+i].map);
     const panorama=this.texture(new T.TextureLoader().load(new URL('../assets/maps/tokyo-skyline.webp',import.meta.url).href));
     panorama.colorSpace=T.SRGBColorSpace;panorama.wrapS=T.RepeatWrapping;panorama.repeat.x=3;
+    panorama.anisotropy=this.anisotropy;
     this.panorama=panorama;
     const horizon=this.material({map:panorama,side:T.BackSide,fog:false,depthWrite:false,toneMapped:false},true);
     this.horizon=new T.Mesh(new T.CylinderGeometry(850,850,520,64,1,true),horizon);
@@ -234,6 +263,28 @@ export class TokyoCity {
     this.materials.push(m);return m;
   }
   texture(t){this.textures.push(t);return t;}
+  // Rebuild a facade's emissive map once its albedo has decoded, and keep the
+  // lit-window mask with the other textures so dispose() releases it.
+  maskFacade(key){
+    if(this.disposed)return;
+    const mat=this.skin[key],tex=mat?.map;
+    if(!tex?.image?.width)return;
+    const mask=this.texture(new T.CanvasTexture(facadeEmissive(tex.image,key==='office')));
+    mask.colorSpace=tex.colorSpace;mask.wrapS=tex.wrapS;mask.wrapT=tex.wrapT;
+    mask.anisotropy=tex.anisotropy;mask.flipY=tex.flipY;
+    mask.repeat.copy(tex.repeat);mask.offset.copy(tex.offset);mask.center.copy(tex.center);mask.rotation=tex.rotation;
+    this.emissiveMasks[key]=mask;
+    mat.emissiveMap=mask;mat.needsUpdate=true;
+  }
+  // Keying the emissive to the lit parts of each facade removes most of its
+  // average energy, so windows need a higher gain at night to keep their
+  // street-level punch. Billboards stay on their whole-poster emissive.
+  applyNightEmissive(night){
+    for(const [key,mat] of Object.entries(this.skin)){
+      if(key.startsWith('ad'))continue;
+      mat.emissiveIntensity=night?(key==='office'?1.05:1.25):(key==='office'?.68:.85);
+    }
+  }
   sign(id,vertical=false,custom=null,bg){
     const key=(custom?.join('|')||id)+'/'+vertical;
     if(!this.signs.has(key))this.signs.set(key,this.material({map:this.texture(signTexture(id,bg||shopColors[id%8],vertical,custom))},true));
@@ -1860,6 +1911,7 @@ export class TokyoCity {
   setQuality(q){this.radius=q?.shadowMapSize===0?420:650;}
   update(pos,dt=0,night=true,driver=pos){
     this.time+=dt;this.horizon.position.set(pos.x,110,pos.z);
+    if(night!==this.night){this.night=night;this.applyNightEmissive(night);}
     if(this.bayTex){
       // Two slow drifts at different rates keep the basin alive at rest.
       this.bayTex.offset.x=(this.bayTex.offset.x+dt*.0035)%1;

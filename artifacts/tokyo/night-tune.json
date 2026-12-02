@@ -1,0 +1,102 @@
+{
+  "vantages": {
+    "C11": {
+      "roadId": 1,
+      "s": 249.85000000000002,
+      "d": 14.674121761736776,
+      "f": {
+        "x": -156.356551777934,
+        "y": 0,
+        "z": -145.78539010273582,
+        "tx": -0.9486834094004126,
+        "tz": -0.3162274319669449
+      }
+    },
+    "F13": {
+      "roadId": 6,
+      "s": 3625.6,
+      "d": 46.114679362737704,
+      "f": {
+        "x": 798.3030574056913,
+        "y": 0,
+        "z": 526.0834464700691,
+        "tx": -0.8552472221540003,
+        "tz": 0.5182202128418635
+      }
+    },
+    "H13": {
+      "roadId": 9,
+      "s": 389.15,
+      "d": 5.6174380102051416,
+      "f": {
+        "x": 1439.0852908186644,
+        "y": 0,
+        "z": 474.4575351230632,
+        "tx": 0.9866123096892945,
+        "tz": -0.16308326207663368
+      }
+    }
+  },
+  "report": [
+    {
+      "variant": "prod",
+      "pose": "c11-street",
+      "mean": 0.136,
+      "std": 0.186,
+      "p95": 0.625,
+      "clip": 0,
+      "black": 0.216,
+      "calls": 547,
+      "tris": 468418,
+      "file": "night-prod-c11-street.jpg"
+    },
+    {
+      "variant": "prod",
+      "pose": "f13-street",
+      "mean": 0.161,
+      "std": 0.174,
+      "p95": 0.625,
+      "clip": 0,
+      "black": 0.173,
+      "calls": 250,
+      "tris": 283290,
+      "file": "night-prod-f13-street.jpg"
+    },
+    {
+      "variant": "prod",
+      "pose": "h13-street",
+      "mean": 0.137,
+      "std": 0.139,
+      "p95": 0.5,
+      "clip": 0.001,
+      "black": 0,
+      "calls": 166,
+      "tris": 304934,
+      "file": "night-prod-h13-street.jpg"
+    },
+    {
+      "variant": "prod",
+      "pose": "puddle-close",
+      "mean": 0.159,
+      "std": 0.174,
+      "p95": 0.75,
+      "clip": 0,
+      "black": 0.021,
+      "calls": 404,
+      "tris": 448022,
+      "file": "night-prod-puddle-close.jpg"
+    },
+    {
+      "variant": "prod",
+      "pose": "puddle-eye",
+      "mean": 0.158,
+      "std": 0.187,
+      "p95": 0.75,
+      "clip": 0,
+      "black": 0.176,
+      "calls": 582,
+      "tris": 493256,
+      "file": "night-prod-puddle-eye.jpg"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # F12 — downtown / core — survey
 
-Generated 2026-12-02T12:31:42.188Z · High · 1280×720
+Generated 2026-12-02T13:15:07.353Z · High · 1280×720
 
 ## Content
 

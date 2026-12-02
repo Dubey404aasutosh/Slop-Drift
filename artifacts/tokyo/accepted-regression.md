@@ -1,6 +1,6 @@
 # Accepted-sector regression — placement integrity pass
 
-Generated 2026-12-02T12:35:56.241Z · mode `compare` · profile High 1280×720 (same as acceptance).
+Generated 2026-12-02T13:17:00.151Z · mode `recheck` · profile High 1280×720 (same as acceptance).
 
 Gate: top and overview draw calls and triangles within **±5%** (two-sided); the
 FR-003 drive probe (1.05 m radius at wheel height) finds no obstacle, barrier,
