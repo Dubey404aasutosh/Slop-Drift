@@ -252,7 +252,7 @@ export const CONFIG = Object.freeze({
   // retrySeconds: the countdown for a restart of the same event (Backspace / R / Retry); the first start gets the full one.
   race: Object.freeze({ countdownSeconds: 3, retrySeconds: 1, checkpointSpacing: 320 }),
   // N2O is earned, not given: the tank starts empty and only drifting (plus near misses and wall taps) fills it.
-  nitro: Object.freeze({ capacity: 100, drainPerSecond: 24, refillPerSecond: 0, driftRefill: 16, forceMultiplier: 1.35 }),
+  nitro: Object.freeze({ capacity: 100, drainPerSecond: 10, refillPerSecond: 0, driftRefill: 16, forceMultiplier: 1.35 }),
   camera: Object.freeze({ fovBase: 62, fovSpeedGain: 16, blendSeconds: 0.45 }),
   input: Object.freeze({ deadzone: 0.12 }),
 });
