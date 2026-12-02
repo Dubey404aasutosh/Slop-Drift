@@ -13,16 +13,16 @@ Verdict: **pass** (2026-12-02, High, 1280×720).
 ## 2 · Void
 
 - 17 × 17 downward raycast grid (289 rays, 19 m inset, from y 300): **289/289 covered, 0 voids, 0 cells below −1.5 m**; surface range **−0.35 … 108.86 m**.
-- The core is no longer an open floor: 14 new back blocks roof the old 150 × 250 m hole, and every downward ray now answers on a roof, a facade cap, or the base apron. No missing ground tile, no z-fighting, no visible hole in any of the eleven survey plates or the five fill views.
+- The core is no longer an open floor: 14 new back blocks roof the old 150 × 250 m hole, and every downward ray now answers on a roof, a facade cap, or the base apron. No missing ground tile, no z-fighting, no visible hole in any of the eleven survey plates or the four fill views.
 
 ## 3 · Visual quality
 
 - 11 survey stills (`top`, `plan`, `clay`, `overview`, four road/street poses, landmark) plus `views/sight-1.jpg`, `views/edge-n/s/w/e.jpg`, `views/lot-aerial/oblique/eye/west.jpg` reviewed.
-- **Gate-3 repair:** the original interior was a bare-floor plain visible from the circuit. It now carries 14 fixed back-block buildings in four rows (22–88 m tall), 4–17 m service alleys, 5.4–7.1 m glazed/retail ground bands, parapets and roof plant, blade signs and posters, and warm entrance spill. Four service-alley clusters (crates, vending, bin store, cold light) break up the lanes. Heights, skins, signs and roof plant vary per lot, so the block reads as accumulated Tokyo back-lot massing rather than one extruded slab.
+- **Gate-3 repair:** the original interior was a bare-floor plain visible from the circuit. It now carries 14 fixed back-block buildings in four rows (22–88 m tall), 3–18 m service alleys, 5.4–7.1 m glazed/retail ground bands, parapets and roof plant, blade signs and posters, and warm entrance spill. Four service-alley clusters (crates, vending, bin store, cold light) break up the lanes. Heights, skins, signs and roof plant vary per lot, so the block reads as accumulated Tokyo back-lot massing rather than one extruded slab.
 - Every lot was checked at build time against the live road corridors, the bay basin and every existing collider. Two lots that initially clipped rotated rear towers — (1054.3, −629.5) and (1126.8, −375.4) — were moved to (1042, −602) and (1102, −410) rather than deleting the towers. No new geometry sits in a carriageway, no base floats, and no prop intrudes on a wheel line.
 - Sightline audit from **544 road stations** within 300 m to the 36-point, 24 m-inset floor grid: **3 points answer an unoccluded visual ray**, the wheel-height solid march stops **2**, leaving **1** point open both visually and physically. That point is at (1256.0, −398.4), seen from road 6 @ s 12,592 at (1515.62, −764.18) in the **still-unbuilt H09**, 448 m away; the ray crosses H09's open ground and lands on G10's **−0.35 m base apron behind the District-link frontage**, not on a hole. The still (`views/sight-1.jpg`) reads as frontage and road at that distance, the cell is covered by the void grid, and the strip is not driveable. This is the same exposed-backdrop treatment accepted at E11, F11, F12, G11, G12, H11 and H12; the ray closes when H09 is built.
 - The four edge stills show continuous frontage at eye height on every side: shopfronts, signage, utility dressing and street trees. No blank facade, floating prop, or prop in a carriageway. The `top`/`clay` plates show the core fully built out with a legible alley network; the 20 m service lane behind the District-link frontage is a back-of-block lane, not an open plain.
-- No other visual defect found in the sixteen plates.
+- No other visual defect found in the twenty plates.
 
 ## 4 · Performance
 
