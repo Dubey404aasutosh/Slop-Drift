@@ -680,7 +680,7 @@ export class Game {
     hud.onSettingsChange = (settings) => this.applySettings(settings);
     hud.onAudioPreview = (settings) => {
       this.audio.setVolume(settings.volume);
-      this.audio.setMusicVolume(settings.musicVolume);
+      this.audio.setMusicVolume(this.drivingMusic ? settings.drivingMusicVolume : settings.musicVolume);
       this.audio.setMix(settings);
     };
     hud.onApplySettings = (settings) => {
@@ -761,7 +761,7 @@ export class Game {
     this.input?.setManualShift?.(this.settings.transmission === 'manual');
     this.input?.setTouchSteer?.(this.settings.touchSteer);
     this.audio?.setVolume?.(this.settings.volume);
-    this.audio?.setMusicVolume?.(this.settings.musicVolume);
+    this.audio?.setMusicVolume?.(this.drivingMusic ? this.settings.drivingMusicVolume : this.settings.musicVolume);
     this.audio?.setMix?.(this.settings);
     this.audio?.setMuted?.(this.settings.muted);
     if (this.cameraRig) this.cameraRig.shakeEnabled = this.settings.cameraShake;
@@ -828,6 +828,12 @@ export class Game {
 
   // ---------------------------------------------------------------- state changes
 
+  setDrivingMusic(active) {
+    this.drivingMusic = active;
+    this.audio.setMusicVolume(active ? this.settings.drivingMusicVolume : this.settings.musicVolume);
+    this.hud.setSettings(this.settings, active);
+  }
+
   enterMenu() {
     if (this.session && ['running', 'countdown', 'paused'].includes(this.state)) {
       track('run_quit', { map: this.map.id, mode: this.mode?.id, from: this.state, elapsed: Math.round(this.session.elapsed ?? 0) });
@@ -847,6 +853,7 @@ export class Game {
     this.meta?.leaveRoom();
     this.traffic?.clear();
     this.state = 'menu';
+    this.setDrivingMusic(false);
     this.session = null;
     this.apexPractice?.reset();
     if (this.apexMeeting?.service) this.apexMeeting.reset();
@@ -960,6 +967,7 @@ export class Game {
     if (this.mode.id === 'roam') {
       // Nothing to time, so no countdown: you are driving the moment it loads.
       this.state = 'running';
+      this.setDrivingMusic(true);
       this.platform?.gameplayStart();
       this.countdown = 0;
       this.input.setDrivingEnabled(true);
@@ -968,6 +976,7 @@ export class Game {
     this.input.setDrivingEnabled(false);
     this.input.setTouchStaged?.(true);
     this.state = 'countdown';
+    this.setDrivingMusic(false);
     this.countdownStartAt = Number.isFinite(options?.startAt) ? options.startAt : null;
     this.countdown = this.countdownStartAt === null
       ? (options.retry ? CONFIG.race.retrySeconds : CONFIG.race.countdownSeconds)
@@ -1747,6 +1756,7 @@ export class Game {
     }
     if (this.countdown <= 0) {
       this.state = 'running';
+      this.setDrivingMusic(true);
       this.platform?.gameplayStart(); // CrazyGames: gameplay starts at GO, not during the countdown
       this.goTimer = 0.9;
       this.input.setDrivingEnabled(true);
