@@ -63,3 +63,22 @@ face unbuilt F09, H09 and G08. The four E11 seams remain `x@320 D11/E11`,
 interior floor (−0.38 m), not road frontage. The `stitch-top.jpg` /
 `stitch-overview.jpg` plates now include G10's 14 back blocks and G09's 18
 (2,381 / 1,289,176 and 3,720 / 1,799,776).
+
+## H10 addendum (22 sectors)
+
+H10 was accepted after this map-wide run. It adds no driveable surface (0 roads
+in-sector; the Midnight Circuit stays outside the south edge), so the road sweep
+and the parkade/roam benchmark poses are unchanged in coverage. The integrated
+evidence was re-measured at the 22-sector state:
+
+- regression `compare` → **overall PASS** for 22 sectors; H10 351 / 393,710 top
+  and 462 / 440,280 overview; G10 +4.7% / +3.3% top and +2.2% / +1.4% overview;
+  H11 +2.4% / +1.7% and +2.9% / +1.0%; all content unchanged.
+- FR-003: **9,037 / 9,037** indexed solids, 8,758 answer as themselves, 279
+  masked, **0** no answer; **214 / 214** declared colliders answer;
+  `physicalCount === solidCount === 9,037`.
+- stitch: **33 seams · 5,115 / 5,115 rays covered · 0 voids · 0 sinks**
+  (y −1.37 … 111.63). H10 adds `x@1280 G10/H10` (−0.35 … 89.16) and
+  `z@−320 H10/H11` (−0.38 … 76.71), 155 rays each; its other edges face
+  unbuilt H09/I10. The union plates now read 2,405 / 1,296,892 (top) and
+  3,743 / 1,807,468 (overview).

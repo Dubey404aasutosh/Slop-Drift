@@ -1,6 +1,6 @@
-# Accepted-sector regression - 21 sectors
+# Accepted-sector regression - 22 sectors
 
-Generated 2026-12-02T20:17:09.212Z · mode `compare` (data from the last full re-survey) · profile High 1280×720 (same as acceptance).
+Generated 2026-12-02T20:42:54.859Z · mode `compare` (data from the last full re-survey) · profile High 1280×720 (same as acceptance).
 
 Gate: top and overview draw calls and triangles within **±5%** (two-sided); the
 FR-003 drive probe (1.05 m radius at wheel height) finds no obstacle, barrier,
@@ -37,11 +37,12 @@ Every number is from a fixed survey pose, so runs are comparable:
 | F12 | 259 → 259 | +0.0% | 298,868 → 299,036 | +0.1% | 422 → 423 | +0.2% | 467,830 → 467,878 | +0.0% |
 | F13 | 451 → 452 | +0.2% | 378,420 → 378,840 | +0.1% | 499 → 500 | +0.2% | 486,106 → 486,670 | +0.1% |
 | G09 | 473 → 473 | +0.0% | 370,050 → 370,050 | +0.0% | 500 → 500 | +0.0% | 451,776 → 451,776 | +0.0% |
-| G10 | 507 → 509 | +0.4% | 441,632 → 448,412 | +1.5% | 643 → 648 | +0.8% | 508,570 → 512,398 | +0.8% |
+| G10 | 507 → 531 | +4.7% | 441,632 → 456,056 | +3.3% | 643 → 657 | +2.2% | 508,570 → 515,854 | +1.4% |
 | G11 | 481 → 481 | +0.0% | 433,732 → 433,732 | +0.0% | 466 → 466 | +0.0% | 496,770 → 496,770 | +0.0% |
 | G12 | 371 → 371 | +0.0% | 376,044 → 376,044 | +0.0% | 469 → 469 | +0.0% | 522,296 → 522,296 | +0.0% |
 | G13 | 474 → 474 | +0.0% | 394,364 → 394,700 | +0.1% | 606 → 607 | +0.2% | 550,314 → 550,566 | +0.0% |
-| H11 | 410 → 411 | +0.2% | 401,668 → 404,708 | +0.8% | 487 → 487 | +0.0% | 490,646 → 490,646 | +0.0% |
+| H10 | 351 → 351 | +0.0% | 393,710 → 393,710 | +0.0% | 462 → 462 | +0.0% | 440,280 → 440,280 | +0.0% |
+| H11 | 410 → 420 | +2.4% | 401,668 → 408,452 | +1.7% | 487 → 501 | +2.9% | 490,646 → 495,506 | +1.0% |
 | H12 | 341 → 341 | +0.0% | 351,588 → 351,588 | +0.0% | 544 → 544 | +0.0% | 540,864 → 540,864 | +0.0% |
 | H13 | 280 → 282 | +0.7% | 323,214 → 323,538 | +0.1% | 534 → 537 | +0.6% | 540,984 → 541,224 | +0.0% |
 
@@ -67,6 +68,7 @@ Every number is from a fixed survey pose, so runs are comparable:
 | G11 | 302 | 0 | 0 | 0 | 0 | 0.00 m | 0 | 7 | 0.00 m |
 | G12 | 67 | 0 | 0 | 0 | 0 | 0.00 m | 0 | 0 | 0.00 m |
 | G13 | 345 | 0 | 0 | 0 | 0 | 0.00 m | 0 | 7 | 0.37 m |
+| H10 | 0 | 0 | 0 | 0 | 0 | 0.00 m | 0 | 0 | 0.00 m |
 | H11 | 230 | 0 | 0 | 0 | 0 | 0.00 m | 0 | 14 | 0.00 m |
 | H12 | 477 | 0 | 0 | 0 | 0 | 0.00 m | 0 | 14 | 0.00 m |
 | H13 | 473 | 0 | 0 | 0 | 0 | 0.00 m | 0 | 17 | 0.00 m |
@@ -89,11 +91,12 @@ Every number is from a fixed survey pose, so runs are comparable:
 | F12 | 1,600 → 1,600 | +0.0% | 129 → 129 | +0.0% | 30 → 30 | +0.0% | 19/19 | 0 | 8,923/8,923 |
 | F13 | 3,827 → 3,827 | +0.0% | 239 → 239 | +0.0% | 89 → 89 | +0.0% | 19/19 | 0 | 8,923/8,923 |
 | G09 | 3,347 → 3,347 | +0.0% | 218 → 218 | +0.0% | 75 → 75 | +0.0% | 19/19 | 0 | 8,981/8,981 |
-| G10 | 4,233 → 4,233 | +0.0% | 258 → 258 | +0.0% | 107 → 107 | +0.0% | 19/19 | 0 | 8,981/8,981 |
+| G10 | 4,233 → 4,233 | +0.0% | 258 → 258 | +0.0% | 107 → 107 | +0.0% | 19/19 | 0 | 9,037/9,037 |
 | G11 | 3,439 → 3,439 | +0.0% | 216 → 216 | +0.0% | 93 → 93 | +0.0% | 19/19 | 0 | 8,923/8,923 |
 | G12 | 1,021 → 1,021 | +0.0% | 58 → 58 | +0.0% | 21 → 21 | +0.0% | 19/19 | 0 | 8,923/8,923 |
 | G13 | 2,575 → 2,541 | -1.3% | 169 → 169 | +0.0% | 65 → 64 | -1.5% | 19/19 | 0 | 8,923/8,923 |
-| H11 | 2,534 → 2,534 | +0.0% | 193 → 193 | +0.0% | 48 → 48 | +0.0% | 19/19 | 0 | 8,945/8,945 |
+| H10 | 943 → 943 | +0.0% | 86 → 86 | +0.0% | 51 → 51 | +0.0% | 19/19 | 0 | 9,037/9,037 |
+| H11 | 2,534 → 2,534 | +0.0% | 193 → 193 | +0.0% | 48 → 48 | +0.0% | 19/19 | 0 | 9,037/9,037 |
 | H12 | 3,403 → 3,403 | +0.0% | 215 → 215 | +0.0% | 70 → 70 | +0.0% | 19/19 | 0 | 8,923/8,923 |
 | H13 | 2,287 → 2,276 | -0.5% | 144 → 144 | +0.0% | 33 → 34 | +3.0% | 19/19 | 0 | 8,923/8,923 |
 
@@ -117,11 +120,11 @@ deliberate content drops.
 
 ## FR-003 collision contract
 
-- indexed solids: **8,981**, in their collision bucket **8,981**, answering as self **8,702**, masked by a neighbour **279**, no answer **0**
+- indexed solids: **9,037**, in their collision bucket **9,037**, answering as self **8,758**, masked by a neighbour **279**, no answer **0**
 - registered prop footprints: **1,163**, declared `collides` **214**, visual-only **949**
 - declared-collidable footprints with an answering solid: **214**, failing **0**
 - visual-only footprints that happen to stand on a solid: **9** (informational — proximity is not a collider)
-- collider count: `physicalCount` **8,981**, `solidCount` **8,981**, indexed **8,981**, `registeredCollidable` **214**
+- collider count: `physicalCount` **9,037**, `solidCount` **9,037**, indexed **9,037**, `registeredCollidable` **214**
 
 | Category | Footprints | Declared collidable | With solid | Visual-only | Matched solids |
 |---|---:|---:|---:|---:|---:|
@@ -166,6 +169,7 @@ Map-wide scene stills, benchmarks and the drive-line sweep are recorded in `phas
 - **G11 — PASS**
 - **G12 — PASS**
 - **G13 — PASS**
+- **H10 — PASS**
 - **H11 — PASS**
 - **H12 — PASS**
 - **H13 — PASS**

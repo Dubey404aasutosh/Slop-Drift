@@ -1004,14 +1004,58 @@ export class TokyoCity {
       [1155,-816,22,18,32,'office',92],
       [1231,-826,22,18,28,'gamehall',95],
     ],[[1030,-932],[1082,-932],[1034,-734.5],[1060,-720],[1113,-733],[1137,-762.5],[1163,-770],[1181,-749.5],[1182,-777.5]]);
+    // H10 (Akihabara east) is a 320 x 320 backdrop wedge between the accepted
+    // G10 and H11. Its south edge already carries the Midnight Circuit
+    // frontage, but everything behind it was a bare floor plain visible from
+    // the circuit and the diagnostic overview. The new grid starts about 26 m
+    // north of that frontage and runs to within 10 m of the H09 edge, with
+    // 4-12 m service alleys. The south-east strip (east of where the circuit
+    // curves away) gets its own two lots so the corner is not left open.
+    this.fillLotGroup({minX:1282,maxX:1594,minZ:-634,maxZ:-374},[
+      // x, z, width, depth, height, facade, detail seed, backdrop
+      [1309,-608,50,44,34,'shops',100,true],
+      [1364.8,-608,44,44,62,'office',101,true],
+      [1414.6,-608,38,44,26,'shops',102,true],
+      [1467.4,-608,50,44,78,'office',103,true],
+      [1523.2,-608,44,44,48,'office',104,true],
+      [1573,-608,38,44,30,'shops',105,true],
+      [1306,-554,44,40,46,'shops',106,true],
+      [1361.8,-554,50,40,70,'office',107,true],
+      [1414.6,-554,38,40,22,'shops',108,true],
+      [1464.4,-554,44,40,54,'office',109,true],
+      [1520.2,-554,50,40,88,'office',110,true],
+      [1573,-554,38,40,36,'shops',111,true],
+      [1303,-502,38,44,28,'shops',112,true],
+      [1353,-502,46,44,64,'office',113,true],
+      [1409,-502,50,44,40,'shops',114,true],
+      [1461,-502,38,44,24,'shops',115,true],
+      [1511,-502,46,44,74,'office',116,true],
+      [1567,-502,50,44,52,'office',117,true],
+      [1309,-450,50,40,38,'shops',118,true],
+      [1361.8,-450,38,40,26,'shops',119,true],
+      [1411.6,-450,44,40,58,'office',120,true],
+      [1467.4,-450,50,40,32,'shops',121,true],
+      [1520.2,-450,38,40,46,'shops',122,true],
+      [1570,-450,44,40,66,'office',123,true],
+      [1306,-402,44,36,24,'shops',124,true],
+      [1355.8,-402,38,36,44,'shops',125,true],
+      [1408.6,-402,50,36,30,'shops',126,true],
+      [1464.4,-402,44,36,56,'office',127,true],
+      [1514.2,-402,38,36,22,'shops',128,true],
+      [1567,-402,50,36,38,'shops',129,true],
+    ],[[1336,-580],[1400,-580],[1480,-580],[1560,-580],[1330,-528],[1420,-528],[1520,-528],[1360,-476],[1470,-476],[1580,-476],[1400,-428],[1540,-428]]);
+    this.fillLotGroup({minX:1468,maxX:1594,minZ:-420,maxZ:-326},[
+      [1492,-350,46,34,34,'shops',130,true],
+      [1556,-350,46,34,42,'office',131,true],
+    ],[]);
   }
   fillLotGroup(bounds,lots,alleys){
-    for(const [x,z,w,d,h,style,seed] of lots){
+    for(const [x,z,w,d,h,style,seed,backdrop] of lots){
       const f={x,y:0,z,tx:1,tz:0,rx:0,rz:1};
       if(x-w/2<bounds.minX||x+w/2>bounds.maxX||z-d/2<bounds.minZ||z+d/2>bounds.maxZ)continue;
       if(!this.clearsRoads(f,0,w,d,h)||!this.basinClear(f,0,w+.4,d+.4))continue;
       if(!this.backBlockClear(x,z,w,d,1.1))continue;
-      this.backBlock(x,z,w,d,h,style,seed);
+      this.backBlock(x,z,w,d,h,style,seed,backdrop);
     }
     // Service-alley clutter. Every cluster sits in a gap between the new
     // blocks, not in a street, and is collision-checked against the massing
@@ -1051,7 +1095,7 @@ export class TokyoCity {
   // A single back-block building. Towers step in at 70% height; the lower
   // mass keeps the full footprint so the alleys stay narrow at ground level
   // while the skyline gets a crown instead of another flat slab.
-  backBlock(x,z,w,d,h,style,seed){
+  backBlock(x,z,w,d,h,style,seed,backdrop=false){
     const f={x,y:0,z,tx:1,tz:0,rx:0,rz:1};
     const rand=createRandom(0x6b1000+seed),base=-.45;
     const skin=this.skin[style]||this.skin.office;
@@ -1062,7 +1106,9 @@ export class TokyoCity {
     // lobby band for the towers. The lit strip wraps all four faces because
     // the alleys, not a single street, are what these buildings front.
     const baseH=h>40?7.1:5.4,baseY=h>40?6.75:4.98;
-    this.part(f,0,0,baseH/2,w+.72,baseH,d+.72,h>40?this.skin.office:this.skin.market);
+    // Backdrop lots keep the base in the same facade material so a distant
+    // fill does not spend a separate market/office bucket in every 180 m cell.
+    this.part(f,0,0,baseH/2,w+.72,baseH,d+.72,backdrop?skin:(h>40?this.skin.office:this.skin.market));
     for(const s of [-1,1]){
       this.part(f,0,s*(d/2+.44),baseY,w*.78,.12,.14,this.lit,cityColors[seed%6]);
       this.part(f,s*(w/2+.44),0,baseY,.14,.12,d*.78,this.lit,cityColors[seed%6]);
@@ -1083,7 +1129,7 @@ export class TokyoCity {
       this.part(f,-topW*.27,-topD*.18,ry+1.35,2.2,2.7,2.2,this.concrete,0x8a8c8f,'round');
       this.part(f,-topW*.27,-topD*.18,ry+2.75,.95,.14,.95,this.steel,0x5b6066,'round');
     }
-    if(h>48){
+    if(h>48&&!backdrop){
       const mast=7+seed%4;
       this.kit.beam(this.steel,at(f,topW*.31,0,ry),at(f,topW*.31,0,ry+mast),.08,0x3c4045);
       this.part(f,topW*.31,0,ry+mast+.15,.24,.24,.24,this.lit,0xef493b,'lamp');
@@ -1096,7 +1142,7 @@ export class TokyoCity {
         this.part(f,s*(topW/2+.10),0,h-1.2,.18,.16,topD+.22,this.lit,0xffd7a0);
       }
     }
-    if(style==='office'){
+    if(style==='office'&&!backdrop){
       for(const ax of [-1,1])for(const az of [-1,1]){
         this.part(f,ax*(w/2-.18),az*(d/2-.18),split/2,.36,split,.36,this.steel,0x4a525c);
         if(split<h)this.part(f,ax*(topW/2-.12),az*(topD/2-.12),(h+split)/2,.24,h-split,.24,this.steel,0x4a525c);
@@ -1106,13 +1152,15 @@ export class TokyoCity {
       }
     }
     // A lit blade on the alley side, and one large poster high on the face
-    // that looks toward the nearest carriageway.
-    if(h>24&&seed%2===0){
+    // that looks toward the nearest carriageway. Backdrop fills skip both:
+    // they are read over a frontage at 30-300 m, and one sign material per
+    // lot would add a textured draw to every 180 m cell for no visible gain.
+    if(!backdrop&&h>24&&seed%2===0){
       const sx=seed%4<2?1:-1,sh=Math.min(9,split*.34);
       this.part(f,sx*(w/2+.08),0,split*.62,.2,sh,1.5,this.steel,0x4a4f57);
       this.part(f,sx*(w/2+.34),0,split*.62,.46,sh,1.9,this.sign(seed,true));
     }
-    if(h>30&&seed%3===0){
+    if(!backdrop&&h>30&&seed%3===0){
       const ad=this.skin['ad'+seed%4],face=z<-580?-1:1;
       const fw=split<h?topW:w,fy=split<h?split+(h-split)*.55:h*.64,fz=split<h?topD/2:d/2;
       const bh=Math.min(11,h*.24);

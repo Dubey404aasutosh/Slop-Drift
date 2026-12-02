@@ -13,7 +13,7 @@ removed globally, so this file is the source of truth for what has actually ship
 
 ## Accepted sectors (verdicts in `artifacts/tokyo/sectors/<ID>/verdict.md`)
 
-C10, C11, D11, D12, C12, D10, E10, E12, F12, F13, G13, H13, F11, F10, G11, G12, H12, H11, E11, G10, G09 — twenty-one sectors (20 active + the E11 backdrop).
+C10, C11, D11, D12, C12, D10, E10, E12, F12, F13, G13, H13, F11, F10, G11, G12, H12, H11, E11, G10, G09, H10 — twenty-two sectors (20 active + the E11 and H10 backdrops).
 
 F11 joins the set as the north rim of the accepted F12 frontage: 11 stations on
 the Grand Tokyo Tour (23.8 m in-sector), 0 obstacle hits, 0 barriers, 0 gaps,
@@ -126,6 +126,28 @@ existing 27-64 m frontage, not a void. FR-003 8,981/8,981 solids, 214/214
 colliders, 0 no answer. The fill costs +13 draws / +1.4% tris at top and
 +15 / +1.1% at overview; G10, the only accepted neighbour, gains +0.4% / +1.5%
 at top and +0.8% / +0.8% at overview with unchanged content.
+
+H10 joins the set as the Akihabara east backdrop between G10 and H11: 0 roads
+in-sector (the Midnight Circuit runs along the south edge), 0 road intrusions,
+0 sector intrusions; 289/289 void rays hit (roofs to 93.29 m, base apron at
+-0.38 m), 0 voids, 0 sinks; top 351 / 393,710, overview 462 / 440,280. The
+original interior was a 320 x 320 m bare-floor plain behind a single frontage
+row - a black rectangle from `overview`, not a sealed backdrop. A new
+`fillLotGroup()` table builds 32 checked lots (30 in a 5 x 6 grid at
+x 1286-1594, z -630-384, plus 2 south-east corner lots) in stepped rows,
+22-88 m, with 4-12 m service alleys and 12 service-alley clusters. The table is
+the `backdrop` variant of the G10/G09 back-block language: base band in the
+facade skin, no per-lot blade signs/posters/masts/office frames, because the
+shared G10/H10 180 m cell must stay inside the neighbour budget. 32/32 lots and
+12/12 clusters build; the main grid's south face is at z -384, 26 m clear of the
+frontage and 64 m clear of the circuit centreline, and the two south-east lots
+sit east of the frontage, 13 m north of the H11 seam. Sightlines from 352 road
+stations to the 36-point inset floor grid drop to 0 visible / 0 clear, so no
+bare plain is visible from any road. FR-003 9,037/9,037 solids, 214/214 colliders, 0 no
+answer. The fill costs +23 draws / +2.0% tris at top and +23 / +1.8% at
+overview; G10 gains +4.7% / +3.3% at top and +2.2% / +1.4% at overview, H11
+gains +2.4% / +1.7% and +2.9% / +1.0%, all inside the +/-5% gate with unchanged
+content.
 
 The eleven earlier sectors were re-surveyed after the corner-apron fix and pass
 the regression gate: worst draw delta +2.5% (F13), all structure clean, content
@@ -247,7 +269,8 @@ records the exact `top` and `overview` poses.
 
 ## Still to do
 
-- Phase 1 is complete: twenty-one sectors accepted (20 active + E11 backdrop), all
+- Phase 1 is complete: twenty-two sectors accepted (20 active + E11 and H10
+  backdrops), all
   19 junction corners paved, regression gate green, FR-003 and void evidence recorded.
 - Phase 2 is complete (`027c4bc`): luminance-keyed facade emissive, night tiers,
   Tokyo-only exposure 0.66 and preset-driven anisotropy. Evidence in
@@ -264,4 +287,9 @@ records the exact `top` and `overview` poses.
   other edges face unbuilt F09/H09/G08. The only content drift is F11's
   +3 dressing instances / +1 door light from the F10 frontage fix shifting the
   shared seal-gap RNG; documented in the F11 verdict.
+- H10 is accepted as the second backdrop fill: 32 back blocks, twelve alley
+  clusters and two seams (`x@1280 G10/H10`, `z@-320 H10/H11`). The 22-sector
+  regression is PASS with H10 at 351 / 393,710 top and 462 / 440,280 overview;
+  the 33-seam stitch is 5,115/5,115 covered, 0 voids, 0 sinks; FR-003
+  9,037/9,037 solids, 214/214 colliders. Its other edges face unbuilt H09/I10.
 - Beyond that: the remaining 96 active sectors still need individual passes.

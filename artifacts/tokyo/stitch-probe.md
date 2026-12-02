@@ -1,13 +1,13 @@
-# Stitch probe - 21 accepted sectors
+# Stitch probe - 22 accepted sectors
 
-Profile High 1280x720 · 31 seams · 10 m along the seam · offsets 0, -9, 9, -19, 19 m · from y 300 · 2026-12-02T20:14:31.460Z
+Profile High 1280x720 · 33 seams · 10 m along the seam · offsets 0, -9, 9, -19, 19 m · from y 300 · 2026-12-02T20:43:49.564Z
 
 The per-sector void grids stop 19 m short of every edge. This probe walks
 every seam between two accepted sectors at 10 m spacing and casts down at
 0, ±9 and ±19 m across it, so the unprobed boundary band is covered. A cell
 is a void when no visible surface answers; a sink is a top surface below -1.5 m.
 
-**31 seams · 4805 rays · 4805 covered · 0 voids · 0 sinks · y -1.37 … 111.63**
+**33 seams · 5115 rays · 5115 covered · 0 voids · 0 sinks · y -1.37 … 111.63**
 
 Lowest surface: Tokyo Bay sheen (MeshBasicMaterial) at (1440, 329), y -1.37.
 Highest surface: Mesh (MeshStandardMaterial) at (1430, -19), y 111.63.
@@ -37,19 +37,21 @@ The harbour sheen is water and is expected below 0 m; only a surface below the s
 | z @ 320 | F12 / F13 | 9 | 628 | 155 | 155 | 0 | 0 | -0.35 … 108.44 |
 | x @ 960 | F12 / G12 | 8 | 563 | 155 | 155 | 0 | 0 | -0.38 … -0.35 |
 | x @ 960 | F13 / G13 | 12 | 728 | 155 | 155 | 0 | 0 | -0.35 … 87.3 |
-| z @ -640 | G09 / G10 | 10 | 716 | 155 | 155 | 0 | 0 | -0.35 … 105.43 |
+| z @ -640 | G09 / G10 | 10 | 718 | 155 | 155 | 0 | 0 | -0.35 … 105.43 |
 | z @ -320 | G10 / G11 | 10 | 701 | 155 | 155 | 0 | 0 | -0.35 … 93.54 |
+| x @ 1280 | G10 / H10 | 9 | 642 | 155 | 155 | 0 | 0 | -0.35 … 89.16 |
 | z @ 0 | G11 / G12 | 6 | 583 | 155 | 155 | 0 | 0 | -0.35 … 93.77 |
 | x @ 1280 | G11 / H11 | 9 | 648 | 155 | 155 | 0 | 0 | -0.38 … 94.47 |
 | z @ 320 | G12 / G13 | 8 | 598 | 155 | 155 | 0 | 0 | -0.38 … -0.35 |
 | x @ 1280 | G12 / H12 | 7 | 584 | 155 | 155 | 0 | 0 | -0.35 … 88.85 |
 | x @ 1280 | G13 / H13 | 9 | 605 | 155 | 155 | 0 | 0 | -0.35 … 66.05 |
+| z @ -320 | H10 / H11 | 9 | 597 | 155 | 155 | 0 | 0 | -0.38 … 76.71 |
 | z @ 0 | H11 / H12 | 6 | 571 | 155 | 155 | 0 | 0 | -0.38 … 111.63 |
 | z @ 320 | H12 / H13 | 9 | 625 | 155 | 155 | 0 | 0 | -1.37 … 0.16 |
 
 ## Stitched plates
 
-- `stitch-top.jpg` — 1920x1280 orthographic plan of the accepted union, 2381 calls / 1289176 tris.
-- `stitch-overview.jpg` — 1600x1000 oblique of the same union, 3720 calls / 1799776 tris.
+- `stitch-top.jpg` — 1920x1280 orthographic plan of the accepted union, 2405 calls / 1296892 tris.
+- `stitch-overview.jpg` — 1600x1000 oblique of the same union, 3743 calls / 1807468 tris.
 
 **Stitch: PASS**

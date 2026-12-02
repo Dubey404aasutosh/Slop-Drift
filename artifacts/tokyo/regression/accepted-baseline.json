@@ -1941,5 +1941,60 @@
       "sectorIntrusions": 0,
       "skippedKiosks": 0
     }
+  },
+  "H10": {
+    "quality": "High",
+    "size": [
+      1280,
+      720
+    ],
+    "views": {
+      "top": {
+        "calls": 351,
+        "triangles": 393710
+      },
+      "clay": {
+        "calls": 349,
+        "triangles": 392958
+      },
+      "plan": {
+        "calls": 351,
+        "triangles": 393710
+      },
+      "overview": {
+        "calls": 462,
+        "triangles": 440280
+      }
+    },
+    "probes": {
+      "samples": 0,
+      "obstacles": 0,
+      "barriers": 0,
+      "edgeGaps": 0,
+      "heights": 0,
+      "junctions": 0,
+      "sinkMax": 0,
+      "offRoad": 0
+    },
+    "slots": {
+      "probed": 0,
+      "maxGap": 0
+    },
+    "audit": {
+      "instances": 943,
+      "solids": 86,
+      "glows": 51
+    },
+    "placement": {
+      "registered": 1163,
+      "registeredPhysical": 1163,
+      "physicalCount": 9037,
+      "solidCount": 9037,
+      "cornerAprons": 19,
+      "corners": 19,
+      "roadIntrusions": 0,
+      "sectorIntrusions": 0,
+      "skippedKiosks": 0
+    }
   }
 }
