@@ -13,7 +13,14 @@ removed globally, so this file is the source of truth for what has actually ship
 
 ## Accepted sectors (verdicts in `artifacts/tokyo/sectors/<ID>/verdict.md`)
 
-C10, C11, D11, D12, C12, D10, E10, E12, F12, F13, G13, H13 — twelve sectors.
+C10, C11, D11, D12, C12, D10, E10, E12, F12, F13, G13, H13, F11 — thirteen sectors.
+
+F11 joins the set as the north rim of the accepted F12 frontage: 11 stations on
+the Grand Tokyo Tour (23.8 m in-sector), 0 obstacle hits, 0 barriers, 0 gaps,
+0 height mismatches, 0.00 m sink, 0 off-road; 289/289 void rays hit (193 base
+floor at -0.38 m, 93 pavement at -0.35 m, 3 built surfaces up to 64.77 m), 0
+voids, 0 sinks; top 338 draws / 374,544 tris, overview 352 / 430,098. The base
+floor behind the continuous shopfront line is the accepted backdrop treatment.
 
 H13 joins the set after the 17x17 void grid: 473 stations, 0 obstacle hits,
 0 barrier intrusions, 0 wheel-line gaps, 0 height mismatches, 0 off-road,
@@ -144,6 +151,6 @@ poses.
 - Phase 2 is complete (`027c4bc`): luminance-keyed facade emissive, night tiers,
   Tokyo-only exposure 0.66 and preset-driven anisotropy. Evidence in
   `night-quality.md`; the accepted-sector recheck is PASS with unchanged counts.
-- Phase 3: finish the remaining near sectors (next: F11, then F10/G11/G12/H12/H11);
-  Phase 4: stitch and global regression.
+- Phase 3: finish the remaining near sectors (F11 accepted; next F10, then
+  G11/G12/H12/H11); Phase 4: stitch and global regression.
 - Beyond that: the remaining ~104 active sectors still need individual passes.
