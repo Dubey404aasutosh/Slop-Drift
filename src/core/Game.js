@@ -167,7 +167,7 @@ export class Game {
     this.hud.showLoading(0, 'Starting up');
     this.input = new Input({ root: this.root, touchRoot: this.hud.touchRoot });
     this.input.onMouseLookUnavailable = () => this.hud.toast('Mouse capture unavailable. Hold the right mouse button to look around.', 'info');
-    this.audio = new AudioEngine({ volume: this.settings.volume });
+    this.audio = new AudioEngine(this.settings);
     this.platform.addMuteListener((muted) => this.audio.setPlatformMuted(muted));
     this.platform.addAuthListener?.((user) => this.applyPlatformIdentity(user));
     this.bindHud();
@@ -678,6 +678,11 @@ export class Game {
     // The HUD closes its own settings panel; put the screen underneath back.
     hud.onCloseSettings = (source) => this.restoreAfterSettings(source);
     hud.onSettingsChange = (settings) => this.applySettings(settings);
+    hud.onAudioPreview = (settings) => {
+      this.audio.setVolume(settings.volume);
+      this.audio.setMusicVolume(this.drivingMusic ? settings.drivingMusicVolume : settings.musicVolume);
+      this.audio.setMix(settings);
+    };
     hud.onApplySettings = (settings) => {
       const source = this.state === 'paused' ? 'pause' : 'menu';
       const changed = Object.fromEntries(Object.entries(settings).filter(([key, value]) => this.settings[key] !== value && typeof value !== 'object'));
@@ -694,13 +699,13 @@ export class Game {
 
   /** Browsers only start audio after a user gesture. */
   bindAudioUnlock() {
-    const unlock = () => {
-      this.audio.unlock();
-      window.removeEventListener('pointerdown', unlock);
-      window.removeEventListener('keydown', unlock);
+    this.audioGestures = new AbortController();
+    const unlock = async () => {
+      if (await this.audio.unlock() && !this.audio.music?.paused) this.audioGestures.abort();
     };
-    window.addEventListener('pointerdown', unlock);
-    window.addEventListener('keydown', unlock);
+    for (const event of ['pointerup', 'keydown']) {
+      window.addEventListener(event, unlock, { signal: this.audioGestures.signal });
+    }
   }
 
   // ---------------------------------------------------------------- settings
@@ -756,6 +761,7 @@ export class Game {
     this.input?.setManualShift?.(this.settings.transmission === 'manual');
     this.input?.setTouchSteer?.(this.settings.touchSteer);
     this.audio?.setVolume?.(this.settings.volume);
+    this.audio?.setMusicVolume?.(this.drivingMusic ? this.settings.drivingMusicVolume : this.settings.musicVolume);
     this.audio?.setMix?.(this.settings);
     this.audio?.setMuted?.(this.settings.muted);
     if (this.cameraRig) this.cameraRig.shakeEnabled = this.settings.cameraShake;
@@ -822,6 +828,12 @@ export class Game {
 
   // ---------------------------------------------------------------- state changes
 
+  setDrivingMusic(active) {
+    this.drivingMusic = active;
+    this.audio.setMusicVolume(active ? this.settings.drivingMusicVolume : this.settings.musicVolume);
+    this.hud.setSettings(this.settings, active);
+  }
+
   enterMenu() {
     if (this.session && ['running', 'countdown', 'paused'].includes(this.state)) {
       track('run_quit', { map: this.map.id, mode: this.mode?.id, from: this.state, elapsed: Math.round(this.session.elapsed ?? 0) });
@@ -841,6 +853,7 @@ export class Game {
     this.meta?.leaveRoom();
     this.traffic?.clear();
     this.state = 'menu';
+    this.setDrivingMusic(false);
     this.session = null;
     this.apexPractice?.reset();
     if (this.apexMeeting?.service) this.apexMeeting.reset();
@@ -954,6 +967,7 @@ export class Game {
     if (this.mode.id === 'roam') {
       // Nothing to time, so no countdown: you are driving the moment it loads.
       this.state = 'running';
+      this.setDrivingMusic(true);
       this.platform?.gameplayStart();
       this.countdown = 0;
       this.input.setDrivingEnabled(true);
@@ -962,6 +976,7 @@ export class Game {
     this.input.setDrivingEnabled(false);
     this.input.setTouchStaged?.(true);
     this.state = 'countdown';
+    this.setDrivingMusic(false);
     this.countdownStartAt = Number.isFinite(options?.startAt) ? options.startAt : null;
     this.countdown = this.countdownStartAt === null
       ? (options.retry ? CONFIG.race.retrySeconds : CONFIG.race.countdownSeconds)
@@ -1740,6 +1755,7 @@ export class Game {
     }
     if (this.countdown <= 0) {
       this.state = 'running';
+      this.setDrivingMusic(true);
       this.platform?.gameplayStart(); // CrazyGames: gameplay starts at GO, not during the countdown
       this.goTimer = 0.9;
       this.input.setDrivingEnabled(true);
@@ -2293,6 +2309,7 @@ export class Game {
     this.net?.dispose();
     this.adventure?.dispose();
     this.apexMeeting?.dispose();
+    this.audioGestures?.abort();
     this.audio?.dispose();
     this.damage?.dispose();
     this.speedBlur?.dispose();

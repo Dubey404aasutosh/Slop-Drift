@@ -1069,30 +1069,53 @@ export class Hud {
         <input type="checkbox" role="switch" name="${name(key)}">
       </label>`;
     const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+    const pages = ['Audio', 'Driving', 'Graphics', 'Controls'];
+    const fader = (key, label) => `
+      <label class="book-fader">
+        <span>${label}</span><output data-out="${key}"></output>
+        <input type="range" min="0" max="100" name="${name(key)}" aria-label="${label}">
+      </label>`;
     return `
-      <aside class="sdh-panel sdh-panel-settings" data-panel="settings" aria-label="Settings">
-        <header class="sdh-panel-head sdh-panel-head-row">
-          <button type="button" class="sdh-icon sdh-icon-plain" data-act="settings-back" aria-label="Back">${ICON.back}</button>
-          <h2 class="sdh-title">Settings</h2>
+      <aside class="sdh-panel sdh-panel-settings service-book" data-panel="settings" aria-label="Settings"
+        style="--book-art:url('${new URL('../assets/ui/rally-service-book.webp', import.meta.url).href}')">
+        <header class="sdh-panel-head sdh-panel-head-row book-head">
+          <button type="button" class="sdh-icon" data-act="settings-back" aria-label="Back">${ICON.back}</button>
+          <h2 class="sdh-title">Settings</h2><span>Rally service book</span>
         </header>
-        <form class="sdh-form" novalidate>
-          <p class="sdh-settings-note">Changes apply straight away.</p>
-          <div class="sdh-group-label">Driving</div>
+        <div class="book-layout">
+          <nav class="book-tabs" aria-label="Settings sections">
+            ${pages.map((page,i) => `<button type="button" data-act="book-page" data-page="${page}" aria-pressed="${i === 0}" aria-controls="${name(page)}">${page}</button>`).join('')}
+          </nav>
+          <form class="sdh-form" novalidate>
+            <section class="book-page book-audio" id="${name('Audio')}" data-sheet="Audio">
+              <h3>Audio</h3>
+              <div class="book-radio">
+                <div class="book-tape" role="img" aria-label="Midnight Touge cassette"></div>
+                <div class="book-faders">${fader('volume','Game sound')}${fader('musicVolume','Music')}</div>
+              </div>
+              ${toggle('muted', 'Mute audio', 'Both channels · M')}
+              <details class="book-mix"><summary>Advanced mix</summary>
+                ${slider('engineVolume', 'Engine')}${slider('tyreVolume', 'Tyres')}${slider('ambientVolume', 'Ambience')}
+              </details>
+            </section>
+            <section class="book-page" id="${name('Driving')}" data-sheet="Driving" hidden>
+              <h3>Driving</h3>
+              <div class="book-instrument">
+                <div class="book-dial" aria-hidden="true"><i></i></div>
+                <strong data-assist-reading aria-hidden="true"></strong>
+              </div>
           ${seg('handling', 'Handling assist', Object.keys(HANDLING_ASSISTS).map((k) => ({ value: k, label: cap(k) })), 'Controls wheelspin and helps the tyres hold your line while turning and braking.')}
           ${seg('transmission', 'Gears', [{ value: 'auto', label: 'Automatic' }, { value: 'manual', label: 'Manual' }], 'Manual: shift with Q and E.')}
           ${toggle('driftAssist', 'Drift assist', 'Helps catch slides. In the Rally Hatch and Tokyo Sedan, tap the handbrake and hold throttle to drift.')}
           ${toggle('abs', 'ABS', 'Stops the wheels locking when you brake hard')}
           ${seg('touchSteer', 'Touch steering', [{ value: 'arrows', label: 'Arrows' }, { value: 'slider', label: 'Slider' }], 'Phones and tablets. Slider steers gradually; arrows are easier.')}
-          <div class="sdh-group-label">Graphics</div>
+          ${toggle('traffic', 'Road traffic', 'Mussoorie, Alpine Peak, Tokyo and Hollow Creek')}
+            </section>
+            <section class="book-page" id="${name('Graphics')}" data-sheet="Graphics" hidden>
+              <h3>Graphics &amp; display</h3>
           ${toggle('motionBlur', 'Motion blur', 'Blur passing scenery at speed')}
           ${seg('quality', 'Quality', ['Auto', ...Object.keys(QUALITY_PRESETS)].map((k) => ({ value: k, label: k })), 'Auto lowers detail by itself if the game runs slowly.')}
           ${this.mapId === 'apex' ? '' : seg('timeOfDay', 'Time of day', TIME_OF_DAY.map((k) => ({ value: k, label: cap(k) })))}
-          <div class="sdh-group-label">Sound &amp; display</div>
-          ${toggle('muted', 'Mute audio', 'Or press M anywhere in game')}
-          ${slider('volume', 'Volume')}
-          ${slider('engineVolume', 'Engine')}
-          ${slider('tyreVolume', 'Tyres')}
-          ${slider('ambientVolume', 'Ambience')}
           ${seg('units', 'Units', [{ value: 'kmh', label: 'km/h · m' }, { value: 'mph', label: 'mph · ft' }])}
           <fieldset class="sdh-field">
             <legend>Accent colour</legend>${hint('Buttons, highlights and HUD accents.')}
@@ -1101,8 +1124,9 @@ export class Hud {
             </div>
           </fieldset>
           ${toggle('cameraShake', 'Camera shake', 'At speed and on impacts')}
-          ${toggle('traffic', 'Traffic', 'Road traffic on Mussoorie, Alpine Peak, Tokyo and Hollow Creek')}
-          <div class="sdh-group-label">Controls</div>
+            </section>
+            <section class="book-page" id="${name('Controls')}" data-sheet="Controls" hidden>
+              <h3>Controls</h3>
         <div class="sdh-legend sdh-legend-settings">
           <div class="sdh-legend-keys">
             <span><kbd>W</kbd><kbd>S</kbd> Throttle / brake</span>
@@ -1119,7 +1143,9 @@ export class Hud {
           <div class="sdh-legend-touch">Left: steering arrows (or slider) · Right: gas, brake, drift, nitro</div>
           <div class="sdh-legend-pad">Gamepad: RT/LT pedals · A handbrake · B nitro · LB/RB shift</div>
         </div>
-        </form>
+            </section>
+          </form>
+        </div>
         <footer class="sdh-panel-foot">
           <button type="button" class="sdh-btn" data-act="settings-reset"><span>Reset to defaults</span></button>
           <button type="button" class="sdh-btn sdh-btn-primary" data-act="settings-back">${ICON.check}<span>Done</span></button>
@@ -1323,6 +1349,10 @@ export class Hud {
           break;
         }
         case 'settings-back': this.closeSettingsFromUi(false); break;
+        case 'book-page':
+          for (const tab of this.el.querySelectorAll('[data-act="book-page"]')) tab.setAttribute('aria-pressed', String(tab === target));
+          for (const page of this.form.querySelectorAll('[data-sheet]')) page.hidden = page.dataset.sheet !== target.dataset.page;
+          break;
         case 'settings-reset': this.changeSettings({ ...DEFAULT_SETTINGS, map: this.settings.map, paint: this.settings.paint }); break;
         default: break;
       }
@@ -1331,7 +1361,10 @@ export class Hud {
 
     this.form = this.q('.sdh-form');
     this.onFormInput = (event) => {
-      if (event.target.type === 'range') this.renderSliderOutputs();
+      if (event.target.type === 'range') {
+        this.renderSliderOutputs();
+        this.onAudioPreview?.(this.readSettings());
+      }
     };
     this.form.addEventListener('input', this.onFormInput);
     // Every change applies at once (sliders on release), so there is no Apply step to forget.
@@ -2614,7 +2647,8 @@ export class Hud {
 
   // ---------------------------------------------------------------- settings form
 
-  setSettings(settings) {
+  setSettings(settings, drivingMusic = this.drivingMusic) {
+    this.drivingMusic = drivingMusic;
     this.settings = normalizeSettings(settings);
     this.syncPauseSteer();
     const s = this.settings;
@@ -2627,7 +2661,15 @@ export class Hud {
     const mutedEl = n('muted');
     if (mutedEl) mutedEl.checked = s.muted;
     n('driftAssist').checked = s.driftAssist;
+    const instrument = f.querySelector('.book-instrument');
+    instrument.style.setProperty('--needle', `${HANDLING_ASSISTS[s.handling] * 140 - 70}deg`);
+    instrument.querySelector('[data-assist-reading]').textContent = s.handling;
     n('volume').value = String(Math.round(s.volume * 100));
+    const music = n('musicVolume');
+    const musicLabel = drivingMusic ? 'Driving music' : 'Menu music';
+    music.closest('label').querySelector('span').textContent = musicLabel;
+    music.setAttribute('aria-label', musicLabel);
+    music.value = String(Math.round((drivingMusic ? s.drivingMusicVolume : s.musicVolume) * 100));
     for (const key of ['engineVolume', 'tyreVolume', 'ambientVolume']) n(key).value = String(Math.round(s[key] * 100));
     n('abs').checked = s.abs;
     n('motionBlur').checked = s.motionBlur;
@@ -2660,6 +2702,7 @@ export class Hud {
     if (mutedEl) out.muted = mutedEl.checked;
     out.driftAssist = n('driftAssist').checked;
     out.volume = Number(n('volume').value) / 100;
+    out[this.drivingMusic ? 'drivingMusicVolume' : 'musicVolume'] = Number(n('musicVolume').value) / 100;
     for (const key of ['engineVolume', 'tyreVolume', 'ambientVolume']) out[key] = Number(n(key).value) / 100;
     out.abs = n('abs').checked;
     out.motionBlur = n('motionBlur').checked;

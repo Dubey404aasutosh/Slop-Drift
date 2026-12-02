@@ -7315,3 +7315,70 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
 .sdh-party-soon h3 { margin: 0; font: 700 1.45em/1.1 var(--font-display); color: var(--chalk); }
 .sdh-party-soon .sdh-copy.is-muted { color: var(--mist); font-size: 0.94em; }
 .sdh-party-soon-actions { display: flex; flex-wrap: wrap; gap: 0.6em; width: 100%; margin-top: 0.35em; }
+
+/* Rally service book. Paper stock and the painted cassette come from the approved radio artwork. */
+.sdh .sdh-panel.service-book {
+  --paper: #efe4c7; --pine: #263e32; --stamp: #a63522;
+  width: min(58em, 100%); max-width: 100%; gap: 1em;
+  color: #22261d; border: 3px solid #29271d;
+  background: repeating-linear-gradient(0deg,transparent 0 22px,#89754418 22px 23px),
+    linear-gradient(106deg,#d9c9a4 0%,#f7efd9 8%,var(--paper) 80%,#decdab);
+  box-shadow: inset 5px 0 #827454,inset 8px 0 #f8eed2, 4px 5px 0 #181a16;
+}
+.sdh .service-book .book-head { flex:none; border-bottom: 3px solid var(--pine); padding: .4em 0 .75em; gap:.7em }
+.sdh .service-book .book-head h2,.sdh .service-book .book-page h3 {
+  font: italic 700 2.6em/.95 var(--font-display); text-transform: uppercase; margin:0;
+}
+.sdh .service-book .book-head h2 { color:#fff6da; background:var(--stamp); padding:.13em .30em .04em; transform:skew(-4deg) }
+.sdh .book-head > span { margin-left:auto; color:var(--pine); font:700 1.15em/1 var(--font-ui); text-transform:uppercase; letter-spacing:.08em }
+.sdh .book-head::after { content:""; width:clamp(60px,15vw,160px); aspect-ratio:3.6; border-radius:2px; background:var(--book-art) 99% 0 / 402% auto no-repeat; mix-blend-mode:multiply }
+.sdh .book-layout { display:grid; grid-template-columns: minmax(6em, .27fr) minmax(0,1fr); gap:1em; align-items:start }
+.sdh .book-tabs { display:grid; gap:.45em }
+.sdh .book-tabs button,.sdh .book-mix summary {
+  border:2px solid #24271e; border-radius:2px; padding:.62em .55em .45em; cursor:pointer;
+  font:700 1.12em/1.1 var(--font-display); text-transform:uppercase; text-align:left; letter-spacing:.06em;
+}
+.sdh .book-tabs button { background:#294334; color:#fbefcf; box-shadow:2px 2px #342e22 }
+.sdh .book-tabs button[aria-pressed=true] { background:linear-gradient(110deg,#ef9c16,#ffc348);color:#19261a; border-left:5px solid #ac3321 }
+.sdh .book-page { color:#fff4d7; background:linear-gradient(138deg,#39533f,#263b2f 70%); padding:1em; border:3px double #c2ad81; outline:2px solid #302e22; border-radius:5px; box-shadow:3px 4px #514a38; display:grid; gap:.88em; min-width:0 }
+.sdh .book-page[hidden] { display:none }
+.sdh .service-book .book-page h3 { font-size:1.85em; letter-spacing:.04em; color:#f8edcc; border-bottom:1px solid #bdae86; padding-bottom:.23em }
+.sdh .book-radio { display:grid; grid-template-columns: 1.35fr 1fr; gap:.65em; align-items:center; padding:.6em; background:#182820; border:2px inset #938d76; border-radius:.45em }
+.sdh .book-tape { aspect-ratio:1.83; width:100%; background:var(--book-art) 39.3% 54.2% / 325% auto no-repeat; border:2px solid #161913; border-radius:.32em; box-shadow:0 2px 5px #1119 }
+.sdh .book-faders { display:grid; grid-template-columns:1fr 1fr; gap:.4em }
+.sdh .book-fader {
+  display:flex; flex-direction:column; align-items:center; gap:.32em; min-width:0; padding:.5em .18em .35em;
+  color:#282c22; background:linear-gradient(100deg,#ddc9a1,#fff0cc 50%,#e1cda7);border:2px solid #1c231c; border-radius:.3em;
+}
+.sdh .book-fader > span {font:700 1em/1 var(--font-display); text-transform:uppercase; text-align:center }
+.sdh .book-fader output {background:#a53222;color:#fff3d6;padding:.14em .35em 0;font:700 1.25em/1.05 var(--font-num)}
+.sdh .book-fader input {
+  writing-mode:vertical-lr; direction:rtl; appearance:none; cursor:pointer; width:2.95em; height:clamp(88px,16vh,142px);
+  margin:.25em 0; border:0; border-radius:0;
+  background:linear-gradient(90deg,transparent 45%,#252a21 45% 56%,transparent 56%),repeating-linear-gradient(to top,transparent 0 10%,#494539 10% 11%,transparent 11% 12%) center/75% 100% no-repeat;
+}
+.sdh .book-fader input::-webkit-slider-thumb {appearance:none; width:2.6em;height:1.3em;border:2px solid #513918;border-radius:4px;background:linear-gradient(#ffda78,#f5a920 40%,#946216 45%,#ffd260 54%,#e79512);box-shadow:0 2px 2px #24190077}
+.sdh .book-fader input::-moz-range-thumb {width:2.4em;height:1.15em;border:2px solid #513918;border-radius:4px;background:#f6ad29}
+.sdh .book-mix summary { background:var(--paper);color:#283126 }
+.sdh .book-mix[open] .sdh-slider {margin-top:.8em}
+.sdh .book-page .sdh-field {padding:.3em 0 .5em;border-bottom:1px solid #ffefd526}
+.sdh .book-page .sdh-seg input:checked + span {background:#f2b01e;color:#21231b;box-shadow:1px 2px #17231c}
+.sdh .book-page .sdh-legend {display:grid;color:#fff5dc}
+.sdh .book-instrument {width:10em; margin:auto; display:grid;justify-items:center;gap:.18em}
+.sdh .book-dial {width:100%;aspect-ratio:2/1;position:relative;overflow:hidden;border:3px solid #ac9c7c;border-radius:9em 9em 0 0;
+  background:radial-gradient(ellipse at bottom,#1f2723 0 54%,transparent 55%),repeating-conic-gradient(from -90deg at 50% 100%,#ede1bd 0deg 2deg,transparent 2deg 14deg),conic-gradient(from -90deg at 50% 100%,#273c30,#a09d68 22%,#a64829 46%,#273c30 50%);}
+.sdh .book-dial i {position:absolute;left:calc(50% - 2px);bottom:0;width:4px;height:85%;background:#ffc34f;transform-origin:bottom;transform:rotate(var(--needle));transition:transform .28s ease-out}
+.sdh .book-instrument strong {font:700 1em/1.2 var(--font-num);letter-spacing:.12em;text-transform:uppercase;color:#ffd578}
+.sdh .service-book .sdh-panel-foot {background:#ede2c4;border-top:3px double #665d46;z-index:1;margin-inline:0;padding-inline:.6em}
+.sdh .service-book [data-act="settings-reset"] {color:var(--pine);border:1px solid #968a70}
+.sdh .book-tabs button:focus-visible,.sdh .book-page :focus-visible,.sdh .book-page input:focus-visible + span {outline:3px solid #e56b2a;outline-offset:2px}
+@media (prefers-reduced-motion:no-preference) { .book-page:not([hidden]) {animation:book-open .18s ease-out both} }
+@keyframes book-open {from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce) { .sdh .book-dial i {transition:none} }
+@media(max-width:620px) {
+  .sdh .book-layout {grid-template-columns:minmax(0,1fr)}
+  .sdh .book-tabs {grid-template-columns:repeat(4,minmax(0,1fr));gap:.22em}
+  .sdh .book-tabs button {text-align:center;padding:.65em .12em;font-size:1em;letter-spacing:0}
+  .sdh .book-radio {grid-template-columns:1.1fr 1fr}
+  .sdh .book-head > span {font-size:.9em}
+}
