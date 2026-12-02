@@ -9,9 +9,10 @@ export function buildStreetStops(city){
   city.beaconGeometry=bulb;
   city.world.tokyoSolids=city.solid;
   city.world.indexTokyoSolids();
+  city.skippedKiosks=0;
   return STREET_STOP_ANCHORS.map(({road,station:anchor,name,jp,color},index)=>{
     const r=city.world.roads[road],side=-(r.halfWidth[0]+3);
-    let f,station;
+    let f,station,placed=false;
     for(const delta of [0,8,-8,16,-16,24,-24,32,-32,48,-48,64,-64,80,-80]){
       station=anchor+delta;f=r.frameAt(station,{});
       const query={};
@@ -21,8 +22,13 @@ export function buildStreetStops(city){
           query.distance>query.halfWidth+1.8;
       }));
       if(clear&&[-2.5,0,2.5].every(u=>!city.world.collideObstacle(f.x+side*f.rx+u*f.tx,f.y+1,
-        f.z+side*f.rz+u*f.tz,1,{}).hit))break;
+        f.z+side*f.rz+u*f.tz,1,{}).hit)){placed=true;break;}
     }
+    if(!placed){station=anchor;f=r.frameAt(station,{});}
+    const point=new T.Vector3(f.x+side*f.rx,f.y,f.z+side*f.rz);
+    const beacon=new T.Mesh(bulb,city.material({color},true));
+    beacon.position.copy(point);beacon.position.y+=3.4;city.group.add(beacon);
+    if(!placed){city.skippedKiosks++;return {name,point,beacon,color,road,station,litUntil:0};}
     const part=(a,b,y,w,h,d,mat,tint,shape)=>city.part(f,a,side+b,y,w,h,d,mat,tint,shape);
     const {steel,concrete,lit}=city;
     const width=index===2?5.1:3.9;
@@ -60,9 +66,6 @@ export function buildStreetStops(city){
         part(a,.22,1.17+i*.21,.76,.21,.76,concrete,0x27272b,'round');
     }
     city.glow(f,0,side+.7,2.1,color,85);
-    const point=new T.Vector3(f.x+side*f.rx,f.y,f.z+side*f.rz);
-    const beacon=new T.Mesh(bulb,city.material({color},true));
-    beacon.position.copy(point);beacon.position.y+=3.4;city.group.add(beacon);
     return {name,point,beacon,color,road,station,litUntil:0};
   });
 }
