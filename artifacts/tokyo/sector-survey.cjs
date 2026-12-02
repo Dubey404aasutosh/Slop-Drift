@@ -170,6 +170,7 @@ function writeImage(name, data) {
     const placement = {
       registered: placementReport.registeredCount,
       registeredPhysical: placementReport.registeredPhysicalCount,
+      registeredCollidable: placementReport.registeredCollidableCount,
       physicalCount: placementReport.physicalCount,
       solidCount: placementReport.solidCount,
       skippedKiosks: placementReport.skippedKiosks,

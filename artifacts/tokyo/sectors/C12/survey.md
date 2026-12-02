@@ -1,13 +1,13 @@
 # C12 — shibuya / core — survey
 
-Generated 2026-12-01T18:44:38.149Z · High · 1280×720
+Generated 2026-12-02T11:42:00.873Z · High · 1280×720
 
 ## Content
 
-- Instances (exact): **2515**
+- Instances (exact): **2511**
 - Solids (exact): **189** (13 crossing)
-- Glow sources: **72** · parking slots: **9**
-- City tiles touching: **5** (3 shared) → **94** instanced meshes, **55,030** triangles
+- Glow sources: **71** · parking slots: **9**
+- City tiles touching: **5** (3 shared) → **94** instanced meshes, **54,992** triangles
 - Road meshes intersecting: **445** → **433,302** triangles
 
 ## Landmark placement
@@ -31,17 +31,17 @@ Generated 2026-12-01T18:44:38.149Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 440 | 487,678 | [top.jpg](top.jpg) |
-| clay | 438 | 486,926 | [clay.jpg](clay.jpg) |
-| plan | 440 | 487,678 | [plan.jpg](plan.jpg) |
-| overview | 557 | 493,308 | [overview.jpg](overview.jpg) |
-| road-1-2833 | 823 | 688,322 | [road-1-2833.jpg](road-1-2833.jpg) |
-| crossing-plan | 214 | 285,314 | [crossing-plan.jpg](crossing-plan.jpg) |
-| crossing-se | 699 | 543,292 | [crossing-se.jpg](crossing-se.jpg) |
-| crossing-sw | 759 | 660,478 | [crossing-sw.jpg](crossing-sw.jpg) |
-| crossing-ne | 387 | 387,036 | [crossing-ne.jpg](crossing-ne.jpg) |
-| crossing-nw | 490 | 434,148 | [crossing-nw.jpg](crossing-nw.jpg) |
-| street-forward | 799 | 684,252 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 255 | 328,682 | [street-back.jpg](street-back.jpg) |
-| street-left | 413 | 485,412 | [street-left.jpg](street-left.jpg) |
-| street-right | 396 | 440,998 | [street-right.jpg](street-right.jpg) |
+| top | 440 | 487,388 | [top.jpg](top.jpg) |
+| clay | 438 | 486,636 | [clay.jpg](clay.jpg) |
+| plan | 440 | 487,388 | [plan.jpg](plan.jpg) |
+| overview | 558 | 493,130 | [overview.jpg](overview.jpg) |
+| road-1-2833 | 824 | 688,152 | [road-1-2833.jpg](road-1-2833.jpg) |
+| crossing-plan | 214 | 285,162 | [crossing-plan.jpg](crossing-plan.jpg) |
+| crossing-se | 700 | 543,038 | [crossing-se.jpg](crossing-se.jpg) |
+| crossing-sw | 759 | 660,262 | [crossing-sw.jpg](crossing-sw.jpg) |
+| crossing-ne | 387 | 386,884 | [crossing-ne.jpg](crossing-ne.jpg) |
+| crossing-nw | 490 | 433,996 | [crossing-nw.jpg](crossing-nw.jpg) |
+| street-forward | 801 | 684,130 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 255 | 328,644 | [street-back.jpg](street-back.jpg) |
+| street-left | 412 | 485,072 | [street-left.jpg](street-left.jpg) |
+| street-right | 396 | 440,960 | [street-right.jpg](street-right.jpg) |

@@ -1,13 +1,13 @@
 # C10 — parkade / parkade — survey
 
-Generated 2026-12-01T16:43:31.030Z · High · 1280×720
+Generated 2026-12-02T11:40:24.409Z · High · 1280×720
 
 ## Content
 
 - Instances (exact): **1471**
 - Solids (exact): **24** (14 crossing)
 - Glow sources: **13** · parking slots: **25**
-- City tiles touching: **22** (20 shared) → **255** instanced meshes, **120,130** triangles
+- City tiles touching: **22** (20 shared) → **255** instanced meshes, **120,054** triangles
 - Road meshes intersecting: **444** → **433,290** triangles
 
 ## Landmark placement
@@ -41,28 +41,28 @@ The station sweep stops 1 m short of a road end, so each end is probed separatel
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 547 | 465,950 | [top.jpg](top.jpg) |
-| clay | 545 | 465,198 | [clay.jpg](clay.jpg) |
-| plan | 547 | 465,950 | [plan.jpg](plan.jpg) |
-| overview | 475 | 449,914 | [overview.jpg](overview.jpg) |
-| road-4-1463 | 689 | 609,012 | [road-4-1463.jpg](road-4-1463.jpg) |
-| road-4-1999 | 674 | 598,128 | [road-4-1999.jpg](road-4-1999.jpg) |
+| top | 547 | 465,826 | [top.jpg](top.jpg) |
+| clay | 545 | 465,074 | [clay.jpg](clay.jpg) |
+| plan | 547 | 465,826 | [plan.jpg](plan.jpg) |
+| overview | 475 | 449,802 | [overview.jpg](overview.jpg) |
+| road-4-1463 | 692 | 608,902 | [road-4-1463.jpg](road-4-1463.jpg) |
+| road-4-1999 | 677 | 598,018 | [road-4-1999.jpg](road-4-1999.jpg) |
 | road-4-126 | 278 | 388,046 | [road-4-126.jpg](road-4-126.jpg) |
-| road-4-662 | 678 | 598,612 | [road-4-662.jpg](road-4-662.jpg) |
-| road-4-1197 | 675 | 597,266 | [road-4-1197.jpg](road-4-1197.jpg) |
-| road-4-1733 | 679 | 596,394 | [road-4-1733.jpg](road-4-1733.jpg) |
+| road-4-662 | 680 | 598,454 | [road-4-662.jpg](road-4-662.jpg) |
+| road-4-1197 | 677 | 597,108 | [road-4-1197.jpg](road-4-1197.jpg) |
+| road-4-1733 | 681 | 596,236 | [road-4-1733.jpg](road-4-1733.jpg) |
 | road-4-392 | 302 | 406,858 | [road-4-392.jpg](road-4-392.jpg) |
-| road-4-928 | 689 | 609,886 | [road-4-928.jpg](road-4-928.jpg) |
-| terminal-4-end | 610 | 614,724 | [terminal-4-end.jpg](terminal-4-end.jpg) |
-| parkade-gate | 629 | 562,878 | [parkade-gate.jpg](parkade-gate.jpg) |
+| road-4-928 | 692 | 609,776 | [road-4-928.jpg](road-4-928.jpg) |
+| terminal-4-end | 610 | 614,648 | [terminal-4-end.jpg](terminal-4-end.jpg) |
+| parkade-gate | 628 | 562,728 | [parkade-gate.jpg](parkade-gate.jpg) |
 | parkade-0 | 294 | 421,270 | [parkade-0.jpg](parkade-0.jpg) |
 | parkade-1 | 306 | 436,804 | [parkade-1.jpg](parkade-1.jpg) |
-| parkade-2 | 698 | 632,716 | [parkade-2.jpg](parkade-2.jpg) |
-| parkade-3 | 675 | 625,542 | [parkade-3.jpg](parkade-3.jpg) |
-| parkade-4 | 702 | 637,746 | [parkade-4.jpg](parkade-4.jpg) |
-| parkade-5 | 679 | 625,556 | [parkade-5.jpg](parkade-5.jpg) |
-| parkade-6 | 705 | 636,358 | [parkade-6.jpg](parkade-6.jpg) |
-| parkade-7 | 669 | 623,622 | [parkade-7.jpg](parkade-7.jpg) |
-| parkade-8 | 607 | 614,642 | [parkade-8.jpg](parkade-8.jpg) |
-| parkade-2-across | 593 | 521,320 | [parkade-2-across.jpg](parkade-2-across.jpg) |
-| parkade-8-across | 739 | 632,388 | [parkade-8-across.jpg](parkade-8-across.jpg) |
+| parkade-2 | 699 | 632,464 | [parkade-2.jpg](parkade-2.jpg) |
+| parkade-3 | 676 | 625,302 | [parkade-3.jpg](parkade-3.jpg) |
+| parkade-4 | 703 | 637,494 | [parkade-4.jpg](parkade-4.jpg) |
+| parkade-5 | 680 | 625,316 | [parkade-5.jpg](parkade-5.jpg) |
+| parkade-6 | 706 | 636,106 | [parkade-6.jpg](parkade-6.jpg) |
+| parkade-7 | 670 | 623,382 | [parkade-7.jpg](parkade-7.jpg) |
+| parkade-8 | 607 | 614,566 | [parkade-8.jpg](parkade-8.jpg) |
+| parkade-2-across | 594 | 520,988 | [parkade-2-across.jpg](parkade-2-across.jpg) |
+| parkade-8-across | 740 | 632,158 | [parkade-8-across.jpg](parkade-8-across.jpg) |

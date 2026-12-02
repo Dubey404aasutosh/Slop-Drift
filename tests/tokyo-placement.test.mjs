@@ -116,6 +116,8 @@ const intruder = {
   const normalized = registerProp(single, { ...intruder, exceptRoadId: main.id });
   assert.deepEqual(normalized.exceptRoadIds, [main.id], 'single exception must normalise into the list');
   assert.equal(normalized.exceptRoadId, main.id);
+  assert.equal(normalized.collides, false, 'collision must be opt-in, never implied by a footprint');
+  assert.equal(registerProp(single, { ...intruder, collides: true }).collides, true, 'collides must survive normalisation');
 }
 
 // Malformed input fails closed rather than registering a bogus footprint.

@@ -37,6 +37,11 @@ export function createPlacementRegistry() {
  * of two roads and is allowed inside both of them by construction. The single
  * `exceptRoadId` is kept as the first element so existing readers keep working.
  *
+ * `collides` states the collision contract: the prop owns a collider built at
+ * this footprint. It defaults to false because most street furniture is visual
+ * only, and a registry that implies collision for every footprint cannot be
+ * audited. Only the sites that actually build a collision solid set it.
+ *
  * @param {{entries: Array<object>}} registry
  * @param {object} entry
  * @returns {object} the normalised entry that was pushed
@@ -60,6 +65,7 @@ export function registerProp(registry, entry) {
     height,
     category: entry.category == null ? 'unknown' : entry.category,
     physical: entry.physical !== false,
+    collides: entry.collides === true,
     exceptRoadId: exceptRoadIds.length ? exceptRoadIds[0] : null,
     exceptRoadIds,
   };

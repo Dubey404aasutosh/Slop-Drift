@@ -353,7 +353,7 @@ export class TokyoCity {
       const f=r.frameAt(s,{});
       if(Math.abs(f.y)>1.6||!this.clearsRoads(f,off,.7,.7,10,r)){prev=null;continue;}
       const base={...f};
-      registerProp(this.placement,{x:base.x+off*base.rx,z:base.z+off*base.rz,radius:.12,height:9.2,category:'utility-pole',baseY:base.y});
+      registerProp(this.placement,{x:base.x+off*base.rx,z:base.z+off*base.rz,radius:.12,height:9.2,category:'utility-pole',baseY:base.y,collides:true});
       this.part(base,0,off,4.6,.20,9.2,.20,this.concrete,0x64615a,'round');
       this.part(base,0,off,7.7,.12,.14,2.5,this.steel,0x4a4640);
       this.part(base,0,off,8.25,.12,.14,2.0,this.steel,0x4a4640);
@@ -1326,7 +1326,7 @@ export class TokyoCity {
         if(this.signalKeys.has(key))continue;
         this.signalKeys.add(key);
         this.part(f,0,pole,2.9,.17,5.8,.17,this.steel,0x5b6064,'round');
-        registerProp(this.placement,{x:f.x+pole*f.rx,z:f.z+pole*f.rz,radius:.09,height:5.8,category:'traffic-signal',baseY:f.y});
+        registerProp(this.placement,{x:f.x+pole*f.rx,z:f.z+pole*f.rz,radius:.09,height:5.8,category:'traffic-signal',baseY:f.y,collides:true});
         this.part(f,0,pole,.28,.34,.56,.34,this.concrete,0x767970);
         const head=side*half*.42;
         this.part(f,0,(pole+head)/2,5.74,.13,.11,Math.abs(pole-head),this.steel,0x555a5e);
@@ -1485,7 +1485,7 @@ export class TokyoCity {
       if(![-span,span].every(side=>this.clearsRoads(f,side,.55,.55,7)))continue;
       for(const side of [-span,span]){
         this.part(f,0,side,3.7,.5,7.4,.5,this.steel,0x443e43);
-        registerProp(this.placement,{x:f.x+side*f.rx,z:f.z+side*f.rz,radius:.2,height:7.4,category:'gateway-post',baseY:f.y});
+        registerProp(this.placement,{x:f.x+side*f.rx,z:f.z+side*f.rz,radius:.2,height:7.4,category:'gateway-post',baseY:f.y,collides:true});
         this.block(f,0,side,0,.5,7.4,.5);
         this.part(f,0,side,4.4,.54,4.7,.54,this.lit,color);
       }
@@ -1793,6 +1793,7 @@ export class TokyoCity {
       solidCount:this.solid.length+(this.parkSolids?.length||0),
       registeredCount:placement.length,
       registeredPhysicalCount:placement.filter(e=>e.physical!==false).length,
+      registeredCollidableCount:placement.filter(e=>e.collides).length,
       skippedKiosks:this.skippedKiosks||0,
       cornerAprons:this.cornerAprons||0,
       corners:this.gapStats.corners};

@@ -1,6 +1,6 @@
 # F12 — downtown / core — survey
 
-Generated 2026-12-01T19:25:45.980Z · High · 1280×720
+Generated 2026-12-02T11:43:26.616Z · High · 1280×720
 
 ## Content
 
@@ -31,12 +31,12 @@ Generated 2026-12-01T19:25:45.980Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 259 | 298,908 | [top.jpg](top.jpg) |
-| clay | 257 | 298,156 | [clay.jpg](clay.jpg) |
-| plan | 259 | 298,908 | [plan.jpg](plan.jpg) |
-| overview | 422 | 467,940 | [overview.jpg](overview.jpg) |
+| top | 259 | 298,868 | [top.jpg](top.jpg) |
+| clay | 257 | 298,116 | [clay.jpg](clay.jpg) |
+| plan | 259 | 298,868 | [plan.jpg](plan.jpg) |
+| overview | 422 | 467,830 | [overview.jpg](overview.jpg) |
 | road-0-4093 | 356 | 380,336 | [road-0-4093.jpg](road-0-4093.jpg) |
 | street-forward | 337 | 404,432 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 476 | 435,376 | [street-back.jpg](street-back.jpg) |
-| street-left | 357 | 349,346 | [street-left.jpg](street-left.jpg) |
+| street-back | 484 | 436,090 | [street-back.jpg](street-back.jpg) |
+| street-left | 357 | 349,332 | [street-left.jpg](street-left.jpg) |
 | street-right | 454 | 488,554 | [street-right.jpg](street-right.jpg) |
