@@ -1,13 +1,13 @@
-# Stitch probe - 27 accepted sectors
+# Stitch probe - 28 accepted sectors
 
-Profile High 1280x720 · 42 seams · 10 m along the seam · offsets 0, -9, 9, -19, 19 m · from y 300 · 2026-12-02T22:11:38.857Z
+Profile High 1280x720 · 44 seams · 10 m along the seam · offsets 0, -9, 9, -19, 19 m · from y 300 · 2026-12-02T22:32:33.635Z
 
 The per-sector void grids stop 19 m short of every edge. This probe walks
 every seam between two accepted sectors at 10 m spacing and casts down at
 0, ±9 and ±19 m across it, so the unprobed boundary band is covered. A cell
 is a void when no visible surface answers; a sink is a top surface below -1.5 m.
 
-**42 seams · 6510 rays · 6510 covered · 0 voids · 0 sinks · y -1.37 … 111.63**
+**44 seams · 6820 rays · 6820 covered · 0 voids · 0 sinks · y -1.37 … 111.63**
 
 Lowest surface: Tokyo Bay sheen (MeshBasicMaterial) at (1440, 329), y -1.37.
 Highest surface: Mesh (MeshStandardMaterial) at (1430, -19), y 111.63.
@@ -47,6 +47,7 @@ The harbour sheen is water and is expected below 0 m; only a surface below the s
 | x @ 960 | F12 / G12 | 8 | 563 | 155 | 155 | 0 | 0 | -0.38 … -0.35 |
 | x @ 960 | F13 / G13 | 12 | 728 | 155 | 155 | 0 | 0 | -0.35 … 87.3 |
 | z @ -640 | G09 / G10 | 10 | 718 | 155 | 155 | 0 | 0 | -0.35 … 105.43 |
+| x @ 1280 | G09 / H09 | 7 | 635 | 155 | 155 | 0 | 0 | -0.35 … 87.6 |
 | z @ -320 | G10 / G11 | 10 | 701 | 155 | 155 | 0 | 0 | -0.35 … 93.54 |
 | x @ 1280 | G10 / H10 | 9 | 642 | 155 | 155 | 0 | 0 | -0.35 … 89.16 |
 | z @ 0 | G11 / G12 | 6 | 583 | 155 | 155 | 0 | 0 | -0.35 … 93.77 |
@@ -54,6 +55,7 @@ The harbour sheen is water and is expected below 0 m; only a surface below the s
 | z @ 320 | G12 / G13 | 8 | 598 | 155 | 155 | 0 | 0 | -0.38 … -0.35 |
 | x @ 1280 | G12 / H12 | 7 | 584 | 155 | 155 | 0 | 0 | -0.35 … 88.85 |
 | x @ 1280 | G13 / H13 | 9 | 605 | 155 | 155 | 0 | 0 | -0.35 … 66.05 |
+| z @ -640 | H09 / H10 | 6 | 542 | 155 | 155 | 0 | 0 | -0.38 … 78.54 |
 | z @ -320 | H10 / H11 | 9 | 597 | 155 | 155 | 0 | 0 | -0.38 … 76.71 |
 | z @ 0 | H11 / H12 | 6 | 571 | 155 | 155 | 0 | 0 | -0.38 … 111.63 |
 | z @ 320 | H12 / H13 | 9 | 625 | 155 | 155 | 0 | 0 | -1.37 … 0.16 |
