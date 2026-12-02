@@ -40,6 +40,7 @@ drops covered by the two named disc removals. All 19 junction corners are paved
 | `317fb22` | Street lamps test their own road too: two on the Grand Tokyo Tour switchback were over a lane and drop. `clearsDisc()` probes a circle instead of a box; corner aprons are built only when every road is at its kerb, except the pad's own junction pair whose lap is bounded at `KERB_RETURN = 1.6 m`. 17 of 19 aprons stay (measured 0.34-1.39 m); one in F13 (2.73 m) and one in G13 (3.21 m) are no longer built. Corner furniture declares `exceptRoadIds:[A,B]`, so the audit reaches 0 without a blanket allowance. Container gantry tests both post bases. Survey reports `cornerAprons`/`corners` and dumps apron centres; `apron-clearance.mjs` re-measures every lap |
 | `382d01d` | Registry states collision: `collides` defaults false, set only at the three `block()` sites (utility poles, traffic signals, gateway posts); `registeredCollidableCount` in `sectorReport`. Solid probe proves bucket membership (8,917/8,917) and declared-collidable ownership (214/214, 0 failing); 277 masked solids are a depth-contest artefact. `regression.cjs` gains the `physicalCount === solidCount` invariant, the 5% content-drop rule with named removals, an FR-003 section and `REGRESSION_MODE=compare`; `void-probe.cjs` fires 17x17 rays at meshes only. H13 accepted as the twelfth sector |
 | `c57d36f` | Corner discs that fail the kerb-return test are no longer dropped: 36 radial spokes are clipped to the largest legal radius (<= 3.6 m) and built as one star-shaped apron with a full 0.4 m skirt, so F13's 33-cell bare-floor notch closes to 129/129 hit rays (2 cells at -0.23 m, a 0.15 m service ledge above the base floor, not exposed floor); G13 stays 0 low. Ground contact is one thin OBB per spoke, not a 7.2 m square, so nothing lifts a car off the kerb; the fan geometry is disposed with the city. Corner and void probes refresh the 650 m tile cull before casting — the earlier F13/H13 runs measured a hidden tile group. Eleven-sector recheck PASS (worst draw delta +2.5% on F13, one fan mesh in the main and shadow passes); `cornerAprons` 19/19; FR-003 unchanged at 8,917/8,917 and 214/214 |
+| `027c4bc` | Night realism: the eight painted facades use a luminance-keyed emissive copy instead of the whole albedo (smoothstep 0.20-0.58, office 0.24-0.62), billboards stay whole-poster, the concrete wall keeps its 0.30 lift. Night tiers office 1.05 / other 1.25 (day unchanged); Tokyo-only night exposure 0.66; anisotropy follows the quality preset. Fixed poses C11 .144 -> .136, F13 .168 -> .161, H13 .135 -> .137 mean luma with contrast up and 0 clipping on the street poses; counts unchanged. Eleven-sector recheck PASS |
 
 ### Corner apron follow-up
 
@@ -54,6 +55,24 @@ floor), 94 pavement cells at 0.16 m; G13 0 low; the control unchanged. The apron
 is one star mesh (36 spokes, 0.4 m skirt) plus one contact OBB per spoke, so the
 whole fix costs one draw and 108 tris. Eye-level plates stand on the nearest
 carriageway, along each corner's own diagonal.
+
+### Night realism (Phase 2, `027c4bc`)
+
+The eight painted facades no longer use their whole albedo as an emissive map.
+A luminance-keyed copy is built when each albedo decodes (smoothstep 0.20-0.58;
+office 0.24-0.62) and stored with the other textures, so brick, tile, awnings and
+concrete stop emitting while windows, neon and signage keep their colour.
+Billboards stay whole-poster emissive; the concrete wall keeps its faint 0.30
+lift. Night tiers are office 1.05 / other 1.25 (day values unchanged), Tokyo
+night exposure is 0.66 in `resolveAtmospherePreset` (the shared preset stays
+0.62), and texture anisotropy follows the quality preset (1/4/8/8) instead of
+hardcoded 4/8. Fixed poses: C11 .144 -> .136 mean luma and .116 -> .216 black,
+F13 .168 -> .161, H13 .135 -> .137; contrast (std) rises on both street poses
+and clipping stays at 0 there. Draw calls, triangles and shaders are unchanged;
+the cost is eight 512^2 masks (~11 MB GPU with mips). Six puddle material
+variants were measured and rejected: the film is present (780 instances) and
+the night sky above the horizon is the limiting reflection, not the material.
+Full evidence: `artifacts/tokyo/night-quality.md`.
 
 ### Measured no-op (do not "fix" again)
 
@@ -109,6 +128,7 @@ node artifacts/tokyo/solid-probe.cjs                # FR-003: index + query, map
 node artifacts/tokyo/void-probe.cjs <SECTOR>        # 17x17 downward rays, 19 m inset
 node artifacts/tokyo/regression.cjs                 # full: snapshot + re-survey + compare
 REGRESSION_MODE=compare node artifacts/tokyo/regression.cjs   # compare only, no render
+node artifacts/tokyo/night-tune.cjs                 # Phase 2 night poses + pixel stats
 ```
 
 The regression baseline lives at `artifacts/tokyo/regression/accepted-baseline.json`
@@ -120,8 +140,10 @@ poses.
 
 - Phase 1 is complete: twelve sectors accepted, all 19 junction corners paved,
   regression gate green, FR-003 and void evidence recorded.
-  `accepted-regression.md` is compare-only and PASS.
-- Phase 2: night realism (exposure/tone mapping, tiered emissive, roughness/envMapIntensity,
-  puddle-vs-asphalt contrast, anisotropy caps).
-- Phase 3: finish the remaining near sectors; Phase 4: stitch and global regression.
+  `accepted-regression.md` is the latest eleven-sector recheck and PASS.
+- Phase 2 is complete (`027c4bc`): luminance-keyed facade emissive, night tiers,
+  Tokyo-only exposure 0.66 and preset-driven anisotropy. Evidence in
+  `night-quality.md`; the accepted-sector recheck is PASS with unchanged counts.
+- Phase 3: finish the remaining near sectors (next: F11, then F10/G11/G12/H12/H11);
+  Phase 4: stitch and global regression.
 - Beyond that: the remaining ~104 active sectors still need individual passes.
