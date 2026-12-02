@@ -878,8 +878,25 @@ export class TokyoCity {
         }
       }
     }
+    this.fillTourGap();
     this.sealFrontages();
     this.fillDistrictLink();
+  }
+  // The Grand Tokyo Tour's west frontage jumps from a block at s 13294 to the
+  // 63 m tower at s 13382. The 67 m gap is centred on the District link
+  // crossing at s 13330, so the link accounts for its middle but leaves ~30 m
+  // of bare coarse ground north of the junction facing the carriageway. Fill
+  // that side from a private random stream so no other block moves;
+  // sealFrontages() then closes the 5.5 m slot to the tower.
+  fillTourGap(){
+    const r=this.world.roads[6];
+    if(!r)return;
+    const lots=this.lots.get(r.id+':-1')||[];
+    if(lots.some(l=>l.s>13320&&l.s<13370))return;
+    const kept=this.rand;
+    this.rand=createRandom(0x13352);
+    this.building(r,13352,-1,'office',true);
+    this.rand=kept;
   }
   // The District link leaves the Midnight Circuit at a T junction and runs
   // close beside it before the two diverge. Each road's frontage pass treated

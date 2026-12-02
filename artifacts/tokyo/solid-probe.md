@@ -1,6 +1,6 @@
 # FR-003 collision contract probe
 
-Profile High 1280x720 · wheel height +0.65 m · 2026-12-02T11:50:47.444Z
+Profile High 1280x720 · wheel height +0.65 m · 2026-12-02T14:16:08.887Z
 
 **Gate:** every indexed solid is present in its collision bucket and answers 
 `collideObstacle` at its own footprint; every prop declared `collides` owns an
@@ -10,14 +10,14 @@ answering solid inside its footprint; indexed solid count equals the collider co
 
 | Solids | In its bucket | Answer as self | Masked by a neighbour | No answer |
 |---:|---:|---:|---:|---:|
-| 8917 | 8917 | 8640 | 277 | 0 |
+| 8923 | 8923 | 8644 | 279 | 0 |
 
 ## Registered props
 
-- footprints: **1161**, declared collidable: **214**, visual-only: **947**
+- footprints: **1163**, declared collidable: **214**, visual-only: **949**
 - collidable footprints with an answering solid: **214**, failing: **0**
 - visual-only footprints that happen to sit on a solid: **9** (informational)
-- indexed solids: **8917**, `physicalCount` **8917**, `solidCount` **8917**, `registeredCollidable` **214**
+- indexed solids: **8923**, `physicalCount` **8923**, `solidCount` **8923**, `registeredCollidable` **214**
 
 ## By category
 
@@ -26,7 +26,7 @@ answering solid inside its footprint; indexed solid count equals the collider co
 | street-lamp | 817 | 0 | 0 | 817 | 0 |
 | utility-pole | 190 | 190 | 190 | 0 | 203 |
 | catenary-pole | 80 | 0 | 0 | 80 | 0 |
-| corner-furniture | 39 | 0 | 4 | 35 | 5 |
+| corner-furniture | 41 | 0 | 4 | 37 | 5 |
 | traffic-signal | 18 | 18 | 18 | 0 | 19 |
 | meet-car | 7 | 0 | 5 | 2 | 6 |
 | gateway-post | 6 | 6 | 6 | 0 | 9 |
