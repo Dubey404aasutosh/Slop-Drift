@@ -453,6 +453,25 @@ export class TokyoCity {
     }
     return true;
   }
+  // Radial counterpart to clearsRoads() for round props. clearsRoads probes a
+  // box, so its corner probes sit sqrt(2) times the half-extent out: a 5.6 m
+  // corner apron was being judged by its 7.9 m diagonal, which no corner wedge
+  // can pass. That is how the two-road exception in dressJunction crept in.
+  // Probe the circle boundary itself. A carriageway is >= 9 m wide and the
+  // probes are 0.73 m apart on a 2.8 m radius, so a lane cannot slip between
+  // samples. A negative margin allows a measured kerb return.
+  clearsDisc(f,side,radius,height,except=null,except2=null,margin=2){
+    const q={};
+    const cx=f.x+side*f.rx,cz=f.z+side*f.rz;
+    const segments=24;
+    for(let i=0;i<segments;i++){
+      const a=(i+.5)*Math.PI*2/segments;
+      const px=cx+Math.cos(a)*radius,pz=cz+Math.sin(a)*radius;
+      if(this.world.roads.some(r=>r!==except && r!==except2 && r.locate(px,pz,q) && !q.beyondEnd &&
+        q.y>=f.y-1.3 && q.y<=f.y+height+1 && q.distance<q.halfWidth+margin))return false;
+    }
+    return true;
+  }
   // The harbour basin fills the whole interior of the Bay Run plus the open
   // water east of its elevated span. The generator used to keep building
   // frontage inside the ring, leaving apartment blocks standing in the bay;
@@ -793,7 +812,11 @@ export class TokyoCity {
         }
         if(mid.y>=-1.8 && s%45===0){
           const side=s%90===0?1:-1;
-          if(this.clearsRoads(mid,side*(roadWidth+1.6),.2,.2,8.9,r,null,0)){
+          // Test the lamp's own road too. On the inside of a tight bend the
+          // 1.6 m kerb offset folds back across the carriageway, and a lamp
+          // standing in a lane is worse than a missing lamp: two on the Grand
+          // Tokyo Tour switchback were exactly that.
+          if(this.clearsRoads(mid,side*(roadWidth+1.6),.2,.2,8.9,null,null,0)){
             registerProp(this.placement,{x:mid.x+side*(roadWidth+1.6)*mid.rx,z:mid.z+side*(roadWidth+1.6)*mid.rz,radius:.1,height:8.9,category:'street-lamp',baseY:mid.y});
             this.part(mid,0,side*(roadWidth+1.6),4.45,.18,8.9,.18,this.steel,0xaeb0aa);
             this.part(mid,0,side*roadWidth,8.8,.17,.18,3.4,this.steel);
@@ -1227,22 +1250,33 @@ export class TokyoCity {
     this.part(vf,size*.34,size*.3,h+2.0,.12,3.4,.12,this.steel,0x46484c);
     this.block(vf,0,0,0,size,h,size);
     this.glow(vf,-size*.5-.2,0,5.2,0xffcf9c,54);
-    // Corner apron and kerbside furniture.
+    // Corner apron and kerbside furniture. The apron is a 5.6 m paved disc laid
+    // on the corner, so it is a kerb return by design: it may round its own two
+    // junction roads by up to KERB_RETURN, which is what makes the corner read
+    // as a buildout instead of a square notch. It may not reach a lane centre
+    // (that is a slab dumped on the road) and it may not lap any third road at
+    // all. The old test excepted A and B outright and used a 5.2 m box, so a pad
+    // whose centre was on the asphalt still passed.
+    const KERB_RETURN=1.6;
     const pad=j.x+dx*r*.74,pz=j.z+dz*r*.74;
     const pf={x:pad,y:j.y,z:pz,tx:dx,tz:dz,rx:-dz,rz:dx};
-    if(this.clearsRoads(pf,0,5.2,5.2,.3,A,B) &&
-       this.basinClear(pf,0,5.2,5.2)){
+    // A negative margin allows the lap: +margin demands clearance outside the
+    // kerb, -margin permits that much intrusion.
+    if(this.clearsDisc(pf,0,2.8,.3,null,null,-KERB_RETURN) &&
+       this.clearsDisc(pf,0,2.8,.3,A,B,0) &&
+       this.basinClear(pf,0,5.6,5.6)){
+      this.cornerAprons=(this.cornerAprons||0)+1;
       this.part(pf,0,0,-.043,5.6,.4,5.6,this.pavement,0xffffff,'round');
       for(const t of [-1,1])this.part(pf,t*1.55,0,.168,3.2,.006,.3,this.concrete,0xc7a03a,'plane');
       this.world.tokyoPavements.push({x:pad,z:pz,tx:dx,tz:dz,hl:2.7,hw:2.7,y:j.y+.155});
       for(const t of [-1,1]){
         this.part(pf,t*1.9,1.65,.46,.14,.92,.14,this.steel,0x555a5d,'round');
         this.part(pf,t*1.9,1.65,.8,.11,.13,.11,this.lit,0xffe0a8);
-        registerProp(this.placement,{x:pf.x+t*1.9*pf.tx+1.65*pf.rx,z:pf.z+t*1.9*pf.tz+1.65*pf.rz,radius:.1,height:.92,category:'corner-furniture',baseY:pf.y});
+        registerProp(this.placement,{x:pf.x+t*1.9*pf.tx+1.65*pf.rx,z:pf.z+t*1.9*pf.tz+1.65*pf.rz,radius:.1,height:.92,category:'corner-furniture',baseY:pf.y,exceptRoadIds:[A.id,B.id]});
       }
       if(rand()>.55){
         this.part(pf,1.7,1.65,1.9,.11,3.7,.11,this.steel,0x5d6264,'round');
-        registerProp(this.placement,{x:pf.x+1.7*pf.tx+1.65*pf.rx,z:pf.z+1.7*pf.tz+1.65*pf.rz,radius:.06,height:3.7,category:'corner-furniture',baseY:pf.y});
+        registerProp(this.placement,{x:pf.x+1.7*pf.tx+1.65*pf.rx,z:pf.z+1.7*pf.tz+1.65*pf.rz,radius:.06,height:3.7,category:'corner-furniture',baseY:pf.y,exceptRoadIds:[A.id,B.id]});
         this.part(pf,1.7,1.65,3.75,.7,.7,.07,this.steel,0xc7d0d0);
         this.part(pf,1.7,1.65,3.75,.58,.58,.03,this.steel,0x6d7b80);
         this.part(pf,1.7,1.65,4.15,.1,.5,.1,this.steel,0x4c5052);
@@ -1610,7 +1644,10 @@ export class TokyoCity {
     // Container gantries stand behind the yard, orange against the navy sky.
     for(const s of [470,900,1210]){
       const f=roads[3].frameAt(s,{});
-      if(f.y>1.2||!this.clearsRoads(f,-62,4,4,24))continue;
+      // Both uprights must clear, not just a 4 m box around the centre: the
+      // posts stand at along +/-5.5 and used to fall outside the tested area.
+      const posts=[-5.5,5.5].map(a=>({...f,x:f.x+a*f.tx,z:f.z+a*f.tz}));
+      if(f.y>1.2||!posts.every(p=>this.clearsRoads(p,-62,.8,.8,24,null,null,0)))continue;
       for(const v of [-5.5,5.5])this.part(f,v,-62,10,.72,20,.72,this.steel,0xcb7145);
       this.part(f,0,-62,20.2,.8,1.2,17,this.steel,0xfa9c56);
       this.part(f,0,-56,19.3,1.8,1.1,1.5,this.steel,0xca7145);
@@ -1756,7 +1793,9 @@ export class TokyoCity {
       solidCount:this.solid.length+(this.parkSolids?.length||0),
       registeredCount:placement.length,
       registeredPhysicalCount:placement.filter(e=>e.physical!==false).length,
-      skippedKiosks:this.skippedKiosks||0};
+      skippedKiosks:this.skippedKiosks||0,
+      cornerAprons:this.cornerAprons||0,
+      corners:this.gapStats.corners};
   }
   setQuality(q){this.radius=q?.shadowMapSize===0?420:650;}
   update(pos,dt=0,night=true,driver=pos){

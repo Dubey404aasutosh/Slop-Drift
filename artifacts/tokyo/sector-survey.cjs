@@ -166,14 +166,21 @@ function writeImage(name, data) {
     // count and the road intrusions the audit still reports, plus the subset
     // that physically lands inside this sector.
     const placementReport = g.scenery.sectorReport();
+    const intrusionRecords = g.scenery.auditRoadIntrusions(0);
     const placement = {
       registered: placementReport.registeredCount,
       registeredPhysical: placementReport.registeredPhysicalCount,
       physicalCount: placementReport.physicalCount,
       solidCount: placementReport.solidCount,
       skippedKiosks: placementReport.skippedKiosks,
-      roadIntrusions: placementReport.roadIntrusions.length,
-      sectorIntrusions: placementReport.roadIntrusions.filter(r => S.sectorIdAt(r.x, r.z) === '${SECTOR}').length,
+      cornerAprons: placementReport.cornerAprons,
+      corners: placementReport.corners,
+      // Corner apron centres (hl/hw 2.7 is the corner-apron signature). Used to
+      // measure how much disc still fits between the kerbs, in plain Node.
+      aprons: g.world.tokyoPavements.filter(p => p.hl === 2.7 && p.hw === 2.7).map(p => ({ x: p.x, z: p.z, y: p.y })),
+      roadIntrusions: placementReport.roadIntrusions.count,
+      sectorIntrusions: intrusionRecords.filter(r => S.sectorIdAt(r.x, r.z) === '${SECTOR}').length,
+      records: intrusionRecords,
     };
     return { record, audit, anchors, landmarks, scramble, junctions, placement };
   })()`);
@@ -896,6 +903,10 @@ function writeImage(name, data) {
     }
   }
 
+  // Sector-independent work list: every registered prop the audit still finds
+  // inside a carriageway. One run of any sector refreshes it.
+  fs.writeFileSync(path.join(__dirname, 'placement-intrusions.json'),
+    JSON.stringify(sector.placement.records, null, 2));
   fs.writeFileSync(path.join(OUT, 'survey.json'), JSON.stringify(report, null, 2));
 
   // ---- readable summary --------------------------------------------------

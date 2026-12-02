@@ -88,6 +88,36 @@ const intruder = {
   assert.equal(reg.entries.filter((e) => e.physical !== false).length, 1);
 }
 
+// Multi-road exception: corner props belong to the junction of two roads, so
+// the audit must skip every named road and still flag any road not named.
+{
+  let multi = null;
+  for (let s = 100; s < main.length && !multi; s += 25) {
+    const f = main.frameAt(s, {});
+    const probe = createPlacementRegistry();
+    registerProp(probe, { x: f.x, z: f.z, radius: 0.2, height: 3, category: 'junction-probe', baseY: f.y });
+    const ids = [...new Set(auditRoadIntrusions(probe, roads, { margin: 0 }).map((r) => r.roadId))];
+    if (ids.length > 1) multi = { f, ids };
+  }
+  assert.ok(multi, 'a junction where two carriageways overlap must exist');
+
+  const reg = createPlacementRegistry();
+  registerProp(reg, { x: multi.f.x, z: multi.f.z, radius: 0.2, height: 3, category: 'corner', baseY: multi.f.y, exceptRoadIds: multi.ids });
+  assert.equal(auditRoadIntrusions(reg, roads, { margin: 0 }).length, 0, 'every named road must be excepted');
+
+  const partial = createPlacementRegistry();
+  registerProp(partial, { x: multi.f.x, z: multi.f.z, radius: 0.2, height: 3, category: 'corner', baseY: multi.f.y, exceptRoadIds: multi.ids.slice(0, -1) });
+  assert.ok(
+    auditRoadIntrusions(partial, roads, { margin: 0 }).some((r) => r.roadId === multi.ids[multi.ids.length - 1]),
+    'a road dropped from the set must be flagged again',
+  );
+
+  const single = createPlacementRegistry();
+  const normalized = registerProp(single, { ...intruder, exceptRoadId: main.id });
+  assert.deepEqual(normalized.exceptRoadIds, [main.id], 'single exception must normalise into the list');
+  assert.equal(normalized.exceptRoadId, main.id);
+}
+
 // Malformed input fails closed rather than registering a bogus footprint.
 {
   const reg = createPlacementRegistry();

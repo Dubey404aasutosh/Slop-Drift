@@ -30,7 +30,12 @@ export function createPlacementRegistry() {
  *
  * `x`, `z`, `radius` and `height` are required finite numbers; `radius` and
  * `height` must be strictly positive. The stored entry is
- * `{ x, z, radius, baseY, height, category, physical, exceptRoadId }`.
+ * `{ x, z, radius, baseY, height, category, physical, exceptRoadId,
+ * exceptRoadIds }`.
+ *
+ * `exceptRoadIds` is the multi-road form: a corner prop belongs to the junction
+ * of two roads and is allowed inside both of them by construction. The single
+ * `exceptRoadId` is kept as the first element so existing readers keep working.
  *
  * @param {{entries: Array<object>}} registry
  * @param {object} entry
@@ -41,6 +46,12 @@ export function registerProp(registry, entry) {
   const { x, z, radius, height } = entry;
   if (!(radius > 0)) throw new TypeError('registerProp: radius must be greater than 0');
   if (!(height > 0)) throw new TypeError('registerProp: height must be greater than 0');
+  const exceptRoadIds = [];
+  const addExcept = (id) => {
+    if (typeof id === 'number' && Number.isFinite(id) && !exceptRoadIds.includes(id)) exceptRoadIds.push(id);
+  };
+  if (Array.isArray(entry.exceptRoadIds)) entry.exceptRoadIds.forEach(addExcept);
+  addExcept(entry.exceptRoadId);
   const normalized = {
     x,
     z,
@@ -49,7 +60,8 @@ export function registerProp(registry, entry) {
     height,
     category: entry.category == null ? 'unknown' : entry.category,
     physical: entry.physical !== false,
-    exceptRoadId: entry.exceptRoadId == null ? null : entry.exceptRoadId,
+    exceptRoadId: exceptRoadIds.length ? exceptRoadIds[0] : null,
+    exceptRoadIds,
   };
   registry.entries.push(normalized);
   return normalized;
@@ -84,7 +96,10 @@ export function auditRoadIntrusions(entriesOrRegistry, roads, { margin = 0 } = {
   for (let entryIndex = 0; entryIndex < entries.length; entryIndex += 1) {
     const entry = entries[entryIndex];
     if (entry.physical === false) continue;
-    const { x, z, radius, baseY, height, category, exceptRoadId } = entry;
+    const { x, z, radius, baseY, height, category } = entry;
+    const exceptRoadIds = Array.isArray(entry.exceptRoadIds)
+      ? entry.exceptRoadIds
+      : entry.exceptRoadId == null ? [] : [entry.exceptRoadId];
     const seen = new Set();
     const intervals = Math.max(2, Math.ceil((2 * radius) / GRID));
     for (let ix = 0; ix <= intervals; ix += 1) {
@@ -92,7 +107,7 @@ export function auditRoadIntrusions(entriesOrRegistry, roads, { margin = 0 } = {
       for (let iz = 0; iz <= intervals; iz += 1) {
         const pz = z - radius + (iz / intervals) * (2 * radius);
         for (const road of roads) {
-          if (exceptRoadId !== null && road.id === exceptRoadId) continue;
+          if (exceptRoadIds.includes(road.id)) continue;
           if (seen.has(road.id)) continue;
           if (!road.locate(px, pz, q)) continue;
           if (q.beyondEnd) continue;
