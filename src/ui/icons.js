@@ -54,6 +54,7 @@ export const ICON = Object.freeze({
   wheel: svg('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 4v5.5M5.2 16l4.6-2.7M18.8 16l-4.6-2.7"/>'),
   shield: svg('<path d="M12 3 4 6.5v5.5c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6.5z"/>'),
   paint: svg('<path d="M19 4H9a2 2 0 0 0-2 2v3h12V6a2 2 0 0 0-2-2z"/><path d="M13 9v4l-1.5 1.5V20a1.5 1.5 0 0 0 3 0v-5.5L13 13"/>'),
+  nitro: svg('<path d="M9.5 4.5h5M12 2.5v2M9 7.2h6l.8 2V19a2 2 0 0 1-2 2H10.2a2 2 0 0 1-2-2V9.2z"/><path d="M12.7 10.6 10.3 14h2l-.9 3.6 2.5-3.6h-2z" fill="currentColor" stroke="none"/>'),
 });
 
 /** A small chai glass with a two-wisp steam animation (CSS drives .sdh-steam paths). */

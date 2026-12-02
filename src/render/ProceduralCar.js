@@ -8,6 +8,8 @@ import { frontWheelAngle } from '../vehicle/steering.js';
 
 /** Underglow light output per metre of LED strip at full (night) level. */
 const UNDERGLOW_POWER = 10;
+const _glowColorA = new THREE.Color();
+const _glowColorB = new THREE.Color();
 
 const WHEEL_KEYS = ['frontLeft', 'frontRight', 'rearLeft', 'rearRight'];
 
@@ -550,7 +552,7 @@ export class ProceduralCar extends THREE.Group {
    */
   buildUnderglow() {
     const { width, wheelbase } = this.dimensions;
-    this.underglow = { option: null, level: 0, grounded: 1, hue: 0 };
+    this.underglow = { option: null, level: 0, grounded: 1, hue: 0, phase: 0 };
     this.glowColor = new THREE.Color();
     this.glowTube = new THREE.MeshBasicMaterial({ color: 0x000000, toneMapped: false });
     // Strip end points in chassis space: between the wheel arches on each side, and across both bumpers.
@@ -582,10 +584,11 @@ export class ProceduralCar extends THREE.Group {
     this.glowCentreWorld = new THREE.Vector3();
   }
 
-  /** Underglow colour: { color, cycle? } (an entry of NEON_OPTIONS), or null / color null for off. */
+  /** Underglow colour: { color, cycle?, altColor?, pulse?, strobe? } (an entry of NEON_OPTIONS), or null / color null for off. */
   setUnderglow(option) {
     const on = Boolean(option && (option.cycle || Number.isFinite(option.color)));
     this.underglow.option = on ? option : null;
+    this.underglow.phase = 0;
     if (on && !option.cycle) this.glowColor.setHex(option.color);
     this.applyUnderglow();
     return this;
@@ -603,19 +606,39 @@ export class ProceduralCar extends THREE.Group {
   }
 
   /**
-   * Per frame: the colour cycle, and the light dimming as the car leaves the ground (the road is
-   * simply further from the strips, which the inverse-square law already handles; this only avoids a
-   * glow that pops when a car lands).
+   * Per frame: animated colour cycles / dual-tone shifts / pulse, and height fade on jumps.
    * @param {number} dt
    * @param {number} [grounded]  0..1, share of wheels touching the ground.
    */
   updateUnderglow(dt, grounded = 1) {
     const glow = this.underglow;
-    if (!glow.option) return;
+    const opt = glow.option;
+    if (!opt) return;
     glow.grounded += (Math.max(0, Math.min(1, grounded)) * 0.4 + 0.6 - glow.grounded) * Math.min(1, dt * 8);
-    if (glow.option.cycle) {
+    if (opt.cycle) {
       glow.hue = (glow.hue + dt * 0.12) % 1;
       this.glowColor.setHSL(glow.hue, 1, 0.5);
+      this.applyUnderglow();
+      return;
+    }
+    if (opt.altColor != null || opt.pulse || opt.strobe) {
+      glow.phase = (glow.phase + dt * (opt.strobe ? 3.2 : 0.7)) % 1;
+      if (opt.altColor != null) {
+        _glowColorA.setHex(opt.color);
+        _glowColorB.setHex(opt.altColor);
+        if (opt.strobe) {
+          this.glowColor.copy(glow.phase < 0.5 ? _glowColorA : _glowColorB);
+        } else {
+          const blend = 0.5 - 0.5 * Math.cos(glow.phase * Math.PI * 2);
+          this.glowColor.copy(_glowColorA).lerp(_glowColorB, blend);
+        }
+      } else {
+        this.glowColor.setHex(opt.color);
+      }
+      if (opt.pulse) {
+        const gain = 0.65 + 0.35 * (0.5 + 0.5 * Math.sin(glow.phase * Math.PI * 2));
+        this.glowColor.multiplyScalar(gain);
+      }
       this.applyUnderglow();
     }
   }
@@ -671,8 +694,12 @@ export class ProceduralCar extends THREE.Group {
     return this;
   }
 
-  setRimColor(color) {
-    this.rimMaterial.color.set(color);
+  setRimColor(colorOrRim) {
+    const isObj = colorOrRim && typeof colorOrRim === 'object' && !colorOrRim.isColor;
+    const color = isObj ? colorOrRim.color : colorOrRim;
+    if (color !== undefined) this.rimMaterial.color.set(color);
+    if (isObj && Number.isFinite(colorOrRim.metalness)) this.rimMaterial.metalness = colorOrRim.metalness;
+    if (isObj && Number.isFinite(colorOrRim.roughness)) this.rimMaterial.roughness = colorOrRim.roughness;
     return this;
   }
 

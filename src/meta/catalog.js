@@ -3,6 +3,9 @@
 
 import { trackKey } from './trackKey.js';
 
+const HAS_RIM_URL = typeof import.meta.url === 'string';
+const rimUrl = (file) => (HAS_RIM_URL ? new URL(`../assets/rims/${file}`, import.meta.url).href : null);
+
 /** Medal tiers, worst to best. */
 export const MEDAL_TIERS = Object.freeze(['bronze', 'silver', 'gold', 'author']);
 export const MEDAL_LABELS = Object.freeze({ bronze: 'Bronze', silver: 'Silver', gold: 'Gold', author: 'Author' });
@@ -197,24 +200,46 @@ export const UNLOCKS = Object.freeze([
   { id: 'paint:acid', slot: 'paint', value: 'acid', label: 'Acid Splinter', requires: { level: 1 } },
   { id: 'paint:racing-green', slot: 'paint', value: 'racing-green', label: 'Monsoon Emerald', requires: { level: 1 } },
   { id: 'paint:kitsune', slot: 'paint', value: 'kitsune', label: 'Neon Cyber Kitsune', requires: { level: 3 } },
+  { id: 'paint:papaya-gp', slot: 'paint', value: 'papaya-gp', label: 'Papaya Motorsport GP', requires: { level: 1 } },
+  { id: 'paint:ronin-crimson', slot: 'paint', value: 'ronin-crimson', label: 'Ronin Ink Pearl', requires: { level: 3 } },
+  { id: 'paint:emerald-carbon', slot: 'paint', value: 'emerald-carbon', label: 'Emerald Twill Carbon', requires: { level: 4 } },
+  { id: 'paint:forged-bronze', slot: 'paint', value: 'forged-bronze', label: 'Forged Copper Carbon', requires: { level: 9 } },
+  { id: 'paint:prism-holo', slot: 'paint', value: 'prism-holo', label: 'Prismatic Holo Flip', requires: { medalCount: { tier: 'gold', count: 2 } } },
+  { id: 'rim:obsidian', slot: 'rim', value: 'obsidian', label: 'Stealth Black rims', requires: { level: 1 } },
   { id: 'rim:graphite', slot: 'rim', value: 'graphite', label: 'Graphite rims', requires: { level: 4 } },
+  { id: 'rim:cobalt', slot: 'rim', value: 'cobalt', label: 'Anodized Cobalt rims', requires: { level: 5 } },
+  { id: 'rim:white-rally', slot: 'rim', value: 'white-rally', label: 'Turbofan Rally rims', requires: { level: 6 } },
+  { id: 'rim:crimson', slot: 'rim', value: 'crimson', label: 'Redline Beadlock rims', requires: { level: 7 } },
   { id: 'paint:gold-rush', slot: 'paint', value: 'gold-rush', label: '24K Brushed Gold', requires: { level: 6 } },
   { id: 'number:custom', slot: 'number', value: 'custom', label: 'Custom door number', requires: { level: 6 } },
   { id: 'paint:damascus', slot: 'paint', value: 'damascus', label: 'Damascus Titanium', requires: { level: 8 } },
   { id: 'rim:bronze', slot: 'rim', value: 'bronze', label: 'Bronze rims', requires: { level: 9 } },
+  { id: 'rim:rose-gold', slot: 'rim', value: 'rose-gold', label: 'Copper Rose rims', requires: { level: 11 } },
+  { id: 'rim:emerald', slot: 'rim', value: 'emerald', label: 'Verdant Mag rims', requires: { level: 13 } },
   { id: 'paint:midnight', slot: 'paint', value: 'midnight', label: 'Forged Carbon', requires: { level: 11 } },
   { id: 'paint:arctic-splinter', slot: 'paint', value: 'arctic-splinter', label: 'Arctic Stealth Camo', requires: { medalCount: { tier: 'silver', count: 1 } } },
+  { id: 'rim:chrome', slot: 'rim', value: 'chrome', label: 'Mirror Chrome rims', requires: { medalCount: { tier: 'silver', count: 3 } } },
   { id: 'paint:sunset-fade', slot: 'paint', value: 'sunset-fade', label: 'Supernova Fade', requires: { medalCount: { tier: 'gold', count: 1 } } },
+  { id: 'rim:titanium', slot: 'rim', value: 'titanium', label: 'Burnt Titanium rims', requires: { medalCount: { tier: 'gold', count: 2 } } },
   { id: 'paint:sunburst', slot: 'paint', value: 'sunburst', label: 'Sunburst Drift', requires: { medalCount: { tier: 'gold', count: 3 } } },
   { id: 'rim:gold', slot: 'rim', value: 'gold', label: 'Gold rims', requires: { medalCount: { tier: 'gold', count: 5 } } },
   { id: 'paint:summit', slot: 'paint', value: 'summit', label: 'Liquid Chrome', requires: { medalCount: { tier: 'author', count: 1 } } },
   { id: 'neon:cyan', slot: 'neon', value: 'cyan', label: 'Cyan neon', requires: { level: 1 } },
+  { id: 'neon:hyper-blue', slot: 'neon', value: 'hyper-blue', label: 'Hyper Cobalt neon', requires: { level: 1 } },
   { id: 'neon:magenta', slot: 'neon', value: 'magenta', label: 'Magenta neon', requires: { level: 3 } },
   { id: 'neon:lime', slot: 'neon', value: 'lime', label: 'Lime neon', requires: { level: 4 } },
+  { id: 'neon:emerald', slot: 'neon', value: 'emerald', label: 'Venom Emerald neon', requires: { level: 5 } },
   { id: 'neon:red', slot: 'neon', value: 'red', label: 'Red neon', requires: { level: 6 } },
+  { id: 'neon:hot-pink', slot: 'neon', value: 'hot-pink', label: 'Tokyo Pink neon', requires: { level: 7 } },
   { id: 'neon:amber', slot: 'neon', value: 'amber', label: 'Amber neon', requires: { level: 8 } },
+  { id: 'neon:solar', slot: 'neon', value: 'solar', label: 'Solar Gold neon', requires: { level: 9 } },
+  { id: 'neon:crimson', slot: 'neon', value: 'crimson', label: 'Infrared Ruby neon', requires: { level: 10 } },
   { id: 'neon:violet', slot: 'neon', value: 'violet', label: 'Violet neon', requires: { level: 11 } },
+  { id: 'neon:mint', slot: 'neon', value: 'mint', label: 'Cryo Mint neon', requires: { level: 12 } },
+  { id: 'neon:cyber-dual', slot: 'neon', value: 'cyber-dual', label: 'Cyber Dual neon', requires: { level: 13 } },
   { id: 'neon:ice', slot: 'neon', value: 'ice', label: 'Ice White neon', requires: { level: 14 } },
+  { id: 'neon:sunset-pulse', slot: 'neon', value: 'sunset-pulse', label: 'Sunset Shift neon', requires: { medalCount: { tier: 'silver', count: 2 } } },
+  { id: 'neon:pursuit', slot: 'neon', value: 'pursuit', label: 'Interceptor neon', requires: { achievement: 'speed-traps-5' } },
   { id: 'neon:rainbow', slot: 'neon', value: 'rainbow', label: 'Rainbow neon', requires: { achievement: 'night-run' } },
   { id: 'paint:minato-gold', slot: 'paint', value: 'minato-gold', label: 'Minato Gold', requires: { achievement: 'tokyo-tower' } },
   { id: 'paint:saltline', slot: 'paint', value: 'saltline', label: 'Saltline Service', requires: { achievement: 'hollow-pumps' } },
@@ -222,12 +247,20 @@ export const UNLOCKS = Object.freeze([
   { id: 'paint:legend-7', slot: 'paint', value: 'legend-7', label: '7-Day Legend', requires: { checkIn: 7 } },
 ]);
 
-/** Rim colours by unlock value. */
+/** Rim styles, metallic finishes, SVG spoke silhouettes, and Gemini-rendered showcase images. */
 export const RIM_OPTIONS = Object.freeze([
-  { id: 'silver', label: 'Silver', color: 0xbfc4ca },
-  { id: 'graphite', label: 'Graphite', color: 0x3a3f45 },
-  { id: 'bronze', label: 'Bronze', color: 0xa77a3c },
-  { id: 'gold', label: 'Gold', color: 0xe0b23a },
+  { id: 'silver', label: 'Silver', color: 0xbfc4ca, metalness: 0.88, roughness: 0.20, spokeStyle: 'five-spoke', finishTag: 'ALLOY', imageUrl: rimUrl('silver.webp') },
+  { id: 'obsidian', label: 'Stealth Black', color: 0x1c1f26, metalness: 0.64, roughness: 0.42, spokeStyle: 'y-spoke', finishTag: 'SATIN' },
+  { id: 'graphite', label: 'Graphite', color: 0x454b54, metalness: 0.84, roughness: 0.28, spokeStyle: 'six-spoke', finishTag: 'FORGED', imageUrl: rimUrl('graphite.webp') },
+  { id: 'cobalt', label: 'Anodized Cobalt', color: 0x2675ff, metalness: 0.88, roughness: 0.16, spokeStyle: 'twin-six', finishTag: 'ANODIZED', imageUrl: rimUrl('cobalt.webp') },
+  { id: 'white-rally', label: 'Turbofan White', color: 0xf0f2f5, metalness: 0.26, roughness: 0.24, spokeStyle: 'turbofan', finishTag: 'AERO' },
+  { id: 'crimson', label: 'Redline Beadlock', color: 0xb82430, metalness: 0.68, roughness: 0.36, spokeStyle: 'beadlock', finishTag: 'BEADLOCK', imageUrl: rimUrl('crimson.webp') },
+  { id: 'bronze', label: 'Bronze', color: 0xa77a3c, metalness: 0.82, roughness: 0.26, spokeStyle: 'six-spoke', finishTag: 'FORGED', imageUrl: rimUrl('bronze.webp') },
+  { id: 'rose-gold', label: 'Copper Rose', color: 0xd6896b, metalness: 0.92, roughness: 0.15, spokeStyle: 'y-spoke', finishTag: 'MONOBLOCK', imageUrl: rimUrl('rose-gold.webp') },
+  { id: 'chrome', label: 'Mirror Chrome', color: 0xeef3fa, metalness: 0.98, roughness: 0.06, spokeStyle: 'turbine', finishTag: 'CHROME', imageUrl: rimUrl('chrome.webp') },
+  { id: 'titanium', label: 'Burnt Titanium', color: 0x8798ad, metalness: 0.94, roughness: 0.14, spokeStyle: 'split-ten', finishTag: 'TI-SPEC', centerLock: true },
+  { id: 'emerald', label: 'Verdant Mag', color: 0x14824f, metalness: 0.80, roughness: 0.22, spokeStyle: 'split-ten', finishTag: 'MAG', centerLock: true },
+  { id: 'gold', label: 'Gold', color: 0xe0b23a, metalness: 0.90, roughness: 0.18, spokeStyle: 'mesh', finishTag: 'MESH', centerLock: true, imageUrl: rimUrl('gold.webp') },
 ]);
 
 /**

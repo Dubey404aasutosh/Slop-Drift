@@ -139,6 +139,11 @@ export const PAINT_OPTIONS = Object.freeze([
   Object.freeze({ id: 'sunburst', label: 'Sunburst Drift', finishTag: 'GLOSS', finishMode: 0, iridescence: 0.28, skinUrl: skinUrl('sunburst-rising.webp'), color: 0xffb21a, creviceColor: 0x823800, flopColor: 0xffe46e, metalness: 0.44, roughness: 0.15, clearcoat: 0.96, clearcoatRoughness: 0.04, flake: 0.24, blend: 0.58 }),
   Object.freeze({ id: 'summit', label: 'Liquid Chrome', finishTag: 'CHROME', finishMode: 3, iridescence: 0.42, skinUrl: skinUrl('summit-chrome.webp'), color: 0xe6ecf4, creviceColor: 0x4b5563, flopColor: 0x82e6ff, metalness: 0.92, roughness: 0.09, clearcoat: 0.92, clearcoatRoughness: 0.04, flake: 0.08, blend: 0.65 }),
   Object.freeze({ id: 'obsidian', label: 'Obsidian Oni', finishTag: 'SATIN', finishMode: 1, iridescence: 0.18, skinUrl: skinUrl('obsidian-oni.webp'), color: 0x101116, creviceColor: 0x020204, flopColor: 0x3b3e48, metalness: 0.24, roughness: 0.32, clearcoat: 0.48, clearcoatRoughness: 0.24, flake: 0.18, blend: 0.50 }),
+  Object.freeze({ id: 'emerald-carbon', label: 'Emerald Twill Carbon', finishTag: 'CARBON', finishMode: 2, iridescence: 0.28, skinUrl: skinUrl('emerald-carbon.webp'), color: 0x0f6b47, creviceColor: 0x02140c, flopColor: 0x4de6a0, metalness: 0.34, roughness: 0.16, clearcoat: 0.94, clearcoatRoughness: 0.04, flake: 0.20, blend: 0.54 }),
+  Object.freeze({ id: 'forged-bronze', label: 'Forged Copper Carbon', finishTag: 'CARBON', finishMode: 2, iridescence: 0.24, skinUrl: skinUrl('forged-bronze-carbon.webp'), color: 0x221d1a, creviceColor: 0x080605, flopColor: 0xd98648, metalness: 0.38, roughness: 0.17, clearcoat: 0.92, clearcoatRoughness: 0.05, flake: 0.22, blend: 0.56 }),
+  Object.freeze({ id: 'ronin-crimson', label: 'Ronin Ink Pearl', finishTag: 'GLOSS', finishMode: 0, iridescence: 0.34, skinUrl: skinUrl('ronin-crimson.webp'), color: 0xbe1627, creviceColor: 0x240308, flopColor: 0xffc864, metalness: 0.36, roughness: 0.13, clearcoat: 1.0, clearcoatRoughness: 0.03, flake: 0.26, blend: 0.60 }),
+  Object.freeze({ id: 'prism-holo', label: 'Prismatic Holo Flip', finishTag: 'FLIP', finishMode: 0, iridescence: 1.0, skinUrl: skinUrl('prism-holo.webp'), color: 0x2ce8f5, creviceColor: 0x240b4c, flopColor: 0xff5fd8, metalness: 0.62, roughness: 0.10, clearcoat: 1.0, clearcoatRoughness: 0.02, flake: 0.30, blend: 0.74 }),
+  Object.freeze({ id: 'papaya-gp', label: 'Papaya Motorsport GP', finishTag: 'GLOSS', finishMode: 0, iridescence: 0.22, skinUrl: skinUrl('papaya-gp.webp'), color: 0xf76b15, creviceColor: 0x3b1702, flopColor: 0xffb347, metalness: 0.32, roughness: 0.13, clearcoat: 0.98, clearcoatRoughness: 0.03, flake: 0.22, blend: 0.56 }),
   Object.freeze({ id: 'legend-7', label: '7-Day Legend', finishTag: 'LEGEND', finishMode: 3, iridescence: 0.92, color: 0xf7b32b, creviceColor: 0x3b1206, flopColor: 0xff2f92, metalness: 0.88, roughness: 0.11, clearcoat: 1.0, clearcoatRoughness: 0.03, flake: 0.34, blend: 0.72 }),
 ]);
 
@@ -258,16 +263,25 @@ function clamp01(value, fallback) {
   return Math.max(0, Math.min(1, number));
 }
 
-/** Neon underglow colours (unlocks in src/meta/catalog.js). `cycle` slowly runs through the hues. */
+/** Neon underglow colours (unlocks in src/meta/catalog.js). `cycle` shifts hues; `altColor` shifts dual tones. */
 export const NEON_OPTIONS = Object.freeze([
   Object.freeze({ id: 'off', label: 'Off', color: null }),
   Object.freeze({ id: 'cyan', label: 'Cyan', color: 0x18e0ff }),
+  Object.freeze({ id: 'hyper-blue', label: 'Hyper Cobalt', color: 0x1968ff }),
   Object.freeze({ id: 'magenta', label: 'Magenta', color: 0xff2bd0 }),
+  Object.freeze({ id: 'hot-pink', label: 'Tokyo Pink', color: 0xff2b9c }),
   Object.freeze({ id: 'lime', label: 'Lime', color: 0x6dff2e }),
+  Object.freeze({ id: 'emerald', label: 'Venom Emerald', color: 0x00ff7f, pulse: true }),
+  Object.freeze({ id: 'mint', label: 'Cryo Mint', color: 0x5effd8 }),
   Object.freeze({ id: 'red', label: 'Red', color: 0xff2424 }),
+  Object.freeze({ id: 'crimson', label: 'Infrared Ruby', color: 0xff1744 }),
   Object.freeze({ id: 'amber', label: 'Amber', color: 0xffa014 }),
+  Object.freeze({ id: 'solar', label: 'Solar Gold', color: 0xffd52e }),
   Object.freeze({ id: 'violet', label: 'Violet', color: 0x8443ff }),
   Object.freeze({ id: 'ice', label: 'Ice White', color: 0xdff1ff }),
+  Object.freeze({ id: 'cyber-dual', label: 'Cyber Dual', color: 0x00f5ff, altColor: 0xff2bd0, pulse: true }),
+  Object.freeze({ id: 'sunset-pulse', label: 'Sunset Shift', color: 0xff7a18, altColor: 0xff2f92, pulse: true }),
+  Object.freeze({ id: 'pursuit', label: 'Interceptor', color: 0x1868ff, altColor: 0xff1e3c, strobe: true }),
   Object.freeze({ id: 'rainbow', label: 'Rainbow', color: null, cycle: true }),
 ]);
 

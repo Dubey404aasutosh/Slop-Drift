@@ -804,6 +804,14 @@ export class Career {
     const items = UNLOCKS.map((def) => {
       let color = null;
       let skinUrl = null;
+      let rimUrl = null;
+      let spokeStyle = null;
+      let centerLock = false;
+      let rimMetalness = null;
+      let rimRoughness = null;
+      let altColor = null;
+      let pulse = false;
+      let strobe = false;
       let finishTag = null;
       let flopColor = null;
       let creviceColor = null;
@@ -815,15 +823,35 @@ export class Career {
         flopColor = entry?.flopColor ?? null;
         creviceColor = entry?.creviceColor ?? null;
       }
-      if (def.slot === 'rim') color = RIM_OPTIONS.find((rim) => rim.id === def.value)?.color ?? null;
-      if (def.slot === 'neon') color = getNeon(def.value).color;
+      if (def.slot === 'rim') {
+        const rim = RIM_OPTIONS.find((r) => r.id === def.value);
+        color = rim?.color ?? null;
+        rimUrl = rim?.imageUrl ?? null;
+        spokeStyle = rim?.spokeStyle ?? null;
+        centerLock = Boolean(rim?.centerLock);
+        rimMetalness = rim?.metalness ?? null;
+        rimRoughness = rim?.roughness ?? null;
+        finishTag = rim?.finishTag ?? null;
+      }
+      if (def.slot === 'neon') {
+        const neonDef = getNeon(def.value);
+        color = neonDef.color;
+        altColor = neonDef.altColor ?? null;
+        pulse = Boolean(neonDef.pulse);
+        strobe = Boolean(neonDef.strobe);
+      }
       return {
         id: def.id, slot: def.slot, value: def.value, label: def.label, color, skinUrl,
+        rimUrl, spokeStyle, centerLock, rimMetalness, rimRoughness, altColor, pulse, strobe,
         finishTag, flopColor, creviceColor, unlocked: this.isUnlocked(def), requirement: this.requirementText(def),
       };
     });
+    const baseRim = RIM_OPTIONS[0];
     items.splice(items.findIndex((item) => item.slot === 'rim'), 0, {
-      id: 'rim:silver', slot: 'rim', value: 'silver', label: 'Silver rims', color: RIM_OPTIONS[0].color, unlocked: true, requirement: '',
+      id: 'rim:silver', slot: 'rim', value: 'silver', label: 'Silver rims', color: baseRim.color,
+      rimUrl: baseRim.imageUrl ?? null, spokeStyle: baseRim.spokeStyle ?? null, centerLock: Boolean(baseRim.centerLock),
+      rimMetalness: baseRim.metalness ?? null, rimRoughness: baseRim.roughness ?? null, finishTag: baseRim.finishTag ?? null,
+      unlocked: true, requirement: '',
     });
     items.splice(items.findIndex((item) => item.slot === 'neon'), 0, {
       id: 'neon:off', slot: 'neon', value: 'off', label: 'No neon', color: null, unlocked: true, requirement: '',

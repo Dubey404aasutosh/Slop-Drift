@@ -363,16 +363,29 @@ export class ModelCar extends ProceduralCar {
     return this;
   }
 
-  setRimColor(color) {
+  setRimColor(colorOrRim) {
+    const isObj = colorOrRim && typeof colorOrRim === 'object' && !colorOrRim.isColor;
+    const color = isObj ? colorOrRim.color : colorOrRim;
+    const metalness = isObj && Number.isFinite(colorOrRim.metalness) ? colorOrRim.metalness : undefined;
+    const roughness = isObj && Number.isFinite(colorOrRim.roughness) ? colorOrRim.roughness : undefined;
     if (!this.rimMaterials.length) {
-      this.rimMaterial.color.set(color);
+      if (color !== undefined) this.rimMaterial.color.set(color);
+      if (metalness !== undefined) this.rimMaterial.metalness = metalness;
+      if (roughness !== undefined) this.rimMaterial.roughness = roughness;
       return this;
     }
     for (const mat of this.rimMaterials) {
+      const defs = mat.userData.paintDefaults || {};
       if (mat.userData.paintMode === PAINT_MODES.MASKED_RIM) {
-        setCarPaintUniforms(mat, { rimColor: color });
+        setCarPaintUniforms(mat, {
+          rimColor: color,
+          rimMetalness: metalness ?? defs.rimMetalness ?? 0.88,
+          rimRoughness: roughness ?? defs.rimRoughness ?? 0.2,
+        });
       } else {
-        mat.color.set(color);
+        if (color !== undefined) mat.color.set(color);
+        if (metalness !== undefined) mat.metalness = metalness;
+        if (roughness !== undefined) mat.roughness = roughness;
       }
     }
     return this;

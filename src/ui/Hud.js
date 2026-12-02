@@ -23,7 +23,7 @@ import { isNameAllowed, NAME_PATTERN } from '../meta/nameFilter.js';
 import {
   CAR_SORT_MODES, HUB_TABS, MAP_SUBTITLES, carRatingRows,
   driveUnitSvg, eventCategoryBadge, forzaMapHubMarkup, garageHubMarkup,
-  homeHubMarkup, hubHeaderMarkup, mapSubtitleMarkup, sortCars, tuningPartSvg,
+  homeHubMarkup, hubHeaderMarkup, mapSubtitleMarkup, rimShowcaseSvg, sortCars, tuningPartSvg,
 } from './GarageUi.js';
 import { DriftBackground } from './driftBackground.js';
 
@@ -714,7 +714,7 @@ export class Hud {
                 <span class="sdh-pedal sdh-pedal-gas"><i></i></span>
               </div>
             </div>
-            <div class="sdh-nitro"><span class="sdh-k">N₂O</span><div class="sdh-nitro-bar"><i></i></div></div>
+            <div class="sdh-nitro"><span class="sdh-k">${ICON.nitro}<span>N₂O</span></span><div class="sdh-nitro-bar"><i></i></div></div>
           </div>
         </section>
         <pre class="sdh-debug"></pre>
@@ -2877,8 +2877,15 @@ export class Hud {
     const neon = find('neon', sel.neon);
     return {
       paint: paint?.color !== undefined ? { color: paint.color } : null,
+      rim: rim ? { color: rim.color, metalness: rim.rimMetalness, roughness: rim.rimRoughness } : null,
       rimColor: rim?.color,
-      neon: neon ? { color: neon.color, cycle: neon.value === 'rainbow' } : null,
+      neon: neon ? {
+        color: neon.color,
+        cycle: neon.value === 'rainbow',
+        altColor: neon.altColor ?? null,
+        pulse: Boolean(neon.pulse),
+        strobe: Boolean(neon.strobe),
+      } : null,
       number: sel.number || '27',
     };
   }
@@ -3946,23 +3953,45 @@ export class Hud {
         const locked = !it.unlocked;
         const previewSel = slot === 'paint' && locked && this.selectedLockedPaint === it.value;
         const color = Number.isFinite(it.color) ? hex(it.color) : 'transparent';
+        const altColor = Number.isFinite(it.altColor) ? hex(it.altColor) : color;
         const isSkin = slot === 'paint';
-        const swatchKind = isSkin ? ' is-skin' : slot === 'rim' ? ' is-rim' : slot === 'neon' ? (it.value === 'rainbow' ? ' is-neon is-rainbow' : it.value === 'off' ? ' is-neon is-off' : ' is-neon') : '';
+        const isRim = slot === 'rim';
+        const hasRimImg = isRim && Boolean(it.rimUrl);
+        const swatchKind = isSkin
+          ? ' is-skin'
+          : isRim
+            ? ` is-rim${hasRimImg ? ' has-rim-img' : ''}`
+            : slot === 'neon'
+              ? (it.value === 'rainbow' ? ' is-neon is-rainbow' : it.value === 'off' ? ' is-neon is-off' : it.altColor != null ? ` is-neon is-dual${it.strobe ? ' is-strobe' : ''}` : ` is-neon${it.pulse ? ' is-pulse' : ''}`)
+              : '';
         const flop = Number.isFinite(it.flopColor) ? hex(it.flopColor) : color;
         const crevice = Number.isFinite(it.creviceColor) ? hex(it.creviceColor) : color;
         const skinGrad = isSkin ? `;background-image:linear-gradient(125deg,${crevice} 0%,${color} 52%,${flop} 100%)` : '';
-        const bgAttr = isSkin && it.skinUrl ? ` data-skin-bg="${esc(it.skinUrl)}"` : '';
+        const bgAttr = isSkin && it.skinUrl ? ` data-skin-bg="${esc(it.skinUrl)}"` : hasRimImg ? ` data-rim-bg="${esc(it.rimUrl)}"` : '';
         const immediateBg = isSkin && it.skinUrl && (this.garageTray === 'paint' || on)
-          ? `;background-image:url('${esc(it.skinUrl)}')` : skinGrad;
-        const tag = isSkin && it.finishTag ? `<em class="sdh-cos-tag">${esc(it.finishTag)}</em>` : '';
+          ? `;background-image:url('${esc(it.skinUrl)}')`
+          : hasRimImg && (this.garageTray === 'rim' || on)
+            ? `;background-image:url('${esc(it.rimUrl)}')`
+            : skinGrad;
+        const rimSvg = isRim
+          ? rimShowcaseSvg(it.spokeStyle, color, { className: hasRimImg ? 'sdh-rim-svg sdh-rim-svg-badge' : 'sdh-rim-svg sdh-rim-svg-full', centerLock: Boolean(it.centerLock) })
+          : '';
+        const neonVars = slot === 'neon' && Number.isFinite(it.altColor) ? `;--c2:${altColor}` : '';
+        const tag = (isSkin || isRim) && it.finishTag ? `<em class="sdh-cos-tag">${esc(it.finishTag)}</em>` : '';
         return `
           <button type="button" class="sdh-cos${on ? ' is-selected' : ''}${locked ? ' is-locked' : ''}${previewSel ? ' is-preview-selected' : ''}" data-act="cosmetic" data-slot="${esc(slot)}" data-value="${esc(it.value)}"
             aria-pressed="${on}" aria-disabled="${locked}" title="${esc(it.label)}${locked ? ` · ${esc(it.requirement || 'Locked')}` : ''}">
-            <span class="sdh-cos-swatch${swatchKind}"${bgAttr} style="--c:${color}${immediateBg}">${locked ? ICON.lock : ''}${tag}</span>
+            <span class="sdh-cos-swatch${swatchKind}"${bgAttr} style="--c:${color}${neonVars}${immediateBg}">${rimSvg}${locked ? ICON.lock : ''}${tag}</span>
             <span class="sdh-cos-label">${esc(it.label)}</span>
             <span class="sdh-cos-req">${this.garage.trialPaint === it.value ? 'Trial' : locked ? esc(it.requirement || 'Locked') : on ? 'Equipped' : ''}</span>
           </button>`;
       }).join('');
+    }
+    const activeRim = items.find((it) => it.slot === 'rim' && it.value === sel.rim) || items.find((it) => it.slot === 'rim');
+    const rimHero = this.q('[data-g="rimShowcase"]');
+    if (rimHero && activeRim) {
+      const heroHex = Number.isFinite(activeRim.color) ? hex(activeRim.color) : '#bfc4ca';
+      rimHero.innerHTML = `${rimShowcaseSvg(activeRim.spokeStyle, heroHex, { className: 'sdh-rim-svg-hero', centerLock: Boolean(activeRim.centerLock) })}<span><b>${esc(activeRim.label)}</b>${activeRim.finishTag ? `<em class="sdh-rim-hero-tag">${esc(activeRim.finishTag)}</em>` : ''}</span>`;
     }
     this.syncTryWrapButton();
     const custom = items.find((it) => it.slot === 'number' && it.value === 'custom');
@@ -4016,12 +4045,13 @@ export class Hud {
       btn.classList.toggle('is-on', on);
       btn.setAttribute('aria-selected', String(on));
     }
-    // Wrap thumbnails load only once the paint tray is actually opened.
-    if (tray === 'paint') {
-      for (const swatch of this.el.querySelectorAll('[data-skin-bg]')) {
-        const url = swatch.dataset.skinBg;
+    // Wrap and rim showcase thumbnails load only once their tray is actually opened.
+    if (tray === 'paint' || tray === 'rim') {
+      const attr = tray === 'paint' ? 'skinBg' : 'rimBg';
+      for (const swatch of this.el.querySelectorAll(tray === 'paint' ? '[data-skin-bg]' : '[data-rim-bg]')) {
+        const url = swatch.dataset[attr];
         if (url) swatch.style.backgroundImage = `url('${url}')`;
-        delete swatch.dataset.skinBg;
+        delete swatch.dataset[attr];
       }
     }
     this.renderHubChrome(this.sub && this.screen === 'menu' ? this.sub : this.hubTab);

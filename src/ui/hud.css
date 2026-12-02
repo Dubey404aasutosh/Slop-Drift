@@ -397,7 +397,8 @@
 .sdh-pedal-gas i { background: var(--signal-green); }
 .sdh-pedal-brake i { background: var(--truck-red); }
 .sdh-nitro { display: flex; align-items: center; gap: 0.5em; padding: 0.15em 0.45em 0.1em; border: var(--line) solid var(--rim); background: var(--whitewash); transition: opacity 0.18s steps(3); }
-.sdh-nitro .sdh-k { color: var(--flag-blue-ink); }
+.sdh-nitro .sdh-k { display: inline-flex; align-items: center; gap: 0.25em; color: var(--flag-blue-ink); }
+.sdh-nitro .sdh-ico { width: 1.2em; height: 1.2em; flex: none; stroke-width: 1.9; }
 .sdh-nitro-bar { flex: 1; height: 0.6em; border: 1.5px solid var(--rim); background: var(--chalk); overflow: hidden; }
 .sdh-nitro-bar i { background: var(--flag-blue); }
 .sdh-nitro.is-low .sdh-nitro-bar i { background: var(--truck-red); }
@@ -1031,22 +1032,32 @@ span.sdh-icon-sm { width: 2.2em; }
 .sdh-cos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.4em, 1fr)); gap: 0.45em; }
 .sdh-cos { display: flex; flex-direction: column; align-items: center; gap: 0.2em; padding: 0.5em 0.3em 0.35em; border: 2px solid rgba(244, 241, 232, 0.45); border-radius: var(--r); background: none; color: var(--chalk); cursor: pointer; text-align: center; }
 .sdh-cos:hover { border-color: var(--chalk); }
-.sdh-cos-swatch { display: grid; place-items: center; width: 2.6em; height: 2.6em; border: var(--line) solid var(--rim); border-radius: 50%; background: var(--c); box-shadow: var(--hard-sm); }
+.sdh-cos-swatch { position: relative; display: grid; place-items: center; width: 2.6em; height: 2.6em; border: var(--line) solid var(--rim); border-radius: 50%; background: var(--c); box-shadow: var(--hard-sm); overflow: hidden; }
 .sdh-cos-swatch.is-skin { position: relative; width: 100%; height: 3.4em; border-radius: var(--r); background-color: var(--c); background-size: cover; background-position: center; overflow: hidden; }
-.sdh-cos-tag { position: absolute; right: 0.28em; bottom: 0.24em; font-style: normal; font-size: 0.62em; font-weight: 800; letter-spacing: 0.08em; line-height: 1; padding: 0.2em 0.36em; border-radius: var(--r); background: rgba(11, 13, 18, 0.84); color: var(--chalk); border: 1px solid rgba(244, 241, 232, 0.28); pointer-events: none; }
-.sdh-cos-swatch.is-rim { background: var(--c); box-shadow: inset 0 0 0 0.55em var(--ink), inset 0 0 0 0.7em var(--c), 2px 2px 0 var(--ink); }
+.sdh-cos-tag { position: absolute; right: 0.28em; bottom: 0.24em; font-style: normal; font-size: 0.62em; font-weight: 800; letter-spacing: 0.08em; line-height: 1; padding: 0.2em 0.36em; border-radius: var(--r); background: rgba(11, 13, 18, 0.84); color: var(--chalk); border: 1px solid rgba(244, 241, 232, 0.28); pointer-events: none; z-index: 2; }
+.sdh-cos-swatch.is-rim { background: #0d0f14; box-shadow: 2px 2px 0 var(--ink); }
+.sdh-cos-swatch.is-rim.has-rim-img { background-color: #0b0d12; background-size: cover; background-position: center; box-shadow: 2px 2px 0 var(--ink); }
+.sdh-rim-svg-full { width: 92%; height: 92%; display: block; }
+.sdh-rim-svg-badge { position: absolute; left: 0.16em; top: 0.16em; width: 1.15em; height: 1.15em; border-radius: 50%; background: rgba(11, 13, 18, 0.88); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.85); pointer-events: none; z-index: 2; }
+.sdh-rim-showcase { display: inline-flex; align-items: center; gap: 0.5em; padding: 0.22em 0.65em 0.22em 0.35em; border: 1px solid rgba(244, 241, 232, 0.2); border-radius: 999px; background: rgba(255, 255, 255, 0.05); font-size: 0.82em; }
+.sdh-rim-showcase > span { display: inline-flex; align-items: center; gap: 0.45em; }
+.sdh-rim-svg-hero { width: 1.75em; height: 1.75em; flex: none; }
+.sdh-rim-hero-tag { font-style: normal; font-size: 0.78em; font-weight: 800; letter-spacing: 0.08em; padding: 0.16em 0.42em; border-radius: 999px; background: rgba(242, 176, 30, 0.16); color: var(--marigold); border: 1px solid rgba(242, 176, 30, 0.45); }
 .sdh-cos-swatch.is-neon { border-radius: var(--r); width: 3.2em; height: 1.5em; margin: 0.55em 0; background: var(--ink); box-shadow: inset 0 -0.35em 0 var(--c), 2px 2px 0 var(--ink); }
+.sdh-cos-swatch.is-neon.is-pulse { box-shadow: inset 0 -0.35em 0 var(--c), 0 0 10px var(--c), 2px 2px 0 var(--ink); }
+.sdh-cos-swatch.is-neon.is-dual { box-shadow: var(--hard-sm); background: linear-gradient(var(--ink) 0 60%, transparent 60%), linear-gradient(90deg, var(--c) 0 50%, var(--c2) 50% 100%); }
 .sdh-cos-swatch.is-neon.is-rainbow { box-shadow: var(--hard-sm); background: linear-gradient(var(--ink) 0 62%, transparent 62%), linear-gradient(90deg, #ff2424 0 17%, #ffa014 0 34%, #6dff2e 0 50%, #18e0ff 0 67%, #8443ff 0 84%, #ff2bd0 0); }
 .sdh-cos-swatch.is-neon.is-off { background: repeating-linear-gradient(-45deg, var(--ink) 0 4px, var(--asphalt) 4px 8px); box-shadow: var(--hard-sm); }
 .sdh-group-hint { font-size: 0.78em; font-weight: 500; opacity: 0.75; margin-left: 0.4em; letter-spacing: 0; text-transform: none; }
-.sdh-cos-swatch .sdh-ico { width: 1.2em; height: 1.2em; color: var(--chalk); stroke: var(--chalk); filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.85)); }
+.sdh-cos-swatch .sdh-ico { position: relative; z-index: 3; width: 1.2em; height: 1.2em; color: var(--chalk); stroke: var(--chalk); filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.85)); }
 .sdh-cos-label { font-size: 0.95em; font-weight: 700; line-height: 1.1; }
 .sdh-cos-req { font-size: 0.82em; line-height: 1.1; min-height: 1.1em; opacity: 0.85; }
 .sdh-cos.is-selected { border: var(--line) solid var(--marigold); }
 .sdh-cos.is-selected .sdh-cos-req { color: var(--marigold); font-weight: 700; opacity: 1; }
 .sdh-cos.is-locked { cursor: default; border-style: dashed; }
 .sdh-cos.is-locked .sdh-cos-swatch { background: var(--asphalt); }
-.sdh-cos.is-locked .sdh-cos-swatch.is-skin { background-color: var(--asphalt); opacity: 0.45; }
+.sdh-cos.is-locked .sdh-cos-swatch.is-skin,
+.sdh-cos.is-locked .sdh-cos-swatch.is-rim.has-rim-img { background-color: var(--asphalt); opacity: 0.5; }
 .sdh-car-grid { grid-template-columns: repeat(auto-fill, minmax(9em, 1fr)); }
 .sdh-car { align-items: flex-start; text-align: left; padding: 0.55em 0.6em 0.4em; }
 .sdh-car-detail { font-size: 0.84em; line-height: 1.15; opacity: 0.8; }
@@ -4160,6 +4171,7 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
 .sdh-garage-view .sdh-cos:hover { border-color: rgba(244, 241, 232, 0.5); }
 .sdh-garage-view .sdh-cos.is-selected { border-color: var(--marigold); }
 .sdh-garage-view .sdh-cos-swatch { border-radius: 3px; width: 3em; height: 3em; }
+.sdh-garage-view .sdh-cos-swatch.is-rim { border-radius: 50%; width: 3.1em; height: 3.1em; }
 .sdh-garage-view .sdh-cos-swatch.is-skin { width: 100%; height: 3em; border-radius: 3px; }
 .sdh-garage-view .sdh-cos-label { font-size: 0.68em; font-weight: 700; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sdh-garage-view .sdh-cos-req { font-size: 0.6em; opacity: 0.7; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -4516,13 +4528,16 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
 .sdh-race .sdh-tach { gap: 2px; margin-top: 0.45em; }
 .sdh-race .sdh-tach i { height: 0.42em; background: rgba(255, 255, 255, 0.16); transition: background 0.08s linear; }
 .sdh-race .sdh-nitro { display: flex; align-items: center; gap: 0.5em; margin-top: 0.35em; }
-.sdh-race .sdh-nitro .sdh-k { font-size: 0.72em; letter-spacing: 0.12em; color: #7cc4ff; }
+.sdh-race .sdh-nitro .sdh-k { display: inline-flex; align-items: center; gap: 0.24em; font-size: 0.72em; letter-spacing: 0.12em; color: #7cc4ff; }
+.sdh-race .sdh-nitro .sdh-ico { width: 1.25em; height: 1.25em; filter: drop-shadow(0 0 4px rgba(124, 196, 255, 0.5)); }
 .sdh-race .sdh-nitro-bar { flex: 1; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
 .sdh-race .sdh-nitro-bar i { background: linear-gradient(90deg, #3d8bff, #7cc4ff); transform-origin: 0 50%; transition: transform 0.15s linear; }
 .sdh-race .sdh-nitro.is-charging .sdh-nitro-bar { box-shadow: 0 0 10px rgba(124, 196, 255, 0.85); }
 .sdh-race .sdh-nitro.is-charging .sdh-k { color: #fff; text-shadow: 0 0 8px #7cc4ff; }
 .sdh-race .sdh-nitro.is-charging .sdh-nitro-bar i { background: linear-gradient(90deg, #7cc4ff, #fff); }
 .sdh-race .sdh-nitro.is-low .sdh-nitro-bar i { background: linear-gradient(90deg, #3d8bff, #7cc4ff); }
+.sdh-race .sdh-speedo.is-boost .sdh-nitro .sdh-k { color: var(--marigold); text-shadow: 0 0 8px rgba(242, 176, 30, 0.7); }
+.sdh-race .sdh-speedo.is-boost .sdh-nitro .sdh-ico { filter: drop-shadow(0 0 5px rgba(242, 176, 30, 0.8)); }
 .sdh-race .sdh-speedo.is-boost .sdh-nitro-bar i { background: linear-gradient(90deg, var(--marigold), #fff2b8); }
 
 /* Top right: small round glass buttons, and the driver / ghost chips as plain text, not grey slabs. */

@@ -544,7 +544,7 @@ export class TitleFx {
     const p = MAP_PALETTES[this.mapId] || MAP_PALETTES.mussoorie;
     const paint = this.cosmetics?.paint || PAINT_OPTIONS.find((o) => o.id === 'ember') || { color: p.paint, metalness: 0.44, roughness: 0.14, clearcoat: 0.96 };
     this.car.setPaint(paint);
-    this.car.setRimColor(this.cosmetics?.rimColor ?? 0xf2b01e);
+    this.car.setRimColor(this.cosmetics?.rim ?? this.cosmetics?.rimColor ?? 0xf2b01e);
     const neonCol = this.cosmetics?.neon?.color !== undefined ? this.cosmetics.neon : { color: p.neon };
     this.car.setUnderglow(neonCol?.color ? neonCol : { color: p.neon });
     this.car.setUnderglowLevel(0.95);

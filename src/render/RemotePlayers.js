@@ -12,8 +12,8 @@ const FADE_FAR = 7;
 const FADE_NEAR = 2.5;
 const FADE_MIN = 0.18;
 
-function rimColor(id) {
-  return (RIM_OPTIONS.find((rim) => rim.id === id) || RIM_OPTIONS[0]).color;
+function rimOption(id) {
+  return RIM_OPTIONS.find((rim) => rim.id === id) || RIM_OPTIONS[0];
 }
 
 /** The peer's cosmetics as one comparable key, so the car is only repainted when something changed. */
@@ -183,7 +183,7 @@ export class RemotePlayers {
     if (entry.look !== key) {
       entry.look = key;
       entry.car.setPaint(getPaint(peer.paint));
-      entry.car.setRimColor(rimColor(peer.rim));
+      entry.car.setRimColor(rimOption(peer.rim));
       if (peer.number) entry.car.setNumber(peer.number);
       entry.car.setUnderglow(getNeon(peer.neon)).setUnderglowLevel(this.neonLevel);
       entry.car.setHeadlamps?.(this.night);

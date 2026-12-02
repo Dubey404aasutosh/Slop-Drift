@@ -116,9 +116,9 @@ export class CarVisual {
    * Apply the player's cosmetics.
    * @param {{paint?: {color:number, metalness?:number, roughness?:number}, rimColor?: number, number?: string, neon?: {color:(number|null), cycle?:boolean}}} look
    */
-  setLook({ paint, rimColor, number, neon } = {}) {
+  setLook({ paint, rim, rimColor, number, neon } = {}) {
     if (paint) this.model.setPaint(paint);
-    if (rimColor !== undefined) this.model.setRimColor(rimColor);
+    if (rim || rimColor !== undefined) this.model.setRimColor(rim || rimColor);
     if (number) this.model.setNumber(number);
     if (neon !== undefined) this.model.setUnderglow(neon);
   }

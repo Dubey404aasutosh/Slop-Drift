@@ -6,7 +6,8 @@ import {
 } from '../src/meta/catalog.js';
 import { trackKey, parseTrackKey, modeOfTrack } from '../src/meta/trackKey.js';
 import { MAPS } from '../src/world/maps.js';
-import { PAINT_OPTIONS, MODES, modesForWorld } from '../src/config.js';
+import { PAINT_OPTIONS, NEON_OPTIONS, MODES, modesForWorld } from '../src/config.js';
+import { RIM_OPTIONS } from '../src/meta/catalog.js';
 import { CARS, getCar } from '../src/vehicle/cars.js';
 import { resolveTuning } from '../src/vehicle/tuning.js';
 import { applyCarUpgrades, computeDynoTelemetry, effectiveCarRatings, effectiveClassInfo, hasCarNitro } from '../src/vehicle/upgradeTuning.js';
@@ -42,6 +43,8 @@ check('xp curve starts at level 1 with 0 xp', xpForLevel(1) === 0 && levelForXp(
 check('xp curve is increasing', [2, 3, 4, 5, 10, 20].every((l) => xpForLevel(l + 1) > xpForLevel(l)));
 check('levelForXp inverts xpForLevel', [2, 5, 9, 17].every((l) => levelForXp(xpForLevel(l)) === l && levelForXp(xpForLevel(l) - 1) === l - 1));
 check('every paint unlock has a paint colour', UNLOCKS.filter((u) => u.slot === 'paint').every((u) => PAINT_OPTIONS.some((p) => p.id === u.value)));
+check('every rim unlock has a rim option', UNLOCKS.filter((u) => u.slot === 'rim').every((u) => RIM_OPTIONS.some((r) => r.id === u.value)));
+check('every neon unlock has a neon option', UNLOCKS.filter((u) => u.slot === 'neon').every((u) => NEON_OPTIONS.some((n) => n.id === u.value)));
 check('every achievement unlock requirement exists', UNLOCKS.filter((u) => u.requires.achievement).every((u) => ACHIEVEMENTS.some((a) => a.id === u.requires.achievement)));
 check('medal targets are ordered', Object.values(MEDAL_TARGETS).every((t) => (t.kind === 'time' ? t.bronze > t.silver && t.silver > t.gold && t.gold > t.author : t.bronze < t.silver && t.silver < t.gold && t.gold < t.author)));
 check('achievement ids are unique', new Set(ACHIEVEMENTS.map((a) => a.id)).size === ACHIEVEMENTS.length);

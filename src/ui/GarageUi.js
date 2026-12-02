@@ -317,6 +317,52 @@ export function boostDialSvg(dialNorm = 0.25) {
     </svg>`;
 }
 
+/**
+ * Vector spoke showcase icon for each wheel design in the Garage Rims tray.
+ * Renders distinct spoke silhouettes, caliper glimpse, lugs/center-lock, and finish accent.
+ */
+export function rimShowcaseSvg(spokeStyle = 'five-spoke', color = 0xbfc4ca, { className = 'sdh-rim-svg', centerLock = false } = {}) {
+  const hex = typeof color === 'number'
+    ? `#${Math.max(0, Math.min(0xffffff, Math.round(color))).toString(16).padStart(6, '0')}`
+    : (typeof color === 'string' && /^#[0-9a-f]{3,8}$/i.test(color) ? color : '#bfc4ca');
+  const ring = (n, fn) => Array.from({ length: n }, (_, i) => fn((i * 360) / n, i)).join('');
+  let spokes = '';
+  if (spokeStyle === 'six-spoke') {
+    spokes = ring(6, (a) => `<g transform="rotate(${a} 32 32)"><rect x="29.4" y="13.5" width="5.2" height="14" rx="1.4" fill="${hex}" stroke="#111318" stroke-width="0.7"/></g>`);
+  } else if (spokeStyle === 'mesh') {
+    spokes = ring(8, (a) => `<g transform="rotate(${a} 32 32)"><path d="M32 25 L26.2 13 M32 25 L37.8 13" stroke="${hex}" stroke-width="2.3" stroke-linecap="round"/></g>`);
+  } else if (spokeStyle === 'y-spoke') {
+    spokes = ring(5, (a) => `<g transform="rotate(${a} 32 32)"><path d="M30.5 27 L30.5 21 L25.6 13.5 M33.5 27 L33.5 21 L38.4 13.5" fill="none" stroke="${hex}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></g>`);
+  } else if (spokeStyle === 'turbofan') {
+    const vanes = ring(12, (a) => `<line x1="32" y1="15.5" x2="35.5" y2="12.6" stroke="#c8321e" stroke-width="1.6" stroke-linecap="round" transform="rotate(${a} 32 32)"/>`);
+    spokes = `<circle cx="32" cy="32" r="17.5" fill="${hex}" fill-opacity="0.92" stroke="#111318" stroke-width="0.9"/><circle cx="32" cy="32" r="12.5" fill="none" stroke="#111318" stroke-opacity="0.35" stroke-width="1.2"/>${vanes}`;
+  } else if (spokeStyle === 'twin-six') {
+    spokes = ring(6, (a) => `<g transform="rotate(${a} 32 32)"><line x1="30.2" y1="26" x2="29" y2="13" stroke="${hex}" stroke-width="1.8" stroke-linecap="round"/><line x1="33.8" y1="26" x2="35" y2="13" stroke="${hex}" stroke-width="1.8" stroke-linecap="round"/></g>`);
+  } else if (spokeStyle === 'beadlock') {
+    const bolts = ring(14, (a) => `<circle cx="32" cy="11.2" r="1.1" fill="${hex}" transform="rotate(${a} 32 32)"/>`);
+    const holes = ring(8, (a) => `<circle cx="32" cy="19.8" r="2.7" fill="#0d0f14" stroke="${hex}" stroke-width="1.1" transform="rotate(${a} 32 32)"/>`);
+    spokes = `<circle cx="32" cy="32" r="15.5" fill="#23262e" stroke="${hex}" stroke-width="1.4"/>${holes}${bolts}`;
+  } else if (spokeStyle === 'turbine') {
+    spokes = ring(10, (a) => `<path d="M31 27 Q27.5 19 35.8 13.2" fill="none" stroke="${hex}" stroke-width="2.5" stroke-linecap="round" transform="rotate(${a} 32 32)"/>`);
+  } else if (spokeStyle === 'split-ten') {
+    spokes = ring(10, (a) => `<line x1="32" y1="26" x2="32" y2="12.8" stroke="${hex}" stroke-width="2" stroke-linecap="round" transform="rotate(${a} 32 32)"/>`);
+  } else {
+    spokes = ring(5, (a) => `<g transform="rotate(${a} 32 32)"><path d="M28.8 27.5 L27.6 13.5 Q32 12.2 36.4 13.5 L35.2 27.5 Z" fill="${hex}" stroke="#111318" stroke-width="0.7"/></g>`);
+  }
+  const hub = centerLock
+    ? '<polygon points="32,27.2 36.2,29.6 36.2,34.4 32,36.8 27.8,34.4 27.8,29.6" fill="#e5a928" stroke="#111318" stroke-width="0.9"/><circle cx="32" cy="32" r="1.7" fill="#111318"/>'
+    : `<circle cx="32" cy="32" r="5.4" fill="#181b22" stroke="${hex}" stroke-width="1.1"/>${ring(5, (a) => `<circle cx="32" cy="28.6" r="0.85" fill="#e6ecf4" transform="rotate(${a} 32 32)"/>`)}`;
+  return `
+    <svg class="${className}" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="28" fill="#14171d" stroke="#2c313b" stroke-width="3.2"/>
+      <circle cx="32" cy="32" r="21.5" fill="#0d0f14" stroke="${hex}" stroke-opacity="0.78" stroke-width="1.8"/>
+      <path d="M16 25 A17 17 0 0 1 25 16" fill="none" stroke="#c8321e" stroke-width="3.2" stroke-linecap="round" opacity="0.85"/>
+      <circle cx="32" cy="32" r="17" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+      ${spokes}
+      ${hub}
+    </svg>`;
+}
+
 /** Top bar shared by every hub screen: back, logo, section tabs, credits, XP and driver. */
 export function hubHeaderMarkup(uid, chaiGlass) {
   const tabs = HUB_TABS.filter((t) => t.bar !== false).map((t) => `
@@ -548,7 +594,10 @@ export function garageHubMarkup() {
             </div>
           </div>
           <div class="sdh-gtray-pane" data-gtray="rim" hidden>
-            <div class="sdh-gtray-head"><span class="sdh-gtray-k">RIMS</span></div>
+            <div class="sdh-gtray-head">
+              <span class="sdh-gtray-k">RIMS</span>
+              <div class="sdh-rim-showcase" data-g="rimShowcase"></div>
+            </div>
             <div class="sdh-gtray-row"><div class="sdh-cos-grid" data-slot-grid="rim"></div></div>
           </div>
           <div class="sdh-gtray-pane" data-gtray="neon" hidden>

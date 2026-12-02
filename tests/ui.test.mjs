@@ -7,7 +7,7 @@ import { Hud, formatTime, formatDelta, formatInt, recordKind, formatTarget, meda
 import { applyDeadzone, isFormField, KEY_BINDINGS, PAD_BUTTONS } from '../src/input/Input.js';
 import { normalizeTrack } from '../src/ui/Minimap.js';
 import * as THREE from 'three';
-import { MODES, MULTIPLAYER_COMING_SOON, DEFAULT_SETTINGS, PAINT_OPTIONS, SKIN_OPTIONS, SURFACE, getSkin, normalizeSettings, detectInitialQuality, getQualityPreset, nextAutoQuality, QUALITY_PRESETS } from '../src/config.js';
+import { MODES, MULTIPLAYER_COMING_SOON, NEON_OPTIONS, DEFAULT_SETTINGS, PAINT_OPTIONS, SKIN_OPTIONS, SURFACE, getSkin, normalizeSettings, detectInitialQuality, getQualityPreset, nextAutoQuality, QUALITY_PRESETS } from '../src/config.js';
 import { buildGhostSplitTable, ghostTimeAtProgress } from '../src/game/MetaLayer.js';
 import { Effects } from '../src/render/Effects.js';
 import { underglowFrame } from '../src/render/underglowLight.js';
@@ -17,8 +17,9 @@ import { CARS } from '../src/vehicle/cars.js';
 import {
   CAR_SORT_MODES, HUB_TABS, MAP_SUBTITLES, TITLE_BACKDROP_URL, boostDialSvg,
   carRatingRows, driveUnitSvg, dynoGraphSvg, eventCategoryBadge, garageHubMarkup,
-  homeHubMarkup, hubHeaderMarkup, mapSubtitleMarkup, sortCars, tuningPartSvg,
+  homeHubMarkup, hubHeaderMarkup, mapSubtitleMarkup, rimShowcaseSvg, sortCars, tuningPartSvg,
 } from '../src/ui/GarageUi.js';
+import { RIM_OPTIONS } from '../src/meta/catalog.js';
 import { computeDynoTelemetry } from '../src/vehicle/upgradeTuning.js';
 import { TitleFx, computeDriftPose, formatRecTime } from '../src/ui/TitleFx.js';
 import { buildHeroBoughs, buildTexturedGrassGeometry, buildTexturedShrubGeometry } from '../src/render/Scenery.js';
@@ -268,7 +269,7 @@ test('Mussoorie Landmarks surface classifier and Atmosphere Himalayan lighting p
 test('Custom car wrap skins catalog and conformal PPF shader uniforms', () => {
   const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   assert.equal(SKIN_OPTIONS, PAINT_OPTIONS);
-  assert.equal(SKIN_OPTIONS.length, 23);
+  assert.equal(SKIN_OPTIONS.length, 28);
   for (const skin of SKIN_OPTIONS) {
     assert.ok(skin.label && Number.isFinite(skin.color) && skin.finishTag);
     if (skin.id === 'saltline' || skin.id === 'minato-gold' || skin.id === 'legend-7') continue; // Earned/milestone finishes are procedural.
@@ -277,10 +278,31 @@ test('Custom car wrap skins catalog and conformal PPF shader uniforms', () => {
     assert.ok(fs.existsSync(path.join(rootDir, relSkin)), `missing asset on disk for ${skin.id}: ${relSkin}`);
   }
   assert.equal(getSkin('violet').label, 'Midnight Sakura');
+  assert.equal(getSkin('prism-holo').iridescence, 1.0);
   assert.equal(getSkin('chameleon').iridescence, 1.0);
   assert.equal(getSkin('stealth-gunmetal').finishMode, SKIN_FINISHES.SATIN);
   assert.equal(getSkin('ruby-carbon').finishMode, SKIN_FINISHES.CARBON);
+  assert.equal(getSkin('emerald-carbon').finishMode, SKIN_FINISHES.CARBON);
   assert.equal(getSkin('gold-rush').finishMode, SKIN_FINISHES.BRUSHED);
+
+  // Rims showcase: 12 rims, Gemini WebP assets on disk, bespoke SVG spoke icons, and expanded neons
+  assert.equal(RIM_OPTIONS.length, 12);
+  let rimAssetCount = 0;
+  for (const rim of RIM_OPTIONS) {
+    assert.ok(rim.id && rim.label && Number.isFinite(rim.color) && rim.spokeStyle && rim.finishTag);
+    const svg = rimShowcaseSvg(rim.spokeStyle, rim.color, { centerLock: Boolean(rim.centerLock) });
+    assert.ok(svg.includes('<svg') && svg.includes('sdh-rim-svg'), `missing rim SVG icon for ${rim.id}`);
+    if (rim.imageUrl) {
+      rimAssetCount += 1;
+      const relRim = rim.imageUrl.slice(rim.imageUrl.indexOf('/src/assets/rims/') + 1);
+      assert.ok(fs.existsSync(path.join(rootDir, relRim)), `missing rim asset on disk for ${rim.id}: ${relRim}`);
+    }
+  }
+  assert.equal(rimAssetCount, 8);
+  assert.equal(NEON_OPTIONS.length, 18);
+  assert.ok(NEON_OPTIONS.some((n) => n.id === 'cyber-dual' && n.altColor != null && n.pulse));
+  assert.ok(NEON_OPTIONS.some((n) => n.id === 'pursuit' && n.altColor != null && n.strobe));
+  assert.ok(garageHubMarkup().includes('data-g="rimShowcase"'));
 
   const boxMesh = new THREE.Mesh(new THREE.BoxGeometry(2.0, 1.2, 4.6));
   const bounds = computeCarPaintBounds([boxMesh]);
@@ -513,10 +535,12 @@ test('hud.css and apex.css enforce mobile portrait and short landscape overflow 
   assert.ok(hudCss.includes('minmax(328px, 0.9fr)'), 'Events left panel preserves >=300px inner width for 300x250 banner');
   assert.ok(hudSrc.includes('IS_CG_ADS') && garageSrc.includes('IS_CG_ADS'), 'all banner slots gate on IS_CG_ADS (__CG_ADS__)');
   assert.ok(hudSrc.includes("toggle('muted', 'Mute audio'"), 'settings includes clickable mute audio toggle');
+  assert.ok(hudSrc.includes('<div class="sdh-nitro"><span class="sdh-k">${ICON.nitro}<span>N₂O</span></span>'), 'HUD nitro bar includes N2O SVG icon');
   assert.match(hudCss, /\.sdh \.sdh-banner-slot\s*\{[\s\S]*?max-width:\s*min\(100%,\s*300px\);[\s\S]*?height:\s*250px;[\s\S]*?flex:\s*none;/);
   assert.match(hudCss, /@media \(max-width: 760px\), \(max-height: 560px\)\s*\{[\s\S]*?\.sdh \.sdh-banner-slot,[\s\S]*?height:\s*50px;/);
   assert.equal(MULTIPLAYER_COMING_SOON, true, 'multiplayer is flagged as Coming Soon');
   assert.ok(hudCss.includes('.sdh.is-mp-soon') && hudCss.includes('.sdh-party-soon'), 'hud.css styles multiplayer Coming Soon view');
+  assert.ok(hudCss.includes('.sdh-rim-svg-badge') && hudCss.includes('.sdh-rim-showcase') && hudCss.includes('.sdh-cos-swatch.is-neon.is-dual'), 'hud.css styles rim showcase icons and dual neons');
   const headerHtml = hubHeaderMarkup('t', '<span></span>');
   const homeHtml = homeHubMarkup();
   assert.ok(headerHtml.includes('SOON') && !headerHtml.includes('sdh-hub-convoy'), 'hub header marks Driver Club SOON and hides convoy button');

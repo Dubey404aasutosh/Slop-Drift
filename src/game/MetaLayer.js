@@ -492,9 +492,11 @@ export class MetaLayer {
       car.setLook({ paint: LOCKED_PAINT, rimColor: 0x1b1c1e, number: cosmetics.number, neon: getNeon('off') });
       return;
     }
+    const rim = RIM_OPTIONS.find((entry) => entry.id === cosmetics.rim) || RIM_OPTIONS[0];
     car.setLook({
       paint: getPaint(this.career.activePaintId?.() || cosmetics.paint),
-      rimColor: (RIM_OPTIONS.find((rim) => rim.id === cosmetics.rim) || RIM_OPTIONS[0]).color,
+      rim,
+      rimColor: rim.color,
       number: cosmetics.number,
       neon: getNeon(cosmetics.neon && cosmetics.neon !== 'off' ? cosmetics.neon : getCar(activeCarId).neon || cosmetics.neon),
     });
