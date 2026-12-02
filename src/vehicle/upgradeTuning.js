@@ -1,6 +1,7 @@
 // Per-car performance upgrade definitions and tuning overrides.
 // Pure data + helpers: no DOM, no THREE, runs in Node tests and the browser.
 
+import { CONFIG } from '../config.js';
 import { CARS } from './cars.js';
 import { resolveTuning } from './tuning.js';
 
@@ -84,7 +85,7 @@ export function effectiveNitroStats(baseNitro, upgrades = null) {
   const refillMult = spec?.refillMult ?? 1;
   return {
     capacity: Math.round((baseNitro?.capacity ?? 100) * capMult),
-    drainPerSecond: baseNitro?.drainPerSecond ?? 24,
+    drainPerSecond: baseNitro?.drainPerSecond ?? CONFIG.nitro.drainPerSecond,
     refillPerSecond: (baseNitro?.refillPerSecond ?? 6) * refillMult,
     driftRefill: (baseNitro?.driftRefill ?? 9) * refillMult,
     forceMultiplier: (baseNitro?.forceMultiplier ?? 1.35) * forceMult,

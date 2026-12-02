@@ -28,8 +28,6 @@ const STYLES = Object.freeze({
   grit: [0.57, 0.55, 0.51, 0.42, 0.55, 1.9, 1.4, 0.4, 0, 1.8, 0.08],
   grass: [0.36, 0.42, 0.24, 0.42, 0.35, 1.2, 0.7, 1.4, 0, 1.6, 0.05],
   snow: [0.95, 0.97, 1.0, 0.5, 0.4, 1.5, 0.8, 1.0, 0, 1.6, 0.05],
-  nitroCore: [0.42, 0.73, 1, 0.98, 0.14, 0.12, 0.076, 0, 1, 0.5, 0],
-  flame: [1.0, 0.5, 0.18, 0.9, 0.22, 0.7, 0.16, -1, 1, 1.6, 0],
   // Bright flash where metal meets metal or stone.
   flash: [1.0, 0.82, 0.5, 0.95, 0.9, 2.5, 0.09, 0, 1, 0, 0],
   splash: [0.75, 0.86, 0.95, 0.5, 0.4, 1.4, 0.6, 5, 0, 1.6, 0.05],
@@ -71,10 +69,10 @@ const particleFragment = /* glsl */ `
     float r2 = dot(p, p);
     if (r2 >= 1.0) discard;
     float soft = 1.0 - r2;
-    // Alpha of 2 or more marks an emissive particle (flame, flash) that ignores scene light.
+    // Alpha of 2 or more marks an emissive particle (impact flash) that ignores scene light.
     bool emissive = vColor.a > 1.5;
     float alpha = fract(vColor.a * 0.5) * 2.0;
-    // Premultiplied output: an emissive particle writes alpha 0, so it adds light (flame, nitro glow)
+    // Premultiplied output: an emissive particle writes alpha 0, so it adds light (impact flash)
     // while smoke below still covers what is behind it.
     if (emissive) {
       gl_FragColor = vec4(vColor.rgb * (alpha * soft * soft), 0.0);
@@ -175,12 +173,11 @@ const skidFragment = /* glsl */ `
 `;
 
 const scratch = new THREE.Vector3();
-const scratchB = new THREE.Vector3();
 const drawSize = new THREE.Vector2();
 
 /**
- * Tyre smoke, dust, sparks, nitro flame and skid marks. Three draw calls in total: one point cloud
- * (smoke, dust, flame), one streak mesh (sparks) and one ribbon mesh (skid marks), all fed from
+ * Tyre smoke, dust, sparks and skid marks. Three draw calls in total: one point cloud
+ * (smoke, dust, impact flashes), one streak mesh (sparks) and one ribbon mesh (skid marks), all fed from
  * fixed-size ring buffers so nothing is allocated while driving.
  */
 export class Effects {
@@ -279,8 +276,6 @@ export class Effects {
     this.group.add(this.sparks);
     this.sparkCursor = 0;
     this.sparkClock = 0;
-    this.nitroClock = 0;
-    this.exhaustTips = [[-0.42, 0.33, 2.185], [0.42, 0.33, 2.185]];
     this.sparksAlive = 0;
 
     // --- skid marks: a ring buffer of quads
@@ -607,33 +602,6 @@ export class Effects {
     } else {
       this.sparkClock = 0;
     }
-
-    if (state.boosting) {
-      // Time-based emission anchored at the car's tailpipe / exhaust openings.
-      this.nitroClock += Math.min(dt, 0.1) * 58 * this.intensity;
-      const pulses = Math.floor(this.nitroClock);
-      this.nitroClock -= pulses;
-      for (let i = 0; i < pulses; i++) {
-        for (let p = 0; p < this.exhaustTips.length; p += 1) {
-          const tip = this.exhaustTips[p];
-          scratch.set(tip[0], tip[1], tip[2]).applyQuaternion(state.quaternion).add(state.position);
-          scratchB.copy(state.forward).multiplyScalar(-12).add(velocity);
-          this.spawn('nitroCore', scratch.x, scratch.y, scratch.z, scratchB.x, scratchB.y, scratchB.z, 1);
-          scratch.addScaledVector(state.forward, -0.24);
-          scratchB.addScaledVector(state.forward, -3 - Math.random() * 3);
-          this.spawn('flame', scratch.x, scratch.y, scratch.z, scratchB.x, scratchB.y, scratchB.z, 0.82);
-        }
-      }
-    } else {
-      this.nitroClock = 0;
-    }
-  }
-
-  /** Set car-specific local tailpipe/exhaust coordinates for nitro jets. */
-  setExhaustTips(tips) {
-    this.exhaustTips = Array.isArray(tips) && tips.length
-      ? tips
-      : [[-0.42, 0.33, 2.185], [0.42, 0.33, 2.185]];
   }
 
   /** Advance particles and fade skid marks. Call every frame, including while paused menus render. */
@@ -778,7 +746,6 @@ export class Effects {
     this.skidFull = true;
     this.skidDirty = true;
     this.sparkClock = 0;
-    this.nitroClock = 0;
     for (const trail of this.trails) trail.active = false;
   }
 

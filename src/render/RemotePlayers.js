@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { createCarModel, hasCarModel, loadCarModels } from './ModelCar.js';
 import { NameTag } from './NameTag.js';
+import { NitroJets } from './NitroJets.js';
 import { getNeon, getPaint } from '../config.js';
 import { RIM_OPTIONS } from '../meta/catalog.js';
 import { getCar } from '../vehicle/cars.js';
@@ -135,6 +136,7 @@ export class RemotePlayers {
       entry.car.setBraking(sample.braking);
       entry.car.setReversing(sample.reversing);
       entry.car.updateUnderglow(step, 1);
+      entry.jets.update(step, sample.boosting);
 
       if (camera) {
         entry.tag.update(camera);
@@ -161,6 +163,7 @@ export class RemotePlayers {
     this.group.add(car);
     const entry = {
       car,
+      jets: NitroJets.attachTo(car, getCar(car.carDef?.id || 'hatch').exhaustTips),
       carId: wantedCarId,
       visualReady: Boolean(car.userData?.visualReady),
       tag,
@@ -214,6 +217,7 @@ export class RemotePlayers {
 
   remove(id, entry = this.cars.get(id)) {
     if (!entry) return;
+    entry.jets.dispose();
     entry.tag.dispose();
     entry.car.parent?.remove(entry.car);
     entry.car.dispose();
