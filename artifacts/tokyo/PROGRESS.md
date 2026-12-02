@@ -21,9 +21,10 @@ H13 joins the set after the 17x17 void grid: 473 stations, 0 obstacle hits,
 at -1.37 m, base floor -0.38 m, deck 0.00 m), 0 voids, 0 sinks; top 280 draws /
 323,214 tris, overview 534 / 540,984.
 
-The eleven earlier sectors were re-surveyed after the placement changes and pass
-the regression gate: worst draw delta +2.0% (F13), all structure clean, content
-drops covered by the two named apron removals.
+The eleven earlier sectors were re-surveyed after the corner-apron fix and pass
+the regression gate: worst draw delta +2.5% (F13), all structure clean, content
+drops covered by the two named disc removals. All 19 junction corners are paved
+(17 discs, 2 clipped aprons).
 
 ## Shipped in the placement-integrity pass
 
@@ -38,6 +39,21 @@ drops covered by the two named apron removals.
 | `34b38e7` | `tests/tokyo-placement.test.mjs` (registry, margin, height band, intruder catch/clear, fail-closed); survey writes a `placement` block; `npm test` includes the new file |
 | `317fb22` | Street lamps test their own road too: two on the Grand Tokyo Tour switchback were over a lane and drop. `clearsDisc()` probes a circle instead of a box; corner aprons are built only when every road is at its kerb, except the pad's own junction pair whose lap is bounded at `KERB_RETURN = 1.6 m`. 17 of 19 aprons stay (measured 0.34-1.39 m); one in F13 (2.73 m) and one in G13 (3.21 m) are no longer built. Corner furniture declares `exceptRoadIds:[A,B]`, so the audit reaches 0 without a blanket allowance. Container gantry tests both post bases. Survey reports `cornerAprons`/`corners` and dumps apron centres; `apron-clearance.mjs` re-measures every lap |
 | `382d01d` | Registry states collision: `collides` defaults false, set only at the three `block()` sites (utility poles, traffic signals, gateway posts); `registeredCollidableCount` in `sectorReport`. Solid probe proves bucket membership (8,917/8,917) and declared-collidable ownership (214/214, 0 failing); 277 masked solids are a depth-contest artefact. `regression.cjs` gains the `physicalCount === solidCount` invariant, the 5% content-drop rule with named removals, an FR-003 section and `REGRESSION_MODE=compare`; `void-probe.cjs` fires 17x17 rays at meshes only. H13 accepted as the twelfth sector |
+| `c57d36f` | Corner discs that fail the kerb-return test are no longer dropped: 36 radial spokes are clipped to the largest legal radius (<= 3.6 m) and built as one star-shaped apron with a full 0.4 m skirt, so F13's 33-cell bare-floor notch closes to 129/129 hit rays (2 cells at -0.23 m, a 0.15 m service ledge above the base floor, not exposed floor); G13 stays 0 low. Ground contact is one thin OBB per spoke, not a 7.2 m square, so nothing lifts a car off the kerb; the fan geometry is disposed with the city. Corner and void probes refresh the 650 m tile cull before casting — the earlier F13/H13 runs measured a hidden tile group. Eleven-sector recheck PASS (worst draw delta +2.5% on F13, one fan mesh in the main and shadow passes); `cornerAprons` 19/19; FR-003 unchanged at 8,917/8,917 and 214/214 |
+
+### Corner apron follow-up
+
+The `317fb22` drop left a 33-cell bare-floor notch at F13. Root cause of the
+earlier "missing geometry" reading was a stale tile cull, not a hole: `Game.js`
+culls 180 m tile groups beyond 650 m of the camera, and the raw probe loops were
+casting at a hidden city. Scene-ray probes must now move the camera and call
+`g.scenery.update(camera.position, 0)` before casting (`p.look` already does this
+through `renderStill`). With the cull refreshed, F13 measured 129/129 rays hit, 0
+below the -1.5 m sink bar, 2 cells at -0.23 m (a 0.15 m service ledge, not bare
+floor), 94 pavement cells at 0.16 m; G13 0 low; the control unchanged. The apron
+is one star mesh (36 spokes, 0.4 m skirt) plus one contact OBB per spoke, so the
+whole fix costs one draw and 108 tris. Eye-level plates stand on the nearest
+carriageway, along each corner's own diagonal.
 
 ### Measured no-op (do not "fix" again)
 
@@ -52,11 +68,14 @@ proud of the deck; body bottom `-0.065 m`. Lowering the group makes the body wor
    (base `f.y + 1.3`) with a foot plate at `1.28..1.44`. No 1.3 m plinth exists at
    `side +/-8.5`, so this is a candidate floating prop. Verify visually, then either
    drop the post base to `f.y` or add a plinth.
-2. **Two corner aprons dropped (F13, G13).** Measured kerb laps of 2.73 m and 3.21 m
-   (the accepted 17 sit at 0.34-1.39 m). The two quadrants now have the chamfered
-   block but no paved apron or bollards. Sign this off in the 1.10 stills; if a bare
-   strip reads badly, a bespoke clipped apron is a Phase 3 job, not a reason to
-   restore a slab across the lane.
+2. **Two corner aprons, resolved by a clipped buildout (`c57d36f`).** The F13
+   (2.73 m) and G13 (3.21 m) discs still exceed the 1.6 m kerb-return budget, so
+   they are not restored. Instead each corner gets a star-shaped apron clipped to
+   the largest legal radius (<= 3.6 m). Re-measured F13: 129/129 rays hit, 0 below
+   the sink bar, 2 cells at -0.23 m (a 0.15 m service ledge, not bare floor); G13 0
+   low; the control corner unchanged. The eye-level plates
+   (`corner-f13-dropped-close.jpg`, `corner-g13-dropped-close.jpg`) show continuous
+   paving. No bollards on the clipped aprons; the star edge follows the kerb.
 3. **Six batch instances at `x = -984`**, 24 m west of the sector envelope. Decide:
    move inside, or declare global backdrop in the manifest.
 4. **Tokyo Tower** is visible in the D10/E10/E12/F12 overview plates but has no
@@ -99,8 +118,9 @@ poses.
 
 ## Still to do
 
-- Phase 1 is complete: twelve sectors accepted, regression gate green, FR-003 and
-  void evidence recorded. `accepted-regression.md` is compare-only and PASS.
+- Phase 1 is complete: twelve sectors accepted, all 19 junction corners paved,
+  regression gate green, FR-003 and void evidence recorded.
+  `accepted-regression.md` is compare-only and PASS.
 - Phase 2: night realism (exposure/tone mapping, tiered emissive, roughness/envMapIntensity,
   puddle-vs-asphalt contrast, anisotropy caps).
 - Phase 3: finish the remaining near sectors; Phase 4: stitch and global regression.
