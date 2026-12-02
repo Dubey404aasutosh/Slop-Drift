@@ -159,6 +159,12 @@ function summarise(sector, data) {
       const minZ = b.minZ + inset, maxZ = b.maxZ - inset;
       const stepX = (maxX - minX) / (n - 1), stepZ = (maxZ - minZ) / (n - 1);
       const scene = g.scene;
+      // The city batch culls tiles 650 m from the camera. A survey camera can be
+      // parked at the menu spawn, which hides this sector's whole tile group and
+      // makes every ray answer with the base floor. Refresh the cull around the
+      // sector centre first (Game.js:1228 does the same with the live camera).
+      const centre = record.center;
+      g.scenery.update(new T.Vector3(centre.x, 0, centre.z), 0, false);
       const sky = new Set([g.scenery.skyDome, g.scenery.skyGlow, g.scenery.horizon].filter(Boolean));
       const ray = new T.Raycaster();
       const down = new T.Vector3(0, -1, 0);

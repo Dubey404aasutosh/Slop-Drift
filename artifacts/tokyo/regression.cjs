@@ -2,7 +2,9 @@
 //
 // Modes (REGRESSION_MODE):
 //   full     snapshot the accepted survey files, re-run every sector survey at
-//            the accepted profile, then compare (default)
+//            the accepted profile, then compare (first run only)
+//   recheck  re-run every sector survey and compare against the frozen baseline
+//            without re-snapshotting it
 //   compare  compare the current survey files against the saved baseline without
 //            re-rendering
 //   dry      snapshot and compare the same files to themselves (report self-test)
@@ -37,6 +39,7 @@ const GAP_LIMIT = 0.22;
 const CONTENT_LIMIT = 0.05;
 const MODE = process.env.REGRESSION_MODE || 'full';
 const DRY = MODE === 'dry';
+const RECHECK = MODE === 'recheck';
 const ROOT = path.join(__dirname, '..', '..');
 const REGRESSION = path.join(__dirname, 'regression');
 const BASELINE = path.join(REGRESSION, 'accepted-baseline.json');
@@ -47,8 +50,8 @@ fs.mkdirSync(REGRESSION, { recursive: true });
 // Named, reviewed removals: a content drop is allowed to be attributed to one of
 // these instead of silently passing the 5% rule.
 const NAMED_REMOVALS = {
-  F13: ['corner apron (901.0, 486.9): measured 2.73 m kerb lap, not built (317fb22)'],
-  G13: ['corner apron (989.7, 553.6): measured 3.21 m kerb lap, not built (317fb22)'],
+  F13: ['corner disc at (901.0, 486.9): 2.73 m kerb lap, disc slab and its kerb/furniture parts removed; a clipped apron replaces the paving (317fb22, corner fix)'],
+  G13: ['corner disc at (989.7, 553.6): 3.21 m kerb lap, disc slab and its kerb/furniture parts removed; a clipped apron replaces the paving (317fb22, corner fix)'],
 };
 
 function readSector(id) {
@@ -140,7 +143,7 @@ if (MODE === 'full' || DRY) {
 
 // ---- re-run every sector at the accepted profile ---------------------------
 const failures = [];
-if (MODE === 'full') {
+if (MODE === 'full' || RECHECK) {
   for (const id of SECTORS) {
     console.log(`\n=== ${id} ===`);
     const run = spawnSync(process.execPath, [path.join(__dirname, 'sector-survey.cjs'), id], {

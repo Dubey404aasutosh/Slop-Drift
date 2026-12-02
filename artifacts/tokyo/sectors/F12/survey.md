@@ -1,6 +1,6 @@
 # F12 — downtown / core — survey
 
-Generated 2026-12-02T11:43:26.616Z · High · 1280×720
+Generated 2026-12-02T12:31:42.188Z · High · 1280×720
 
 ## Content
 
@@ -37,6 +37,6 @@ Generated 2026-12-02T11:43:26.616Z · High · 1280×720
 | overview | 422 | 467,830 | [overview.jpg](overview.jpg) |
 | road-0-4093 | 356 | 380,336 | [road-0-4093.jpg](road-0-4093.jpg) |
 | street-forward | 337 | 404,432 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 484 | 436,090 | [street-back.jpg](street-back.jpg) |
+| street-back | 486 | 436,306 | [street-back.jpg](street-back.jpg) |
 | street-left | 357 | 349,332 | [street-left.jpg](street-left.jpg) |
 | street-right | 454 | 488,554 | [street-right.jpg](street-right.jpg) |

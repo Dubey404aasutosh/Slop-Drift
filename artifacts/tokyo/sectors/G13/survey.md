@@ -1,6 +1,6 @@
 # G13 — meet / core — survey
 
-Generated 2026-12-02T11:44:06.098Z · High · 1280×720
+Generated 2026-12-02T12:32:48.960Z · High · 1280×720
 
 ## Content
 
@@ -72,14 +72,14 @@ Junctions within 45 m: **2**
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 472 | 394,148 | [top.jpg](top.jpg) |
-| clay | 470 | 393,396 | [clay.jpg](clay.jpg) |
-| plan | 472 | 394,148 | [plan.jpg](plan.jpg) |
-| overview | 604 | 550,098 | [overview.jpg](overview.jpg) |
-| road-0-3553 | 430 | 393,444 | [road-0-3553.jpg](road-0-3553.jpg) |
+| top | 474 | 394,364 | [top.jpg](top.jpg) |
+| clay | 472 | 393,612 | [clay.jpg](clay.jpg) |
+| plan | 474 | 394,364 | [plan.jpg](plan.jpg) |
+| overview | 606 | 550,314 | [overview.jpg](overview.jpg) |
+| road-0-3553 | 432 | 393,660 | [road-0-3553.jpg](road-0-3553.jpg) |
 | road-9-114 | 365 | 393,802 | [road-9-114.jpg](road-9-114.jpg) |
-| road-6-3379 | 496 | 496,426 | [road-6-3379.jpg](road-6-3379.jpg) |
-| street-forward | 444 | 402,432 | [street-forward.jpg](street-forward.jpg) |
+| road-6-3379 | 498 | 496,642 | [road-6-3379.jpg](road-6-3379.jpg) |
+| street-forward | 446 | 402,648 | [street-forward.jpg](street-forward.jpg) |
 | street-back | 390 | 418,118 | [street-back.jpg](street-back.jpg) |
 | street-left | 242 | 280,426 | [street-left.jpg](street-left.jpg) |
 | street-right | 537 | 561,972 | [street-right.jpg](street-right.jpg) |

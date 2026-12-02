@@ -1,6 +1,6 @@
 # C11 — shibuya / core — survey
 
-Generated 2026-12-02T11:40:46.386Z · High · 1280×720
+Generated 2026-12-02T12:27:12.672Z · High · 1280×720
 
 ## Content
 
@@ -64,14 +64,14 @@ The station sweep stops 1 m short of a road end, so each end is probed separatel
 | road-4-259 | 106 | 256,056 | [road-4-259.jpg](road-4-259.jpg) |
 | landmark-0-43 | 751 | 572,458 | [landmark-0-43.jpg](landmark-0-43.jpg) |
 | landmark-1-360 | 524 | 474,406 | [landmark-1-360.jpg](landmark-1-360.jpg) |
-| terminal-4-start | 263 | 379,386 | [terminal-4-start.jpg](terminal-4-start.jpg) |
+| terminal-4-start | 265 | 379,602 | [terminal-4-start.jpg](terminal-4-start.jpg) |
 | crossing-plan | 214 | 285,162 | [crossing-plan.jpg](crossing-plan.jpg) |
 | crossing-se | 700 | 543,038 | [crossing-se.jpg](crossing-se.jpg) |
 | crossing-sw | 759 | 660,262 | [crossing-sw.jpg](crossing-sw.jpg) |
 | crossing-ne | 387 | 386,884 | [crossing-ne.jpg](crossing-ne.jpg) |
-| crossing-nw | 490 | 433,996 | [crossing-nw.jpg](crossing-nw.jpg) |
+| crossing-nw | 492 | 434,212 | [crossing-nw.jpg](crossing-nw.jpg) |
 | street-forward | 547 | 468,418 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 625 | 566,160 | [street-back.jpg](street-back.jpg) |
+| street-back | 627 | 566,376 | [street-back.jpg](street-back.jpg) |
 | street-left | 390 | 449,498 | [street-left.jpg](street-left.jpg) |
 | street-right | 638 | 608,002 | [street-right.jpg](street-right.jpg) |
 | shibuya-crossing | 764 | 597,238 | [shibuya-crossing.jpg](shibuya-crossing.jpg) |

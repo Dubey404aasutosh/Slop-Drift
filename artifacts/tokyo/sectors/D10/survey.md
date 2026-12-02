@@ -1,6 +1,6 @@
 # D10 — minato / core — survey
 
-Generated 2026-12-02T11:42:25.030Z · High · 1280×720
+Generated 2026-12-02T12:30:05.073Z · High · 1280×720
 
 ## Content
 
@@ -41,4 +41,4 @@ Generated 2026-12-02T11:42:25.030Z · High · 1280×720
 | street-forward | 508 | 429,484 | [street-forward.jpg](street-forward.jpg) |
 | street-back | 648 | 511,556 | [street-back.jpg](street-back.jpg) |
 | street-left | 305 | 344,644 | [street-left.jpg](street-left.jpg) |
-| street-right | 417 | 499,292 | [street-right.jpg](street-right.jpg) |
+| street-right | 419 | 499,508 | [street-right.jpg](street-right.jpg) |

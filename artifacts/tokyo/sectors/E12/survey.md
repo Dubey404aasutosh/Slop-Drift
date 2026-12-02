@@ -1,6 +1,6 @@
 # E12 — downtown / core — survey
 
-Generated 2026-12-02T11:43:05.454Z · High · 1280×720
+Generated 2026-12-02T12:31:14.274Z · High · 1280×720
 
 ## Content
 

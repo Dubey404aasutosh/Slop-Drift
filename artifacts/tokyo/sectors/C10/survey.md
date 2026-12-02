@@ -1,6 +1,6 @@
 # C10 — parkade / parkade — survey
 
-Generated 2026-12-02T11:40:24.409Z · High · 1280×720
+Generated 2026-12-02T12:26:42.797Z · High · 1280×720
 
 ## Content
 
@@ -45,24 +45,24 @@ The station sweep stops 1 m short of a road end, so each end is probed separatel
 | clay | 545 | 465,074 | [clay.jpg](clay.jpg) |
 | plan | 547 | 465,826 | [plan.jpg](plan.jpg) |
 | overview | 475 | 449,802 | [overview.jpg](overview.jpg) |
-| road-4-1463 | 692 | 608,902 | [road-4-1463.jpg](road-4-1463.jpg) |
-| road-4-1999 | 677 | 598,018 | [road-4-1999.jpg](road-4-1999.jpg) |
-| road-4-126 | 278 | 388,046 | [road-4-126.jpg](road-4-126.jpg) |
-| road-4-662 | 680 | 598,454 | [road-4-662.jpg](road-4-662.jpg) |
-| road-4-1197 | 677 | 597,108 | [road-4-1197.jpg](road-4-1197.jpg) |
-| road-4-1733 | 681 | 596,236 | [road-4-1733.jpg](road-4-1733.jpg) |
-| road-4-392 | 302 | 406,858 | [road-4-392.jpg](road-4-392.jpg) |
-| road-4-928 | 692 | 609,776 | [road-4-928.jpg](road-4-928.jpg) |
+| road-4-1463 | 694 | 609,118 | [road-4-1463.jpg](road-4-1463.jpg) |
+| road-4-1999 | 679 | 598,234 | [road-4-1999.jpg](road-4-1999.jpg) |
+| road-4-126 | 280 | 388,262 | [road-4-126.jpg](road-4-126.jpg) |
+| road-4-662 | 682 | 598,670 | [road-4-662.jpg](road-4-662.jpg) |
+| road-4-1197 | 679 | 597,324 | [road-4-1197.jpg](road-4-1197.jpg) |
+| road-4-1733 | 683 | 596,452 | [road-4-1733.jpg](road-4-1733.jpg) |
+| road-4-392 | 304 | 407,074 | [road-4-392.jpg](road-4-392.jpg) |
+| road-4-928 | 694 | 609,992 | [road-4-928.jpg](road-4-928.jpg) |
 | terminal-4-end | 610 | 614,648 | [terminal-4-end.jpg](terminal-4-end.jpg) |
 | parkade-gate | 628 | 562,728 | [parkade-gate.jpg](parkade-gate.jpg) |
-| parkade-0 | 294 | 421,270 | [parkade-0.jpg](parkade-0.jpg) |
-| parkade-1 | 306 | 436,804 | [parkade-1.jpg](parkade-1.jpg) |
-| parkade-2 | 699 | 632,464 | [parkade-2.jpg](parkade-2.jpg) |
-| parkade-3 | 676 | 625,302 | [parkade-3.jpg](parkade-3.jpg) |
-| parkade-4 | 703 | 637,494 | [parkade-4.jpg](parkade-4.jpg) |
-| parkade-5 | 680 | 625,316 | [parkade-5.jpg](parkade-5.jpg) |
-| parkade-6 | 706 | 636,106 | [parkade-6.jpg](parkade-6.jpg) |
-| parkade-7 | 670 | 623,382 | [parkade-7.jpg](parkade-7.jpg) |
+| parkade-0 | 296 | 421,486 | [parkade-0.jpg](parkade-0.jpg) |
+| parkade-1 | 308 | 437,020 | [parkade-1.jpg](parkade-1.jpg) |
+| parkade-2 | 701 | 632,680 | [parkade-2.jpg](parkade-2.jpg) |
+| parkade-3 | 678 | 625,518 | [parkade-3.jpg](parkade-3.jpg) |
+| parkade-4 | 705 | 637,710 | [parkade-4.jpg](parkade-4.jpg) |
+| parkade-5 | 682 | 625,532 | [parkade-5.jpg](parkade-5.jpg) |
+| parkade-6 | 708 | 636,322 | [parkade-6.jpg](parkade-6.jpg) |
+| parkade-7 | 672 | 623,598 | [parkade-7.jpg](parkade-7.jpg) |
 | parkade-8 | 607 | 614,566 | [parkade-8.jpg](parkade-8.jpg) |
 | parkade-2-across | 594 | 520,988 | [parkade-2-across.jpg](parkade-2-across.jpg) |
-| parkade-8-across | 740 | 632,158 | [parkade-8-across.jpg](parkade-8-across.jpg) |
+| parkade-8-across | 742 | 632,374 | [parkade-8-across.jpg](parkade-8-across.jpg) |

@@ -1,6 +1,6 @@
 # E10 — link / link — survey
 
-Generated 2026-12-02T11:42:46.233Z · High · 1280×720
+Generated 2026-12-02T12:30:44.041Z · High · 1280×720
 
 ## Content
 
@@ -33,5 +33,5 @@ Generated 2026-12-02T11:42:46.233Z · High · 1280×720
 | road-7-500 | 461 | 411,042 | [road-7-500.jpg](road-7-500.jpg) |
 | street-forward | 512 | 427,972 | [street-forward.jpg](street-forward.jpg) |
 | street-back | 598 | 528,598 | [street-back.jpg](street-back.jpg) |
-| street-left | 248 | 328,606 | [street-left.jpg](street-left.jpg) |
+| street-left | 250 | 328,822 | [street-left.jpg](street-left.jpg) |
 | street-right | 464 | 399,808 | [street-right.jpg](street-right.jpg) |

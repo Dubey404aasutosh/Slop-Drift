@@ -1,6 +1,6 @@
 # D12 — shibuya / core — survey
 
-Generated 2026-12-02T11:41:35.304Z · High · 1280×720
+Generated 2026-12-02T12:28:37.280Z · High · 1280×720
 
 ## Content
 
@@ -40,8 +40,8 @@ Generated 2026-12-02T11:41:35.304Z · High · 1280×720
 | crossing-se | 700 | 543,038 | [crossing-se.jpg](crossing-se.jpg) |
 | crossing-sw | 759 | 660,262 | [crossing-sw.jpg](crossing-sw.jpg) |
 | crossing-ne | 387 | 386,884 | [crossing-ne.jpg](crossing-ne.jpg) |
-| crossing-nw | 490 | 433,996 | [crossing-nw.jpg](crossing-nw.jpg) |
+| crossing-nw | 492 | 434,212 | [crossing-nw.jpg](crossing-nw.jpg) |
 | street-forward | 751 | 569,860 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 247 | 314,390 | [street-back.jpg](street-back.jpg) |
+| street-back | 249 | 314,606 | [street-back.jpg](street-back.jpg) |
 | street-left | 295 | 338,048 | [street-left.jpg](street-left.jpg) |
 | street-right | 477 | 524,220 | [street-right.jpg](street-right.jpg) |

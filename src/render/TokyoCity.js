@@ -1282,9 +1282,68 @@ export class TokyoCity {
         this.part(pf,1.7,1.65,4.15,.1,.5,.1,this.steel,0x4c5052);
       }
       if(rand()>.6)this.part(pf,-1.6,-1.2,.96,.9,1.92,.7,this.sign(2+Math.floor(rand()*3)),0xffffff);
+    }else{
+      // A corner wedge too tight for the 5.6 m disc still needs its pavement.
+      // Dropping the disc left a measured notch of bare base floor at F13
+      // (33 of 129 rays 0.38 m below the kerb). Build instead the largest
+      // star-shaped apron that is still a legal kerb return: 36 radial spokes,
+      // each taken out in 0.2 m steps until it would cross more than
+      // KERB_RETURN into a lane or touch a third road. One flat mesh, so the
+      // boundary meets the adjacent pavement run without overlapping slabs.
+      if(this.clippedApron(j,pad,pz,dx,dz,A,B))this.cornerAprons=(this.cornerAprons||0)+1;
     }
     this.gapStats.corners++;
     this.gapStats.signals+=0;
+  }
+  // A disc that cannot fit its corner is replaced by a star-shaped apron. Each
+  // of 36 spokes is extended in 0.2 m steps to the largest radius that still
+  // clears every road within the kerb-return budget, so the paved edge follows
+  // the kerb instead of stopping short and leaving a trench.
+  clippedApron(j,pad,pz,dx,dz,A,B){
+    const KERB_RETURN=1.6,R=3.6,N=36,STEP=.2;
+    const point=(x,z)=>{
+      const f={x,y:j.y,z,tx:1,tz:0,rx:0,rz:1};
+      return this.clearsRoads(f,0,.12,.12,.4,null,null,-KERB_RETURN) &&
+        this.clearsRoads(f,0,.12,.12,.4,A,B,0) &&
+        this.basinClear(f,0,.12,.12);
+    };
+    const spokes=[];
+    for(let k=0;k<N;k++){
+      const a=(k+.5)/N*Math.PI*2;
+      const tx=dx*Math.cos(a)-dz*Math.sin(a),tz=dz*Math.cos(a)+dx*Math.sin(a);
+      let r=0;
+      for(let t=R;t>=STEP;t-=STEP)if(point(pad+tx*t,pz+tz*t)){r=t;break;}
+      spokes.push({tx,tz,r});
+    }
+    if(!spokes.some(s=>s.r>=STEP))return false;
+    const y=j.y+.157,bottom=j.y-.243;
+    const pos=[],uv=[],uvAt=(x,z)=>[(x-pad)/5.6+.5,(z-pz)/5.6+.5];
+    const ring=spokes.map(s=>[pad+s.tx*s.r,pz+s.tz*s.r]);
+    for(let k=0;k<N;k++){
+      const a=ring[k],b=ring[(k+1)%N];
+      // Top fan, wound so the face normal is +Y.
+      for(const [x,z] of [[pad,pz],b,a]){pos.push(x,y,z);uv.push(...uvAt(x,z));}
+      // A full 0.4 m skirt matches the kerb slab and reaches the same depth as
+      // the neighbouring pavement boxes; winding faces outward.
+      const quad=[[b[0],bottom,b[1]],[a[0],bottom,a[1]],[a[0],y,a[1]],[b[0],y,b[1]]];
+      for(const i of [0,1,2,0,2,3]){const v=quad[i];pos.push(v[0],v[1],v[2]);uv.push(...uvAt(v[0],v[2]));}
+    }
+    const g=new T.BufferGeometry();
+    g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+    g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+    g.computeVertexNormals();
+    const mesh=new T.Mesh(g,this.pavement);
+    mesh.name='corner-apron';mesh.matrixAutoUpdate=false;this.group.add(mesh);
+    (this.apronGeometry||(this.apronGeometry=[])).push(g);
+    // Ground contact follows the paved shape, one thin OBB per spoke. A single
+    // square would lift a car onto pavement height up to 7.2 m across, including
+    // over the base floor and the kerb lane where no slab exists.
+    for(const s of spokes){
+      if(s.r<.4)continue;
+      const hl=s.r*.5;
+      this.world.tokyoPavements.push({x:pad+s.tx*hl,z:pz+s.tz*hl,tx:s.tx,tz:s.tz,hl,hw:.33,y:j.y+.155});
+    }
+    return true;
   }
   junctionMarkings(j){
     const {a,b}=j,A=a,B=b,fa=j.fa,fb=j.fb;
@@ -1843,6 +1902,7 @@ export class TokyoCity {
   }
   dispose(){
     this.disposed=true;this.beaconGeometry.dispose();this.haloGeometry.dispose();this.life.dispose();this.horizon.geometry.dispose();this.base?.geometry.dispose();this.basin?.geometry.dispose();this.sea?.geometry.dispose();this.kit.dispose();this.parkKit.dispose();
+    this.apronGeometry?.forEach(g=>g.dispose());
     this.materials.forEach(m=>m.dispose());this.textures.forEach(t=>t.dispose());
     this.tower?.traverse(n=>{n.geometry?.dispose();n.material?.dispose()});
   }

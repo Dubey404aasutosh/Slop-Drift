@@ -43,3 +43,13 @@ Fixed-pose comparison against the accepted neighbours at identical survey settin
 
 - One render change: the Midnight Auto Meet apron is now registered with `world.tokyoPavements` (`hl 3.6`, `hw 5.5`, `y = f.y + 0.045`), the same pattern used by the alley and corner platforms. Previously the slab was visual-only, so the ground sampler fell through to the −0.35 m city fill under the six F13 display cars; now wheels sample the visible surface. The seventh display slot is across the G13 boundary and was left untouched.
 - Harness run: `node artifacts/tokyo/sector-survey.cjs F13` → 13 stills + `survey.json` + `survey.md`; temporary raycast and close-up diagnostics were removed after the evidence was recorded.
+
+## Post-acceptance fix — corner apron at (901.0, 486.9)
+
+- The 5.6 m paved disc at this corner fails the disc predicate (its west rim laps road 0 by 1.68–1.92 m, the allowed kerb-return budget is 1.6 m), so it was dropped. That left a measured notch: **33 of 129** downward rays hit bare base city floor 0.38 m below the kerb.
+- The corner is now paved by a clipped apron instead of being dropped: 36 radial spokes are extended in 0.2 m steps to the largest radius (≤3.6 m) that still passes `clearsRoads` with the −1.6 m kerb-return allowance, `clearsRoads` against third roads at 0 margin, and `basinClear`. The result is a single star-shaped mesh with a full 0.4 m skirt (flush with the neighbouring pavement boxes) — one draw, no coplanar slice overlap, and the paved edge follows the kerb.
+- Re-measured with the tile cull refreshed: **129/129 cells hit, 0 below the −1.5 m sink bar, 2 cells at −0.23 m** (a 0.15 m-high service ledge at the fan's west edge, 0.15 m above the −0.38 m base floor — not an exposed-floor cell), and 94 cells on pavement at 0.16 m. G13's clipped apron is unchanged at 0 low cells; the control disc corner is unchanged.
+- Ground contact for the fan is registered as one thin OBB per spoke (`hl = r/2`, `hw = 0.33`, same `y`), so a car on the base floor or in the kerb lane is no longer lifted to pavement height by a blanket 7.2 m square.
+- Tooling correction: the corner probe and the void probe now refresh the city batch's 650 m tile cull around the sampled position before casting (`Game.js` culls by camera position). Earlier runs measured a hidden tile group; the F13 and H13 void conclusions are unchanged, and H13's corrected surface range now includes its buildings (up to 72.65 m).
+- Evidence: `node artifacts/tokyo/corner-probe.cjs` → `corner-probe.json` + six corner plates; `node artifacts/tokyo/corner-check.cjs` → instance-level hit list and batch-bin listing.
+

@@ -5,7 +5,7 @@
     1280,
     720
   ],
-  "generated": "2026-12-02T11:43:05.454Z",
+  "generated": "2026-12-02T12:31:14.274Z",
   "record": {
     "index": 158,
     "id": "E12",
@@ -83,10 +83,11 @@
   "placement": {
     "registered": 1161,
     "registeredPhysical": 1161,
+    "registeredCollidable": 214,
     "physicalCount": 8917,
     "solidCount": 8917,
     "skippedKiosks": 0,
-    "cornerAprons": 17,
+    "cornerAprons": 19,
     "corners": 19,
     "aprons": [
       {
@@ -220,222 +221,222 @@
       "triangles": 51332,
       "sharedTiles": 3,
       "materials": {
-        "city:9ceff421:PlaneGeometry": {
+        "city:f614c637:PlaneGeometry": {
           "meshes": 5,
           "triangles": 596,
           "instances": 298
         },
-        "city:46723f1c:BoxGeometry": {
+        "city:186fc19e:BoxGeometry": {
           "meshes": 4,
           "triangles": 756,
           "instances": 63
         },
-        "city:2395ac13:BoxGeometry": {
+        "city:8b56079e:BoxGeometry": {
           "meshes": 4,
           "triangles": 15504,
           "instances": 1292
         },
-        "city:c87d3308:BoxGeometry": {
+        "city:33af955d:BoxGeometry": {
           "meshes": 4,
           "triangles": 1416,
           "instances": 118
         },
-        "city:9ceff421:BoxGeometry": {
+        "city:f614c637:BoxGeometry": {
           "meshes": 4,
           "triangles": 8412,
           "instances": 701
         },
-        "city:6999da8f:BoxGeometry": {
+        "city:e6d0dccd:BoxGeometry": {
           "meshes": 3,
           "triangles": 312,
           "instances": 26
         },
-        "city:ef59accc:BoxGeometry": {
+        "city:dc058dff:BoxGeometry": {
           "meshes": 3,
           "triangles": 96,
           "instances": 8
         },
-        "city:5e71bf3e:BoxGeometry": {
+        "city:a225699d:BoxGeometry": {
           "meshes": 3,
           "triangles": 108,
           "instances": 9
         },
-        "city:4cc1d10f:BoxGeometry": {
+        "city:3de71f92:BoxGeometry": {
           "meshes": 3,
           "triangles": 108,
           "instances": 9
         },
-        "city:02db1218:BoxGeometry": {
+        "city:102a763d:BoxGeometry": {
           "meshes": 3,
           "triangles": 384,
           "instances": 32
         },
-        "city:685b79ea:PlaneGeometry": {
+        "city:d9752ee8:PlaneGeometry": {
           "meshes": 3,
           "triangles": 128,
           "instances": 64
         },
-        "city:0a771830:BoxGeometry": {
+        "city:b2592223:BoxGeometry": {
           "meshes": 4,
           "triangles": 276,
           "instances": 23
         },
-        "city:9ceff421:CylinderGeometry": {
+        "city:f614c637:CylinderGeometry": {
           "meshes": 3,
           "triangles": 2736,
           "instances": 57
         },
-        "city:2395ac13:CylinderGeometry": {
+        "city:8b56079e:CylinderGeometry": {
           "meshes": 3,
           "triangles": 6576,
           "instances": 137
         },
-        "city:c87d3308:SphereGeometry": {
+        "city:33af955d:SphereGeometry": {
           "meshes": 3,
           "triangles": 4080,
           "instances": 51
         },
-        "city:5515fb50:BoxGeometry": {
+        "city:2d38ec51:BoxGeometry": {
           "meshes": 3,
           "triangles": 300,
           "instances": 25
         },
-        "city:bc8ea601:BoxGeometry": {
+        "city:213fec83:BoxGeometry": {
           "meshes": 3,
           "triangles": 84,
           "instances": 7
         },
-        "city:825bff9b:BoxGeometry": {
+        "city:29e61dcd:BoxGeometry": {
           "meshes": 3,
           "triangles": 156,
           "instances": 13
         },
-        "city:dcf73746:BoxGeometry": {
+        "city:f5e50151:BoxGeometry": {
           "meshes": 3,
           "triangles": 144,
           "instances": 12
         },
-        "city:8b75ef2a:BoxGeometry": {
+        "city:d7551fba:BoxGeometry": {
           "meshes": 3,
           "triangles": 144,
           "instances": 12
         },
-        "city:62021bfd:BoxGeometry": {
+        "city:6627b1bb:BoxGeometry": {
           "meshes": 3,
           "triangles": 156,
           "instances": 13
         },
-        "city:03a3287a:BoxGeometry": {
+        "city:5212ce40:BoxGeometry": {
           "meshes": 3,
           "triangles": 216,
           "instances": 18
         },
-        "city:a9b45f1e:BoxGeometry": {
+        "city:cdb9bf07:BoxGeometry": {
           "meshes": 3,
           "triangles": 120,
           "instances": 10
         },
-        "city:87ddc1e9:BoxGeometry": {
+        "city:837f6214:BoxGeometry": {
           "meshes": 3,
           "triangles": 48,
           "instances": 4
         },
-        "city:18f80302:BoxGeometry": {
+        "city:f0a0fe07:BoxGeometry": {
           "meshes": 2,
           "triangles": 72,
           "instances": 6
         },
-        "city:da31db56:BoxGeometry": {
+        "city:435ca694:BoxGeometry": {
           "meshes": 2,
           "triangles": 60,
           "instances": 5
         },
-        "city:4477f884:BoxGeometry": {
+        "city:00ef4aa3:BoxGeometry": {
           "meshes": 3,
           "triangles": 108,
           "instances": 9
         },
-        "city:853af336:BoxGeometry": {
+        "city:6587a051:BoxGeometry": {
           "meshes": 3,
           "triangles": 72,
           "instances": 6
         },
-        "city:a86e1ffd:BoxGeometry": {
+        "city:b5ff3156:BoxGeometry": {
           "meshes": 2,
           "triangles": 60,
           "instances": 5
         },
-        "city:e5ecb05e:BoxGeometry": {
+        "city:2a0e8df0:BoxGeometry": {
           "meshes": 3,
           "triangles": 228,
           "instances": 19
         },
-        "city:e228cd46:BoxGeometry": {
+        "city:7b103dd7:BoxGeometry": {
           "meshes": 3,
           "triangles": 204,
           "instances": 17
         },
-        "city:a7da998a:BoxGeometry": {
+        "city:7d32ed21:BoxGeometry": {
           "meshes": 2,
           "triangles": 96,
           "instances": 8
         },
-        "city:dbd93efd:BoxGeometry": {
+        "city:4c95cd08:BoxGeometry": {
           "meshes": 3,
           "triangles": 132,
           "instances": 11
         },
-        "city:3b48396d:BoxGeometry": {
+        "city:6d537a9b:BoxGeometry": {
           "meshes": 3,
           "triangles": 2256,
           "instances": 188
         },
-        "city:2ceeefbb:BoxGeometry": {
+        "city:954415bf:BoxGeometry": {
           "meshes": 3,
           "triangles": 1008,
           "instances": 84
         },
-        "city:318284af:PlaneGeometry": {
+        "city:3f1bae1d:PlaneGeometry": {
           "meshes": 3,
           "triangles": 70,
           "instances": 35
         },
-        "city:c87d3308:PlaneGeometry": {
+        "city:33af955d:PlaneGeometry": {
           "meshes": 3,
           "triangles": 250,
           "instances": 125
         },
-        "city:c87d3308:CylinderGeometry": {
+        "city:33af955d:CylinderGeometry": {
           "meshes": 3,
           "triangles": 768,
           "instances": 16
         },
-        "parking:2395ac13:BufferGeometry": {
+        "parking:8b56079e:BufferGeometry": {
           "meshes": 3,
           "triangles": 360,
           "instances": 10
         },
-        "parking:2395ac13:BoxGeometry": {
+        "parking:8b56079e:BoxGeometry": {
           "meshes": 1,
           "triangles": 132,
           "instances": 11
         },
-        "parking:9ceff421:BoxGeometry": {
+        "parking:f614c637:BoxGeometry": {
           "meshes": 1,
           "triangles": 120,
           "instances": 10
         },
-        "parking:9ceff421:CylinderGeometry": {
+        "parking:f614c637:CylinderGeometry": {
           "meshes": 1,
           "triangles": 1120,
           "instances": 20
         },
-        "parking:2395ac13:CylinderGeometry": {
+        "parking:8b56079e:CylinderGeometry": {
           "meshes": 1,
           "triangles": 1120,
           "instances": 20
         },
-        "parking:c87d3308:BoxGeometry": {
+        "parking:33af955d:BoxGeometry": {
           "meshes": 1,
           "triangles": 240,
           "instances": 20
