@@ -29,9 +29,10 @@ let passed = 0;
 const test = (name, fn) => { fn(); passed += 1; console.log(`ok - ${name}`); };
 
 test('driving assist defaults, legacy saves, and all six independent combinations', () => {
-  assert.equal(normalizeSettings({}).handling, 'full');
+  assert.equal(DEFAULT_SETTINGS.handling, 'balanced');
+  assert.equal(normalizeSettings({}).handling, 'balanced');
   assert.equal(normalizeSettings({}).driftAssist, true);
-  assert.equal(normalizeSettings({ handling: 'Balanced' }).handling, 'full');
+  assert.equal(normalizeSettings({ handling: 'Balanced' }).handling, 'balanced');
   assert.equal(normalizeSettings({ handling: 'Arcade' }).handling, 'full');
   assert.equal(normalizeSettings({ handling: 'Sim' }).handling, 'none');
   assert.equal(normalizeSettings({ driftAssist: 0.6 }).driftAssist, true);

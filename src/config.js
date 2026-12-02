@@ -201,8 +201,9 @@ export const HANDLING_ASSISTS = Object.freeze({ none: 0, balanced: 0.5, full: 1 
 
 function normalizeHandling(value) {
   if (Object.hasOwn(HANDLING_ASSISTS, value)) return value;
-  // Balanced was the previous default. Give returning players the new default too.
-  return value === 'Sim' ? 'none' : 'full';
+  if (value === 'Sim') return 'none';
+  if (value === 'Arcade') return 'full';
+  return 'balanced';
 }
 
 export const TIME_OF_DAY = Object.freeze(['dawn', 'day', 'sunset', 'night']);
@@ -222,7 +223,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   quality: 'Auto',
   timeOfDay: 'day',
   paint: 'pearl',
-  handling: 'full',
+  handling: 'balanced',
   units: 'kmh',
   driftAssist: true,
   abs: true,
