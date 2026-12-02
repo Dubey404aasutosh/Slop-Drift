@@ -1,6 +1,6 @@
 # FR-003 collision contract probe
 
-Profile High 1280x720 · wheel height +0.65 m · 2026-12-02T14:16:08.887Z
+Profile High 1280x720 · wheel height +0.65 m · 2026-12-02T15:30:15.267Z
 
 **Gate:** every indexed solid is present in its collision bucket and answers 
 `collideObstacle` at its own footprint; every prop declared `collides` owns an

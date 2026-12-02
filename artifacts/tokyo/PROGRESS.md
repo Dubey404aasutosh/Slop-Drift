@@ -196,11 +196,15 @@ poses.
 
 - Phase 1 is complete: eighteen sectors accepted, all 19 junction corners paved,
   regression gate green, FR-003 and void evidence recorded.
-  `accepted-regression.md` is the latest eleven-sector recheck and PASS.
 - Phase 2 is complete (`027c4bc`): luminance-keyed facade emissive, night tiers,
   Tokyo-only exposure 0.66 and preset-driven anisotropy. Evidence in
   `night-quality.md`; the accepted-sector recheck is PASS with unchanged counts.
 - Phase 3 is complete (F10, F11, G11, G12, H12 and H11 accepted): the near
-  sector ring is fully verified. Phase 4: stitch and global regression against
-  `b211ef1`.
+  sector ring is fully verified.
+- Phase 4 is complete: the 18-sector regression against `b211ef1` is PASS
+  (`accepted-regression.md`), the 24-seam stitch probe is 3,720/3,720 covered
+  with 0 voids and 0 sinks (`stitch-probe.md`), and the map-wide verify and
+  FR-003 probes pass (8,923/8,923 solids, 214/214 colliders). The only content
+  drift is F11's +3 dressing instances / +1 door light from the F10 frontage
+  fix shifting the shared seal-gap RNG; documented in the F11 verdict.
 - Beyond that: the remaining ~104 active sectors still need individual passes.

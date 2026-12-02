@@ -1,13 +1,13 @@
 # F13 — meet / core — survey
 
-Generated 2026-12-02T13:16:13.154Z · High · 1280×720
+Generated 2026-12-02T15:04:29.902Z · High · 1280×720
 
 ## Content
 
-- Instances (exact): **3809**
+- Instances (exact): **3827**
 - Solids (exact): **239** (16 crossing)
-- Glow sources: **88** · parking slots: **13**
-- City tiles touching: **10** (9 shared) → **251** instanced meshes, **104,830** triangles
+- Glow sources: **89** · parking slots: **13**
+- City tiles touching: **10** (9 shared) → **251** instanced meshes, **105,154** triangles
 - Road meshes intersecting: **444** → **433,290** triangles
 
 ## Landmark placement
@@ -37,15 +37,15 @@ Junctions within 45 m: **2**
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 451 | 378,420 | [top.jpg](top.jpg) |
-| clay | 449 | 377,668 | [clay.jpg](clay.jpg) |
-| plan | 451 | 378,420 | [plan.jpg](plan.jpg) |
-| overview | 499 | 486,106 | [overview.jpg](overview.jpg) |
-| road-6-3626 | 242 | 278,796 | [road-6-3626.jpg](road-6-3626.jpg) |
-| road-0-3852 | 434 | 473,460 | [road-0-3852.jpg](road-0-3852.jpg) |
-| landmark-0-3760 | 449 | 462,538 | [landmark-0-3760.jpg](landmark-0-3760.jpg) |
-| street-forward | 250 | 283,290 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 553 | 516,800 | [street-back.jpg](street-back.jpg) |
-| street-left | 283 | 315,350 | [street-left.jpg](street-left.jpg) |
-| street-right | 456 | 478,794 | [street-right.jpg](street-right.jpg) |
-| stop-pit-lane | 456 | 478,956 | [stop-pit-lane.jpg](stop-pit-lane.jpg) |
+| top | 452 | 378,840 | [top.jpg](top.jpg) |
+| clay | 450 | 378,088 | [clay.jpg](clay.jpg) |
+| plan | 452 | 378,840 | [plan.jpg](plan.jpg) |
+| overview | 500 | 486,670 | [overview.jpg](overview.jpg) |
+| road-6-3626 | 242 | 279,204 | [road-6-3626.jpg](road-6-3626.jpg) |
+| road-0-3852 | 434 | 473,424 | [road-0-3852.jpg](road-0-3852.jpg) |
+| landmark-0-3760 | 450 | 462,730 | [landmark-0-3760.jpg](landmark-0-3760.jpg) |
+| street-forward | 250 | 283,698 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 555 | 517,160 | [street-back.jpg](street-back.jpg) |
+| street-left | 282 | 315,650 | [street-left.jpg](street-left.jpg) |
+| street-right | 457 | 478,830 | [street-right.jpg](street-right.jpg) |
+| stop-pit-lane | 458 | 478,908 | [stop-pit-lane.jpg](stop-pit-lane.jpg) |

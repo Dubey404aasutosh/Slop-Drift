@@ -1,6 +1,6 @@
 # D12 — shibuya / core — survey
 
-Generated 2026-12-02T13:13:03.658Z · High · 1280×720
+Generated 2026-12-02T15:01:52.605Z · High · 1280×720
 
 ## Content
 
@@ -31,17 +31,17 @@ Generated 2026-12-02T13:13:03.658Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 397 | 376,908 | [top.jpg](top.jpg) |
-| clay | 395 | 376,156 | [clay.jpg](clay.jpg) |
-| plan | 397 | 376,908 | [plan.jpg](plan.jpg) |
-| overview | 525 | 479,540 | [overview.jpg](overview.jpg) |
-| road-0-4764 | 673 | 539,210 | [road-0-4764.jpg](road-0-4764.jpg) |
-| crossing-plan | 214 | 285,162 | [crossing-plan.jpg](crossing-plan.jpg) |
-| crossing-se | 700 | 543,038 | [crossing-se.jpg](crossing-se.jpg) |
-| crossing-sw | 759 | 660,262 | [crossing-sw.jpg](crossing-sw.jpg) |
-| crossing-ne | 387 | 386,884 | [crossing-ne.jpg](crossing-ne.jpg) |
-| crossing-nw | 492 | 434,212 | [crossing-nw.jpg](crossing-nw.jpg) |
-| street-forward | 751 | 569,860 | [street-forward.jpg](street-forward.jpg) |
+| top | 397 | 376,884 | [top.jpg](top.jpg) |
+| clay | 395 | 376,132 | [clay.jpg](clay.jpg) |
+| plan | 397 | 376,884 | [plan.jpg](plan.jpg) |
+| overview | 525 | 479,732 | [overview.jpg](overview.jpg) |
+| road-0-4764 | 674 | 540,674 | [road-0-4764.jpg](road-0-4764.jpg) |
+| crossing-plan | 214 | 285,150 | [crossing-plan.jpg](crossing-plan.jpg) |
+| crossing-se | 700 | 542,822 | [crossing-se.jpg](crossing-se.jpg) |
+| crossing-sw | 758 | 660,070 | [crossing-sw.jpg](crossing-sw.jpg) |
+| crossing-ne | 387 | 386,872 | [crossing-ne.jpg](crossing-ne.jpg) |
+| crossing-nw | 492 | 434,200 | [crossing-nw.jpg](crossing-nw.jpg) |
+| street-forward | 751 | 569,872 | [street-forward.jpg](street-forward.jpg) |
 | street-back | 249 | 314,606 | [street-back.jpg](street-back.jpg) |
 | street-left | 295 | 338,048 | [street-left.jpg](street-left.jpg) |
-| street-right | 477 | 524,220 | [street-right.jpg](street-right.jpg) |
+| street-right | 478 | 524,328 | [street-right.jpg](street-right.jpg) |

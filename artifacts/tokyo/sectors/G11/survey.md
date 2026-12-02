@@ -1,6 +1,6 @@
 # G11 — akihabara / core — survey
 
-Generated 2026-12-02T14:26:51.894Z · High · 1280×720
+Generated 2026-12-02T15:04:59.350Z · High · 1280×720
 
 ## Content
 
@@ -40,5 +40,5 @@ Generated 2026-12-02T14:26:51.894Z · High · 1280×720
 | road-0-2212 | 337 | 399,190 | [road-0-2212.jpg](road-0-2212.jpg) |
 | street-forward | 463 | 448,954 | [street-forward.jpg](street-forward.jpg) |
 | street-back | 492 | 483,818 | [street-back.jpg](street-back.jpg) |
-| street-left | 518 | 463,864 | [street-left.jpg](street-left.jpg) |
+| street-left | 519 | 463,876 | [street-left.jpg](street-left.jpg) |
 | street-right | 331 | 378,068 | [street-right.jpg](street-right.jpg) |

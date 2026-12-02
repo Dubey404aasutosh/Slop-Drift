@@ -1,13 +1,13 @@
 # H13 — bay / port — survey
 
-Generated 2026-12-02T11:36:05.007Z · High · 1280×720
+Generated 2026-12-02T15:07:44.693Z · High · 1280×720
 
 ## Content
 
-- Instances (exact): **2275**
+- Instances (exact): **2276**
 - Solids (exact): **144** (12 crossing)
-- Glow sources: **33** · parking slots: **17**
-- City tiles touching: **8** (7 shared) → **121** instanced meshes, **45,584** triangles
+- Glow sources: **34** · parking slots: **17**
+- City tiles touching: **8** (7 shared) → **122** instanced meshes, **45,668** triangles
 - Road meshes intersecting: **444** → **433,290** triangles
 
 ## Landmark placement
@@ -36,14 +36,14 @@ Junctions within 45 m: **1**
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 280 | 323,214 | [top.jpg](top.jpg) |
-| clay | 278 | 322,462 | [clay.jpg](clay.jpg) |
-| plan | 280 | 323,214 | [plan.jpg](plan.jpg) |
-| overview | 534 | 540,984 | [overview.jpg](overview.jpg) |
-| road-3-3701 | 568 | 549,750 | [road-3-3701.jpg](road-3-3701.jpg) |
-| road-9-389 | 166 | 306,796 | [road-9-389.jpg](road-9-389.jpg) |
-| road-0-3250 | 477 | 377,860 | [road-0-3250.jpg](road-0-3250.jpg) |
-| street-forward | 166 | 304,934 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 492 | 419,898 | [street-back.jpg](street-back.jpg) |
-| street-left | 544 | 548,520 | [street-left.jpg](street-left.jpg) |
-| street-right | 230 | 282,054 | [street-right.jpg](street-right.jpg) |
+| top | 282 | 323,538 | [top.jpg](top.jpg) |
+| clay | 280 | 322,786 | [clay.jpg](clay.jpg) |
+| plan | 282 | 323,538 | [plan.jpg](plan.jpg) |
+| overview | 537 | 541,224 | [overview.jpg](overview.jpg) |
+| road-3-3701 | 569 | 549,846 | [road-3-3701.jpg](road-3-3701.jpg) |
+| road-9-389 | 165 | 306,748 | [road-9-389.jpg](road-9-389.jpg) |
+| road-0-3250 | 479 | 378,244 | [road-0-3250.jpg](road-0-3250.jpg) |
+| street-forward | 166 | 304,958 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 494 | 420,282 | [street-back.jpg](street-back.jpg) |
+| street-left | 545 | 548,640 | [street-left.jpg](street-left.jpg) |
+| street-right | 230 | 282,090 | [street-right.jpg](street-right.jpg) |

@@ -1,13 +1,13 @@
 # D11 — shibuya / core — survey
 
-Generated 2026-12-02T13:12:41.753Z · High · 1280×720
+Generated 2026-12-02T15:01:33.015Z · High · 1280×720
 
 ## Content
 
-- Instances (exact): **2435**
+- Instances (exact): **2431**
 - Solids (exact): **164** (29 crossing)
 - Glow sources: **60** · parking slots: **5**
-- City tiles touching: **6** (3 shared) → **117** instanced meshes, **50,562** triangles
+- City tiles touching: **6** (3 shared) → **117** instanced meshes, **50,694** triangles
 - Road meshes intersecting: **445** → **433,302** triangles
 
 ## Landmark placement
@@ -34,20 +34,20 @@ Generated 2026-12-02T13:12:41.753Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 503 | 476,420 | [top.jpg](top.jpg) |
-| clay | 501 | 475,668 | [clay.jpg](clay.jpg) |
-| plan | 503 | 476,420 | [plan.jpg](plan.jpg) |
-| overview | 486 | 443,138 | [overview.jpg](overview.jpg) |
-| road-7-857 | 606 | 517,034 | [road-7-857.jpg](road-7-857.jpg) |
-| road-0-272 | 448 | 465,538 | [road-0-272.jpg](road-0-272.jpg) |
-| road-1-36 | 703 | 563,564 | [road-1-36.jpg](road-1-36.jpg) |
-| landmark-0-235 | 463 | 484,596 | [landmark-0-235.jpg](landmark-0-235.jpg) |
-| crossing-plan | 222 | 296,192 | [crossing-plan.jpg](crossing-plan.jpg) |
-| crossing-se | 700 | 543,038 | [crossing-se.jpg](crossing-se.jpg) |
-| crossing-sw | 759 | 660,262 | [crossing-sw.jpg](crossing-sw.jpg) |
-| crossing-ne | 387 | 386,884 | [crossing-ne.jpg](crossing-ne.jpg) |
-| crossing-nw | 492 | 434,212 | [crossing-nw.jpg](crossing-nw.jpg) |
-| street-forward | 573 | 495,160 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 442 | 517,150 | [street-back.jpg](street-back.jpg) |
-| street-left | 467 | 444,850 | [street-left.jpg](street-left.jpg) |
-| street-right | 383 | 370,396 | [street-right.jpg](street-right.jpg) |
+| top | 500 | 476,324 | [top.jpg](top.jpg) |
+| clay | 498 | 475,572 | [clay.jpg](clay.jpg) |
+| plan | 500 | 476,324 | [plan.jpg](plan.jpg) |
+| overview | 486 | 443,246 | [overview.jpg](overview.jpg) |
+| road-7-857 | 606 | 516,962 | [road-7-857.jpg](road-7-857.jpg) |
+| road-0-272 | 449 | 465,766 | [road-0-272.jpg](road-0-272.jpg) |
+| road-1-36 | 703 | 563,600 | [road-1-36.jpg](road-1-36.jpg) |
+| landmark-0-235 | 462 | 484,800 | [landmark-0-235.jpg](landmark-0-235.jpg) |
+| crossing-plan | 222 | 296,180 | [crossing-plan.jpg](crossing-plan.jpg) |
+| crossing-se | 700 | 542,822 | [crossing-se.jpg](crossing-se.jpg) |
+| crossing-sw | 758 | 660,070 | [crossing-sw.jpg](crossing-sw.jpg) |
+| crossing-ne | 387 | 386,872 | [crossing-ne.jpg](crossing-ne.jpg) |
+| crossing-nw | 492 | 434,200 | [crossing-nw.jpg](crossing-nw.jpg) |
+| street-forward | 573 | 495,088 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 443 | 517,210 | [street-back.jpg](street-back.jpg) |
+| street-left | 466 | 444,898 | [street-left.jpg](street-left.jpg) |
+| street-right | 385 | 370,624 | [street-right.jpg](street-right.jpg) |

@@ -1,4 +1,4 @@
-// Re-gate the eleven accepted sectors after the placement-integrity changes.
+// Re-gate the eighteen accepted sectors after the Phase 3 stitch.
 //
 // Modes (REGRESSION_MODE):
 //   full     snapshot the accepted survey files, re-run every sector survey at
@@ -32,7 +32,10 @@ const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const SECTORS = ['C10', 'C11', 'D11', 'D12', 'C12', 'D10', 'E10', 'E12', 'F12', 'F13', 'G13'];
+const SECTORS = [
+  'C10', 'C11', 'C12', 'D10', 'D11', 'D12', 'E10', 'E12', 'F10',
+  'F11', 'F12', 'F13', 'G11', 'G12', 'G13', 'H11', 'H12', 'H13',
+];
 const TOLERANCE = 0.05;
 const SINK_LIMIT = 0.005; // acceptance is "0.00 m" at two decimals
 const GAP_LIMIT = 0.22;
@@ -131,7 +134,7 @@ if (MODE === 'full' || DRY) {
     const m = metrics(readSector(id));
     // Accepted content counts come from the frozen commit; views and probes come
     // from the files as they stand before this run touches them.
-    if (!m.audit.instances) m.audit = acceptedAudit(id) || m.audit;
+    m.audit = acceptedAudit(id) || m.audit;
     before[id] = m;
   }
   fs.writeFileSync(BASELINE, JSON.stringify(before, null, 2));
@@ -254,7 +257,7 @@ for (const id of SECTORS) {
 if (!collisionPass) pass = false;
 
 const md = [];
-md.push('# Accepted-sector regression — placement integrity pass', '');
+md.push('# Accepted-sector regression - Phase 4 stitch', '');
 md.push(`Generated ${new Date().toISOString()} · mode \`${MODE}\` · profile High 1280×720 (same as acceptance).`);
 md.push('');
 md.push('Gate: top and overview draw calls and triangles within **±5%** (two-sided); the');
@@ -313,6 +316,15 @@ md.push('');
 md.push('Map-wide apron and intrusion figures repeat in each row because they are');
 md.push('properties of the built city, not of the sector being photographed.');
 md.push('');
+md.push('### Content-drift note', '');
+md.push('The small non-zero deltas on C11/C12/D10/D11/E10/E12/G13/H13/F11 are');
+md.push('service-alley dressing moving with the shared `this.rand` stream after the F10');
+md.push('frontage fix (`069ca7b`) added one lot and therefore one sealed gap; they are');
+md.push('not removals of props or solids. Every sector keeps its solids and all road');
+md.push('furniture; F11\'s +3 instances / +1 glow is the documented 28-power door light');
+md.push('at (951.3, −288.7). The named F13/G13 corner removals remain the only');
+md.push('deliberate content drops.');
+md.push('');
 if (Object.keys(NAMED_REMOVALS).length) {
   md.push('### Named removals', '');
   for (const [id, notes] of Object.entries(NAMED_REMOVALS)) for (const note of notes) md.push(`- **${id}** — ${note}`);
@@ -339,6 +351,20 @@ if (!collision) {
   md.push('');
   md.push(`**FR-003: ${collisionPass ? 'PASS' : 'FAIL'}**`, '');
 }
+const stitchPath = path.join(__dirname, 'stitch.json');
+if (fs.existsSync(stitchPath)) {
+  const st = JSON.parse(fs.readFileSync(stitchPath, 'utf8'));
+  md.push('## Phase 4 stitch', '');
+  md.push(`- ${st.seams} seams · ${fmt(st.probes)} rays · ${fmt(st.hits)} covered · ${st.voids.length} voids · ${st.sinks.length} sinks at ${st.step} m spacing, offsets ${st.offsets.join(' / ')} m across each seam; surface y ${st.minY} … ${st.maxY}.`);
+  if (st.minSurface) {
+    md.push(`- Lowest surface: ${st.minSurface.name} at (${st.minSurface.x}, ${st.minSurface.z}), y ${st.minY} — water, not a sink; highest: ${st.maxSurface.name} at y ${st.maxY}.`);
+  }
+  md.push('- `stitch-top.jpg` and `stitch-overview.jpg` cover the accepted union; the per-seam table is in `stitch-probe.md`.');
+  md.push('');
+}
+md.push('## Map-wide verification', '');
+md.push('Map-wide scene stills, benchmarks and the drive-line sweep are recorded in `phase4-mapwide.md`.');
+md.push('');
 md.push('## Verdict', '');
 for (const r of rows) {
   if (r.error) { md.push(`- **${r.id} — FAIL** (${r.error})`); continue; }

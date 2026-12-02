@@ -7,7 +7,7 @@ Verdict: **pass** (2026-12-02, High, 1280×720).
 - 11 stations probed on road 6 (Grand Tokyo Tour, 23.8 m in-sector, s 13518.7–13539.1, flat y 0), each at the centreline **and both wheel lines** (half-width − 1.1 m).
 - 0 obstacle hits · 0 barrier intrusions into the drivable corridor · 0 wheel-line ground gaps · 0 terminal gates in the sweep · 0 centreline height mismatches · 0.00 m max sink · 0 off-road samples.
 - 0 junction overlaps; the tour road is the only carriageway in-sector. It continues north into F10 (s 13165.3–13515.3, 353.41 m) and south-east into G11 (s 13542.5–13909.4, 370.56 m) with no gate at either boundary.
-- 19 solids (12 crossing) · 4 glow sources · 257 instances · 0 parking slots · 0 skipped/malformed meshes. Map-wide solids stay 8,917/8,917 in the index with 214/214 declared colliders answering, 0 road intrusions and 19/19 corner aprons.
+- 19 solids (12 crossing) · 4 glow sources · 257 instances · 0 parking slots · 0 skipped/malformed meshes (acceptance snapshot; Phase 4 re-survey: 5 glows / 260 instances, see below). Map-wide solids stay 8,917/8,917 in the index with 214/214 declared colliders answering, 0 road intrusions and 19/19 corner aprons.
 - Content: 5 city tiles touching (4 shared) → 74 instanced meshes / 39,058 triangles; shared road renderer 444 meshes / 433,290 triangles.
 
 ## 2 · Void
@@ -41,3 +41,9 @@ Fixed-pose comparison against the accepted neighbours at identical survey settin
 
 - None to game or render code. F11 passes on the current build (`d09b657`, Phase 2 night realism).
 - Harness: `node artifacts/tokyo/sector-survey.cjs F11` → 8 stills + `survey.json` + `survey.md`; `node artifacts/tokyo/void-probe.cjs F11` → 289/289, 0 voids, 0 sinks.
+
+## Phase 4 re-survey (2026-12-02)
+
+- Re-surveyed at HEAD after the F10 frontage fix (`069ca7b`). Current audit: **260 instances · 19 solids (12 crossing) · 5 glow sources · 0 parking slots**. Top **341 / 376,160** · overview **354 / 431,118** (+0.9% calls / +0.4% tris top; +0.6% / +0.2% overview — inside the ±5% regression gate).
+- The +3 instances and +1 glow are a benign side effect of that fix. `fillTourGap()` adds one lot to the Grand Tokyo Tour's west frontage, which adds one sealed service gap; `sealGap()` draws its tint and wall height from the shared `this.rand` stream, so later wide-gap dressing shifts. The extra source is a 28-power door light at (951.3, −288.7, y 1.3), the `gap >= 12` frontage-shop door. The new office block itself is at (910.6, −475.9), sector **F10**.
+- No solids, stations, barriers, void cells or sinks changed. The re-surveyed stills replace the acceptance stills; the only scene change is that alley dressing.
