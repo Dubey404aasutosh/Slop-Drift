@@ -790,12 +790,14 @@ export class TokyoCity {
         }
         if(mid.y>=-1.8 && s%45===0){
           const side=s%90===0?1:-1;
-          registerProp(this.placement,{x:mid.x+side*(roadWidth+1.6)*mid.rx,z:mid.z+side*(roadWidth+1.6)*mid.rz,radius:.1,height:8.9,category:'street-lamp',baseY:mid.y});
-          this.part(mid,0,side*(roadWidth+1.6),4.45,.18,8.9,.18,this.steel,0xaeb0aa);
-          this.part(mid,0,side*roadWidth,8.8,.17,.18,3.4,this.steel);
-          this.part(mid,0,side*(roadWidth-.9),8.6,.55,.13,1.6,this.lit,0xffdfb7);
-          this.part(mid,0,side*(roadWidth-.8),.045,4,1,8,this.reflect,0xbfa47d,'plane');
-          if(s%135===0)this.glow(mid,0,side*(roadWidth-1),7.2,0xffe4ca,115);
+          if(this.clearsRoads(mid,side*(roadWidth+1.6),.2,.2,8.9,r,null,0)){
+            registerProp(this.placement,{x:mid.x+side*(roadWidth+1.6)*mid.rx,z:mid.z+side*(roadWidth+1.6)*mid.rz,radius:.1,height:8.9,category:'street-lamp',baseY:mid.y});
+            this.part(mid,0,side*(roadWidth+1.6),4.45,.18,8.9,.18,this.steel,0xaeb0aa);
+            this.part(mid,0,side*roadWidth,8.8,.17,.18,3.4,this.steel);
+            this.part(mid,0,side*(roadWidth-.9),8.6,.55,.13,1.6,this.lit,0xffdfb7);
+            this.part(mid,0,side*(roadWidth-.8),.045,4,1,8,this.reflect,0xbfa47d,'plane');
+            if(s%135===0)this.glow(mid,0,side*(roadWidth-1),7.2,0xffe4ca,115);
+          }
         }
       }
     }
