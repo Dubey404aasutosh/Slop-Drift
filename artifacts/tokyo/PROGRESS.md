@@ -13,7 +13,7 @@ removed globally, so this file is the source of truth for what has actually ship
 
 ## Accepted sectors (verdicts in `artifacts/tokyo/sectors/<ID>/verdict.md`)
 
-C10, C11, D11, D12, C12, D10, D09, E09, E10, E12, F12, F13, G13, H13, F11, F10, G11, G12, H12, H11, E11, G10, G09, H10, F09 — twenty-five sectors (23 active + the E11 and H10 backdrops).
+C10, C11, D11, D12, C12, D10, D09, C09, E09, E10, E12, F12, F13, G13, H13, F11, F10, G11, G12, H12, H11, E11, G10, G09, H10, F09 — twenty-six sectors (24 active + the E11 and H10 backdrops).
 
 F11 joins the set as the north rim of the accepted F12 frontage: 11 stations on
 the Grand Tokyo Tour (23.8 m in-sector), 0 obstacle hits, 0 barriers, 0 gaps,
@@ -287,7 +287,7 @@ records the exact `top` and `overview` poses.
 
 ## Still to do
 
-- Phase 1 is complete: twenty-five sectors accepted (23 active + E11 and H10
+- Phase 1 is complete: twenty-six sectors accepted (24 active + E11 and H10
   backdrops), all
   19 junction corners paved, regression gate green, FR-003 and void evidence recorded.
 - Phase 2 is complete (`027c4bc`): luminance-keyed facade emissive, night tiers,
@@ -344,4 +344,18 @@ records the exact `top` and `overview` poses.
   frontage carry the visual gate. The 25-sector regression is PASS; the
   39-seam stitch is 6,045/6,045 covered, 0 voids, 0 sinks; FR-003
   9,037/9,037 solids, 214/214 colliders. Its other edges face unbuilt C09/D08.
-- Beyond that: the remaining 93 active sectors still need individual passes.
+- C09 is accepted as the covered Grand Tokyo Tour bore and its Minato backlot:
+  no source change, two seams (`x@0 C09/D09`, `z@-640 C09/C10`). 21 stations
+  on the underground tour, 0 obstacle hits, 0 barriers, 0 wheel-line gaps,
+  0 height mismatches, 0.00 m sink, 0 off-road, no slots; 289/289 void rays
+  hit (104 coarse ground at -0.35 m, 184 base city floor at -0.38 m, the
+  cut-and-cover roof at 2.72 m), 0 voids, 0 sinks; top 232 / 282,410,
+  overview 112 / 238,694 (the lightest accepted sector). The 34 clear
+  sightline points from 279 stations are the interior backlot behind the
+  C08/C10/D09 frontage, the accepted E11/F11/F12/G11/G12/H11/H12 exposed-floor
+  treatment, enclosed and non-driveable; the ceiling-lit tunnel bore, wall
+  light band, rails and portal carry the visual gate. The 26-sector
+  regression is PASS; the 41-seam stitch is 6,355/6,355 covered, 0 voids,
+  0 sinks; FR-003 9,037/9,037 solids, 214/214 colliders. Its other edges face
+  unbuilt B09/C08.
+- Beyond that: the remaining 92 active sectors still need individual passes.

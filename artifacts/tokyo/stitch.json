@@ -1,7 +1,8 @@
 {
-  "generated": "2026-12-02T21:38:13.675Z",
+  "generated": "2026-12-02T21:56:41.361Z",
   "profile": "High 1280x720",
   "accepted": [
+    "C09",
     "C10",
     "C11",
     "C12",
@@ -36,9 +37,9 @@
     -19,
     19
   ],
-  "seams": 39,
-  "probes": 6045,
-  "hits": 6045,
+  "seams": 41,
+  "probes": 6355,
+  "hits": 6355,
   "voids": [],
   "sinks": [],
   "minY": -1.37,
@@ -56,6 +57,2832 @@
     "z": -19
   },
   "seamReports": [
+    {
+      "axis": "z",
+      "at": -640,
+      "from": -320,
+      "to": 0,
+      "a": "C09",
+      "b": "C10",
+      "tiles": 10,
+      "targets": 570,
+      "probes": 155,
+      "hits": 155,
+      "voids": [],
+      "sinks": [],
+      "minY": -0.38,
+      "maxY": -0.35,
+      "cells": [
+        {
+          "x": -310,
+          "z": -640,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -310,
+          "z": -649,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -310,
+          "z": -631,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -310,
+          "z": -659,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -310,
+          "z": -621,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -300,
+          "z": -640,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -300,
+          "z": -649,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -300,
+          "z": -631,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -300,
+          "z": -659,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -300,
+          "z": -621,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -290,
+          "z": -640,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -290,
+          "z": -649,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -290,
+          "z": -631,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -290,
+          "z": -659,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -290,
+          "z": -621,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -280,
+          "z": -640,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -280,
+          "z": -649,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -280,
+          "z": -631,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -280,
+          "z": -659,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -280,
+          "z": -621,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -270,
+          "z": -640,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -270,
+          "z": -649,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -270,
+          "z": -631,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -270,
+          "z": -659,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -270,
+          "z": -621,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -260,
+          "z": -640,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -260,
+          "z": -649,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -260,
+          "z": -631,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -260,
+          "z": -659,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -260,
+          "z": -621,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -250,
+          "z": -640,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -250,
+          "z": -649,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -250,
+          "z": -631,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -250,
+          "z": -659,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -250,
+          "z": -621,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -240,
+          "z": -640,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -240,
+          "z": -649,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -240,
+          "z": -631,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -240,
+          "z": -659,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -240,
+          "z": -621,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -230,
+          "z": -640,
+          "offset": 0,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -230,
+          "z": -649,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -230,
+          "z": -631,
+          "offset": 9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -230,
+          "z": -659,
+          "offset": -19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -230,
+          "z": -621,
+          "offset": 19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -220,
+          "z": -640,
+          "offset": 0,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -220,
+          "z": -649,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -220,
+          "z": -631,
+          "offset": 9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -220,
+          "z": -659,
+          "offset": -19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -220,
+          "z": -621,
+          "offset": 19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -210,
+          "z": -640,
+          "offset": 0,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -210,
+          "z": -649,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -210,
+          "z": -631,
+          "offset": 9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -210,
+          "z": -659,
+          "offset": -19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -210,
+          "z": -621,
+          "offset": 19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -200,
+          "z": -640,
+          "offset": 0,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -200,
+          "z": -649,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -200,
+          "z": -631,
+          "offset": 9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -200,
+          "z": -659,
+          "offset": -19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -200,
+          "z": -621,
+          "offset": 19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -190,
+          "z": -640,
+          "offset": 0,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -190,
+          "z": -649,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -190,
+          "z": -631,
+          "offset": 9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -190,
+          "z": -659,
+          "offset": -19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -190,
+          "z": -621,
+          "offset": 19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -180,
+          "z": -640,
+          "offset": 0,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -180,
+          "z": -649,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -180,
+          "z": -631,
+          "offset": 9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -180,
+          "z": -659,
+          "offset": -19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -180,
+          "z": -621,
+          "offset": 19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -170,
+          "z": -640,
+          "offset": 0,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -170,
+          "z": -649,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -170,
+          "z": -631,
+          "offset": 9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -170,
+          "z": -659,
+          "offset": -19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -170,
+          "z": -621,
+          "offset": 19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -160,
+          "z": -640,
+          "offset": 0,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -160,
+          "z": -649,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -160,
+          "z": -631,
+          "offset": 9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -160,
+          "z": -659,
+          "offset": -19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -160,
+          "z": -621,
+          "offset": 19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -150,
+          "z": -640,
+          "offset": 0,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -150,
+          "z": -649,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -150,
+          "z": -631,
+          "offset": 9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -150,
+          "z": -659,
+          "offset": -19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -150,
+          "z": -621,
+          "offset": 19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -140,
+          "z": -640,
+          "offset": 0,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -140,
+          "z": -649,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -140,
+          "z": -631,
+          "offset": 9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -140,
+          "z": -659,
+          "offset": -19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -140,
+          "z": -621,
+          "offset": 19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -130,
+          "z": -640,
+          "offset": 0,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -130,
+          "z": -649,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -130,
+          "z": -631,
+          "offset": 9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -130,
+          "z": -659,
+          "offset": -19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -130,
+          "z": -621,
+          "offset": 19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -120,
+          "z": -640,
+          "offset": 0,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -120,
+          "z": -649,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -120,
+          "z": -631,
+          "offset": 9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -120,
+          "z": -659,
+          "offset": -19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -120,
+          "z": -621,
+          "offset": 19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -110,
+          "z": -640,
+          "offset": 0,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -110,
+          "z": -649,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -110,
+          "z": -631,
+          "offset": 9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -110,
+          "z": -659,
+          "offset": -19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -110,
+          "z": -621,
+          "offset": 19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -100,
+          "z": -640,
+          "offset": 0,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -100,
+          "z": -649,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -100,
+          "z": -631,
+          "offset": 9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -100,
+          "z": -659,
+          "offset": -19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -100,
+          "z": -621,
+          "offset": 19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -90,
+          "z": -640,
+          "offset": 0,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -90,
+          "z": -649,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -90,
+          "z": -631,
+          "offset": 9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -90,
+          "z": -659,
+          "offset": -19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -90,
+          "z": -621,
+          "offset": 19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -80,
+          "z": -640,
+          "offset": 0,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -80,
+          "z": -649,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -80,
+          "z": -631,
+          "offset": 9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -80,
+          "z": -659,
+          "offset": -19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -80,
+          "z": -621,
+          "offset": 19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -70,
+          "z": -640,
+          "offset": 0,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -70,
+          "z": -649,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -70,
+          "z": -631,
+          "offset": 9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -70,
+          "z": -659,
+          "offset": -19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -70,
+          "z": -621,
+          "offset": 19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -60,
+          "z": -640,
+          "offset": 0,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -60,
+          "z": -649,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -60,
+          "z": -631,
+          "offset": 9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -60,
+          "z": -659,
+          "offset": -19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -60,
+          "z": -621,
+          "offset": 19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -50,
+          "z": -640,
+          "offset": 0,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -50,
+          "z": -649,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -50,
+          "z": -631,
+          "offset": 9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -50,
+          "z": -659,
+          "offset": -19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -50,
+          "z": -621,
+          "offset": 19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -40,
+          "z": -640,
+          "offset": 0,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -40,
+          "z": -649,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -40,
+          "z": -631,
+          "offset": 9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -40,
+          "z": -659,
+          "offset": -19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -40,
+          "z": -621,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -30,
+          "z": -640,
+          "offset": 0,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -30,
+          "z": -649,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -30,
+          "z": -631,
+          "offset": 9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -30,
+          "z": -659,
+          "offset": -19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -30,
+          "z": -621,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -20,
+          "z": -640,
+          "offset": 0,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -20,
+          "z": -649,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -20,
+          "z": -631,
+          "offset": 9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -20,
+          "z": -659,
+          "offset": -19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -20,
+          "z": -621,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -10,
+          "z": -640,
+          "offset": 0,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -10,
+          "z": -649,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -10,
+          "z": -631,
+          "offset": 9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -10,
+          "z": -659,
+          "offset": -19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -10,
+          "z": -621,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        }
+      ]
+    },
+    {
+      "axis": "x",
+      "at": 0,
+      "from": -960,
+      "to": -640,
+      "a": "C09",
+      "b": "D09",
+      "tiles": 7,
+      "targets": 540,
+      "probes": 155,
+      "hits": 155,
+      "voids": [],
+      "sinks": [],
+      "minY": -0.38,
+      "maxY": 3.2,
+      "cells": [
+        {
+          "x": 0,
+          "z": -950,
+          "offset": 0,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -9,
+          "z": -950,
+          "offset": -9,
+          "hit": true,
+          "y": 2.72,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 9,
+          "z": -950,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -19,
+          "z": -950,
+          "offset": -19,
+          "hit": true,
+          "y": 2.6,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 19,
+          "z": -950,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 0,
+          "z": -940,
+          "offset": 0,
+          "hit": true,
+          "y": 2.84,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -9,
+          "z": -940,
+          "offset": -9,
+          "hit": true,
+          "y": 2.84,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 9,
+          "z": -940,
+          "offset": 9,
+          "hit": true,
+          "y": 2.96,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -19,
+          "z": -940,
+          "offset": -19,
+          "hit": true,
+          "y": 2.72,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 19,
+          "z": -940,
+          "offset": 19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 0,
+          "z": -930,
+          "offset": 0,
+          "hit": true,
+          "y": 2.96,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -9,
+          "z": -930,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 9,
+          "z": -930,
+          "offset": 9,
+          "hit": true,
+          "y": 3.08,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -19,
+          "z": -930,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 19,
+          "z": -930,
+          "offset": 19,
+          "hit": true,
+          "y": 3.2,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 0,
+          "z": -920,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -9,
+          "z": -920,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 9,
+          "z": -920,
+          "offset": 9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -19,
+          "z": -920,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 19,
+          "z": -920,
+          "offset": 19,
+          "hit": true,
+          "y": 3.2,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 0,
+          "z": -910,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -9,
+          "z": -910,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 9,
+          "z": -910,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -19,
+          "z": -910,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 19,
+          "z": -910,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 0,
+          "z": -900,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -9,
+          "z": -900,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 9,
+          "z": -900,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -19,
+          "z": -900,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 19,
+          "z": -900,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 0,
+          "z": -890,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -9,
+          "z": -890,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 9,
+          "z": -890,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -19,
+          "z": -890,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 19,
+          "z": -890,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 0,
+          "z": -880,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -9,
+          "z": -880,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 9,
+          "z": -880,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -19,
+          "z": -880,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 19,
+          "z": -880,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 0,
+          "z": -870,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -9,
+          "z": -870,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 9,
+          "z": -870,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -19,
+          "z": -870,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 19,
+          "z": -870,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 0,
+          "z": -860,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -9,
+          "z": -860,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 9,
+          "z": -860,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -19,
+          "z": -860,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 19,
+          "z": -860,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 0,
+          "z": -850,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -9,
+          "z": -850,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 9,
+          "z": -850,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -19,
+          "z": -850,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 19,
+          "z": -850,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 0,
+          "z": -840,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -9,
+          "z": -840,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 9,
+          "z": -840,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -19,
+          "z": -840,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 19,
+          "z": -840,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 0,
+          "z": -830,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -9,
+          "z": -830,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 9,
+          "z": -830,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -19,
+          "z": -830,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 19,
+          "z": -830,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 0,
+          "z": -820,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -9,
+          "z": -820,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 9,
+          "z": -820,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -19,
+          "z": -820,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 19,
+          "z": -820,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 0,
+          "z": -810,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -9,
+          "z": -810,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 9,
+          "z": -810,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -19,
+          "z": -810,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 19,
+          "z": -810,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 0,
+          "z": -800,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -9,
+          "z": -800,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 9,
+          "z": -800,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -19,
+          "z": -800,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 19,
+          "z": -800,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 0,
+          "z": -790,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -9,
+          "z": -790,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 9,
+          "z": -790,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -19,
+          "z": -790,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 19,
+          "z": -790,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 0,
+          "z": -780,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -9,
+          "z": -780,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 9,
+          "z": -780,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -19,
+          "z": -780,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 19,
+          "z": -780,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 0,
+          "z": -770,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -9,
+          "z": -770,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 9,
+          "z": -770,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -19,
+          "z": -770,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 19,
+          "z": -770,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 0,
+          "z": -760,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -9,
+          "z": -760,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 9,
+          "z": -760,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -19,
+          "z": -760,
+          "offset": -19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 19,
+          "z": -760,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 0,
+          "z": -750,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -9,
+          "z": -750,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 9,
+          "z": -750,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -19,
+          "z": -750,
+          "offset": -19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 19,
+          "z": -750,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 0,
+          "z": -740,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -9,
+          "z": -740,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 9,
+          "z": -740,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -19,
+          "z": -740,
+          "offset": -19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 19,
+          "z": -740,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 0,
+          "z": -730,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -9,
+          "z": -730,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 9,
+          "z": -730,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -19,
+          "z": -730,
+          "offset": -19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 19,
+          "z": -730,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 0,
+          "z": -720,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -9,
+          "z": -720,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 9,
+          "z": -720,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -19,
+          "z": -720,
+          "offset": -19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 19,
+          "z": -720,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 0,
+          "z": -710,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -9,
+          "z": -710,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 9,
+          "z": -710,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -19,
+          "z": -710,
+          "offset": -19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 19,
+          "z": -710,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 0,
+          "z": -700,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -9,
+          "z": -700,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 9,
+          "z": -700,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -19,
+          "z": -700,
+          "offset": -19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 19,
+          "z": -700,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 0,
+          "z": -690,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -9,
+          "z": -690,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 9,
+          "z": -690,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -19,
+          "z": -690,
+          "offset": -19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 19,
+          "z": -690,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 0,
+          "z": -680,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -9,
+          "z": -680,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 9,
+          "z": -680,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -19,
+          "z": -680,
+          "offset": -19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 19,
+          "z": -680,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 0,
+          "z": -670,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -9,
+          "z": -670,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 9,
+          "z": -670,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -19,
+          "z": -670,
+          "offset": -19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 19,
+          "z": -670,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 0,
+          "z": -660,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -9,
+          "z": -660,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 9,
+          "z": -660,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -19,
+          "z": -660,
+          "offset": -19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 19,
+          "z": -660,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 0,
+          "z": -650,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -9,
+          "z": -650,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 9,
+          "z": -650,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": -19,
+          "z": -650,
+          "offset": -19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 19,
+          "z": -650,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        }
+      ]
+    },
     {
       "axis": "z",
       "at": -320,
@@ -55165,6 +57992,2796 @@
     }
   ],
   "cells": [
+    {
+      "x": -310,
+      "z": -640,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -310,
+      "z": -649,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -310,
+      "z": -631,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -310,
+      "z": -659,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -310,
+      "z": -621,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -300,
+      "z": -640,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -300,
+      "z": -649,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -300,
+      "z": -631,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -300,
+      "z": -659,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -300,
+      "z": -621,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -290,
+      "z": -640,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -290,
+      "z": -649,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -290,
+      "z": -631,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -290,
+      "z": -659,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -290,
+      "z": -621,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -280,
+      "z": -640,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -280,
+      "z": -649,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -280,
+      "z": -631,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -280,
+      "z": -659,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -280,
+      "z": -621,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -270,
+      "z": -640,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -270,
+      "z": -649,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -270,
+      "z": -631,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -270,
+      "z": -659,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -270,
+      "z": -621,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -260,
+      "z": -640,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -260,
+      "z": -649,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -260,
+      "z": -631,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -260,
+      "z": -659,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -260,
+      "z": -621,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -250,
+      "z": -640,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -250,
+      "z": -649,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -250,
+      "z": -631,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -250,
+      "z": -659,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -250,
+      "z": -621,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -240,
+      "z": -640,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -240,
+      "z": -649,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -240,
+      "z": -631,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -240,
+      "z": -659,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -240,
+      "z": -621,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -230,
+      "z": -640,
+      "offset": 0,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -230,
+      "z": -649,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -230,
+      "z": -631,
+      "offset": 9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -230,
+      "z": -659,
+      "offset": -19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -230,
+      "z": -621,
+      "offset": 19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -220,
+      "z": -640,
+      "offset": 0,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -220,
+      "z": -649,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -220,
+      "z": -631,
+      "offset": 9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -220,
+      "z": -659,
+      "offset": -19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -220,
+      "z": -621,
+      "offset": 19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -210,
+      "z": -640,
+      "offset": 0,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -210,
+      "z": -649,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -210,
+      "z": -631,
+      "offset": 9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -210,
+      "z": -659,
+      "offset": -19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -210,
+      "z": -621,
+      "offset": 19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -200,
+      "z": -640,
+      "offset": 0,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -200,
+      "z": -649,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -200,
+      "z": -631,
+      "offset": 9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -200,
+      "z": -659,
+      "offset": -19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -200,
+      "z": -621,
+      "offset": 19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -190,
+      "z": -640,
+      "offset": 0,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -190,
+      "z": -649,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -190,
+      "z": -631,
+      "offset": 9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -190,
+      "z": -659,
+      "offset": -19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -190,
+      "z": -621,
+      "offset": 19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -180,
+      "z": -640,
+      "offset": 0,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -180,
+      "z": -649,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -180,
+      "z": -631,
+      "offset": 9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -180,
+      "z": -659,
+      "offset": -19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -180,
+      "z": -621,
+      "offset": 19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -170,
+      "z": -640,
+      "offset": 0,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -170,
+      "z": -649,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -170,
+      "z": -631,
+      "offset": 9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -170,
+      "z": -659,
+      "offset": -19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -170,
+      "z": -621,
+      "offset": 19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -160,
+      "z": -640,
+      "offset": 0,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -160,
+      "z": -649,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -160,
+      "z": -631,
+      "offset": 9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -160,
+      "z": -659,
+      "offset": -19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -160,
+      "z": -621,
+      "offset": 19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -150,
+      "z": -640,
+      "offset": 0,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -150,
+      "z": -649,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -150,
+      "z": -631,
+      "offset": 9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -150,
+      "z": -659,
+      "offset": -19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -150,
+      "z": -621,
+      "offset": 19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -140,
+      "z": -640,
+      "offset": 0,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -140,
+      "z": -649,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -140,
+      "z": -631,
+      "offset": 9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -140,
+      "z": -659,
+      "offset": -19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -140,
+      "z": -621,
+      "offset": 19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -130,
+      "z": -640,
+      "offset": 0,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -130,
+      "z": -649,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -130,
+      "z": -631,
+      "offset": 9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -130,
+      "z": -659,
+      "offset": -19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -130,
+      "z": -621,
+      "offset": 19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -120,
+      "z": -640,
+      "offset": 0,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -120,
+      "z": -649,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -120,
+      "z": -631,
+      "offset": 9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -120,
+      "z": -659,
+      "offset": -19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -120,
+      "z": -621,
+      "offset": 19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -110,
+      "z": -640,
+      "offset": 0,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -110,
+      "z": -649,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -110,
+      "z": -631,
+      "offset": 9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -110,
+      "z": -659,
+      "offset": -19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -110,
+      "z": -621,
+      "offset": 19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -100,
+      "z": -640,
+      "offset": 0,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -100,
+      "z": -649,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -100,
+      "z": -631,
+      "offset": 9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -100,
+      "z": -659,
+      "offset": -19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -100,
+      "z": -621,
+      "offset": 19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -90,
+      "z": -640,
+      "offset": 0,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -90,
+      "z": -649,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -90,
+      "z": -631,
+      "offset": 9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -90,
+      "z": -659,
+      "offset": -19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -90,
+      "z": -621,
+      "offset": 19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -80,
+      "z": -640,
+      "offset": 0,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -80,
+      "z": -649,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -80,
+      "z": -631,
+      "offset": 9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -80,
+      "z": -659,
+      "offset": -19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -80,
+      "z": -621,
+      "offset": 19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -70,
+      "z": -640,
+      "offset": 0,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -70,
+      "z": -649,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -70,
+      "z": -631,
+      "offset": 9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -70,
+      "z": -659,
+      "offset": -19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -70,
+      "z": -621,
+      "offset": 19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -60,
+      "z": -640,
+      "offset": 0,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -60,
+      "z": -649,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -60,
+      "z": -631,
+      "offset": 9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -60,
+      "z": -659,
+      "offset": -19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -60,
+      "z": -621,
+      "offset": 19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -50,
+      "z": -640,
+      "offset": 0,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -50,
+      "z": -649,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -50,
+      "z": -631,
+      "offset": 9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -50,
+      "z": -659,
+      "offset": -19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -50,
+      "z": -621,
+      "offset": 19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -40,
+      "z": -640,
+      "offset": 0,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -40,
+      "z": -649,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -40,
+      "z": -631,
+      "offset": 9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -40,
+      "z": -659,
+      "offset": -19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -40,
+      "z": -621,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -30,
+      "z": -640,
+      "offset": 0,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -30,
+      "z": -649,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -30,
+      "z": -631,
+      "offset": 9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -30,
+      "z": -659,
+      "offset": -19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -30,
+      "z": -621,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -20,
+      "z": -640,
+      "offset": 0,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -20,
+      "z": -649,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -20,
+      "z": -631,
+      "offset": 9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -20,
+      "z": -659,
+      "offset": -19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -20,
+      "z": -621,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -10,
+      "z": -640,
+      "offset": 0,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -10,
+      "z": -649,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -10,
+      "z": -631,
+      "offset": 9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -10,
+      "z": -659,
+      "offset": -19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -10,
+      "z": -621,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 0,
+      "z": -950,
+      "offset": 0,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -9,
+      "z": -950,
+      "offset": -9,
+      "hit": true,
+      "y": 2.72,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 9,
+      "z": -950,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -19,
+      "z": -950,
+      "offset": -19,
+      "hit": true,
+      "y": 2.6,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 19,
+      "z": -950,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 0,
+      "z": -940,
+      "offset": 0,
+      "hit": true,
+      "y": 2.84,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -9,
+      "z": -940,
+      "offset": -9,
+      "hit": true,
+      "y": 2.84,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 9,
+      "z": -940,
+      "offset": 9,
+      "hit": true,
+      "y": 2.96,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -19,
+      "z": -940,
+      "offset": -19,
+      "hit": true,
+      "y": 2.72,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 19,
+      "z": -940,
+      "offset": 19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 0,
+      "z": -930,
+      "offset": 0,
+      "hit": true,
+      "y": 2.96,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -9,
+      "z": -930,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 9,
+      "z": -930,
+      "offset": 9,
+      "hit": true,
+      "y": 3.08,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -19,
+      "z": -930,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 19,
+      "z": -930,
+      "offset": 19,
+      "hit": true,
+      "y": 3.2,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 0,
+      "z": -920,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -9,
+      "z": -920,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 9,
+      "z": -920,
+      "offset": 9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -19,
+      "z": -920,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 19,
+      "z": -920,
+      "offset": 19,
+      "hit": true,
+      "y": 3.2,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 0,
+      "z": -910,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -9,
+      "z": -910,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 9,
+      "z": -910,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -19,
+      "z": -910,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 19,
+      "z": -910,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 0,
+      "z": -900,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -9,
+      "z": -900,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 9,
+      "z": -900,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -19,
+      "z": -900,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 19,
+      "z": -900,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 0,
+      "z": -890,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -9,
+      "z": -890,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 9,
+      "z": -890,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -19,
+      "z": -890,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 19,
+      "z": -890,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 0,
+      "z": -880,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -9,
+      "z": -880,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 9,
+      "z": -880,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -19,
+      "z": -880,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 19,
+      "z": -880,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 0,
+      "z": -870,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -9,
+      "z": -870,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 9,
+      "z": -870,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -19,
+      "z": -870,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 19,
+      "z": -870,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 0,
+      "z": -860,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -9,
+      "z": -860,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 9,
+      "z": -860,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -19,
+      "z": -860,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 19,
+      "z": -860,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 0,
+      "z": -850,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -9,
+      "z": -850,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 9,
+      "z": -850,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -19,
+      "z": -850,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 19,
+      "z": -850,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 0,
+      "z": -840,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -9,
+      "z": -840,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 9,
+      "z": -840,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -19,
+      "z": -840,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 19,
+      "z": -840,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 0,
+      "z": -830,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -9,
+      "z": -830,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 9,
+      "z": -830,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -19,
+      "z": -830,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 19,
+      "z": -830,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 0,
+      "z": -820,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -9,
+      "z": -820,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 9,
+      "z": -820,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -19,
+      "z": -820,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 19,
+      "z": -820,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 0,
+      "z": -810,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -9,
+      "z": -810,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 9,
+      "z": -810,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -19,
+      "z": -810,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 19,
+      "z": -810,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 0,
+      "z": -800,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -9,
+      "z": -800,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 9,
+      "z": -800,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -19,
+      "z": -800,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 19,
+      "z": -800,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 0,
+      "z": -790,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -9,
+      "z": -790,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 9,
+      "z": -790,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -19,
+      "z": -790,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 19,
+      "z": -790,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 0,
+      "z": -780,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -9,
+      "z": -780,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 9,
+      "z": -780,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -19,
+      "z": -780,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 19,
+      "z": -780,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 0,
+      "z": -770,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -9,
+      "z": -770,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 9,
+      "z": -770,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -19,
+      "z": -770,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 19,
+      "z": -770,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 0,
+      "z": -760,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -9,
+      "z": -760,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 9,
+      "z": -760,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -19,
+      "z": -760,
+      "offset": -19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 19,
+      "z": -760,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 0,
+      "z": -750,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -9,
+      "z": -750,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 9,
+      "z": -750,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -19,
+      "z": -750,
+      "offset": -19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 19,
+      "z": -750,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 0,
+      "z": -740,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -9,
+      "z": -740,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 9,
+      "z": -740,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -19,
+      "z": -740,
+      "offset": -19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 19,
+      "z": -740,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 0,
+      "z": -730,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -9,
+      "z": -730,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 9,
+      "z": -730,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -19,
+      "z": -730,
+      "offset": -19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 19,
+      "z": -730,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 0,
+      "z": -720,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -9,
+      "z": -720,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 9,
+      "z": -720,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -19,
+      "z": -720,
+      "offset": -19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 19,
+      "z": -720,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 0,
+      "z": -710,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -9,
+      "z": -710,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 9,
+      "z": -710,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -19,
+      "z": -710,
+      "offset": -19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 19,
+      "z": -710,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 0,
+      "z": -700,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -9,
+      "z": -700,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 9,
+      "z": -700,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -19,
+      "z": -700,
+      "offset": -19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 19,
+      "z": -700,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 0,
+      "z": -690,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -9,
+      "z": -690,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 9,
+      "z": -690,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -19,
+      "z": -690,
+      "offset": -19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 19,
+      "z": -690,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 0,
+      "z": -680,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -9,
+      "z": -680,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 9,
+      "z": -680,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -19,
+      "z": -680,
+      "offset": -19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 19,
+      "z": -680,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 0,
+      "z": -670,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -9,
+      "z": -670,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 9,
+      "z": -670,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -19,
+      "z": -670,
+      "offset": -19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 19,
+      "z": -670,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 0,
+      "z": -660,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -9,
+      "z": -660,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 9,
+      "z": -660,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -19,
+      "z": -660,
+      "offset": -19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 19,
+      "z": -660,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 0,
+      "z": -650,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -9,
+      "z": -650,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 9,
+      "z": -650,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": -19,
+      "z": -650,
+      "offset": -19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 19,
+      "z": -650,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
     {
       "x": -310,
       "z": -320,

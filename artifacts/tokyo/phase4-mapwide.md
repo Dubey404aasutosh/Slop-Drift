@@ -142,3 +142,24 @@ integrated evidence was re-measured at the 25-sector state:
   `z@−640 D09/D10` (−0.38 … 76.34), 155 rays each; its other edges face
   unbuilt C09/D08. The union plates are unchanged at 2,405 / 1,296,892 (top)
   and 3,743 / 1,807,468 (overview), because D09 adds no geometry.
+
+## C09 addendum (26 sectors)
+
+C09 was accepted after the D09 addendum. It also adds no source change, so the
+road sweep and the parkade/roam benchmark poses are unchanged in coverage.
+The integrated evidence was re-measured at the 26-sector state:
+
+- regression `compare` → **overall PASS** for 26 sectors; C09 232 / 282,410 top
+  and 112 / 238,694 overview, frozen at those counts and the lightest accepted
+  sector. C10's top triangle count and overview triangles differ from its
+  25-sector row by less than 0.01% (draw calls and content identical), which is
+  same-pose frame jitter; D09 and the other rows are unchanged. All deltas are
+  inside the ±5% gate.
+- FR-003: **9,037 / 9,037** indexed solids, 8,758 answer as themselves, 279
+  masked, **0** no answer; **214 / 214** declared colliders answer;
+  `physicalCount === solidCount === 9,037`.
+- stitch: **41 seams · 6,355 / 6,355 rays covered · 0 voids · 0 sinks**
+  (y −1.37 … 111.63). C09 adds `x@0 C09/D09` (−0.38 … 3.2) and
+  `z@−640 C09/C10` (−0.38 … −0.35), 155 rays each; its other edges face
+  unbuilt B09/C08. The union plates are unchanged at 2,405 / 1,296,892 (top)
+  and 3,743 / 1,807,468 (overview), because C09 adds no geometry.
