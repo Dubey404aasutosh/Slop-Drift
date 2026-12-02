@@ -844,6 +844,8 @@ export class TokyoCity {
   districtInfill(r,side,s,gap,a,b){
     const f=r.frameAt(s,{}),front=Math.min(a.front,b.front),d=Math.min(a.d,b.d);
     const h=13,run=Math.max(4,gap-.05);
+    if(!this.clearsRoads(f,side*(front+d/2),run,d,h) ||
+       !this.basinClear(f,side*(front+d/2),run+.4,d+.4))return;
     this.part(f,0,side*(front+d/2),h/2,run,h,d,this.skin.shops);
     this.part(f,0,side*(front+d/2),h+.21,run+.34,.42,d+.34,this.steel,0x565965);
     this.part(f,0,side*(front-.4),2,run-.4,4,.9,this.skin.market);
