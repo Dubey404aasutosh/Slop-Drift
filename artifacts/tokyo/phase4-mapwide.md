@@ -82,3 +82,24 @@ evidence was re-measured at the 22-sector state:
   `z@−320 H10/H11` (−0.38 … 76.71), 155 rays each; its other edges face
   unbuilt H09/I10. The union plates now read 2,405 / 1,296,892 (top) and
   3,743 / 1,807,468 (overview).
+
+## F09 addendum (23 sectors)
+
+F09 was accepted after the H10 addendum. It adds no new geometry (the circuit
+and the elevated expressway were already in the map) and no source change, so
+the road sweep and the parkade/roam benchmark poses are unchanged in coverage.
+The integrated evidence was re-measured at the 23-sector state:
+
+- regression `compare` → **overall PASS** for 23 sectors; F09 447 / 395,896 top
+  and 414 / 434,882 overview, frozen at those counts. The only non-zero
+  neighbour delta is F10's overview triangles +4.2% (467,946 → 487,410), the
+  already-accepted H10 fill spill; all other rows are within ±0.3% or unchanged
+  and content is unchanged.
+- FR-003: **9,037 / 9,037** indexed solids, 8,758 answer as themselves, 279
+  masked, **0** no answer; **214 / 214** declared colliders answer;
+  `physicalCount === solidCount === 9,037`.
+- stitch: **35 seams · 5,425 / 5,425 rays covered · 0 voids · 0 sinks**
+  (y −1.37 … 111.63). F09 adds `z@−640 F09/F10` (−0.38 … 56.1) and
+  `x@960 F09/G09` (−0.35 … 111.3), 155 rays each; its other edges face
+  unbuilt E09/F08. The union plates are unchanged at 2,405 / 1,296,892 (top)
+  and 3,743 / 1,807,468 (overview), because F09 adds no geometry.

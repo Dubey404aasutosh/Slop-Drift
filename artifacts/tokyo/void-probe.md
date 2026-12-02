@@ -1,16 +1,16 @@
 # Void probe
 
-Profile High 1280x720 · 17x17 rays, 19 m inset, from y 300 · 2026-12-02T20:38:12.025Z
+Profile High 1280x720 · 17x17 rays, 19 m inset, from y 300 · 2026-12-02T21:06:30.701Z
 
 A cell is a void when no visible surface answers a downward ray; a cell is a
 sink when the top surface is below -1.5 m. Sky meshes (renderOrder <= -1000) are ignored.
 
 | Sector | Probes | Covered | Voids | Below -1.5 m | Surface y |
 |---|---:|---:|---:|---:|---:|
-| H10 | 289 | 289 | 0 | 0 | -0.38 … 93.29 |
+| F09 | 289 | 289 | 0 | 0 | -0.38 … 109.4 |
 
-## H10
+## F09
 
-Materials: MeshStandardMaterial ×289
+Materials: MeshStandardMaterial ×286, MeshBasicMaterial ×3
 
-**H10: PASS**
+**F09: PASS**

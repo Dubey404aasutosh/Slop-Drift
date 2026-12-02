@@ -21,7 +21,7 @@ const QUALITY = process.env.TOKYO_SURVEY_QUALITY || 'High';
 const WIDTH = Number(process.env.TOKYO_SURVEY_WIDTH || 1280);
 const HEIGHT = Number(process.env.TOKYO_SURVEY_HEIGHT || 720);
 const ACCEPTED = [
-  'C10', 'C11', 'C12', 'D10', 'D11', 'D12', 'E10', 'E11', 'E12', 'F10',
+  'C10', 'C11', 'C12', 'D10', 'D11', 'D12', 'E10', 'E11', 'E12', 'F09', 'F10',
   'F11', 'F12', 'F13', 'G09', 'G10', 'G11', 'G12', 'G13', 'H10', 'H11', 'H12', 'H13',
 ];
 const STEP = 10;

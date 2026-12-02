@@ -13,7 +13,7 @@ removed globally, so this file is the source of truth for what has actually ship
 
 ## Accepted sectors (verdicts in `artifacts/tokyo/sectors/<ID>/verdict.md`)
 
-C10, C11, D11, D12, C12, D10, E10, E12, F12, F13, G13, H13, F11, F10, G11, G12, H12, H11, E11, G10, G09, H10 — twenty-two sectors (20 active + the E11 and H10 backdrops).
+C10, C11, D11, D12, C12, D10, E10, E12, F12, F13, G13, H13, F11, F10, G11, G12, H12, H11, E11, G10, G09, H10, F09 — twenty-three sectors (21 active + the E11 and H10 backdrops).
 
 F11 joins the set as the north rim of the accepted F12 frontage: 11 stations on
 the Grand Tokyo Tour (23.8 m in-sector), 0 obstacle hits, 0 barriers, 0 gaps,
@@ -149,6 +149,24 @@ overview; G10 gains +4.7% / +3.3% at top and +2.2% / +1.4% at overview, H11
 gains +2.4% / +1.7% and +2.9% / +1.0%, all inside the +/-5% gate with unchanged
 content.
 
+F09 joins the set as the Akihabara core interchange around the Midnight Circuit
+hairpin and the elevated Metropolitan Expressway: 392 stations on two roads
+(215 expressway, 177 circuit), 0 obstacle hits, 0 barriers, 0 wheel-line gaps,
+0 height mismatches, 0.00 m sink, 0 off-road, 0 same-height junction overlaps,
+10 parking slots with 0 blocked; 289/289 void rays hit (158 coarse ground at
+-0.35 m, 2 base floor at -0.38 m, built surfaces to 109.4 m), 0 voids, 0 sinks;
+top 447 / 395,896, overview 414 / 434,882. The sector carries the Electric Town
+gateway gantry over the circuit at (951.85, -773.92) and the Minato overlook
+photo-point on the elevated expressway at (787.95, -726.92, y 7.93); the
+street-level frontage is continuous on both roads. The 16 clear sightline
+points from 522 stations are 5 on the circuit's own junction apron, 10 on the
+covered infield low ground inside the hairpin, and 1 in a north-side service
+alley (visible past a low wall, distant skyline beyond); the infield is
+enclosed by the hairpin and the expressway, covered
+at -0.35 m, and reads as a dark sealed interior at night, not a bare plain. No
+source change was needed; F09 was built in Phase 0 and passes as-is. FR-003
+9,037/9,037 solids, 214/214 colliders, 0 no answer.
+
 The eleven earlier sectors were re-surveyed after the corner-apron fix and pass
 the regression gate: worst draw delta +2.5% (F13), all structure clean, content
 drops covered by the two named disc removals. All 19 junction corners are paved
@@ -269,7 +287,7 @@ records the exact `top` and `overview` poses.
 
 ## Still to do
 
-- Phase 1 is complete: twenty-two sectors accepted (20 active + E11 and H10
+- Phase 1 is complete: twenty-three sectors accepted (21 active + E11 and H10
   backdrops), all
   19 junction corners paved, regression gate green, FR-003 and void evidence recorded.
 - Phase 2 is complete (`027c4bc`): luminance-keyed facade emissive, night tiers,
@@ -292,4 +310,10 @@ records the exact `top` and `overview` poses.
   regression is PASS with H10 at 351 / 393,710 top and 462 / 440,280 overview;
   the 33-seam stitch is 5,115/5,115 covered, 0 voids, 0 sinks; FR-003
   9,037/9,037 solids, 214/214 colliders. Its other edges face unbuilt H09/I10.
-- Beyond that: the remaining 96 active sectors still need individual passes.
+- F09 is accepted as the Akihabara core interchange (Electric Town gateway +
+  Minato overlook): no source change, two seams (`z@-640 F09/F10`,
+  `x@960 F09/G09`). The 23-sector regression is PASS with F09 at 447 / 395,896
+  top and 414 / 434,882 overview; the 35-seam stitch is 5,425/5,425 covered,
+  0 voids, 0 sinks; FR-003 9,037/9,037 solids, 214/214 colliders. Its other
+  edges face unbuilt E09/F08.
+- Beyond that: the remaining 95 active sectors still need individual passes.
