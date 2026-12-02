@@ -13,7 +13,7 @@ removed globally, so this file is the source of truth for what has actually ship
 
 ## Accepted sectors (verdicts in `artifacts/tokyo/sectors/<ID>/verdict.md`)
 
-C10, C11, D11, D12, C12, D10, D09, C09, C08, E09, E10, E12, F12, F13, G13, H13, F11, F10, G11, G12, H12, H11, E11, G10, G09, H10, F09, H09 — twenty-eight sectors (26 active + the E11 and H10 backdrops).
+C10, C11, D11, D12, C12, D10, D09, C09, C08, E09, E10, E12, F12, F13, G13, H13, F11, F10, G11, G12, H12, H11, E11, G10, G09, H10, F09, H09, H08 — twenty-nine sectors (27 active + the E11 and H10 backdrops).
 
 F11 joins the set as the north rim of the accepted F12 frontage: 11 stations on
 the Grand Tokyo Tour (23.8 m in-sector), 0 obstacle hits, 0 barriers, 0 gaps,
@@ -287,7 +287,7 @@ records the exact `top` and `overview` poses.
 
 ## Still to do
 
-- Phase 1 is complete: twenty-eight sectors accepted (26 active + E11 and H10
+- Phase 1 is complete: twenty-nine sectors accepted (27 active + E11 and H10
   backdrops), all
   19 junction corners paved, regression gate green, FR-003 and void evidence recorded.
 - Phase 2 is complete (`027c4bc`): luminance-keyed facade emissive, night tiers,
@@ -389,4 +389,20 @@ records the exact `top` and `overview` poses.
   is PASS; the 44-seam stitch is 6,820/6,820 covered, 0 voids, 0 sinks;
   FR-003 9,037/9,037 solids, 214/214 colliders. Its other edges face unbuilt
   H08/G08/I09.
-- Beyond that: the remaining 90 active sectors still need individual passes.
+- H08 is accepted as the elevated expressway/district-link corridor over a
+  dense block: no source change, one seam (`z@-960 H08/H09`). 268 stations on
+  two roads (District link at y 2.66 … 3.97, Metropolitan Expressway at
+  y 18.09 … 19.00), 0 obstacle hits, 0 barriers, 0 wheel-line gaps, 0 height
+  mismatches, 0.00 m sink, 0 off-road, no slots; 289/289 void rays hit (210
+  ground at -0.35 m, 27 base floor at -0.38 m, 13 district-link deck at
+  2.95 … 4.24 m, 11 expressway deck at 18.38 … 20.36 m, 28 roofs at
+  25.52 … 94.61 m), 0 voids, 0 sinks; top 351 / 328,462, overview 369 /
+  368,982. The 1 clear sightline from 440 stations is the open ground/skyline
+  beside the expressway deck, seen from the deck station; the still shows the
+  barrier and the lit city, not a bare plain. The two decks, rails, gantries
+  and the dense lit frontage carry the visual gate; the large east-side
+  warehouse roof is a solid built structure. The 29-sector regression is
+  PASS; the 45-seam stitch is 6,975/6,975 covered, 0 voids, 0 sinks; FR-003
+  9,037/9,037 solids, 214/214 colliders. Its other edges face unbuilt
+  G08/I08/H07.
+- Beyond that: the remaining 89 active sectors still need individual passes.
