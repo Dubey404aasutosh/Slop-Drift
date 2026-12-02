@@ -1,0 +1,81 @@
+{
+ "sector": "G09",
+ "stations": 490,
+ "targets": 36,
+ "visiblePoints": 4,
+ "clearPoints": 3,
+ "stationRange": [
+  0,
+  300
+ ],
+ "hits": [
+  {
+   "target": {
+    "x": 984,
+    "z": -772.8
+   },
+   "from": {
+    "road": 0,
+    "s": 1600,
+    "x": 955.96,
+    "y": 0,
+    "z": -764.84,
+    "d": 4
+   },
+   "solidBlocked": false
+  },
+  {
+   "target": {
+    "x": 984,
+    "z": -664
+   },
+   "from": {
+    "road": 0,
+    "s": 1680,
+    "x": 961.57,
+    "y": 0,
+    "z": -685.5,
+    "d": 0
+   },
+   "solidBlocked": false
+  },
+  {
+   "target": {
+    "x": 1092.8,
+    "z": -827.2
+   },
+   "from": {
+    "road": 0,
+    "s": 1568,
+    "x": 938.62,
+    "y": 0,
+    "z": -791.31,
+    "d": 21.4
+   },
+   "solidBlocked": true
+  },
+  {
+   "target": {
+    "x": 1256,
+    "z": -664
+   },
+   "from": {
+    "road": 8,
+    "s": 384,
+    "x": 1226.37,
+    "y": 1.56,
+    "z": -696.04,
+    "d": 0
+   },
+   "solidBlocked": false
+  }
+ ],
+ "blockerKinds": {
+  "instanced": 13718,
+  "RoadAsphalt sector": 2283,
+  "RoadShouldersAndVerges sector": 106,
+  "RoadMarkings sector": 14,
+  "Guardrails sector": 85
+ },
+ "blockers": 7398
+}

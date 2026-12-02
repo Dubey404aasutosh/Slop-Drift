@@ -1850,5 +1850,96 @@
       "sectorIntrusions": 0,
       "skippedKiosks": 0
     }
+  },
+  "G09": {
+    "quality": "High",
+    "size": [
+      1280,
+      720
+    ],
+    "views": {
+      "top": {
+        "calls": 473,
+        "triangles": 370050
+      },
+      "clay": {
+        "calls": 471,
+        "triangles": 369298
+      },
+      "plan": {
+        "calls": 473,
+        "triangles": 370050
+      },
+      "overview": {
+        "calls": 500,
+        "triangles": 451776
+      },
+      "road-2-534": {
+        "calls": 408,
+        "triangles": 375008
+      },
+      "road-8-490": {
+        "calls": 428,
+        "triangles": 390150
+      },
+      "road-6-12990": {
+        "calls": 589,
+        "triangles": 544384
+      },
+      "road-0-1672": {
+        "calls": 569,
+        "triangles": 531038
+      },
+      "street-forward": {
+        "calls": 429,
+        "triangles": 377328
+      },
+      "street-back": {
+        "calls": 595,
+        "triangles": 533952
+      },
+      "street-left": {
+        "calls": 300,
+        "triangles": 348786
+      },
+      "street-right": {
+        "calls": 571,
+        "triangles": 516946
+      },
+      "stop-electric-town": {
+        "calls": 542,
+        "triangles": 519178
+      }
+    },
+    "probes": {
+      "samples": 545,
+      "obstacles": 0,
+      "barriers": 0,
+      "edgeGaps": 0,
+      "heights": 0,
+      "junctions": 0,
+      "sinkMax": 0,
+      "offRoad": 0
+    },
+    "slots": {
+      "probed": 4,
+      "maxGap": 0
+    },
+    "audit": {
+      "instances": 3347,
+      "solids": 218,
+      "glows": 75
+    },
+    "placement": {
+      "registered": 1163,
+      "registeredPhysical": 1163,
+      "physicalCount": 8981,
+      "solidCount": 8981,
+      "cornerAprons": 19,
+      "corners": 19,
+      "roadIntrusions": 0,
+      "sectorIntrusions": 0,
+      "skippedKiosks": 0
+    }
   }
 }

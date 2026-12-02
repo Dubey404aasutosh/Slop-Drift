@@ -1,6 +1,6 @@
 # FR-003 collision contract probe
 
-Profile High 1280x720 · wheel height +0.65 m · 2026-12-02T18:22:14.287Z
+Profile High 1280x720 · wheel height +0.65 m · 2026-12-02T20:13:47.743Z
 
 **Gate:** every indexed solid is present in its collision bucket and answers 
 `collideObstacle` at its own footprint; every prop declared `collides` owns an
@@ -10,14 +10,14 @@ answering solid inside its footprint; indexed solid count equals the collider co
 
 | Solids | In its bucket | Answer as self | Masked by a neighbour | No answer |
 |---:|---:|---:|---:|---:|
-| 8945 | 8945 | 8666 | 279 | 0 |
+| 8981 | 8981 | 8702 | 279 | 0 |
 
 ## Registered props
 
 - footprints: **1163**, declared collidable: **214**, visual-only: **949**
 - collidable footprints with an answering solid: **214**, failing: **0**
 - visual-only footprints that happen to sit on a solid: **9** (informational)
-- indexed solids: **8945**, `physicalCount` **8945**, `solidCount` **8945**, `registeredCollidable` **214**
+- indexed solids: **8981**, `physicalCount` **8981**, `solidCount` **8981**, `registeredCollidable` **214**
 
 ## By category
 

@@ -950,20 +950,17 @@ export class TokyoCity {
     this.part(f,0,side*(r.halfWidth[0]-1.65),.034,run*.7,1,3,this.reflect,cityColors[2],'plane');
     this.glow(f,0,side*(front-2),3.6,cityColors[2],64);
   }
-  // G10 is a 320 m superblock bounded by the Midnight Circuit (west and
-  // south), the Grand Tokyo Tour (north-west) and the District link (east).
-  // All four frontages sit just outside the sector or squeeze along its edge,
-  // so buildStreets() only lined the two vertical roads with 20-30 m strips
-  // and left a ~150 x 250 m bare core. From the circuit that read as an open
-  // black plain behind the shops, and the inward side of the block was fully
-  // drivable. Fill it with a real back block: deep buildings on a fixed grid,
-  // 3-18 m service alleys, a frontage row on the tour side and a stepped
-  // skyline. The footprints are fixed because this is a one-off superblock,
-  // but every lot is still checked against the live road corridors and every
-  // collider before it is built, so a future change can only remove a lot,
-  // never push one into a carriageway.
+  // Two core superblocks are enclosed by frontage rows that buildStreets()
+  // could only line along the roads, leaving large bare cores behind the shops.
+  // G10 (Akihabara south) had a ~150 x 250 m core; G09 (Akihabara north) is the
+  // same failure at district scale, with four roads crossing open ground. Both
+  // are filled with real back blocks on fixed grids, service alleys and a
+  // stepped skyline. The footprints are fixed because these are one-off
+  // superblocks, but every lot is still checked against the live road
+  // corridors and every collider before it is built, so a future change can
+  // only remove a lot, never push one into a carriageway.
   fillBackBlocks(){
-    const lots=[
+    this.fillLotGroup({minX:966,maxX:1274,minZ:-634,maxZ:-326},[
       // x, z, width, depth, height, facade, detail seed
       [1042,-602,34,28,26,'shops',2],
       [1082,-605,40,28,44,'office',5],
@@ -979,10 +976,39 @@ export class TokyoCity {
       [1136,-452,20,38,34,'flats',35],
       [1048,-405,38,32,22,'flats',38],
       [1102,-410,44,30,40,'office',41],
-    ];
+    ],[[1022,-568],[1073,-535],[1023,-476],[1073,-430]]);
+    this.fillLotGroup({minX:962,maxX:1278,minZ:-958,maxZ:-642},[
+      // North of the elevated expressway: a full back row off the G08 edge
+      // and a second row where the expressway frontage leaves room.
+      [1004,-932,44,30,30,'office',44],
+      [1056,-932,44,30,22,'shops',47],
+      [1108,-932,44,30,48,'office',50],
+      [1152,-934,30,26,36,'flats',53],
+      [1010,-880,40,24,20,'shops',56],
+      [1058,-880,40,24,28,'office',59],
+      // Central block: the expressway cuts the north edge, the tour the south.
+      // Twelve back blocks on a stepped grid fill the 150 m gap, leaving 4-11 m
+      // service alleys. The rows follow the two diagonal roads, so the block
+      // reads as one dense superblock instead of axis-aligned islands in a
+      // bare plain. Heights step up to a 76 m tower in the middle.
+      [1033,-713,46,38,44,'shops',62],
+      [1087,-726,46,38,58,'office',65],
+      [1139,-741,46,38,52,'gamehall',68],
+      [1035,-756,46,38,26,'flats',71],
+      [1135,-784,46,38,76,'office',74],
+      [1193,-799,46,38,30,'shops',77],
+      [1077,-761,26,20,22,'market',80],
+      [1181,-765,26,20,26,'flats',83],
+      [1179,-735,22,18,20,'shops',86],
+      [997,-760,22,18,24,'flats',89],
+      [1155,-816,22,18,32,'office',92],
+      [1231,-826,22,18,28,'gamehall',95],
+    ],[[1030,-932],[1082,-932],[1034,-734.5],[1060,-720],[1113,-733],[1137,-762.5],[1163,-770],[1181,-749.5],[1182,-777.5]]);
+  }
+  fillLotGroup(bounds,lots,alleys){
     for(const [x,z,w,d,h,style,seed] of lots){
       const f={x,y:0,z,tx:1,tz:0,rx:0,rz:1};
-      if(x-w/2<966||x+w/2>1274||z-d/2<-634||z+d/2>-326)continue;
+      if(x-w/2<bounds.minX||x+w/2>bounds.maxX||z-d/2<bounds.minZ||z+d/2>bounds.maxZ)continue;
       if(!this.clearsRoads(f,0,w,d,h)||!this.basinClear(f,0,w+.4,d+.4))continue;
       if(!this.backBlockClear(x,z,w,d,1.1))continue;
       this.backBlock(x,z,w,d,h,style,seed);
@@ -990,7 +1016,6 @@ export class TokyoCity {
     // Service-alley clutter. Every cluster sits in a gap between the new
     // blocks, not in a street, and is collision-checked against the massing
     // that was actually built rather than the nominal lot list.
-    const alleys=[[1022,-568],[1073,-535],[1023,-476],[1073,-430]];
     for(let i=0;i<alleys.length;i++){
       const [x,z]=alleys[i];
       if(!this.backBlockClear(x,z,3.6,2.6,.35))continue;

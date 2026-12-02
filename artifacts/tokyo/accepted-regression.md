@@ -1,6 +1,6 @@
-# Accepted-sector regression - 20 sectors
+# Accepted-sector regression - 21 sectors
 
-Generated 2026-12-02T18:31:55.296Z · mode `compare` (data from the last full re-survey) · profile High 1280×720 (same as acceptance).
+Generated 2026-12-02T20:17:09.212Z · mode `compare` (data from the last full re-survey) · profile High 1280×720 (same as acceptance).
 
 Gate: top and overview draw calls and triangles within **±5%** (two-sided); the
 FR-003 drive probe (1.05 m radius at wheel height) finds no obstacle, barrier,
@@ -36,7 +36,8 @@ Every number is from a fixed survey pose, so runs are comparable:
 | F11 | 338 → 341 | +0.9% | 374,544 → 376,160 | +0.4% | 352 → 354 | +0.6% | 430,098 → 431,118 | +0.2% |
 | F12 | 259 → 259 | +0.0% | 298,868 → 299,036 | +0.1% | 422 → 423 | +0.2% | 467,830 → 467,878 | +0.0% |
 | F13 | 451 → 452 | +0.2% | 378,420 → 378,840 | +0.1% | 499 → 500 | +0.2% | 486,106 → 486,670 | +0.1% |
-| G10 | 507 → 507 | +0.0% | 441,632 → 441,632 | +0.0% | 643 → 643 | +0.0% | 508,570 → 508,570 | +0.0% |
+| G09 | 473 → 473 | +0.0% | 370,050 → 370,050 | +0.0% | 500 → 500 | +0.0% | 451,776 → 451,776 | +0.0% |
+| G10 | 507 → 509 | +0.4% | 441,632 → 448,412 | +1.5% | 643 → 648 | +0.8% | 508,570 → 512,398 | +0.8% |
 | G11 | 481 → 481 | +0.0% | 433,732 → 433,732 | +0.0% | 466 → 466 | +0.0% | 496,770 → 496,770 | +0.0% |
 | G12 | 371 → 371 | +0.0% | 376,044 → 376,044 | +0.0% | 469 → 469 | +0.0% | 522,296 → 522,296 | +0.0% |
 | G13 | 474 → 474 | +0.0% | 394,364 → 394,700 | +0.1% | 606 → 607 | +0.2% | 550,314 → 550,566 | +0.0% |
@@ -61,6 +62,7 @@ Every number is from a fixed survey pose, so runs are comparable:
 | F11 | 11 | 0 | 0 | 0 | 0 | 0.00 m | 0 | 0 | 0.00 m |
 | F12 | 106 | 0 | 0 | 0 | 0 | 0.00 m | 0 | 7 | 0.00 m |
 | F13 | 308 | 0 | 0 | 0 | 0 | 0.00 m | 0 | 13 | 0.15 m |
+| G09 | 545 | 0 | 0 | 0 | 0 | 0.00 m | 0 | 4 | 0.00 m |
 | G10 | 350 | 0 | 0 | 0 | 0 | 0.00 m | 0 | 10 | 0.00 m |
 | G11 | 302 | 0 | 0 | 0 | 0 | 0.00 m | 0 | 7 | 0.00 m |
 | G12 | 67 | 0 | 0 | 0 | 0 | 0.00 m | 0 | 0 | 0.00 m |
@@ -86,7 +88,8 @@ Every number is from a fixed survey pose, so runs are comparable:
 | F11 | 257 → 260 | +1.2% | 19 → 19 | +0.0% | 4 → 5 | +25.0% | 19/19 | 0 | 8,923/8,923 |
 | F12 | 1,600 → 1,600 | +0.0% | 129 → 129 | +0.0% | 30 → 30 | +0.0% | 19/19 | 0 | 8,923/8,923 |
 | F13 | 3,827 → 3,827 | +0.0% | 239 → 239 | +0.0% | 89 → 89 | +0.0% | 19/19 | 0 | 8,923/8,923 |
-| G10 | 4,233 → 4,233 | +0.0% | 258 → 258 | +0.0% | 107 → 107 | +0.0% | 19/19 | 0 | 8,945/8,945 |
+| G09 | 3,347 → 3,347 | +0.0% | 218 → 218 | +0.0% | 75 → 75 | +0.0% | 19/19 | 0 | 8,981/8,981 |
+| G10 | 4,233 → 4,233 | +0.0% | 258 → 258 | +0.0% | 107 → 107 | +0.0% | 19/19 | 0 | 8,981/8,981 |
 | G11 | 3,439 → 3,439 | +0.0% | 216 → 216 | +0.0% | 93 → 93 | +0.0% | 19/19 | 0 | 8,923/8,923 |
 | G12 | 1,021 → 1,021 | +0.0% | 58 → 58 | +0.0% | 21 → 21 | +0.0% | 19/19 | 0 | 8,923/8,923 |
 | G13 | 2,575 → 2,541 | -1.3% | 169 → 169 | +0.0% | 65 → 64 | -1.5% | 19/19 | 0 | 8,923/8,923 |
@@ -114,11 +117,11 @@ deliberate content drops.
 
 ## FR-003 collision contract
 
-- indexed solids: **8,945**, in their collision bucket **8,945**, answering as self **8,666**, masked by a neighbour **279**, no answer **0**
+- indexed solids: **8,981**, in their collision bucket **8,981**, answering as self **8,702**, masked by a neighbour **279**, no answer **0**
 - registered prop footprints: **1,163**, declared `collides` **214**, visual-only **949**
 - declared-collidable footprints with an answering solid: **214**, failing **0**
 - visual-only footprints that happen to stand on a solid: **9** (informational — proximity is not a collider)
-- collider count: `physicalCount` **8,945**, `solidCount` **8,945**, indexed **8,945**, `registeredCollidable` **214**
+- collider count: `physicalCount` **8,981**, `solidCount` **8,981**, indexed **8,981**, `registeredCollidable` **214**
 
 | Category | Footprints | Declared collidable | With solid | Visual-only | Matched solids |
 |---|---:|---:|---:|---:|---:|
@@ -135,7 +138,7 @@ deliberate content drops.
 
 ## Stitch
 
-- 30 seams · 4,650 rays · 4,650 covered · 0 voids · 0 sinks at 10 m spacing, offsets 0 / -9 / 9 / -19 / 19 m across each seam; surface y -1.37 … 111.63.
+- 31 seams · 4,805 rays · 4,805 covered · 0 voids · 0 sinks at 10 m spacing, offsets 0 / -9 / 9 / -19 / 19 m across each seam; surface y -1.37 … 111.63.
 - Lowest surface: Tokyo Bay sheen at (1440, 329), y -1.37 — water, not a sink; highest: Mesh at y 111.63.
 - `stitch-top.jpg` and `stitch-overview.jpg` cover the accepted union; the per-seam table is in `stitch-probe.md`.
 
@@ -158,6 +161,7 @@ Map-wide scene stills, benchmarks and the drive-line sweep are recorded in `phas
 - **F11 — PASS**
 - **F12 — PASS**
 - **F13 — PASS**
+- **G09 — PASS**
 - **G10 — PASS**
 - **G11 — PASS**
 - **G12 — PASS**
