@@ -13,7 +13,7 @@ removed globally, so this file is the source of truth for what has actually ship
 
 ## Accepted sectors (verdicts in `artifacts/tokyo/sectors/<ID>/verdict.md`)
 
-C10, C11, D11, D12, C12, D10, E10, E12, F12, F13, G13, H13, F11, F10, G11, G12, H12 — seventeen sectors.
+C10, C11, D11, D12, C12, D10, E10, E12, F12, F13, G13, H13, F11, F10, G11, G12, H12, H11 — eighteen sectors.
 
 F11 joins the set as the north rim of the accepted F12 frontage: 11 stations on
 the Grand Tokyo Tour (23.8 m in-sector), 0 obstacle hits, 0 barriers, 0 gaps,
@@ -60,6 +60,16 @@ blocked; 289/289 void rays hit (42 bay-water cells at -1.37 m, 14 base floor at
 to 101.41 m), 0 voids, 0 sinks; top 341 / 351,588, overview 544 / 540,864. The
 waterfront guardrails, quay apron and neon canyon all read correctly; the 33
 overlaps are visually seamless at the junction.
+
+H11 joins the set as the Akihabara core canyon: 230 stations on the Tokyo
+Midnight Circuit (462.01 m, s 2332.7-2791.4), 0 obstacle hits, 0 barriers, 0
+wheel-line gaps, 0 height mismatches, 0.00 m sink, 0 off-road, 0 junction
+overlaps, 14 parking slots with 0 blocked; 289/289 void rays hit (15 base floor
+at -0.38 m, 193 coarse ground at -0.35 m, 7 asphalt, 10 sidewalk, built
+surfaces to 107.84 m), 0 voids, 0 sinks; top 410 / 401,668, overview 487 /
+490,646. The east coarse-ground apron sits behind the continuous street-level
+frontage (F11/F12 backdrop treatment); the close-up plates show the ramen-shop
+interior detail, and the dark rectangle is a solid backdrop roof, not a hole.
 
 H13 joins the set after the 17x17 void grid: 473 stations, 0 obstacle hits,
 0 barrier intrusions, 0 wheel-line gaps, 0 height mismatches, 0 off-road,
@@ -184,12 +194,13 @@ poses.
 
 ## Still to do
 
-- Phase 1 is complete: seventeen sectors accepted, all 19 junction corners paved,
+- Phase 1 is complete: eighteen sectors accepted, all 19 junction corners paved,
   regression gate green, FR-003 and void evidence recorded.
   `accepted-regression.md` is the latest eleven-sector recheck and PASS.
 - Phase 2 is complete (`027c4bc`): luminance-keyed facade emissive, night tiers,
   Tokyo-only exposure 0.66 and preset-driven anisotropy. Evidence in
   `night-quality.md`; the accepted-sector recheck is PASS with unchanged counts.
-- Phase 3: finish the remaining near sectors (F10, F11, G11, G12 and H12
-  accepted; next H11); Phase 4: stitch and global regression.
+- Phase 3 is complete (F10, F11, G11, G12, H12 and H11 accepted): the near
+  sector ring is fully verified. Phase 4: stitch and global regression against
+  `b211ef1`.
 - Beyond that: the remaining ~104 active sectors still need individual passes.
