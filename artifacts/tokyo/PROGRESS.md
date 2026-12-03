@@ -13,7 +13,7 @@ removed globally, so this file is the source of truth for what has actually ship
 
 ## Accepted sectors (verdicts in `artifacts/tokyo/sectors/<ID>/verdict.md`)
 
-C10, C11, D11, D12, C12, D10, D09, C09, C08, E09, E10, E12, F12, F13, G13, H13, F11, F10, G11, G12, H12, H11, E11, G10, G09, H10, F09, H09, H08, H07, I08, I09 — thirty-two sectors (30 active + the E11 and H10 backdrops).
+C10, C11, D11, D12, C12, D10, D09, C09, C08, E09, E10, E12, F12, F13, G13, H13, F11, F10, G11, G12, H12, H11, E11, G10, G09, H10, F09, H09, H08, H07, I08, I09, I07 — thirty-three sectors (31 active + the E11 and H10 backdrops).
 
 F11 joins the set as the north rim of the accepted F12 frontage: 11 stations on
 the Grand Tokyo Tour (23.8 m in-sector), 0 obstacle hits, 0 barriers, 0 gaps,
@@ -287,7 +287,7 @@ records the exact `top` and `overview` poses.
 
 ## Still to do
 
-- Phase 1 is complete: thirty-two sectors accepted (30 active + E11 and H10
+- Phase 1 is complete: thirty-three sectors accepted (31 active + E11 and H10
   backdrops), all
   19 junction corners paved, regression gate green, FR-003 and void evidence recorded.
 - Phase 2 is complete (`027c4bc`): luminance-keyed facade emissive, night tiers,
@@ -448,4 +448,19 @@ records the exact `top` and `overview` poses.
   regression is PASS; the 49-seam stitch is 7,595/7,595 covered, 0 voids,
   0 sinks; FR-003 9,037/9,037 solids, 214/214 colliders. Its other edges face
   unbuilt I10/J09.
-- Beyond that: the remaining 86 active sectors still need individual passes.
+- I07 is accepted as the tour deck along the northern edge of the block: no
+  source change, two seams (`x@1600 H07/I07`, `z@-1280 I07/I08`). 158 stations
+  on the Grand Tokyo Tour (y 14.70 … 16.85), 0 obstacle hits, 0 barriers, 0
+  wheel-line gaps, 0 height mismatches, 0.00 m sink, 0 off-road, no slots;
+  289/289 void rays hit (153 ground at -0.35 m, 102 Tokyo city floor at
+  -0.38 m, 2 low deck at 4.24 m, 17 tour deck at 14.83 … 16.74 m, 15 roofs at
+  33.90 … 108.58 m), 0 voids, 0 sinks; top 301 / 288,846, overview 298 /
+  320,040. The 102 base-floor cells are one contiguous port apron behind the
+  unbroken north frontage - the accepted outer-edge backdrop (H08/C08/C09
+  precedent); the sightline audit from 326 stations finds 23 clear, all the
+  apron seen from a taller J07 deck 233 m east, and 0 from any I07 station.
+  Re-check when J07 is accepted. The deck canyon and 7 glows carry the visual
+  gate. The 33-sector regression is PASS; the 51-seam stitch is 7,905/7,905
+  covered, 0 voids, 0 sinks; FR-003 9,037/9,037 solids, 214/214 colliders. Its
+  other edges face unbuilt I06 (backdrop) and J07.
+- Beyond that: the remaining 85 active sectors still need individual passes.

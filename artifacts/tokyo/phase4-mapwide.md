@@ -280,3 +280,26 @@ evidence was re-measured at the 32-sector state:
   unbuilt I10/J09. The union plates remain 2,405 / 1,296,892 (top) and
   3,743 / 1,807,468 (overview); I09 lies outside the fixed frames, so the
   counts do not change.
+
+## I07 addendum (33 sectors)
+
+I07 was accepted after the I09 addendum. It adds no source change, so the road
+sweep and the benchmark poses are unchanged in coverage. The integrated
+evidence was re-measured at the 33-sector state:
+
+- regression `compare` → **overall PASS** for 33 sectors; I07 301 / 288,846 top
+  and 298 / 320,040 overview, frozen at those counts. Every previously accepted
+  row is unchanged (32 baseline entries byte-identical); all deltas are inside
+  the ±5% gate.
+- FR-003: **9,037 / 9,037** indexed solids, 8,758 answer as themselves, 279
+  masked, **0** no answer; **214 / 214** declared colliders answer;
+  `physicalCount === solidCount === 9,037`.
+- stitch: **51 seams · 7,905 / 7,905 rays covered · 0 voids · 0 sinks**
+  (y −1.37 … 111.63). I07 adds `x@1600 H07/I07` (−0.38 … 62.09) and
+  `z@−1280 I07/I08` (−0.35 … −0.35), 155 rays each; its other edges face the
+  unbuilt I06 backdrop and J07. The union plates remain 2,405 / 1,296,892
+  (top) and 3,743 / 1,807,468 (overview); I07 lies outside the fixed frames,
+  so the counts do not change.
+- Open item: the northern port apron (102 base-floor cells at −0.38) is visible
+  from the taller J07 deck (23 clear sightline points, 233 m east); it is
+  hidden from every I07 road station. Re-check when J07 is accepted.
