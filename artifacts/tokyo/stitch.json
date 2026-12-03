@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03T04:40:41.675Z",
+  "generated": "2026-12-03T04:46:12.917Z",
   "profile": "High 1280x720",
   "accepted": [
     "C08",
@@ -32,7 +32,8 @@
     "H11",
     "H12",
     "H13",
-    "I08"
+    "I08",
+    "I09"
   ],
   "step": 10,
   "offsets": [
@@ -42,9 +43,9 @@
     -19,
     19
   ],
-  "seams": 47,
-  "probes": 7285,
-  "hits": 7285,
+  "seams": 49,
+  "probes": 7595,
+  "hits": 7595,
   "voids": [],
   "sinks": [],
   "minY": -1.37,
@@ -62235,6 +62236,1419 @@
       ]
     },
     {
+      "axis": "x",
+      "at": 1600,
+      "from": -960,
+      "to": -640,
+      "a": "H09",
+      "b": "I09",
+      "tiles": 7,
+      "targets": 591,
+      "probes": 155,
+      "hits": 155,
+      "voids": [],
+      "sinks": [],
+      "minY": -0.35,
+      "maxY": 82.32,
+      "cells": [
+        {
+          "x": 1600,
+          "z": -950,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1591,
+          "z": -950,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1609,
+          "z": -950,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1581,
+          "z": -950,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1619,
+          "z": -950,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1600,
+          "z": -940,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1591,
+          "z": -940,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1609,
+          "z": -940,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1581,
+          "z": -940,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1619,
+          "z": -940,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1600,
+          "z": -930,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1591,
+          "z": -930,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1609,
+          "z": -930,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1581,
+          "z": -930,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1619,
+          "z": -930,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1600,
+          "z": -920,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1591,
+          "z": -920,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1609,
+          "z": -920,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1581,
+          "z": -920,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1619,
+          "z": -920,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1600,
+          "z": -910,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1591,
+          "z": -910,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1609,
+          "z": -910,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1581,
+          "z": -910,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1619,
+          "z": -910,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1600,
+          "z": -900,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1591,
+          "z": -900,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1609,
+          "z": -900,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1581,
+          "z": -900,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1619,
+          "z": -900,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1600,
+          "z": -890,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1591,
+          "z": -890,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1609,
+          "z": -890,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1581,
+          "z": -890,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1619,
+          "z": -890,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1600,
+          "z": -880,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1591,
+          "z": -880,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1609,
+          "z": -880,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1581,
+          "z": -880,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1619,
+          "z": -880,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1600,
+          "z": -870,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1591,
+          "z": -870,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1609,
+          "z": -870,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1581,
+          "z": -870,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1619,
+          "z": -870,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1600,
+          "z": -860,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1591,
+          "z": -860,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1609,
+          "z": -860,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1581,
+          "z": -860,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1619,
+          "z": -860,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1600,
+          "z": -850,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1591,
+          "z": -850,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1609,
+          "z": -850,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1581,
+          "z": -850,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1619,
+          "z": -850,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1600,
+          "z": -840,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1591,
+          "z": -840,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1609,
+          "z": -840,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1581,
+          "z": -840,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1619,
+          "z": -840,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1600,
+          "z": -830,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1591,
+          "z": -830,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1609,
+          "z": -830,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1581,
+          "z": -830,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1619,
+          "z": -830,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1600,
+          "z": -820,
+          "offset": 0,
+          "hit": true,
+          "y": 72.17,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1591,
+          "z": -820,
+          "offset": -9,
+          "hit": true,
+          "y": 72.17,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1609,
+          "z": -820,
+          "offset": 9,
+          "hit": true,
+          "y": 75.96,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1581,
+          "z": -820,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1619,
+          "z": -820,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1600,
+          "z": -810,
+          "offset": 0,
+          "hit": true,
+          "y": 72.17,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1591,
+          "z": -810,
+          "offset": -9,
+          "hit": true,
+          "y": 72.17,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1609,
+          "z": -810,
+          "offset": 9,
+          "hit": true,
+          "y": 72.17,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1581,
+          "z": -810,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1619,
+          "z": -810,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1600,
+          "z": -800,
+          "offset": 0,
+          "hit": true,
+          "y": 49.86,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1591,
+          "z": -800,
+          "offset": -9,
+          "hit": true,
+          "y": 47.71,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1609,
+          "z": -800,
+          "offset": 9,
+          "hit": true,
+          "y": 47.71,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1581,
+          "z": -800,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1619,
+          "z": -800,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1600,
+          "z": -790,
+          "offset": 0,
+          "hit": true,
+          "y": 4.24,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1591,
+          "z": -790,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1609,
+          "z": -790,
+          "offset": 9,
+          "hit": true,
+          "y": 8.43,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1581,
+          "z": -790,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1619,
+          "z": -790,
+          "offset": 19,
+          "hit": true,
+          "y": 7.12,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1600,
+          "z": -780,
+          "offset": 0,
+          "hit": true,
+          "y": 6.87,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1591,
+          "z": -780,
+          "offset": -9,
+          "hit": true,
+          "y": 6.76,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1609,
+          "z": -780,
+          "offset": 9,
+          "hit": true,
+          "y": 6.98,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1581,
+          "z": -780,
+          "offset": -19,
+          "hit": true,
+          "y": 6.64,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1619,
+          "z": -780,
+          "offset": 19,
+          "hit": true,
+          "y": 7.1,
+          "name": "RoadAsphalt sector",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1600,
+          "z": -770,
+          "offset": 0,
+          "hit": true,
+          "y": 8.32,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1591,
+          "z": -770,
+          "offset": -9,
+          "hit": true,
+          "y": 6.75,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1609,
+          "z": -770,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1581,
+          "z": -770,
+          "offset": -19,
+          "hit": true,
+          "y": 6.64,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1619,
+          "z": -770,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1600,
+          "z": -760,
+          "offset": 0,
+          "hit": true,
+          "y": 66.07,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1591,
+          "z": -760,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1609,
+          "z": -760,
+          "offset": 9,
+          "hit": true,
+          "y": 66.07,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1581,
+          "z": -760,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1619,
+          "z": -760,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1600,
+          "z": -750,
+          "offset": 0,
+          "hit": true,
+          "y": 78.53,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1591,
+          "z": -750,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1609,
+          "z": -750,
+          "offset": 9,
+          "hit": true,
+          "y": 78.53,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1581,
+          "z": -750,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1619,
+          "z": -750,
+          "offset": 19,
+          "hit": true,
+          "y": 82.32,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1600,
+          "z": -740,
+          "offset": 0,
+          "hit": true,
+          "y": 78.53,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1591,
+          "z": -740,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1609,
+          "z": -740,
+          "offset": 9,
+          "hit": true,
+          "y": 78.53,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1581,
+          "z": -740,
+          "offset": -19,
+          "hit": true,
+          "y": 45.57,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1619,
+          "z": -740,
+          "offset": 19,
+          "hit": true,
+          "y": 78.53,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1600,
+          "z": -730,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1591,
+          "z": -730,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1609,
+          "z": -730,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1581,
+          "z": -730,
+          "offset": -19,
+          "hit": true,
+          "y": 45.57,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1619,
+          "z": -730,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1600,
+          "z": -720,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1591,
+          "z": -720,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1609,
+          "z": -720,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1581,
+          "z": -720,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1619,
+          "z": -720,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1600,
+          "z": -710,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1591,
+          "z": -710,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1609,
+          "z": -710,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1581,
+          "z": -710,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1619,
+          "z": -710,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1600,
+          "z": -700,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1591,
+          "z": -700,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1609,
+          "z": -700,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1581,
+          "z": -700,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1619,
+          "z": -700,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1600,
+          "z": -690,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1591,
+          "z": -690,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1609,
+          "z": -690,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1581,
+          "z": -690,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1619,
+          "z": -690,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1600,
+          "z": -680,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1591,
+          "z": -680,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1609,
+          "z": -680,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1581,
+          "z": -680,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1619,
+          "z": -680,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1600,
+          "z": -670,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1591,
+          "z": -670,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1609,
+          "z": -670,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1581,
+          "z": -670,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1619,
+          "z": -670,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1600,
+          "z": -660,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1591,
+          "z": -660,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1609,
+          "z": -660,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1581,
+          "z": -660,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1619,
+          "z": -660,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1600,
+          "z": -650,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1591,
+          "z": -650,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1609,
+          "z": -650,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1581,
+          "z": -650,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1619,
+          "z": -650,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        }
+      ]
+    },
+    {
       "axis": "z",
       "at": -320,
       "from": 1280,
@@ -66470,6 +67884,1419 @@
           "y": -1.37,
           "name": "Tokyo Bay sheen",
           "material": "MeshBasicMaterial"
+        }
+      ]
+    },
+    {
+      "axis": "z",
+      "at": -960,
+      "from": 1600,
+      "to": 1920,
+      "a": "I08",
+      "b": "I09",
+      "tiles": 7,
+      "targets": 608,
+      "probes": 155,
+      "hits": 155,
+      "voids": [],
+      "sinks": [],
+      "minY": -0.38,
+      "maxY": -0.35,
+      "cells": [
+        {
+          "x": 1610,
+          "z": -960,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1610,
+          "z": -969,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1610,
+          "z": -951,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1610,
+          "z": -979,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1610,
+          "z": -941,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1620,
+          "z": -960,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1620,
+          "z": -969,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1620,
+          "z": -951,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1620,
+          "z": -979,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1620,
+          "z": -941,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1630,
+          "z": -960,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1630,
+          "z": -969,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1630,
+          "z": -951,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1630,
+          "z": -979,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1630,
+          "z": -941,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1640,
+          "z": -960,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1640,
+          "z": -969,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1640,
+          "z": -951,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1640,
+          "z": -979,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1640,
+          "z": -941,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1650,
+          "z": -960,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1650,
+          "z": -969,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1650,
+          "z": -951,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1650,
+          "z": -979,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1650,
+          "z": -941,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1660,
+          "z": -960,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1660,
+          "z": -969,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1660,
+          "z": -951,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1660,
+          "z": -979,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1660,
+          "z": -941,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1670,
+          "z": -960,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1670,
+          "z": -969,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1670,
+          "z": -951,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1670,
+          "z": -979,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1670,
+          "z": -941,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1680,
+          "z": -960,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1680,
+          "z": -969,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1680,
+          "z": -951,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1680,
+          "z": -979,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1680,
+          "z": -941,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1690,
+          "z": -960,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1690,
+          "z": -969,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1690,
+          "z": -951,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1690,
+          "z": -979,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1690,
+          "z": -941,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1700,
+          "z": -960,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1700,
+          "z": -969,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1700,
+          "z": -951,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1700,
+          "z": -979,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1700,
+          "z": -941,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1710,
+          "z": -960,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1710,
+          "z": -969,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1710,
+          "z": -951,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1710,
+          "z": -979,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1710,
+          "z": -941,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1720,
+          "z": -960,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1720,
+          "z": -969,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1720,
+          "z": -951,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1720,
+          "z": -979,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1720,
+          "z": -941,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1730,
+          "z": -960,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1730,
+          "z": -969,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1730,
+          "z": -951,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1730,
+          "z": -979,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1730,
+          "z": -941,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1740,
+          "z": -960,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1740,
+          "z": -969,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1740,
+          "z": -951,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1740,
+          "z": -979,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1740,
+          "z": -941,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1750,
+          "z": -960,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1750,
+          "z": -969,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1750,
+          "z": -951,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1750,
+          "z": -979,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1750,
+          "z": -941,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1760,
+          "z": -960,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1760,
+          "z": -969,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1760,
+          "z": -951,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1760,
+          "z": -979,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1760,
+          "z": -941,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1770,
+          "z": -960,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1770,
+          "z": -969,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1770,
+          "z": -951,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1770,
+          "z": -979,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1770,
+          "z": -941,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1780,
+          "z": -960,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1780,
+          "z": -969,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1780,
+          "z": -951,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1780,
+          "z": -979,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1780,
+          "z": -941,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1790,
+          "z": -960,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1790,
+          "z": -969,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1790,
+          "z": -951,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1790,
+          "z": -979,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1790,
+          "z": -941,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1800,
+          "z": -960,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1800,
+          "z": -969,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1800,
+          "z": -951,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1800,
+          "z": -979,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1800,
+          "z": -941,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1810,
+          "z": -960,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1810,
+          "z": -969,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1810,
+          "z": -951,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1810,
+          "z": -979,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1810,
+          "z": -941,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1820,
+          "z": -960,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1820,
+          "z": -969,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1820,
+          "z": -951,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1820,
+          "z": -979,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1820,
+          "z": -941,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1830,
+          "z": -960,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1830,
+          "z": -969,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1830,
+          "z": -951,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1830,
+          "z": -979,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1830,
+          "z": -941,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1840,
+          "z": -960,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1840,
+          "z": -969,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1840,
+          "z": -951,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1840,
+          "z": -979,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1840,
+          "z": -941,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1850,
+          "z": -960,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1850,
+          "z": -969,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1850,
+          "z": -951,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1850,
+          "z": -979,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1850,
+          "z": -941,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1860,
+          "z": -960,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1860,
+          "z": -969,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1860,
+          "z": -951,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1860,
+          "z": -979,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1860,
+          "z": -941,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1870,
+          "z": -960,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1870,
+          "z": -969,
+          "offset": -9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1870,
+          "z": -951,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1870,
+          "z": -979,
+          "offset": -19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1870,
+          "z": -941,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1880,
+          "z": -960,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1880,
+          "z": -969,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1880,
+          "z": -951,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1880,
+          "z": -979,
+          "offset": -19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1880,
+          "z": -941,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1890,
+          "z": -960,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1890,
+          "z": -969,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1890,
+          "z": -951,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1890,
+          "z": -979,
+          "offset": -19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1890,
+          "z": -941,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1900,
+          "z": -960,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1900,
+          "z": -969,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1900,
+          "z": -951,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1900,
+          "z": -979,
+          "offset": -19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1900,
+          "z": -941,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1910,
+          "z": -960,
+          "offset": 0,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1910,
+          "z": -969,
+          "offset": -9,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1910,
+          "z": -951,
+          "offset": 9,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1910,
+          "z": -979,
+          "offset": -19,
+          "hit": true,
+          "y": -0.38,
+          "name": "Tokyo city floor",
+          "material": "MeshStandardMaterial"
+        },
+        {
+          "x": 1910,
+          "z": -941,
+          "offset": 19,
+          "hit": true,
+          "y": -0.35,
+          "name": "Mesh",
+          "material": "MeshStandardMaterial"
         }
       ]
     }
@@ -127856,6 +130683,1401 @@
       "material": "MeshStandardMaterial"
     },
     {
+      "x": 1600,
+      "z": -950,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1591,
+      "z": -950,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1609,
+      "z": -950,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1581,
+      "z": -950,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1619,
+      "z": -950,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1600,
+      "z": -940,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1591,
+      "z": -940,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1609,
+      "z": -940,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1581,
+      "z": -940,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1619,
+      "z": -940,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1600,
+      "z": -930,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1591,
+      "z": -930,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1609,
+      "z": -930,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1581,
+      "z": -930,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1619,
+      "z": -930,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1600,
+      "z": -920,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1591,
+      "z": -920,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1609,
+      "z": -920,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1581,
+      "z": -920,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1619,
+      "z": -920,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1600,
+      "z": -910,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1591,
+      "z": -910,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1609,
+      "z": -910,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1581,
+      "z": -910,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1619,
+      "z": -910,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1600,
+      "z": -900,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1591,
+      "z": -900,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1609,
+      "z": -900,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1581,
+      "z": -900,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1619,
+      "z": -900,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1600,
+      "z": -890,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1591,
+      "z": -890,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1609,
+      "z": -890,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1581,
+      "z": -890,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1619,
+      "z": -890,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1600,
+      "z": -880,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1591,
+      "z": -880,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1609,
+      "z": -880,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1581,
+      "z": -880,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1619,
+      "z": -880,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1600,
+      "z": -870,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1591,
+      "z": -870,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1609,
+      "z": -870,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1581,
+      "z": -870,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1619,
+      "z": -870,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1600,
+      "z": -860,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1591,
+      "z": -860,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1609,
+      "z": -860,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1581,
+      "z": -860,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1619,
+      "z": -860,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1600,
+      "z": -850,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1591,
+      "z": -850,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1609,
+      "z": -850,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1581,
+      "z": -850,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1619,
+      "z": -850,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1600,
+      "z": -840,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1591,
+      "z": -840,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1609,
+      "z": -840,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1581,
+      "z": -840,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1619,
+      "z": -840,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1600,
+      "z": -830,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1591,
+      "z": -830,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1609,
+      "z": -830,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1581,
+      "z": -830,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1619,
+      "z": -830,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1600,
+      "z": -820,
+      "offset": 0,
+      "hit": true,
+      "y": 72.17,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1591,
+      "z": -820,
+      "offset": -9,
+      "hit": true,
+      "y": 72.17,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1609,
+      "z": -820,
+      "offset": 9,
+      "hit": true,
+      "y": 75.96,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1581,
+      "z": -820,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1619,
+      "z": -820,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1600,
+      "z": -810,
+      "offset": 0,
+      "hit": true,
+      "y": 72.17,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1591,
+      "z": -810,
+      "offset": -9,
+      "hit": true,
+      "y": 72.17,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1609,
+      "z": -810,
+      "offset": 9,
+      "hit": true,
+      "y": 72.17,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1581,
+      "z": -810,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1619,
+      "z": -810,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1600,
+      "z": -800,
+      "offset": 0,
+      "hit": true,
+      "y": 49.86,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1591,
+      "z": -800,
+      "offset": -9,
+      "hit": true,
+      "y": 47.71,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1609,
+      "z": -800,
+      "offset": 9,
+      "hit": true,
+      "y": 47.71,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1581,
+      "z": -800,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1619,
+      "z": -800,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1600,
+      "z": -790,
+      "offset": 0,
+      "hit": true,
+      "y": 4.24,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1591,
+      "z": -790,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1609,
+      "z": -790,
+      "offset": 9,
+      "hit": true,
+      "y": 8.43,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1581,
+      "z": -790,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1619,
+      "z": -790,
+      "offset": 19,
+      "hit": true,
+      "y": 7.12,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1600,
+      "z": -780,
+      "offset": 0,
+      "hit": true,
+      "y": 6.87,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1591,
+      "z": -780,
+      "offset": -9,
+      "hit": true,
+      "y": 6.76,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1609,
+      "z": -780,
+      "offset": 9,
+      "hit": true,
+      "y": 6.98,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1581,
+      "z": -780,
+      "offset": -19,
+      "hit": true,
+      "y": 6.64,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1619,
+      "z": -780,
+      "offset": 19,
+      "hit": true,
+      "y": 7.1,
+      "name": "RoadAsphalt sector",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1600,
+      "z": -770,
+      "offset": 0,
+      "hit": true,
+      "y": 8.32,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1591,
+      "z": -770,
+      "offset": -9,
+      "hit": true,
+      "y": 6.75,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1609,
+      "z": -770,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1581,
+      "z": -770,
+      "offset": -19,
+      "hit": true,
+      "y": 6.64,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1619,
+      "z": -770,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1600,
+      "z": -760,
+      "offset": 0,
+      "hit": true,
+      "y": 66.07,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1591,
+      "z": -760,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1609,
+      "z": -760,
+      "offset": 9,
+      "hit": true,
+      "y": 66.07,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1581,
+      "z": -760,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1619,
+      "z": -760,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1600,
+      "z": -750,
+      "offset": 0,
+      "hit": true,
+      "y": 78.53,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1591,
+      "z": -750,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1609,
+      "z": -750,
+      "offset": 9,
+      "hit": true,
+      "y": 78.53,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1581,
+      "z": -750,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1619,
+      "z": -750,
+      "offset": 19,
+      "hit": true,
+      "y": 82.32,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1600,
+      "z": -740,
+      "offset": 0,
+      "hit": true,
+      "y": 78.53,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1591,
+      "z": -740,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1609,
+      "z": -740,
+      "offset": 9,
+      "hit": true,
+      "y": 78.53,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1581,
+      "z": -740,
+      "offset": -19,
+      "hit": true,
+      "y": 45.57,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1619,
+      "z": -740,
+      "offset": 19,
+      "hit": true,
+      "y": 78.53,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1600,
+      "z": -730,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1591,
+      "z": -730,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1609,
+      "z": -730,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1581,
+      "z": -730,
+      "offset": -19,
+      "hit": true,
+      "y": 45.57,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1619,
+      "z": -730,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1600,
+      "z": -720,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1591,
+      "z": -720,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1609,
+      "z": -720,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1581,
+      "z": -720,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1619,
+      "z": -720,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1600,
+      "z": -710,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1591,
+      "z": -710,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1609,
+      "z": -710,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1581,
+      "z": -710,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1619,
+      "z": -710,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1600,
+      "z": -700,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1591,
+      "z": -700,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1609,
+      "z": -700,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1581,
+      "z": -700,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1619,
+      "z": -700,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1600,
+      "z": -690,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1591,
+      "z": -690,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1609,
+      "z": -690,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1581,
+      "z": -690,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1619,
+      "z": -690,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1600,
+      "z": -680,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1591,
+      "z": -680,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1609,
+      "z": -680,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1581,
+      "z": -680,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1619,
+      "z": -680,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1600,
+      "z": -670,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1591,
+      "z": -670,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1609,
+      "z": -670,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1581,
+      "z": -670,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1619,
+      "z": -670,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1600,
+      "z": -660,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1591,
+      "z": -660,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1609,
+      "z": -660,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1581,
+      "z": -660,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1619,
+      "z": -660,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1600,
+      "z": -650,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1591,
+      "z": -650,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1609,
+      "z": -650,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1581,
+      "z": -650,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1619,
+      "z": -650,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
       "x": 1290,
       "z": -320,
       "offset": 0,
@@ -132039,6 +136261,1401 @@
       "y": -1.37,
       "name": "Tokyo Bay sheen",
       "material": "MeshBasicMaterial"
+    },
+    {
+      "x": 1610,
+      "z": -960,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1610,
+      "z": -969,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1610,
+      "z": -951,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1610,
+      "z": -979,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1610,
+      "z": -941,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1620,
+      "z": -960,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1620,
+      "z": -969,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1620,
+      "z": -951,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1620,
+      "z": -979,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1620,
+      "z": -941,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1630,
+      "z": -960,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1630,
+      "z": -969,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1630,
+      "z": -951,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1630,
+      "z": -979,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1630,
+      "z": -941,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1640,
+      "z": -960,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1640,
+      "z": -969,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1640,
+      "z": -951,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1640,
+      "z": -979,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1640,
+      "z": -941,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1650,
+      "z": -960,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1650,
+      "z": -969,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1650,
+      "z": -951,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1650,
+      "z": -979,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1650,
+      "z": -941,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1660,
+      "z": -960,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1660,
+      "z": -969,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1660,
+      "z": -951,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1660,
+      "z": -979,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1660,
+      "z": -941,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1670,
+      "z": -960,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1670,
+      "z": -969,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1670,
+      "z": -951,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1670,
+      "z": -979,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1670,
+      "z": -941,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1680,
+      "z": -960,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1680,
+      "z": -969,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1680,
+      "z": -951,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1680,
+      "z": -979,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1680,
+      "z": -941,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1690,
+      "z": -960,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1690,
+      "z": -969,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1690,
+      "z": -951,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1690,
+      "z": -979,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1690,
+      "z": -941,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1700,
+      "z": -960,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1700,
+      "z": -969,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1700,
+      "z": -951,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1700,
+      "z": -979,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1700,
+      "z": -941,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1710,
+      "z": -960,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1710,
+      "z": -969,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1710,
+      "z": -951,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1710,
+      "z": -979,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1710,
+      "z": -941,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1720,
+      "z": -960,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1720,
+      "z": -969,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1720,
+      "z": -951,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1720,
+      "z": -979,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1720,
+      "z": -941,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1730,
+      "z": -960,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1730,
+      "z": -969,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1730,
+      "z": -951,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1730,
+      "z": -979,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1730,
+      "z": -941,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1740,
+      "z": -960,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1740,
+      "z": -969,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1740,
+      "z": -951,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1740,
+      "z": -979,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1740,
+      "z": -941,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1750,
+      "z": -960,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1750,
+      "z": -969,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1750,
+      "z": -951,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1750,
+      "z": -979,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1750,
+      "z": -941,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1760,
+      "z": -960,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1760,
+      "z": -969,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1760,
+      "z": -951,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1760,
+      "z": -979,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1760,
+      "z": -941,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1770,
+      "z": -960,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1770,
+      "z": -969,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1770,
+      "z": -951,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1770,
+      "z": -979,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1770,
+      "z": -941,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1780,
+      "z": -960,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1780,
+      "z": -969,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1780,
+      "z": -951,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1780,
+      "z": -979,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1780,
+      "z": -941,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1790,
+      "z": -960,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1790,
+      "z": -969,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1790,
+      "z": -951,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1790,
+      "z": -979,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1790,
+      "z": -941,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1800,
+      "z": -960,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1800,
+      "z": -969,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1800,
+      "z": -951,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1800,
+      "z": -979,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1800,
+      "z": -941,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1810,
+      "z": -960,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1810,
+      "z": -969,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1810,
+      "z": -951,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1810,
+      "z": -979,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1810,
+      "z": -941,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1820,
+      "z": -960,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1820,
+      "z": -969,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1820,
+      "z": -951,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1820,
+      "z": -979,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1820,
+      "z": -941,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1830,
+      "z": -960,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1830,
+      "z": -969,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1830,
+      "z": -951,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1830,
+      "z": -979,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1830,
+      "z": -941,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1840,
+      "z": -960,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1840,
+      "z": -969,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1840,
+      "z": -951,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1840,
+      "z": -979,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1840,
+      "z": -941,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1850,
+      "z": -960,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1850,
+      "z": -969,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1850,
+      "z": -951,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1850,
+      "z": -979,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1850,
+      "z": -941,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1860,
+      "z": -960,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1860,
+      "z": -969,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1860,
+      "z": -951,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1860,
+      "z": -979,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1860,
+      "z": -941,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1870,
+      "z": -960,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1870,
+      "z": -969,
+      "offset": -9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1870,
+      "z": -951,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1870,
+      "z": -979,
+      "offset": -19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1870,
+      "z": -941,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1880,
+      "z": -960,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1880,
+      "z": -969,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1880,
+      "z": -951,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1880,
+      "z": -979,
+      "offset": -19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1880,
+      "z": -941,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1890,
+      "z": -960,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1890,
+      "z": -969,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1890,
+      "z": -951,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1890,
+      "z": -979,
+      "offset": -19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1890,
+      "z": -941,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1900,
+      "z": -960,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1900,
+      "z": -969,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1900,
+      "z": -951,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1900,
+      "z": -979,
+      "offset": -19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1900,
+      "z": -941,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1910,
+      "z": -960,
+      "offset": 0,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1910,
+      "z": -969,
+      "offset": -9,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1910,
+      "z": -951,
+      "offset": 9,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1910,
+      "z": -979,
+      "offset": -19,
+      "hit": true,
+      "y": -0.38,
+      "name": "Tokyo city floor",
+      "material": "MeshStandardMaterial"
+    },
+    {
+      "x": 1910,
+      "z": -941,
+      "offset": 19,
+      "hit": true,
+      "y": -0.35,
+      "name": "Mesh",
+      "material": "MeshStandardMaterial"
     }
   ]
 }

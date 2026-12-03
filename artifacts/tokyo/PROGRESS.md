@@ -13,7 +13,7 @@ removed globally, so this file is the source of truth for what has actually ship
 
 ## Accepted sectors (verdicts in `artifacts/tokyo/sectors/<ID>/verdict.md`)
 
-C10, C11, D11, D12, C12, D10, D09, C09, C08, E09, E10, E12, F12, F13, G13, H13, F11, F10, G11, G12, H12, H11, E11, G10, G09, H10, F09, H09, H08, H07, I08 — thirty-one sectors (29 active + the E11 and H10 backdrops).
+C10, C11, D11, D12, C12, D10, D09, C09, C08, E09, E10, E12, F12, F13, G13, H13, F11, F10, G11, G12, H12, H11, E11, G10, G09, H10, F09, H09, H08, H07, I08, I09 — thirty-two sectors (30 active + the E11 and H10 backdrops).
 
 F11 joins the set as the north rim of the accepted F12 frontage: 11 stations on
 the Grand Tokyo Tour (23.8 m in-sector), 0 obstacle hits, 0 barriers, 0 gaps,
@@ -287,7 +287,7 @@ records the exact `top` and `overview` poses.
 
 ## Still to do
 
-- Phase 1 is complete: thirty-one sectors accepted (29 active + E11 and H10
+- Phase 1 is complete: thirty-two sectors accepted (30 active + E11 and H10
   backdrops), all
   19 junction corners paved, regression gate green, FR-003 and void evidence recorded.
 - Phase 2 is complete (`027c4bc`): luminance-keyed facade emissive, night tiers,
@@ -434,4 +434,18 @@ records the exact `top` and `overview` poses.
   PASS; the 47-seam stitch is 7,285/7,285 covered, 0 voids, 0 sinks; FR-003
   9,037/9,037 solids, 214/214 colliders. Its other edges face unbuilt
   I07/J08/I09.
-- Beyond that: the remaining 87 active sectors still need individual passes.
+- I09 is accepted as the tour deck climbing through the east end of the dense
+  block: no source change, two seams (`x@1600 H09/I09`, `z@-960 I08/I09`). 162
+  stations on the Grand Tokyo Tour (y 6.87 … 10.88), 0 obstacle hits, 0
+  barriers, 0 wheel-line gaps, 0 height mismatches, 0.00 m sink, 0 off-road,
+  no slots; 289/289 void rays hit (234 ground at -0.35 m, 16 base floor at
+  -0.38 m, 15 deck at 7.11 … 9.99 m, 3 crown at 10.21 … 10.67 m, 21 roofs at
+  26.30 … 99.67 m), 0 voids, 0 sinks; top 273 / 269,102, overview 402 /
+  381,874. The sightline audit from 219 stations finds 0 visible / 0 clear:
+  continuous frontage encloses the deck. The deck canyon (road-6 and
+  street-forward/back) is the densest frontage in the accepted set and carries
+  the visual gate; the 8 glows are deck/street lights. The 32-sector
+  regression is PASS; the 49-seam stitch is 7,595/7,595 covered, 0 voids,
+  0 sinks; FR-003 9,037/9,037 solids, 214/214 colliders. Its other edges face
+  unbuilt I10/J09.
+- Beyond that: the remaining 86 active sectors still need individual passes.
