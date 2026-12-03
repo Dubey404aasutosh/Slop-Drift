@@ -13,7 +13,7 @@ removed globally, so this file is the source of truth for what has actually ship
 
 ## Accepted sectors (verdicts in `artifacts/tokyo/sectors/<ID>/verdict.md`)
 
-C10, C11, D11, D12, C12, D10, D09, C09, C08, E09, E10, E12, F12, F13, G13, H13, F11, F10, G11, G12, H12, H11, E11, G10, G09, H10, F09, H09, H08, H07 — thirty sectors (28 active + the E11 and H10 backdrops).
+C10, C11, D11, D12, C12, D10, D09, C09, C08, E09, E10, E12, F12, F13, G13, H13, F11, F10, G11, G12, H12, H11, E11, G10, G09, H10, F09, H09, H08, H07, I08 — thirty-one sectors (29 active + the E11 and H10 backdrops).
 
 F11 joins the set as the north rim of the accepted F12 frontage: 11 stations on
 the Grand Tokyo Tour (23.8 m in-sector), 0 obstacle hits, 0 barriers, 0 gaps,
@@ -287,7 +287,7 @@ records the exact `top` and `overview` poses.
 
 ## Still to do
 
-- Phase 1 is complete: thirty sectors accepted (28 active + E11 and H10
+- Phase 1 is complete: thirty-one sectors accepted (29 active + E11 and H10
   backdrops), all
   19 junction corners paved, regression gate green, FR-003 and void evidence recorded.
 - Phase 2 is complete (`027c4bc`): luminance-keyed facade emissive, night tiers,
@@ -420,4 +420,18 @@ records the exact `top` and `overview` poses.
   the 46-seam stitch is 7,130/7,130 covered, 0 voids, 0 sinks; FR-003
   9,037/9,037 solids, 214/214 colliders. Its other edges face unbuilt
   G07/I07/H06.
-- Beyond that: the remaining 88 active sectors still need individual passes.
+- I08 is accepted as the expressway corridor at the east end of the block:
+  no source change, one seam (`x@1600 H08/I08`). 172 stations on the
+  Metropolitan Expressway (y 19.00 flat), 0 obstacle hits, 0 barriers, 0
+  wheel-line gaps, 0 height mismatches, 0.00 m sink, 0 off-road, no slots;
+  289/289 void rays hit (238 ground at -0.35 m, 7 base floor at -0.38 m, 3 low
+  deck at 4.24 m, 20 expressway deck at 19.0 … 20.44 m, 21 roofs at 38.07 …
+  100.28 m), 0 voids, 0 sinks; top 368 / 322,684, overview 408 / 380,638. The
+  3 clear sightline points from 409 stations are the open road corridor and
+  the seam ground seen along the deck; the stills show the canyon, parapet and
+  lit skyline, not a bare plain. The frontage wall at deck height, the port
+  roofs and the 7 glows carry the visual gate. The 31-sector regression is
+  PASS; the 47-seam stitch is 7,285/7,285 covered, 0 voids, 0 sinks; FR-003
+  9,037/9,037 solids, 214/214 colliders. Its other edges face unbuilt
+  I07/J08/I09.
+- Beyond that: the remaining 87 active sectors still need individual passes.

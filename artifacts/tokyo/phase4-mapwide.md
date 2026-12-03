@@ -241,3 +241,22 @@ evidence was re-measured at the 30-sector state:
   its other edges face unbuilt G07/I07/H06. The union plates remain
   2,405 / 1,296,892 (top) and 3,743 / 1,807,468 (overview); H07 lies north of
   the top pose's fixed frame, so the counts do not change.
+
+## I08 addendum (31 sectors)
+
+I08 was accepted after the H07 addendum. It adds no source change, so the road
+sweep and the benchmark poses are unchanged in coverage. The integrated
+evidence was re-measured at the 31-sector state:
+
+- regression `compare` → **overall PASS** for 31 sectors; I08 368 / 322,684 top
+  and 408 / 380,638 overview, frozen at those counts. Every previously accepted
+  row is unchanged (30 baseline entries byte-identical); all deltas are inside
+  the ±5% gate.
+- FR-003: **9,037 / 9,037** indexed solids, 8,758 answer as themselves, 279
+  masked, **0** no answer; **214 / 214** declared colliders answer;
+  `physicalCount === solidCount === 9,037`.
+- stitch: **47 seams · 7,285 / 7,285 rays covered · 0 voids · 0 sinks**
+  (y −1.37 … 111.63). I08 adds `x@1600 H08/I08` (−0.38 … 98.4), 155 rays; its
+  other edges face unbuilt I07/J08/I09. The union plates remain
+  2,405 / 1,296,892 (top) and 3,743 / 1,807,468 (overview); I08 lies outside
+  the fixed frames, so the counts do not change.
