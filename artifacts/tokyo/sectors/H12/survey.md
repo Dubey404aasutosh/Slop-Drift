@@ -1,14 +1,14 @@
 # H12 — bay / port — survey
 
-Generated 2026-12-02T15:06:52.502Z · High · 1280×720
+Generated 2026-12-03T17:25:25.118Z · High · 1280×720
 
 ## Content
 
 - Instances (exact): **3403**
 - Solids (exact): **215** (20 crossing)
-- Glow sources: **70** · parking slots: **14**
-- City tiles touching: **6** (5 shared) → **119** instanced meshes, **54,032** triangles
-- Road meshes intersecting: **444** → **433,290** triangles
+- Glow sources: **69** · parking slots: **14**
+- City tiles touching: **6** (5 shared) → **118** instanced meshes, **54,044** triangles
+- Road meshes intersecting: **444** → **433,302** triangles
 
 ## Landmark placement
 
@@ -36,15 +36,15 @@ Junctions within 45 m: **1**
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 341 | 351,588 | [top.jpg](top.jpg) |
-| clay | 339 | 350,836 | [clay.jpg](clay.jpg) |
-| plan | 341 | 351,588 | [plan.jpg](plan.jpg) |
-| overview | 544 | 540,864 | [overview.jpg](overview.jpg) |
-| road-6-14225 | 223 | 333,398 | [road-6-14225.jpg](road-6-14225.jpg) |
-| road-0-2953 | 312 | 345,104 | [road-0-2953.jpg](road-0-2953.jpg) |
-| road-3-85 | 230 | 327,266 | [road-3-85.jpg](road-3-85.jpg) |
-| road-3-3939 | 531 | 499,384 | [road-3-3939.jpg](road-3-3939.jpg) |
-| street-forward | 297 | 341,774 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 538 | 541,156 | [street-back.jpg](street-back.jpg) |
-| street-left | 211 | 306,946 | [street-left.jpg](street-left.jpg) |
-| street-right | 499 | 478,952 | [street-right.jpg](street-right.jpg) |
+| top | 340 | 351,500 | [top.jpg](top.jpg) |
+| clay | 338 | 350,748 | [clay.jpg](clay.jpg) |
+| plan | 340 | 351,500 | [plan.jpg](plan.jpg) |
+| overview | 543 | 541,140 | [overview.jpg](overview.jpg) |
+| road-6-14227 | 223 | 333,410 | [road-6-14227.jpg](road-6-14227.jpg) |
+| road-0-2953 | 313 | 346,508 | [road-0-2953.jpg](road-0-2953.jpg) |
+| road-3-85 | 230 | 327,250 | [road-3-85.jpg](road-3-85.jpg) |
+| road-3-3939 | 532 | 500,236 | [road-3-3939.jpg](road-3-3939.jpg) |
+| street-forward | 296 | 341,738 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 551 | 545,604 | [street-back.jpg](street-back.jpg) |
+| street-left | 212 | 307,610 | [street-left.jpg](street-left.jpg) |
+| street-right | 499 | 478,676 | [street-right.jpg](street-right.jpg) |

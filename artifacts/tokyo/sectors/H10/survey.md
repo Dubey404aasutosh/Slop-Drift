@@ -1,14 +1,14 @@
 # H10 — backdrop / backdrop — survey
 
-Generated 2026-12-02T20:36:36.597Z · High · 1280×720
+Generated 2026-12-03T17:24:10.712Z · High · 1280×720
 
 ## Content
 
 - Instances (exact): **943**
 - Solids (exact): **86** (5 crossing)
 - Glow sources: **51** · parking slots: **0**
-- City tiles touching: **7** (5 shared) → **121** instanced meshes, **36,224** triangles
-- Road meshes intersecting: **444** → **433,290** triangles
+- City tiles touching: **7** (5 shared) → **121** instanced meshes, **36,226** triangles
+- Road meshes intersecting: **444** → **433,302** triangles
 
 ## Landmark placement
 
@@ -25,7 +25,7 @@ Generated 2026-12-02T20:36:36.597Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 351 | 393,710 | [top.jpg](top.jpg) |
-| clay | 349 | 392,958 | [clay.jpg](clay.jpg) |
-| plan | 351 | 393,710 | [plan.jpg](plan.jpg) |
-| overview | 462 | 440,280 | [overview.jpg](overview.jpg) |
+| top | 350 | 388,310 | [top.jpg](top.jpg) |
+| clay | 348 | 387,558 | [clay.jpg](clay.jpg) |
+| plan | 350 | 388,310 | [plan.jpg](plan.jpg) |
+| overview | 462 | 440,206 | [overview.jpg](overview.jpg) |

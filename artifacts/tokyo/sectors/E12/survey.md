@@ -1,6 +1,6 @@
 # E12 — downtown / core — survey
 
-Generated 2026-12-02T15:02:32.168Z · High · 1280×720
+Generated 2026-12-03T17:15:12.703Z · High · 1280×720
 
 ## Content
 
@@ -8,7 +8,7 @@ Generated 2026-12-02T15:02:32.168Z · High · 1280×720
 - Solids (exact): **160** (12 crossing)
 - Glow sources: **39** · parking slots: **10**
 - City tiles touching: **6** (3 shared) → **125** instanced meshes, **51,332** triangles
-- Road meshes intersecting: **444** → **433,290** triangles
+- Road meshes intersecting: **444** → **433,302** triangles
 
 ## Landmark placement
 
@@ -37,6 +37,6 @@ Generated 2026-12-02T15:02:32.168Z · High · 1280×720
 | overview | 376 | 402,910 | [overview.jpg](overview.jpg) |
 | road-0-4365 | 376 | 357,796 | [road-0-4365.jpg](road-0-4365.jpg) |
 | street-forward | 366 | 355,094 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 442 | 482,934 | [street-back.jpg](street-back.jpg) |
-| street-left | 332 | 356,432 | [street-left.jpg](street-left.jpg) |
+| street-back | 442 | 482,880 | [street-back.jpg](street-back.jpg) |
+| street-left | 332 | 356,386 | [street-left.jpg](street-left.jpg) |
 | street-right | 372 | 447,438 | [street-right.jpg](street-right.jpg) |

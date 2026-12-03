@@ -1,14 +1,14 @@
 # G12 — tour / tour — survey
 
-Generated 2026-12-02T15:05:30.121Z · High · 1280×720
+Generated 2026-12-03T17:21:05.595Z · High · 1280×720
 
 ## Content
 
-- Instances (exact): **1021**
-- Solids (exact): **58** (15 crossing)
-- Glow sources: **21** · parking slots: **0**
-- City tiles touching: **6** (3 shared) → **89** instanced meshes, **33,908** triangles
-- Road meshes intersecting: **444** → **433,290** triangles
+- Instances (exact): **1024**
+- Solids (exact): **58** (16 crossing)
+- Glow sources: **22** · parking slots: **0**
+- City tiles touching: **6** (3 shared) → **88** instanced meshes, **33,824** triangles
+- Road meshes intersecting: **444** → **433,302** triangles
 
 ## Landmark placement
 
@@ -26,12 +26,12 @@ Generated 2026-12-02T15:05:30.121Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 371 | 376,044 | [top.jpg](top.jpg) |
-| clay | 369 | 375,292 | [clay.jpg](clay.jpg) |
-| plan | 371 | 376,044 | [plan.jpg](plan.jpg) |
-| overview | 469 | 522,296 | [overview.jpg](overview.jpg) |
-| road-6-13979 | 361 | 385,682 | [road-6-13979.jpg](road-6-13979.jpg) |
-| street-forward | 360 | 390,604 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 518 | 510,274 | [street-back.jpg](street-back.jpg) |
-| street-left | 441 | 460,556 | [street-left.jpg](street-left.jpg) |
-| street-right | 429 | 369,942 | [street-right.jpg](street-right.jpg) |
+| top | 370 | 375,956 | [top.jpg](top.jpg) |
+| clay | 368 | 375,204 | [clay.jpg](clay.jpg) |
+| plan | 370 | 375,956 | [plan.jpg](plan.jpg) |
+| overview | 470 | 522,628 | [overview.jpg](overview.jpg) |
+| road-6-13980 | 360 | 385,622 | [road-6-13980.jpg](road-6-13980.jpg) |
+| street-forward | 359 | 390,544 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 521 | 512,286 | [street-back.jpg](street-back.jpg) |
+| street-left | 458 | 468,268 | [street-left.jpg](street-left.jpg) |
+| street-right | 429 | 369,838 | [street-right.jpg](street-right.jpg) |

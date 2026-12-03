@@ -1,6 +1,6 @@
 # E11 — backdrop / backdrop — survey
 
-Generated 2026-12-02T17:19:36.535Z · High · 1280×720
+Generated 2026-12-03T17:14:33.988Z · High · 1280×720
 
 ## Content
 
@@ -8,7 +8,7 @@ Generated 2026-12-02T17:19:36.535Z · High · 1280×720
 - Solids (exact): **6** (6 crossing)
 - Glow sources: **0** · parking slots: **0**
 - City tiles touching: **3** (3 shared) → **62** instanced meshes, **25,366** triangles
-- Road meshes intersecting: **444** → **433,290** triangles
+- Road meshes intersecting: **444** → **433,302** triangles
 
 ## Landmark placement
 
@@ -25,7 +25,7 @@ Generated 2026-12-02T17:19:36.535Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 259 | 330,212 | [top.jpg](top.jpg) |
-| clay | 257 | 329,460 | [clay.jpg](clay.jpg) |
-| plan | 259 | 330,212 | [plan.jpg](plan.jpg) |
+| top | 259 | 330,308 | [top.jpg](top.jpg) |
+| clay | 257 | 329,556 | [clay.jpg](clay.jpg) |
+| plan | 259 | 330,308 | [plan.jpg](plan.jpg) |
 | overview | 359 | 388,290 | [overview.jpg](overview.jpg) |

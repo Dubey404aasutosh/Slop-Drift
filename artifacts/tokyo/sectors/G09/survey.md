@@ -1,14 +1,14 @@
 # G09 — akihabara / core — survey
 
-Generated 2026-12-02T20:03:48.858Z · High · 1280×720
+Generated 2026-12-03T17:19:17.648Z · High · 1280×720
 
 ## Content
 
-- Instances (exact): **3347**
-- Solids (exact): **218** (21 crossing)
-- Glow sources: **75** · parking slots: **4**
-- City tiles touching: **10** (9 shared) → **257** instanced meshes, **91,984** triangles
-- Road meshes intersecting: **444** → **433,290** triangles
+- Instances (exact): **3321**
+- Solids (exact): **215** (20 crossing)
+- Glow sources: **74** · parking slots: **4**
+- City tiles touching: **10** (9 shared) → **260** instanced meshes, **92,760** triangles
+- Road meshes intersecting: **444** → **433,302** triangles
 
 ## Landmark placement
 
@@ -40,16 +40,16 @@ Generated 2026-12-02T20:03:48.858Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 473 | 370,050 | [top.jpg](top.jpg) |
-| clay | 471 | 369,298 | [clay.jpg](clay.jpg) |
-| plan | 473 | 370,050 | [plan.jpg](plan.jpg) |
-| overview | 500 | 451,776 | [overview.jpg](overview.jpg) |
-| road-2-534 | 408 | 375,008 | [road-2-534.jpg](road-2-534.jpg) |
-| road-8-490 | 428 | 390,150 | [road-8-490.jpg](road-8-490.jpg) |
-| road-6-12990 | 589 | 544,384 | [road-6-12990.jpg](road-6-12990.jpg) |
-| road-0-1672 | 569 | 531,038 | [road-0-1672.jpg](road-0-1672.jpg) |
-| street-forward | 429 | 377,328 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 595 | 533,952 | [street-back.jpg](street-back.jpg) |
-| street-left | 300 | 348,786 | [street-left.jpg](street-left.jpg) |
-| street-right | 571 | 516,946 | [street-right.jpg](street-right.jpg) |
-| stop-electric-town | 542 | 519,178 | [stop-electric-town.jpg](stop-electric-town.jpg) |
+| top | 483 | 373,390 | [top.jpg](top.jpg) |
+| clay | 481 | 372,638 | [clay.jpg](clay.jpg) |
+| plan | 483 | 373,390 | [plan.jpg](plan.jpg) |
+| overview | 499 | 446,240 | [overview.jpg](overview.jpg) |
+| road-2-534 | 410 | 375,978 | [road-2-534.jpg](road-2-534.jpg) |
+| road-8-490 | 430 | 390,512 | [road-8-490.jpg](road-8-490.jpg) |
+| road-6-12991 | 591 | 543,916 | [road-6-12991.jpg](road-6-12991.jpg) |
+| road-0-1672 | 571 | 531,282 | [road-0-1672.jpg](road-0-1672.jpg) |
+| street-forward | 430 | 377,458 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 595 | 533,074 | [street-back.jpg](street-back.jpg) |
+| street-left | 297 | 345,880 | [street-left.jpg](street-left.jpg) |
+| street-right | 594 | 523,546 | [street-right.jpg](street-right.jpg) |
+| stop-electric-town | 541 | 517,794 | [stop-electric-town.jpg](stop-electric-town.jpg) |

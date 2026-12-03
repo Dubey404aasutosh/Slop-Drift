@@ -23,6 +23,23 @@ against. Treat it as read-only during Phase 1.
   same capture (116 active sectors, frame benchmarks, content totals) and is
   informational, not a pass gate.
 
+## Phase 4 baseline corrections
+
+- **J07 provisional entry refreshed at acceptance (2026-12-03).** The entry
+  added when J07 was still in review carried the pre-hairpin audit
+  (1,384 instances / 91 solids / 13 glows, 1,173 registered footprints,
+  9,035 indexed solids, 22 corner aprons) and the old 62-degree perspective
+  views. The final hairpin build measures 1,373 / 88 / 13, 1,164 registered
+  footprints, 9,036 indexed solids, 19 corner aprons, overview 334 / 345,570.
+  Only the `J07` key was replaced; every other frozen entry is unchanged.
+  This is an acceptance-time correction to a provisional row, not a
+  re-baseline of an already-accepted sector.
+- **Survey lens pinned at 44 degrees.** The accepted baselines were captured
+  while the menu camera held its 44-degree cinematic lens. A later harness
+  change inherited the 62-degree gameplay base lens and produced false
+  regressions (C12 overview rose from 558 to 640 calls). `tests/autopilot.js`
+  now pins survey stills to `SURVEY_FOV = 44`; gameplay FOV is untouched.
+
 ## Phase 1 measurement hooks
 
 `TokyoCity` now exposes a pure, renderer-free placement audit:

@@ -23,7 +23,7 @@ const HEIGHT = Number(process.env.TOKYO_SURVEY_HEIGHT || 720);
 const ACCEPTED = [
   'C08', 'C09', 'C10', 'C11', 'C12', 'D09', 'D10', 'D11', 'D12', 'E09', 'E10', 'E11', 'E12', 'F09', 'F10',
   'F11', 'F12', 'F13', 'G09', 'G10', 'G11', 'G12', 'G13', 'H07', 'H08', 'H09', 'H10', 'H11', 'H12', 'H13', 'I08',
-  'I09', 'I07',
+  'I09', 'I07', 'J07',
 ];
 const STEP = 10;
 const OFFSETS = [0, -9, 9, -19, 19];

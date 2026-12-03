@@ -1,6 +1,6 @@
 # F12 — downtown / core — survey
 
-Generated 2026-12-02T15:04:01.941Z · High · 1280×720
+Generated 2026-12-03T17:17:53.478Z · High · 1280×720
 
 ## Content
 
@@ -8,7 +8,7 @@ Generated 2026-12-02T15:04:01.941Z · High · 1280×720
 - Solids (exact): **129** (16 crossing)
 - Glow sources: **30** · parking slots: **7**
 - City tiles touching: **6** (5 shared) → **94** instanced meshes, **37,134** triangles
-- Road meshes intersecting: **444** → **433,290** triangles
+- Road meshes intersecting: **444** → **433,302** triangles
 
 ## Landmark placement
 
@@ -31,12 +31,12 @@ Generated 2026-12-02T15:04:01.941Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 259 | 299,036 | [top.jpg](top.jpg) |
-| clay | 257 | 298,284 | [clay.jpg](clay.jpg) |
-| plan | 259 | 299,036 | [plan.jpg](plan.jpg) |
-| overview | 423 | 467,878 | [overview.jpg](overview.jpg) |
+| top | 260 | 299,020 | [top.jpg](top.jpg) |
+| clay | 258 | 298,268 | [clay.jpg](clay.jpg) |
+| plan | 260 | 299,020 | [plan.jpg](plan.jpg) |
+| overview | 423 | 467,686 | [overview.jpg](overview.jpg) |
 | road-0-4093 | 357 | 380,240 | [road-0-4093.jpg](road-0-4093.jpg) |
 | street-forward | 338 | 404,336 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 486 | 436,630 | [street-back.jpg](street-back.jpg) |
-| street-left | 355 | 349,548 | [street-left.jpg](street-left.jpg) |
-| street-right | 455 | 488,746 | [street-right.jpg](street-right.jpg) |
+| street-back | 486 | 436,662 | [street-back.jpg](street-back.jpg) |
+| street-left | 356 | 350,172 | [street-left.jpg](street-left.jpg) |
+| street-right | 455 | 488,470 | [street-right.jpg](street-right.jpg) |

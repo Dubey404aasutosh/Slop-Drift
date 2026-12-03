@@ -828,12 +828,33 @@ export class TokyoCity {
               this.block(base,0,offset,0,1.8,height,1.8);
             }
           }
+          // A 9 m chord cannot follow the inside of a tight bend: around the
+          // tour hairpin the inner parapet face is a 5 m radius, so the boxes
+          // fan out into spaced blocks. Subdivide the wall on those bends only;
+          // gentle elevated spans keep their original single box.
+          const turnRadius=Math.abs(r.curvature[f.index])>1e-6?1/Math.abs(r.curvature[f.index]):Infinity;
+          const pieces=turnRadius-(roadWidth+1)<20?Math.max(2,Math.ceil(span/1.2)):1;
           for(const side of [-1,1]){
             const rail=side<0?r.railLeft:r.railRight;
             if(!rail[f.index])continue;
-            this.part(mid,0,side*(roadWidth+1),.69,span+.25,1.35,.45,this.concrete,0x9a9e9b);
-            this.part(mid,0,side*(roadWidth+1),1.38,span+.25,.12,.55,this.concrete,0x74797a);
-            if(s%27===0)this.part(mid,0,side*(roadWidth+.76),.69,.07,1.3,.03,this.concrete,0x606567);
+            for(let k=0;k<pieces;k++){
+              const a=s+(Math.min(s+9,r.length)-s)*k/pieces;
+              const b=s+(Math.min(s+9,r.length)-s)*(k+1)/pieces;
+              const fa=r.frameAt(a,{}),fb=r.frameAt(b,{});
+              // Measure the chord where the wall actually sits, not on the
+              // centreline: on a 14 m hairpin the outer face travels 2 m per
+              // piece while the centreline chord is only 1.2 m.
+              const off=side*(roadWidth+1);
+              const len=Math.hypot(fb.x+off*fb.rx-fa.x-off*fa.rx,fb.z+off*fb.rz-fa.z-off*fa.rz);
+              if(len<.05)continue;
+              // Keep the frame's smoothly interpolated tangent. Using the chord
+              // direction instead made the boxes jump at every 3.4 m sample and
+              // reopen the gaps this subdivision is meant to close.
+              const m=r.frameAt((a+b)/2,{});
+              this.part(m,0,side*(roadWidth+1),.69,len+.15,1.35,.45,this.concrete,0x9a9e9b);
+              this.part(m,0,side*(roadWidth+1),1.38,len+.15,.12,.55,this.concrete,0x74797a);
+              if(k===Math.floor(pieces/2)&&s%27===0)this.part(m,0,side*(roadWidth+.76),.69,.07,1.3,.03,this.concrete,0x606567);
+            }
           }
           if(s%27===0)this.part(mid,0,0,.008,.22,.016,2*roadWidth-.3,this.steel,0x34393b);
         }else if(r!==entry){

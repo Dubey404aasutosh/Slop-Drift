@@ -1,6 +1,6 @@
 # C10 — parkade / parkade — survey
 
-Generated 2026-12-02T15:00:13.776Z · High · 1280×720
+Generated 2026-12-03T17:07:42.880Z · High · 1280×720
 
 ## Content
 
@@ -8,7 +8,7 @@ Generated 2026-12-02T15:00:13.776Z · High · 1280×720
 - Solids (exact): **24** (14 crossing)
 - Glow sources: **13** · parking slots: **25**
 - City tiles touching: **22** (20 shared) → **255** instanced meshes, **119,982** triangles
-- Road meshes intersecting: **444** → **433,290** triangles
+- Road meshes intersecting: **444** → **433,302** triangles
 
 ## Landmark placement
 
@@ -41,9 +41,9 @@ The station sweep stops 1 m short of a road end, so each end is probed separatel
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 547 | 465,898 | [top.jpg](top.jpg) |
-| clay | 545 | 465,146 | [clay.jpg](clay.jpg) |
-| plan | 547 | 465,898 | [plan.jpg](plan.jpg) |
+| top | 546 | 465,186 | [top.jpg](top.jpg) |
+| clay | 544 | 464,434 | [clay.jpg](clay.jpg) |
+| plan | 546 | 465,186 | [plan.jpg](plan.jpg) |
 | overview | 475 | 449,778 | [overview.jpg](overview.jpg) |
 | road-4-1463 | 693 | 609,130 | [road-4-1463.jpg](road-4-1463.jpg) |
 | road-4-1999 | 678 | 598,282 | [road-4-1999.jpg](road-4-1999.jpg) |
@@ -53,7 +53,7 @@ The station sweep stops 1 m short of a road end, so each end is probed separatel
 | road-4-1733 | 683 | 596,536 | [road-4-1733.jpg](road-4-1733.jpg) |
 | road-4-392 | 304 | 407,074 | [road-4-392.jpg](road-4-392.jpg) |
 | road-4-928 | 693 | 610,004 | [road-4-928.jpg](road-4-928.jpg) |
-| terminal-4-end | 611 | 614,708 | [terminal-4-end.jpg](terminal-4-end.jpg) |
+| terminal-4-end | 611 | 614,780 | [terminal-4-end.jpg](terminal-4-end.jpg) |
 | parkade-gate | 629 | 562,800 | [parkade-gate.jpg](parkade-gate.jpg) |
 | parkade-0 | 296 | 421,486 | [parkade-0.jpg](parkade-0.jpg) |
 | parkade-1 | 308 | 437,020 | [parkade-1.jpg](parkade-1.jpg) |
@@ -63,6 +63,6 @@ The station sweep stops 1 m short of a road end, so each end is probed separatel
 | parkade-5 | 682 | 625,448 | [parkade-5.jpg](parkade-5.jpg) |
 | parkade-6 | 708 | 636,274 | [parkade-6.jpg](parkade-6.jpg) |
 | parkade-7 | 672 | 623,514 | [parkade-7.jpg](parkade-7.jpg) |
-| parkade-8 | 608 | 614,626 | [parkade-8.jpg](parkade-8.jpg) |
-| parkade-2-across | 594 | 520,868 | [parkade-2-across.jpg](parkade-2-across.jpg) |
+| parkade-8 | 608 | 614,698 | [parkade-8.jpg](parkade-8.jpg) |
+| parkade-2-across | 594 | 520,810 | [parkade-2-across.jpg](parkade-2-across.jpg) |
 | parkade-8-across | 741 | 632,374 | [parkade-8-across.jpg](parkade-8-across.jpg) |

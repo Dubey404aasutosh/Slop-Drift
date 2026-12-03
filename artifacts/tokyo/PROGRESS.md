@@ -13,7 +13,7 @@ removed globally, so this file is the source of truth for what has actually ship
 
 ## Accepted sectors (verdicts in `artifacts/tokyo/sectors/<ID>/verdict.md`)
 
-C10, C11, D11, D12, C12, D10, D09, C09, C08, E09, E10, E12, F12, F13, G13, H13, F11, F10, G11, G12, H12, H11, E11, G10, G09, H10, F09, H09, H08, H07, I08, I09, I07 — thirty-three sectors (31 active + the E11 and H10 backdrops).
+C10, C11, D11, D12, C12, D10, D09, C09, C08, E09, E10, E12, F12, F13, G13, H13, F11, F10, G11, G12, H12, H11, E11, G10, G09, H10, F09, H09, H08, H07, I08, I09, I07, J07 - thirty-four sectors (32 active + the E11 and H10 backdrops).
 
 F11 joins the set as the north rim of the accepted F12 frontage: 11 stations on
 the Grand Tokyo Tour (23.8 m in-sector), 0 obstacle hits, 0 barriers, 0 gaps,
@@ -267,6 +267,7 @@ proud of the deck; body bottom `-0.065 m`. Lowering the group makes the body wor
 node tests/tokyo.test.mjs
 node tests/tokyo-sectors.test.mjs
 node tests/tokyo-placement.test.mjs
+node tests/tokyo-zones.test.mjs
 npm run build
 node artifacts/tokyo/sector-survey.cjs <SECTOR>     # High 1280x720, self-contained
 node artifacts/tokyo/apron-clearance.mjs <SECTOR>   # every apron's measured kerb lap
@@ -287,7 +288,7 @@ records the exact `top` and `overview` poses.
 
 ## Still to do
 
-- Phase 1 is complete: thirty-three sectors accepted (31 active + E11 and H10
+- Phase 1 is complete: thirty-four sectors accepted (32 active + E11 and H10
   backdrops), all
   19 junction corners paved, regression gate green, FR-003 and void evidence recorded.
 - Phase 2 is complete (`027c4bc`): luminance-keyed facade emissive, night tiers,
@@ -463,4 +464,47 @@ records the exact `top` and `overview` poses.
   gate. The 33-sector regression is PASS; the 51-seam stitch is 7,905/7,905
   covered, 0 voids, 0 sinks; FR-003 9,037/9,037 solids, 214/214 colliders. Its
   other edges face unbuilt I06 (backdrop) and J07.
-- Beyond that: the remaining 85 active sectors still need individual passes.
+- J07 is accepted as the northeast expressway/highway frontier after the
+  hairpin repair: 14 m radius, 3.687 m bisector offset, exact 285.047 m dense
+  length, 27.73 m self-clearance. 315 stations on two roads (277 tour, 38
+  expressway), 0 obstacle hits, 0 barriers, 0 wheel-line gaps, 0 height
+  mismatches, 0 junction overlaps, 0.00 m sink, 0 off-road, no slots;
+  289/289 void rays hit (201 ground at -0.35 m, 30 base floor at -0.38 m,
+  22 tour deck at 17.57-26.38 m, 3 shoulders/markings, roofs to 78.65 m),
+  0 voids, 0 sinks; top 302 / 286,048, overview 334 / 345,570. The sightline
+  audit from 299 stations finds 2 visible / 2 clear, both the port apron seen
+  from the tour deck west of the hairpin, and 0 J07 interior targets; the
+  continuous north frontage and subdivided parapet close the sector. FR-003
+  9,036/9,036 solids, 8,754 self, 282 masked, 214/214 colliders; 1,164/1,164
+  footprints and 19/19 aprons. The 34-sector regression is PASS; the 52-seam
+  stitch is 8,060/8,060 covered, 0 voids, 0 sinks; stitched plates 2,403 /
+  1,296,128 top and 3,744 / 1,806,600 overview. The provisional J07 baseline
+  row was refreshed to the final hairpin build (documented in
+  `baseline-provenance.md`); all other frozen rows are unchanged.
+- Beyond that: the remaining 84 active sectors still need individual passes.
+
+## Ten acceptance zones (batching layer, not a runtime change)
+
+The runtime grid stays at 320 m with all 238 sector IDs and the existing
+budgets. `src/world/tokyoZones.js` groups the 204 remaining sectors into ten
+contiguous acceptance zones for one-boot batch audits; a zone passes only
+when every member sector passes all four gates with its own evidence.
+
+| Zone | Rectangle | Remaining | Active | Water | Backdrop | Role |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| Z01 | J7-L10 | 11 | 7 | 0 | 4 | pilot: hairpin/expressway frontier |
+| Z02 | A1-E6 | 30 | 7 | 0 | 23 | northwest backdrop belt |
+| Z03 | F1-I6 | 24 | 11 | 0 | 13 | north central active belt |
+| Z04 | J1-L6 | 18 | 4 | 0 | 14 | northeast backdrop belt |
+| Z05 | M1-N6 | 12 | 7 | 0 | 5 | east waterfront approach |
+| Z06 | A7-G8 + A9-B12 | 21 | 13 | 0 | 8 | west/southwest active ring |
+| Z07 | I10-I12 + J11-L17 | 24 | 13 | 0 | 11 | southeast active belt |
+| Z08 | M7-N17 | 22 | 1 | 12 | 9 | east water/backdrop belt |
+| Z09 | A13-E17 | 25 | 9 | 0 | 16 | southwest backdrop belt |
+| Z10 | F13-I17 | 17 | 12 | 0 | 5 | south central active belt |
+
+The pilot is `Z01` (including the accepted J07 anchor): one browser boot,
+three stills per sector, contact sheets, automated placement/void/FR-003/perf
+gates, per-sector verdict drafts and a zone rollup. No zone may mark a sector
+accepted until its own `survey.json`, void grid, sightline and solid probe are
+current.

@@ -303,3 +303,33 @@ evidence was re-measured at the 33-sector state:
 - Open item: the northern port apron (102 base-floor cells at −0.38) is visible
   from the taller J07 deck (23 clear sightline points, 233 m east); it is
   hidden from every I07 road station. Re-check when J07 is accepted.
+
+## J07 addendum (34 sectors)
+
+J07 was accepted after the I07 addendum with the hairpin repair and the parapet
+subdivision, so the source did change in this pass. The integrated evidence was
+re-measured at the 34-sector state:
+
+- regression `compare` -> **overall PASS** for 34 sectors; J07 302 / 286,048
+  top, 334 / 345,570 overview and 567 / 525,714 street-right. The J07
+  provisional row was refreshed from the final hairpin build (1,373 instances /
+  88 solids / 13 glows, 1,164 footprints, 9,036 indexed solids, 19 aprons);
+  every other frozen entry is unchanged and all deltas are inside the +/-5%
+  gate.
+- Survey lens: `tests/autopilot.js` now pins stills to `SURVEY_FOV = 44`.
+  The accepted baselines were captured at that lens; inheriting the 62-degree
+  gameplay lens had produced a false C12 overview regression (558 -> 640
+  calls). Gameplay FOV is unchanged.
+- FR-003: **9,036 / 9,036** indexed solids, 8,754 answer as themselves, 282
+  masked, **0** no answer; **214 / 214** declared colliders answer;
+  `physicalCount === solidCount === 9,036`. The hairpin cap removed one
+  indexed solid from the map-wide total (9,037 -> 9,036).
+- stitch: **52 seams x 8,060 / 8,060 rays covered x 0 voids x 0 sinks**
+  (y -1.37 to 111.63). J07 adds `x@1920 I07/J07` (-0.38 to 86.0), 155 rays;
+  its other edges face unbuilt J08/J06/K07. The stitched plates are
+  **2,403 / 1,296,128** (top) and **3,744 / 1,806,600** (overview).
+- The northern port apron remains the accepted edge-of-map backdrop: J07's
+  sightline audit finds 2 clear points, both the apron from the taller tour
+  deck, and 0 J07-owned interior points. I07's earlier 23 clear points were
+  the same apron seen from J07; the re-check is now closed as a deliberate
+  backdrop, not a hole.

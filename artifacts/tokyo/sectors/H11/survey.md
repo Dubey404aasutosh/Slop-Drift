@@ -1,6 +1,6 @@
 # H11 — akihabara / core — survey
 
-Generated 2026-12-02T20:37:22.927Z · High · 1280×720
+Generated 2026-12-03T17:24:48.847Z · High · 1280×720
 
 ## Content
 
@@ -8,7 +8,7 @@ Generated 2026-12-02T20:37:22.927Z · High · 1280×720
 - Solids (exact): **193** (12 crossing)
 - Glow sources: **48** · parking slots: **14**
 - City tiles touching: **6** (3 shared) → **126** instanced meshes, **42,546** triangles
-- Road meshes intersecting: **444** → **433,290** triangles
+- Road meshes intersecting: **444** → **433,302** triangles
 
 ## Landmark placement
 
@@ -31,12 +31,12 @@ Generated 2026-12-02T20:37:22.927Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 420 | 408,452 | [top.jpg](top.jpg) |
-| clay | 418 | 407,700 | [clay.jpg](clay.jpg) |
-| plan | 420 | 408,452 | [plan.jpg](plan.jpg) |
-| overview | 501 | 495,506 | [overview.jpg](overview.jpg) |
-| road-0-2562 | 396 | 395,778 | [road-0-2562.jpg](road-0-2562.jpg) |
-| street-forward | 378 | 393,002 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 542 | 479,590 | [street-back.jpg](street-back.jpg) |
-| street-left | 137 | 264,030 | [street-left.jpg](street-left.jpg) |
-| street-right | 594 | 528,188 | [street-right.jpg](street-right.jpg) |
+| top | 419 | 407,976 | [top.jpg](top.jpg) |
+| clay | 417 | 407,224 | [clay.jpg](clay.jpg) |
+| plan | 419 | 407,976 | [plan.jpg](plan.jpg) |
+| overview | 501 | 495,438 | [overview.jpg](overview.jpg) |
+| road-0-2562 | 394 | 395,622 | [road-0-2562.jpg](road-0-2562.jpg) |
+| street-forward | 376 | 392,906 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 543 | 479,278 | [street-back.jpg](street-back.jpg) |
+| street-left | 137 | 264,026 | [street-left.jpg](street-left.jpg) |
+| street-right | 593 | 527,700 | [street-right.jpg](street-right.jpg) |

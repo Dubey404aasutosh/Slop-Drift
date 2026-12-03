@@ -1,6 +1,6 @@
 # D12 — shibuya / core — survey
 
-Generated 2026-12-02T15:01:52.605Z · High · 1280×720
+Generated 2026-12-03T17:12:21.254Z · High · 1280×720
 
 ## Content
 
@@ -8,7 +8,7 @@ Generated 2026-12-02T15:01:52.605Z · High · 1280×720
 - Solids (exact): **190** (20 crossing)
 - Glow sources: **46** · parking slots: **13**
 - City tiles touching: **6** (1 shared) → **123** instanced meshes, **41,422** triangles
-- Road meshes intersecting: **445** → **433,302** triangles
+- Road meshes intersecting: **445** → **433,314** triangles
 
 ## Landmark placement
 
@@ -44,4 +44,4 @@ Generated 2026-12-02T15:01:52.605Z · High · 1280×720
 | street-forward | 751 | 569,872 | [street-forward.jpg](street-forward.jpg) |
 | street-back | 249 | 314,606 | [street-back.jpg](street-back.jpg) |
 | street-left | 295 | 338,048 | [street-left.jpg](street-left.jpg) |
-| street-right | 478 | 524,328 | [street-right.jpg](street-right.jpg) |
+| street-right | 478 | 524,340 | [street-right.jpg](street-right.jpg) |

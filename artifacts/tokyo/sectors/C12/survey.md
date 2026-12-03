@@ -1,6 +1,6 @@
 # C12 — shibuya / core — survey
 
-Generated 2026-12-02T15:00:55.664Z · High · 1280×720
+Generated 2026-12-03T19:34:43.577Z · High · 1280×720
 
 ## Content
 
@@ -8,7 +8,7 @@ Generated 2026-12-02T15:00:55.664Z · High · 1280×720
 - Solids (exact): **189** (13 crossing)
 - Glow sources: **71** · parking slots: **9**
 - City tiles touching: **5** (3 shared) → **94** instanced meshes, **54,992** triangles
-- Road meshes intersecting: **445** → **433,302** triangles
+- Road meshes intersecting: **445** → **433,314** triangles
 
 ## Landmark placement
 
@@ -31,17 +31,17 @@ Generated 2026-12-02T15:00:55.664Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 440 | 487,328 | [top.jpg](top.jpg) |
-| clay | 438 | 486,576 | [clay.jpg](clay.jpg) |
-| plan | 440 | 487,328 | [plan.jpg](plan.jpg) |
+| top | 439 | 486,406 | [top.jpg](top.jpg) |
+| clay | 437 | 485,654 | [clay.jpg](clay.jpg) |
+| plan | 439 | 486,406 | [plan.jpg](plan.jpg) |
 | overview | 558 | 493,130 | [overview.jpg](overview.jpg) |
-| road-1-2833 | 824 | 688,236 | [road-1-2833.jpg](road-1-2833.jpg) |
+| road-1-2833 | 824 | 688,252 | [road-1-2833.jpg](road-1-2833.jpg) |
 | crossing-plan | 214 | 285,150 | [crossing-plan.jpg](crossing-plan.jpg) |
 | crossing-se | 700 | 542,822 | [crossing-se.jpg](crossing-se.jpg) |
 | crossing-sw | 758 | 660,070 | [crossing-sw.jpg](crossing-sw.jpg) |
 | crossing-ne | 387 | 386,872 | [crossing-ne.jpg](crossing-ne.jpg) |
 | crossing-nw | 492 | 434,200 | [crossing-nw.jpg](crossing-nw.jpg) |
-| street-forward | 800 | 684,178 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 255 | 328,644 | [street-back.jpg](street-back.jpg) |
-| street-left | 413 | 484,868 | [street-left.jpg](street-left.jpg) |
+| street-forward | 800 | 684,194 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 254 | 328,632 | [street-back.jpg](street-back.jpg) |
+| street-left | 413 | 484,832 | [street-left.jpg](street-left.jpg) |
 | street-right | 398 | 441,176 | [street-right.jpg](street-right.jpg) |

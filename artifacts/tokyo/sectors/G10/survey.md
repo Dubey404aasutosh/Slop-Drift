@@ -1,14 +1,14 @@
 # G10 — akihabara / core — survey
 
-Generated 2026-12-02T20:36:39.170Z · High · 1280×720
+Generated 2026-12-03T17:20:03.747Z · High · 1280×720
 
 ## Content
 
-- Instances (exact): **4233**
-- Solids (exact): **258** (23 crossing)
+- Instances (exact): **4219**
+- Solids (exact): **257** (22 crossing)
 - Glow sources: **107** · parking slots: **10**
-- City tiles touching: **13** (10 shared) → **323** instanced meshes, **154,538** triangles
-- Road meshes intersecting: **444** → **433,290** triangles
+- City tiles touching: **13** (10 shared) → **323** instanced meshes, **154,048** triangles
+- Road meshes intersecting: **444** → **433,302** triangles
 
 ## Landmark placement
 
@@ -34,14 +34,14 @@ Generated 2026-12-02T20:36:39.170Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 531 | 456,056 | [top.jpg](top.jpg) |
-| clay | 529 | 455,304 | [clay.jpg](clay.jpg) |
-| plan | 531 | 456,056 | [plan.jpg](plan.jpg) |
-| overview | 657 | 515,854 | [overview.jpg](overview.jpg) |
-| road-0-1910 | 417 | 433,442 | [road-0-1910.jpg](road-0-1910.jpg) |
-| road-8-163 | 556 | 485,542 | [road-8-163.jpg](road-8-163.jpg) |
-| landmark-0-1730 | 555 | 522,886 | [landmark-0-1730.jpg](landmark-0-1730.jpg) |
-| street-forward | 559 | 484,990 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 470 | 457,116 | [street-back.jpg](street-back.jpg) |
-| street-left | 593 | 562,140 | [street-left.jpg](street-left.jpg) |
-| street-right | 310 | 359,234 | [street-right.jpg](street-right.jpg) |
+| top | 530 | 450,616 | [top.jpg](top.jpg) |
+| clay | 528 | 449,864 | [clay.jpg](clay.jpg) |
+| plan | 530 | 450,616 | [plan.jpg](plan.jpg) |
+| overview | 657 | 514,974 | [overview.jpg](overview.jpg) |
+| road-0-1910 | 416 | 425,918 | [road-0-1910.jpg](road-0-1910.jpg) |
+| road-8-163 | 558 | 485,238 | [road-8-163.jpg](road-8-163.jpg) |
+| landmark-0-1730 | 554 | 521,490 | [landmark-0-1730.jpg](landmark-0-1730.jpg) |
+| street-forward | 561 | 484,554 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 470 | 456,556 | [street-back.jpg](street-back.jpg) |
+| street-left | 594 | 561,812 | [street-left.jpg](street-left.jpg) |
+| street-right | 311 | 359,162 | [street-right.jpg](street-right.jpg) |

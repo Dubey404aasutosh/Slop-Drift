@@ -289,9 +289,13 @@ function writeImage(name, data) {
           for (const lateral of [-edge, edge]) {
             const x = f.x + f.rx * lateral, z = f.z + f.rz * lateral, e = {};
             g.world.sampleGround(x, z, e, f.y);
-            const gap = Math.abs((e.y ?? -999) - f.y);
+            // The deck is banked: the wheel line rides lateral * bank above
+            // or below the centreline. Compare against the banked plane, not
+            // the centreline, or every cambered curve reads as a dropped wheel.
+            const want = f.y + lateral * (f.bank ?? 0);
+            const gap = Math.abs((e.y ?? -999) - want);
             if (gap > 0.22 && entry.edgeGap.length < 20) {
-              entry.edgeGap.push({ s: Math.round(s), lateral: +lateral.toFixed(2), want: +f.y.toFixed(2), got: +(e.y ?? -999).toFixed(2), road: e.roadId });
+              entry.edgeGap.push({ s: Math.round(s), lateral: +lateral.toFixed(2), want: +want.toFixed(2), got: +(e.y ?? -999).toFixed(2), road: e.roadId });
             }
           }
           for (const lateral of [-2.2, 0, 2.2]) {

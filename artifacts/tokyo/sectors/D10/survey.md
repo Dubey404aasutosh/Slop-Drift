@@ -1,6 +1,6 @@
 # D10 — minato / core — survey
 
-Generated 2026-12-02T15:01:15.106Z · High · 1280×720
+Generated 2026-12-03T17:10:58.875Z · High · 1280×720
 
 ## Content
 
@@ -8,7 +8,7 @@ Generated 2026-12-02T15:01:15.106Z · High · 1280×720
 - Solids (exact): **186** (28 crossing)
 - Glow sources: **48** · parking slots: **11**
 - City tiles touching: **9** (6 shared) → **183** instanced meshes, **77,332** triangles
-- Road meshes intersecting: **444** → **433,290** triangles
+- Road meshes intersecting: **444** → **433,302** triangles
 
 ## Landmark placement
 
@@ -32,13 +32,13 @@ Generated 2026-12-02T15:01:15.106Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 382 | 408,042 | [top.jpg](top.jpg) |
-| clay | 380 | 407,290 | [clay.jpg](clay.jpg) |
-| plan | 382 | 408,042 | [plan.jpg](plan.jpg) |
-| overview | 517 | 475,930 | [overview.jpg](overview.jpg) |
-| road-0-501 | 496 | 418,014 | [road-0-501.jpg](road-0-501.jpg) |
+| top | 381 | 407,330 | [top.jpg](top.jpg) |
+| clay | 379 | 406,578 | [clay.jpg](clay.jpg) |
+| plan | 381 | 407,330 | [plan.jpg](plan.jpg) |
+| overview | 517 | 475,946 | [overview.jpg](overview.jpg) |
+| road-0-501 | 497 | 418,054 | [road-0-501.jpg](road-0-501.jpg) |
 | road-7-691 | 713 | 536,492 | [road-7-691.jpg](road-7-691.jpg) |
-| street-forward | 510 | 429,688 | [street-forward.jpg](street-forward.jpg) |
+| street-forward | 511 | 429,716 | [street-forward.jpg](street-forward.jpg) |
 | street-back | 648 | 511,568 | [street-back.jpg](street-back.jpg) |
-| street-left | 305 | 344,500 | [street-left.jpg](street-left.jpg) |
-| street-right | 421 | 499,976 | [street-right.jpg](street-right.jpg) |
+| street-left | 305 | 344,524 | [street-left.jpg](street-left.jpg) |
+| street-right | 421 | 499,988 | [street-right.jpg](street-right.jpg) |

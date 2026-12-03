@@ -1,14 +1,14 @@
 # G13 — meet / core — survey
 
-Generated 2026-12-02T15:05:55.666Z · High · 1280×720
+Generated 2026-12-03T17:21:44.604Z · High · 1280×720
 
 ## Content
 
 - Instances (exact): **2541**
 - Solids (exact): **169** (10 crossing)
 - Glow sources: **64** · parking slots: **7**
-- City tiles touching: **9** (7 shared) → **219** instanced meshes, **72,616** triangles
-- Road meshes intersecting: **444** → **433,290** triangles
+- City tiles touching: **9** (7 shared) → **219** instanced meshes, **72,580** triangles
+- Road meshes intersecting: **444** → **433,302** triangles
 
 ## Landmark placement
 
@@ -72,14 +72,14 @@ Junctions within 45 m: **2**
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 474 | 394,700 | [top.jpg](top.jpg) |
-| clay | 472 | 393,948 | [clay.jpg](clay.jpg) |
-| plan | 474 | 394,700 | [plan.jpg](plan.jpg) |
-| overview | 607 | 550,566 | [overview.jpg](overview.jpg) |
-| road-0-3553 | 432 | 394,008 | [road-0-3553.jpg](road-0-3553.jpg) |
-| road-9-114 | 364 | 393,766 | [road-9-114.jpg](road-9-114.jpg) |
-| road-6-3379 | 500 | 497,014 | [road-6-3379.jpg](road-6-3379.jpg) |
-| street-forward | 446 | 402,984 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 389 | 418,058 | [street-back.jpg](street-back.jpg) |
+| top | 474 | 394,768 | [top.jpg](top.jpg) |
+| clay | 472 | 394,016 | [clay.jpg](clay.jpg) |
+| plan | 474 | 394,768 | [plan.jpg](plan.jpg) |
+| overview | 607 | 550,590 | [overview.jpg](overview.jpg) |
+| road-0-3553 | 432 | 393,984 | [road-0-3553.jpg](road-0-3553.jpg) |
+| road-9-114 | 364 | 390,824 | [road-9-114.jpg](road-9-114.jpg) |
+| road-6-3380 | 501 | 498,382 | [road-6-3380.jpg](road-6-3380.jpg) |
+| street-forward | 446 | 402,960 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 389 | 418,052 | [street-back.jpg](street-back.jpg) |
 | street-left | 242 | 280,570 | [street-left.jpg](street-left.jpg) |
-| street-right | 536 | 561,912 | [street-right.jpg](street-right.jpg) |
+| street-right | 536 | 561,816 | [street-right.jpg](street-right.jpg) |

@@ -1,14 +1,14 @@
 # F09 — akihabara / core — survey
 
-Generated 2026-12-02T21:05:25.218Z · High · 1280×720
+Generated 2026-12-03T17:15:56.069Z · High · 1280×720
 
 ## Content
 
 - Instances (exact): **3444**
 - Solids (exact): **221** (9 crossing)
 - Glow sources: **62** · parking slots: **10**
-- City tiles touching: **12** (10 shared) → **255** instanced meshes, **91,482** triangles
-- Road meshes intersecting: **444** → **433,290** triangles
+- City tiles touching: **12** (10 shared) → **255** instanced meshes, **91,250** triangles
+- Road meshes intersecting: **444** → **433,302** triangles
 
 ## Landmark placement
 
@@ -41,16 +41,16 @@ Junctions within 45 m: **1**
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 447 | 395,896 | [top.jpg](top.jpg) |
-| clay | 445 | 395,144 | [clay.jpg](clay.jpg) |
-| plan | 447 | 395,896 | [plan.jpg](plan.jpg) |
-| overview | 414 | 434,882 | [overview.jpg](overview.jpg) |
-| road-2-180 | 535 | 456,700 | [road-2-180.jpg](road-2-180.jpg) |
-| road-0-1439 | 553 | 464,844 | [road-0-1439.jpg](road-0-1439.jpg) |
-| road-2-8962 | 558 | 528,580 | [road-2-8962.jpg](road-2-8962.jpg) |
-| landmark-2-180 | 562 | 474,016 | [landmark-2-180.jpg](landmark-2-180.jpg) |
-| landmark-0-1590 | 613 | 535,326 | [landmark-0-1590.jpg](landmark-0-1590.jpg) |
-| street-forward | 543 | 460,008 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 402 | 384,672 | [street-back.jpg](street-back.jpg) |
-| street-left | 352 | 357,350 | [street-left.jpg](street-left.jpg) |
-| street-right | 543 | 528,072 | [street-right.jpg](street-right.jpg) |
+| top | 447 | 395,080 | [top.jpg](top.jpg) |
+| clay | 445 | 394,328 | [clay.jpg](clay.jpg) |
+| plan | 447 | 395,080 | [plan.jpg](plan.jpg) |
+| overview | 414 | 434,302 | [overview.jpg](overview.jpg) |
+| road-2-180 | 536 | 456,044 | [road-2-180.jpg](road-2-180.jpg) |
+| road-0-1439 | 554 | 464,332 | [road-0-1439.jpg](road-0-1439.jpg) |
+| road-2-8962 | 559 | 528,512 | [road-2-8962.jpg](road-2-8962.jpg) |
+| landmark-2-180 | 563 | 473,336 | [landmark-2-180.jpg](landmark-2-180.jpg) |
+| landmark-0-1590 | 615 | 533,968 | [landmark-0-1590.jpg](landmark-0-1590.jpg) |
+| street-forward | 544 | 459,496 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 403 | 384,612 | [street-back.jpg](street-back.jpg) |
+| street-left | 351 | 357,302 | [street-left.jpg](street-left.jpg) |
+| street-right | 541 | 525,156 | [street-right.jpg](street-right.jpg) |

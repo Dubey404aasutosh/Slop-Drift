@@ -1,4 +1,4 @@
-// Re-gate the thirty-three accepted sectors after the Phase 4 stitch (I07 added).
+// Re-gate the thirty-four accepted sectors after the Phase 4 stitch (J07 added).
 //
 // Modes (REGRESSION_MODE):
 //   full     snapshot the accepted survey files, re-run every sector survey at
@@ -37,7 +37,7 @@ const path = require('node:path');
 const SECTORS = [
   'C08', 'C09', 'C10', 'C11', 'C12', 'D09', 'D10', 'D11', 'D12', 'E09', 'E10', 'E11', 'E12', 'F09', 'F10',
   'F11', 'F12', 'F13', 'G09', 'G10', 'G11', 'G12', 'G13', 'H07', 'H08', 'H09', 'H10', 'H11', 'H12', 'H13', 'I08',
-  'I09', 'I07',
+  'I09', 'I07', 'J07',
 ];
 const TOLERANCE = 0.05;
 const SINK_LIMIT = 0.005; // acceptance is "0.00 m" at two decimals

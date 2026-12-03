@@ -1,14 +1,14 @@
 # H08 — expressway / highway — survey
 
-Generated 2026-12-02T22:46:55.675Z · High · 1280×720
+Generated 2026-12-03T17:22:55.808Z · High · 1280×720
 
 ## Content
 
 - Instances (exact): **1170**
 - Solids (exact): **84** (17 crossing)
 - Glow sources: **12** · parking slots: **0**
-- City tiles touching: **6** (6 shared) → **144** instanced meshes, **34,016** triangles
-- Road meshes intersecting: **444** → **433,290** triangles
+- City tiles touching: **6** (6 shared) → **144** instanced meshes, **33,968** triangles
+- Road meshes intersecting: **444** → **433,302** triangles
 
 ## Landmark placement
 
@@ -32,13 +32,13 @@ Generated 2026-12-02T22:46:55.675Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 351 | 328,462 | [top.jpg](top.jpg) |
-| clay | 349 | 327,710 | [clay.jpg](clay.jpg) |
-| plan | 351 | 328,462 | [plan.jpg](plan.jpg) |
-| overview | 369 | 368,982 | [overview.jpg](overview.jpg) |
-| road-8-816 | 316 | 311,448 | [road-8-816.jpg](road-8-816.jpg) |
-| road-2-943 | 357 | 321,846 | [road-2-943.jpg](road-2-943.jpg) |
-| street-forward | 314 | 311,700 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 647 | 526,432 | [street-back.jpg](street-back.jpg) |
-| street-left | 277 | 371,512 | [street-left.jpg](street-left.jpg) |
-| street-right | 361 | 334,298 | [street-right.jpg](street-right.jpg) |
+| top | 352 | 329,844 | [top.jpg](top.jpg) |
+| clay | 350 | 329,092 | [clay.jpg](clay.jpg) |
+| plan | 352 | 329,844 | [plan.jpg](plan.jpg) |
+| overview | 369 | 370,820 | [overview.jpg](overview.jpg) |
+| road-8-816 | 316 | 311,400 | [road-8-816.jpg](road-8-816.jpg) |
+| road-2-943 | 356 | 321,786 | [road-2-943.jpg](road-2-943.jpg) |
+| street-forward | 314 | 311,652 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 648 | 525,948 | [street-back.jpg](street-back.jpg) |
+| street-left | 277 | 371,332 | [street-left.jpg](street-left.jpg) |
+| street-right | 362 | 335,978 | [street-right.jpg](street-right.jpg) |
