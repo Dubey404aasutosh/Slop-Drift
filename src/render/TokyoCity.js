@@ -817,7 +817,17 @@ export class TokyoCity {
           this.part(mid,0,0,5.87,1.5,.12,5.2,this.lit,s%144<72?0xffd799:0xc9f0ff);
           if(s%54===0)this.glow(mid,0,0,4.9,0xffd6a0,122);
           if(s%108===0){
-            for(const side of [-1,1])this.part(mid,0,side*4,4.73,2.2,.98,.98,this.steel,0x848991,'lamp');
+            // Surface-mounted twin-tube luminaires. The old fittings were
+            // 0.98 m spheres centred at 4.73 m: their tops stopped 0.73 m
+            // below the 5.955 m ceiling, so they read as black orbs floating
+            // over the lanes in every close tunnel still. A slim housing
+            // flush to the ceiling and a lit underside keeps the fixture
+            // attached and gives the tunnel another warm pool of light.
+            for(const side of [-1,1]){
+              this.part(mid,0,side*4,5.72,2.2,.28,.72,this.steel,0x6d7275);
+              this.part(mid,0,side*4,5.55,2.0,.06,.55,this.lit,0xffe2b0);
+              this.glow(mid,0,side*4,5.4,0xffd9a0,62);
+            }
             this.part(mid,0,roadWidth+1.05,2.9,.20,5.4,.24,this.concrete,0x577078);
           }
           if(s%126===0)this.part(mid,0,-roadWidth-.98,1.65,1.5,2.8,.15,this.sign(13));
