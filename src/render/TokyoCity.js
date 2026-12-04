@@ -810,10 +810,16 @@ export class TokyoCity {
         mid.rx=-mid.tz;mid.rz=mid.tx;
         if(f.y<-1.8){
           for(const side of [-1,1]){
-            this.part(mid,0,side*(roadWidth+1.6),2.9,span+.25,6.6,.7,this.concrete,0xaaa9a4);
+            // 1.2 m of end overlap, not 0.25 m. On a curve the offset wall
+            // chord is longer than the centreline chord, and two 9 m boxes
+            // hinged at different tangents opened a thin vertical slit at
+            // the joint. C05's sightline probe found it: two surface targets
+            // were visible through the west wall at y -7.3 m. The longer
+            // boxes overlap the joint instead of meeting at a wedge.
+            this.part(mid,0,side*(roadWidth+1.6),2.9,span+1.2,6.6,.7,this.concrete,0xaaa9a4);
             this.part(mid,0,side*(roadWidth+1.19),1.25,span+.15,.28,.08,this.lit,0x748a92);
           }
-          this.part(mid,0,0,6.18,span+.25,.45,2*roadWidth+4,this.concrete,0x7b8183);
+          this.part(mid,0,0,6.18,span+1.2,.45,2*roadWidth+4,this.concrete,0x7b8183);
           this.part(mid,0,0,5.87,1.5,.12,5.2,this.lit,s%144<72?0xffd799:0xc9f0ff);
           if(s%54===0)this.glow(mid,0,0,4.9,0xffd6a0,122);
           if(s%108===0){
