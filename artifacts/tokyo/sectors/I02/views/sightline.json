@@ -1,0 +1,36 @@
+{
+ "sector": "I02",
+ "stations": 198,
+ "targets": 36,
+ "visiblePoints": 1,
+ "clearPoints": 1,
+ "stationRange": [
+  0,
+  295.2
+ ],
+ "hits": [
+  {
+   "target": {
+    "x": 1624,
+    "z": -3067.2
+   },
+   "from": {
+    "road": 2,
+    "s": 5408,
+    "x": 1733.51,
+    "y": 11.9,
+    "z": -3237.63,
+    "d": 37.6
+   },
+   "solidBlocked": false
+  }
+ ],
+ "blockerKinds": {
+  "RoadShouldersAndVerges sector": 94,
+  "RoadMarkings sector": 6,
+  "RoadAsphalt sector": 1265,
+  "instanced": 5614,
+  "Guardrails sector": 2
+ },
+ "blockers": 7425
+}
