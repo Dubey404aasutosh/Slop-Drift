@@ -704,7 +704,12 @@ export class TokyoCity {
     // showing the sky dome through a hole, while the bay keeps its full depth.
     const contour=this.bayContour();
     const outer=new T.Shape();
-    outer.moveTo(-2350,-3380);outer.lineTo(4050,-3380);outer.lineTo(4050,3020);outer.lineTo(-2350,3020);outer.closePath();
+    // Cover the full sector envelope (z -3520..1920). The plate used to stop
+    // at z -3020, leaving the far north row (A01-E01) and the north strip of
+    // row 2 outside any ground at all; the 17x17 void probe read it as 0/289
+    // covered. The extra 500 m is the same dark apron already accepted on the
+    // outer edges, still one mesh and one draw call.
+    outer.moveTo(-2350,-3380);outer.lineTo(4050,-3380);outer.lineTo(4050,3520);outer.lineTo(-2350,3520);outer.closePath();
     if(contour){
       const hole=new T.Path();
       contour.pts.forEach(([x,z],i)=>{if(i===0)hole.moveTo(x,-z);else hole.lineTo(x,-z);});

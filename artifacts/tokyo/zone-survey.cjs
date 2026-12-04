@@ -842,9 +842,15 @@ function verdictDraft(sector, gate, zone) {
           if (road.id === 4 || road.id === 5) continue;
           for (let s = 0; s < road.length; s += 16) {
             const f = road.frameAt(s, {});
+            // A street still is only evidence of what a player can see from a
+            // surface carriageway. Road 2 runs at y -9 through the north belt;
+            // shooting from inside that tunnel produced a wall-and-ceiling
+            // frame that says nothing about the backdrop plate above it. Skip
+            // sub-surface stations and let the sector fall back to interior.
+            if (f.y < 1.5) continue;
             const d = Math.hypot(f.x - (${cx}), f.z - (${cz}));
             if (d < 45 || d > 700) continue;
-            if (!best || d < best.d) best = { roadId: road.id, s, d };
+            if (!best || d < best.d) best = { roadId: road.id, s, d, y: f.y };
           }
         }
         return best;
@@ -855,7 +861,7 @@ function verdictDraft(sector, gate, zone) {
           const info = p.look([${f.x}, ${f.y + 1.9}, ${f.z}], [${cx}, 2, ${cz}]);
           return { info, data: g.canvas.toDataURL('image/jpeg', 0.9) };
         })()`);
-        streetFrom = { mode: 'nearest-road', road: nearest.roadId, s: Math.round(nearest.s), d: +nearest.d.toFixed(1) };
+        streetFrom = { mode: 'nearest-road', road: nearest.roadId, s: Math.round(nearest.s), d: +nearest.d.toFixed(1), y: +nearest.y.toFixed(1) };
       } else {
         street = await capture('street', `(()=>{
           const info = p.look([${cx}, 9, ${cz + 150}], [${cx}, 2, ${cz}]);
