@@ -13,7 +13,7 @@ removed globally, so this file is the source of truth for what has actually ship
 
 ## Accepted sectors (verdicts in `artifacts/tokyo/sectors/<ID>/verdict.md`)
 
-C10, C11, D11, D12, C12, D10, D09, C09, C08, E09, E10, E12, F12, F13, G13, H13, F11, F10, G11, G12, H12, H11, E11, G10, G09, H10, F09, H09, H08, H07, I08, I09, I07, J07, K07, L07, J08, K08, L08, J09, K09, L09, J10, K10, L10 - forty-five sectors (39 active + the E11, H10, L09, J10, K10 and L10 backdrops).
+C10, C11, D11, D12, C12, D10, D09, C09, C08, E09, E10, E12, F12, F13, G13, H13, F11, F10, G11, G12, H12, H11, E11, G10, G09, H10, F09, H09, H08, H07, I08, I09, I07, J07, K07, L07, J08, K08, L08, J09, K09, L09, J10, K10, L10, A01, B01, C01, D01, E01, A02, B02, C02, D02, E02, A03, B03, C03, D03, E03, A04, B04, C04, D04, E04, A05, B05, C05, D05, E05, A06, B06, C06, D06, E06 - seventy-five sectors (46 active + 29 backdrop: E11, H10, L09, J10, K10, L10 and the 23 Z02 backdrops).
 
 F11 joins the set as the north rim of the accepted F12 frontage: 11 stations on
 the Grand Tokyo Tour (23.8 m in-sector), 0 obstacle hits, 0 barriers, 0 gaps,
@@ -171,6 +171,23 @@ The eleven earlier sectors were re-surveyed after the corner-apron fix and pass
 the regression gate: worst draw delta +2.5% (F13), all structure clean, content
 drops covered by the two named disc removals. All 19 junction corners are paved
 (17 discs, 2 clipped aprons).
+
+Z02 (A01-E06, 30 sectors: 7 highway, 23 backdrop) joins as the northwest
+backdrop belt. All 30 have current sector surveys, void grids, sightline audits,
+map-wide FR-003 evidence and their own `verdict.md`. The zone measures 820
+station samples with 0 obstacle hits, 0 barriers, 0 wheel-line gaps, 0 height
+mismatches, 0 terminal gaps, 0 junction overlaps, 0.00 m sink and 0 off-road;
+8,670/8,670 void rays hit the solid city plate (7,156 at -0.38 m, 1,514 at
+-0.35 m), 0 voids, 0 sinks. The 1,500 sightline stations across 15 sectors
+return 0 visible / 0 clear; the other 15 sectors have no station within 300 m.
+Placement is 1,164/1,164 footprints, 9,036/9,036 solids, 19/19 corner aprons,
+and FR-003 is 9,036/9,036 indexed with 214/214 colliders. The close tunnel
+stills exposed three render defects, fixed at source: floating lamp spheres
+(`9fc0b84`), a wall-joint slit on the C05 curve (`3727ff8`) and a portrait exit
+sign floating off the lining (`cc22e54`). No collider changed. Regression
+`compare` is overall PASS for 75 sectors; the stitch is 120 seams x
+18,600/18,600 rays with 0 voids and 0 sinks. Heaviest Z02 views are D06 street
+405 / 496,172 and D05 road-2-7656 400 / 521,666, inside the accepted band.
 
 ## Shipped in the placement-integrity pass
 
@@ -504,12 +521,12 @@ The runtime grid stays at 320 m with all 238 sector IDs and the existing
 budgets. `src/world/tokyoZones.js` groups the 204 sectors that were remaining
 at the start of the zone pass into ten contiguous acceptance zones for
 one-boot batch audits; a zone passes only when every member sector passes all
-four gates with its own evidence. Z01 is accepted; 193 sectors remain.
+four gates with its own evidence. Z01 and Z02 are accepted; 163 sectors remain.
 
 | Zone | Rectangle | Remaining | Active | Water | Backdrop | Role |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | Z01 | J7-L10 | 0 | 0 | 0 | 0 | ACCEPTED 2026-12-04: 11 sectors, 71-seam stitch |
-| Z02 | A1-E6 | 30 | 7 | 0 | 23 | northwest backdrop belt |
+| Z02 | A1-E6 | 30 | 7 | 0 | 23 | ACCEPTED 2026-12-04: 30 sectors, 120-seam stitch |
 | Z03 | F1-I6 | 24 | 11 | 0 | 13 | north central active belt |
 | Z04 | J1-L6 | 18 | 4 | 0 | 14 | northeast backdrop belt |
 | Z05 | M1-N6 | 12 | 7 | 0 | 5 | east waterfront approach |

@@ -1,0 +1,396 @@
+{
+  "sector": "D04",
+  "quality": "High",
+  "size": [
+    1280,
+    720
+  ],
+  "generated": "2026-12-04T16:02:42.424Z",
+  "record": {
+    "index": 45,
+    "id": "D04",
+    "col": 3,
+    "row": 3,
+    "role": "highway",
+    "district": "expressway",
+    "priority": "P1",
+    "active": true,
+    "water": false,
+    "parkade": false,
+    "bounds": {
+      "minX": 0,
+      "minZ": -2560,
+      "maxX": 320,
+      "maxZ": -2240
+    },
+    "center": {
+      "x": 160,
+      "z": -2400
+    },
+    "roads": [
+      {
+        "id": 2,
+        "name": "Metropolitan Expressway",
+        "metres": 363.73,
+        "spans": [
+          [
+            7117.5,
+            7477.9
+          ]
+        ],
+        "yMin": -9,
+        "yMax": -9
+      }
+    ],
+    "roadMetres": 363.73,
+    "strata": [
+      "U2"
+    ],
+    "routes": [
+      "express",
+      "underground"
+    ],
+    "landmarks": [
+      {
+        "kind": "tunnel",
+        "name": "Underground Echo tunnel",
+        "road": 2,
+        "station": 7400
+      }
+    ],
+    "activities": [],
+    "parkadeFloors": [],
+    "budget": {
+      "draws": 12,
+      "tris": 55000,
+      "l1Draws": 4,
+      "l2Draws": 1
+    },
+    "status": "raw"
+  },
+  "anchors": [
+    {
+      "kind": "landmark",
+      "road": 2,
+      "station": 7400,
+      "name": "Underground Echo tunnel",
+      "x": 136.2,
+      "z": -2319.84,
+      "sector": "D04"
+    }
+  ],
+  "landmarks": [
+    {
+      "kind": "tunnel",
+      "name": "Underground Echo tunnel",
+      "road": 2,
+      "station": 7400,
+      "x": 136.2,
+      "y": -9,
+      "z": -2319.84,
+      "at": "D04",
+      "nearestJunction": null
+    }
+  ],
+  "scramble": {
+    "x": 0.07,
+    "y": 0,
+    "z": -0.04,
+    "at": "D11",
+    "nearestJunction": null
+  },
+  "junctions": [],
+  "audit": {
+    "sector": "D04",
+    "instances": 1307,
+    "solids": 0,
+    "crossingSolids": 0,
+    "glows": 15,
+    "slots": 0,
+    "stops": 0,
+    "drift": 0
+  },
+  "placement": {
+    "registered": 1164,
+    "registeredPhysical": 1164,
+    "registeredCollidable": 214,
+    "physicalCount": 9036,
+    "solidCount": 9036,
+    "skippedKiosks": 0,
+    "cornerAprons": 19,
+    "corners": 19,
+    "aprons": [
+      {
+        "x": 649.6565569136774,
+        "z": -812.51858099827,
+        "y": 0.155
+      },
+      {
+        "x": 671.5487248807814,
+        "z": -812.5948973189152,
+        "y": 0.155
+      },
+      {
+        "x": 643.9761164415119,
+        "z": -833.6610841263973,
+        "y": 0.155
+      },
+      {
+        "x": 665.8682844086159,
+        "z": -833.7374004470425,
+        "y": 0.155
+      },
+      {
+        "x": 1374.6148547825685,
+        "z": 447.01887523179107,
+        "y": 0.155
+      },
+      {
+        "x": 967.4777013078119,
+        "z": 524.8904447816794,
+        "y": 0.155
+      },
+      {
+        "x": 955.0841574094025,
+        "z": 542.6527800988474,
+        "y": 0.155
+      },
+      {
+        "x": 934.8870812142019,
+        "z": 500.05212268281673,
+        "y": 0.155
+      },
+      {
+        "x": 921.3535842654522,
+        "z": 516.9806594780689,
+        "y": 0.155
+      },
+      {
+        "x": -236.97499094732035,
+        "z": -182.1944347077702,
+        "y": 0.155
+      },
+      {
+        "x": -207.923774814616,
+        "z": -172.08278300747662,
+        "y": 0.155
+      },
+      {
+        "x": -266.443559917493,
+        "z": -173.37275109593475,
+        "y": 0.155
+      },
+      {
+        "x": -237.3923437847887,
+        "z": -163.26109939564117,
+        "y": 0.155
+      },
+      {
+        "x": -603.7650335840005,
+        "z": 32.13709808783368,
+        "y": 0.155
+      },
+      {
+        "x": -584.3961628463801,
+        "z": 26.437063525733308,
+        "y": 0.155
+      },
+      {
+        "x": 2091.042327717035,
+        "z": 793.5870779015047,
+        "y": 0.155
+      },
+      {
+        "x": 2113.1503987580927,
+        "z": 786.3890564031894,
+        "y": 0.155
+      }
+    ],
+    "roadIntrusions": 0,
+    "sectorIntrusions": 0,
+    "records": []
+  },
+  "content": {
+    "shapes": {
+      "box": {
+        "triangles": 12,
+        "geometry": "BoxGeometry"
+      },
+      "round": {
+        "triangles": 48,
+        "geometry": "CylinderGeometry"
+      },
+      "lamp": {
+        "triangles": 80,
+        "geometry": "SphereGeometry"
+      },
+      "plane": {
+        "triangles": 2,
+        "geometry": "PlaneGeometry"
+      },
+      "wheel": {
+        "triangles": 56,
+        "geometry": "CylinderGeometry"
+      },
+      "body": {
+        "triangles": 44,
+        "geometry": "BufferGeometry"
+      },
+      "coupe": {
+        "triangles": 28,
+        "geometry": "BufferGeometry"
+      },
+      "hatch": {
+        "triangles": 28,
+        "geometry": "BufferGeometry"
+      }
+    },
+    "tiles": {
+      "count": 6,
+      "meshes": 22,
+      "triangles": 8400,
+      "sharedTiles": 5,
+      "materials": {
+        "city:19dbcee6:PlaneGeometry": {
+          "meshes": 6,
+          "triangles": 3408,
+          "instances": 1704
+        },
+        "city:19dbcee6:BoxGeometry": {
+          "meshes": 4,
+          "triangles": 2364,
+          "instances": 197
+        },
+        "city:7e70b2aa:BoxGeometry": {
+          "meshes": 4,
+          "triangles": 2436,
+          "instances": 203
+        },
+        "city:321c3c68:BoxGeometry": {
+          "meshes": 4,
+          "triangles": 132,
+          "instances": 11
+        },
+        "city:b8711634:BoxGeometry": {
+          "meshes": 4,
+          "triangles": 60,
+          "instances": 5
+        }
+      },
+      "skipped": []
+    },
+    "roads": {
+      "meshes": 444,
+      "triangles": 433302,
+      "names": [
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector"
+      ]
+    }
+  },
+  "probes": [
+    {
+      "roadId": 2,
+      "name": "Metropolitan Expressway",
+      "samples": 181,
+      "inSector": 181,
+      "clearance": [],
+      "height": [],
+      "owner": 0,
+      "ownerSamples": [],
+      "surface": [],
+      "offRoad": 0,
+      "sinkMax": 0,
+      "barrier": [],
+      "edgeGap": [],
+      "surfaceMismatches": 0
+    }
+  ],
+  "terminals": [],
+  "slots": [],
+  "barriers": [
+    {
+      "roadId": 2,
+      "name": "Metropolitan Expressway",
+      "samples": 91,
+      "halfWidth": 8.5,
+      "railInset": null,
+      "edgeMin": 9.55,
+      "edgeMax": 9.55,
+      "openings": 0,
+      "misses": []
+    }
+  ],
+  "views": [
+    {
+      "name": "top",
+      "file": "top.jpg",
+      "calls": 99,
+      "triangles": 219494
+    },
+    {
+      "name": "clay",
+      "file": "clay.jpg",
+      "calls": 97,
+      "triangles": 218742
+    },
+    {
+      "name": "plan",
+      "file": "plan.jpg",
+      "calls": 99,
+      "triangles": 219494
+    },
+    {
+      "name": "overview",
+      "file": "overview.jpg",
+      "calls": 65,
+      "triangles": 199616
+    },
+    {
+      "name": "road-2-7298",
+      "file": "road-2-7298.jpg",
+      "calls": 248,
+      "triangles": 358438
+    },
+    {
+      "name": "landmark-2-7400",
+      "file": "landmark-2-7400.jpg",
+      "calls": 352,
+      "triangles": 464020
+    },
+    {
+      "name": "street-forward",
+      "file": "street-forward.jpg",
+      "calls": 231,
+      "triangles": 341266
+    },
+    {
+      "name": "street-back",
+      "file": "street-back.jpg",
+      "calls": 104,
+      "triangles": 227080
+    },
+    {
+      "name": "street-left",
+      "file": "street-left.jpg",
+      "calls": 307,
+      "triangles": 466976
+    },
+    {
+      "name": "street-right",
+      "file": "street-right.jpg",
+      "calls": 32,
+      "triangles": 184548
+    }
+  ]
+}

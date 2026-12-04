@@ -45,6 +45,14 @@ against. Treat it as read-only during Phase 1.
   `survey.json` files. The file now holds 45 rows; the 34 pre-existing rows
   are byte-identical. No accepted row was re-derived or re-baselined, and no
   `src/` change was made for Z01 (acceptance build HEAD `0688652`).
+- **Z02 rows added additively (2026-12-04).** The 30 Z02 members (A01-E06)
+  were appended to `accepted-baseline.json` with `REGRESSION_MODE=accept` from
+  their current `survey.json` files. The file now holds 75 rows; the 45
+  pre-existing rows are byte-identical. The Z02 rows were frozen before the
+  three tunnel-render fixes (`9fc0b84`, `3727ff8`, `cc22e54`); the post-fix
+  `REGRESSION_MODE=compare` run passes the +/-5% top/overview gate and the
+  three fixes add or remove no collider. No accepted row was re-derived or
+  re-baselined. Acceptance build HEAD is `cc22e54`.
 - **Zone batch vantage is evidence-only.** `zone-survey.cjs` now photographs
   road-less backdrops from the nearest real carriageway instead of a camera
   inside the empty plate, and it no longer deletes the sector-root survey
@@ -52,7 +60,7 @@ against. Treat it as read-only during Phase 1.
   stills, not the batch street pose, so this cannot mask a draw-count
   regression.
 - **Accepted lists extended.** `regression.cjs` and `stitch-probe.cjs` now
-  cover 45 sectors instead of 34. This is an additive list update; the
+  cover 75 sectors instead of 45. This is an additive list update; the
   baseline comparison, gates and seam algorithm are unchanged.
 
 ## Phase 1 measurement hooks

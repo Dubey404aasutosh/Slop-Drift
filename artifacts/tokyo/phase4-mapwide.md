@@ -364,3 +364,45 @@ state:
   real carriageway instead of an unreachable camera inside the empty plate,
   and no longer deletes the sector-root survey stills. Both changes are
   evidence-only and touch no baseline row.
+
+## Z02 addendum (75 sectors)
+
+Z02 (A01-E06, 30 sectors: 7 highway, 23 backdrop) was accepted after every
+member passed its own sector survey, void probe, sightline audit, map-wide
+FR-003 probe and visual review, and each has a `verdict.md`. The integrated
+evidence at the 75-sector state:
+
+- structure: **820** station samples, 0 obstacle hits, 0 in-corridor barriers,
+  0 wheel-line gaps, 0 height mismatches, 0 terminal gates, 0 junction
+  overlaps, 0.00 m max sink, 0 off-road. The seven highway members are the
+  underground road 2 carriageway at y -9 m; the 23 backdrops have no
+  carriageway in-sector.
+- void: **8,670 / 8,670** rays covered (30 x 289), 0 voids, 0 sinks, surface
+  range -0.38 to -0.35 m (7,156 cells on the city floor, 1,514 on the white
+  paving lid). The tunnel ceiling at -2.82 m is never the first hit.
+- placement: **1,164 / 1,164** registered footprints, **9,036 / 9,036**
+  physical solids, **19 / 19** corner aprons, 0 road intrusions, 0 sector
+  intrusions, 0 skipped kiosks.
+- FR-003: **9,036 / 9,036** indexed solids, 8,754 self, 282 masked, **0** no
+  answer, **0** not indexed; **214 / 214** declared colliders answer.
+- sightline: **1,500** stations across the 15 sectors that have any within
+  300 m, **0 visible / 0 clear**; the other 15 sectors have no station in
+  radius. No ray ends in a hole.
+- regression: `REGRESSION_MODE=compare` -> **overall PASS** for 75 sectors.
+  The 30 Z02 rows were appended additively with `REGRESSION_MODE=accept`; the
+  45 frozen rows are byte-identical. The Z02 rows were frozen before the
+  three tunnel fixes; the post-fix compare remains inside the +/-5% gate.
+- stitch: **120 seams x 18,600 / 18,600 rays covered x 0 voids x 0 sinks**
+  (y -1.37 to 111.63). Z02 adds 49 seams to the 71-seam Z01 union; the 71
+  pre-existing seams are unchanged. Stitched plates are
+  **2,403 / 1,296,128** (top) and **3,742 / 1,805,928** (overview).
+- visual: the close tunnel stills exposed three render defects, all fixed at
+  source and re-probed: floating lamp spheres (`9fc0b84`), a wall-joint slit
+  on the C05 curve (`3727ff8`) and a portrait exit sign floating off the
+  lining (`cc22e54`). No collider changed. The 23 backdrops are the solid
+  city-floor / paving-lid treatment; their batch street poses are
+  `sector-interior` documentation views where no above-ground carriageway is
+  within 700 m.
+- performance: heaviest Z02 street view D06 405 / 496,172; heaviest triangle
+  view D05 road-2-7656 400 / 521,666; all stills under 900 calls / 750,000
+  triangles.
