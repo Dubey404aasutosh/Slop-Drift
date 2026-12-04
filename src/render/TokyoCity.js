@@ -836,7 +836,10 @@ export class TokyoCity {
             }
             this.part(mid,0,roadWidth+1.05,2.9,.20,5.4,.24,this.concrete,0x577078);
           }
-          if(s%126===0)this.part(mid,0,-roadWidth-.98,1.65,1.5,2.8,.15,this.sign(13));
+          // Exit signage: the horizontal 512x144 plate belongs on the wall at
+          // barrier height, not as a 2.8 m portrait banner floating 0.2 m off
+          // the lining. Mount it flush in the teal-stripe plane, above the rail.
+          if(s%126===0)this.part(mid,0,-roadWidth-1.19,2.45,2.4,.68,.10,this.sign(13));
         }else if(f.y>1.6){
           this.part(mid,0,0,-.57,span+.25,1.1,2*roadWidth+1.9,this.concrete,0x77808b);
           if(s%45===0){
