@@ -1,0 +1,35 @@
+{
+ "sector": "M05",
+ "stations": 125,
+ "targets": 36,
+ "visiblePoints": 1,
+ "clearPoints": 1,
+ "stationRange": [
+  0,
+  296.3
+ ],
+ "hits": [
+  {
+   "target": {
+    "x": 3067.2,
+    "z": -2052.8
+   },
+   "from": {
+    "road": 2,
+    "s": 2912,
+    "x": 3171.23,
+    "y": 19,
+    "z": -1922.92,
+    "d": 0
+   },
+   "solidBlocked": false
+  }
+ ],
+ "blockerKinds": {
+  "instanced": 3136,
+  "RoadShouldersAndVerges sector": 98,
+  "RoadAsphalt sector": 1152,
+  "RoadMarkings sector": 32
+ },
+ "blockers": 7416
+}
