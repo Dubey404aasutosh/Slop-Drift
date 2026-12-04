@@ -462,3 +462,47 @@ fixes). The integrated evidence at the 117-sector state:
   (`K03 street`), survey max **489 / 599,090** (`K02 street-left`). All
   stills sit under the 900 calls / 750,000 triangles ceiling and inside the
   accepted maxima (top 660/557,266 C11, street-forward 800/684,194 C12).
+
+## Z05 addendum (129 sectors)
+
+Z05 (M01-N06, 12 sectors: 7 active, 5 backdrop) was accepted in the root
+checkout on top of `46cd978`. The integrated evidence at the 129-sector state:
+
+- structure: **843** station samples (M02 87, M03 99, N03 121, N04 160, M05
+  74, N05 87, M06 215; 0 in the 5 backdrops) and **424** raised barrier
+  samples on the Metropolitan Expressway (road 2, flat at y 19.00, 1,703.2 m
+  in-sector). 0 obstacle hits, 0 in-corridor barriers, 0 wheel-line gaps, 0
+  height mismatches, 0 terminal gates, 0 junction overlaps, 0.00 m max sink,
+  0 off-road, 0 parking slots, 0 skipped kiosks.
+- void: **3,468 / 3,468** rays (12 x 289), 0 voids, 0 sinks. The five backdrops
+  (M01, N01, N02, M04, N06) land only on the -0.38 m city floor and -0.35 m
+  coarse ground (-0.38 to -0.35 m); the seven highway sectors span -0.38 to
+  107.37 m (M05 roof) over the deck and building roofs. M01/N01 are the
+  intentionally empty map-edge apron rows (289/289 city floor each).
+- placement: **1,164 / 1,164** registered footprints, **9,036 / 9,036**
+  physical solids, **19 / 19** corner aprons, 0 road intrusions, 0 sector
+  intrusions, 0 skipped kiosks.
+- FR-003: **9,036 / 9,036** indexed solids, 8,754 self, 282 masked, **0** no
+  answer, **0** not indexed; **214 / 214** declared colliders answer. Z05 owns
+  254 solids (M02 24, M03 29, N03 39, N04 47, M05 23, N05 25, M06 67); all
+  answer at their own footprint, 0 masked, 0 missed.
+- sightline: **1,227** road stations across 12 sectors, **3 visible / 2 clear**.
+  N03 1/0 (target 3441.6,-2856.0 from road 2 s3552, solidBlocked true), M05 1/1
+  (target 3067.2,-2052.8 from road 2 s2912, the deck/apron road surface),
+  N06 1/1 (target 3224.0,-1678.4 from road 2 s2648, the covered -0.35 m
+  map-edge apron behind the frontage); M01 60/0, N02 72/0, M03 146/0, M04
+  129/0, N04 125/0, N05 115/0, M06 133/0, N01 0/0 (no station within 300 m).
+  Every clear ray lands on a solid road/apron surface; no bare interior block
+  or ground hole.
+- regression: `REGRESSION_MODE=accept` appended 12 rows; `REGRESSION_MODE=compare`
+  -> **overall PASS for 129 sectors**, 0 removed. The 117 pre-existing rows are
+  byte-identical and every Z05 row is at 0.0% drift.
+- stitch: **224 seams x 34,720/34,720 covered, 0 voids, 0 sinks** (22 new: 16
+  internal + 6 west to L01-L06; the 2 south seams to Z08 M07/N07 are deferred
+  until Z08 is accepted). Stitched plates 2,403 / 1,296,128 top and 3,742 /
+  1,805,928 overview.
+- performance: batch max **286 / 284,874** (M06 overview) calls and **229 /
+  352,906** (M04 street) triangles; survey max **550 / 576,040** (M06
+  street-back); sightline edge max **546 / 592,246** (M05 edge-n). All stills
+  sit under the 900 calls / 750,000 triangles ceiling and inside the accepted
+  maxima (top 660/557,266 C11, street-forward 800/684,194 C12).

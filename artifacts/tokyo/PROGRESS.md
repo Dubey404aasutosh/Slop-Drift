@@ -13,7 +13,7 @@ removed globally, so this file is the source of truth for what has actually ship
 
 ## Accepted sectors (verdicts in `artifacts/tokyo/sectors/<ID>/verdict.md`)
 
-C10, C11, D11, D12, C12, D10, D09, C09, C08, E09, E10, E12, F12, F13, G13, H13, F11, F10, G11, G12, H12, H11, E11, G10, G09, H10, F09, H09, H08, H07, I08, I09, I07, J07, K07, L07, J08, K08, L08, J09, K09, L09, J10, K10, L10, A01, B01, C01, D01, E01, A02, B02, C02, D02, E02, A03, B03, C03, D03, E03, A04, B04, C04, D04, E04, A05, B05, C05, D05, E05, A06, B06, C06, D06, E06, F01, G01, H01, I01, F02, G02, H02, I02, F03, G03, H03, I03, F04, G04, H04, I04, F05, G05, H05, I05, F06, G06, H06, I06, J01, K01, L01, J02, K02, L02, J03, K03, L03, J04, K04, L04, J05, K05, L05, J06, K06, L06 - 117 sectors (61 active + 56 backdrop; the backdrop set is the previously listed 29 plus 27 Z03/Z04 members).
+C10, C11, D11, D12, C12, D10, D09, C09, C08, E09, E10, E12, F12, F13, G13, H13, F11, F10, G11, G12, H12, H11, E11, G10, G09, H10, F09, H09, H08, H07, I08, I09, I07, J07, K07, L07, J08, K08, L08, J09, K09, L09, J10, K10, L10, A01, B01, C01, D01, E01, A02, B02, C02, D02, E02, A03, B03, C03, D03, E03, A04, B04, C04, D04, E04, A05, B05, C05, D05, E05, A06, B06, C06, D06, E06, F01, G01, H01, I01, F02, G02, H02, I02, F03, G03, H03, I03, F04, G04, H04, I04, F05, G05, H05, I05, F06, G06, H06, I06, J01, K01, L01, J02, K02, L02, J03, K03, L03, J04, K04, L04, J05, K05, L05, J06, K06, L06, M01, N01, M02, N02, M03, N03, M04, N04, M05, N05, M06, N06 - 129 sectors (68 active + 61 backdrop; the backdrop set is the previously listed 56 plus 5 Z05 members).
 
 F11 joins the set as the north rim of the accepted F12 frontage: 11 stations on
 the Grand Tokyo Tour (23.8 m in-sector), 0 obstacle hits, 0 barriers, 0 gaps,
@@ -201,6 +201,20 @@ tunnel fixes: the flush luminaires and exit plates add 6 instances / 6 glows to
 F02 and 4 / 4 to G02, and F02's sightline drops from 26v/25c to 25v/24c (one
 ray now stops on a fitting); G02 stays 35v/28c. No collider or road geometry
 changed. The 117-sector stitch is recorded in `stitch-probe.md`.
+
+Z05 (M01-N06, 12 sectors: 7 active, 5 backdrop) joins as the east waterfront
+approach. All 12 have current sector surveys, void grids, sightline audits,
+map-wide FR-003 evidence and their own `verdict.md`. Z05 measures 843 station
+samples on the Metropolitan Expressway (road 2, flat at y 19.00, 1,703.2 m
+in-sector), 424 raised barrier samples, 3,468/3,468 void rays, 0 voids, 0 sinks,
+254/254 owned solids, and 1,227 sightline stations with 3 visible / 2 clear.
+The five backdrops (M01, N01, N02, M04, N06) land only on the -0.38 m `Tokyo
+city floor` and -0.35 m coarse ground; M01/N01 are the intentionally empty
+map-edge apron rows. The clear points are the M05 deck/apron road surface and
+the N06 covered -0.35 m map-edge apron; the N03 visible point is solid-blocked
+at wheel height. Heaviest views are M06 street-back 550/576,040 and M05 edge-n
+546/592,246, both inside 900/750,000. The 129-sector regression `compare` is
+overall PASS (117 -> 129, 0 removed). No `src/` change.
 
 ## Shipped in the placement-integrity pass
 
@@ -533,7 +547,15 @@ records the exact `top` and `overview` poses.
   1,296,128 top and 3,742 / 1,805,928 overview, recorded in
   `stitch-probe.md`). F02/G02 were re-probed at `cc22e54` after the render-only
   tunnel fixes; no collider or road change.
-- Beyond that: the remaining 121 sectors (55 active, 54 backdrop, 12 water)
+- Z05 is accepted as the east waterfront approach: M01, N01, M02, N02, M03,
+  N03, M04, N04, M05, N05, M06, N06 (7 active, 5 backdrop). 843 station
+  samples, 424 barrier samples, 3,468/3,468 void rays, 0 voids / 0 sinks,
+  254/254 owned solids, 1,227 sightline stations (3 visible / 2 clear). The
+  129-sector regression `compare` is overall PASS (117 -> 129, 0 removed);
+  the Z05 seam stitch is 224 seams x 34,720/34,720 covered, 0 voids, 0 sinks
+  (22 new: 16 internal + 6 west; 2 south deferred to Z08) and is recorded in
+  `stitch-probe.md`. No `src/` change.
+- Beyond that: the remaining 109 sectors (48 active, 49 backdrop, 12 water)
   still need individual passes, zone by zone.
 
 ## Ten acceptance zones (batching layer, not a runtime change)
@@ -542,14 +564,15 @@ The runtime grid stays at 320 m with all 238 sector IDs and the existing
 budgets. `src/world/tokyoZones.js` groups the 204 sectors that were remaining
 at the start of the zone pass into ten contiguous acceptance zones for
 one-boot batch audits; a zone passes only when every member sector passes all
-four gates with its own evidence. Z01-Z04 are accepted; 121 sectors remain.
+four gates with its own evidence. Z01-Z05 are accepted; 109 sectors remain.
 
 | Zone | Rectangle | Remaining | Active | Water | Backdrop | Role |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | Z01 | J7-L10 | 0 | 0 | 0 | 0 | ACCEPTED 2026-12-04: 11 sectors, 71-seam stitch |
-| Z02 | A1-E6 | 30 | 7 | 0 | 23 | ACCEPTED 2026-12-04: 30 sectors, 120-seam stitch |
-| Z03 | F1-I6 | 0 | 11 | 0 | 13 | ACCEPTED 2026-12-04 (merged 2026-12-05): 24 sectors |
-| Z04 | J1-L6 | 0 | 4 | 0 | 14 | ACCEPTED 2026-12-04 (merged 2026-12-05): 18 sectors || Z05 | M1-N6 | 12 | 7 | 0 | 5 | east waterfront approach |
+| Z02 | A1-E6 | 0 | 0 | 0 | 0 | ACCEPTED 2026-12-04: 30 sectors, 120-seam stitch |
+| Z03 | F1-I6 | 0 | 0 | 0 | 0 | ACCEPTED 2026-12-04 (merged 2026-12-05): 24 sectors |
+| Z04 | J1-L6 | 0 | 0 | 0 | 0 | ACCEPTED 2026-12-04 (merged 2026-12-05): 18 sectors |
+| Z05 | M1-N6 | 0 | 0 | 0 | 0 | ACCEPTED 2026-12-05: 12 sectors, 22-seam stitch |
 | Z06 | A7-G8 + A9-B12 | 21 | 13 | 0 | 8 | west/southwest active ring |
 | Z07 | I10-I12 + J11-L17 | 24 | 13 | 0 | 11 | southeast active belt |
 | Z08 | M7-N17 | 22 | 1 | 12 | 9 | east water/backdrop belt |
@@ -563,5 +586,7 @@ gates, per-sector verdict drafts and a zone rollup. It is now accepted; its
 zone may mark a sector accepted until its own `survey.json`, void grid,
 sightline and solid probe are current. Z03+Z04 add 82 seams to the 120-seam
 Z02 union (202 seams / 31,310 rays / 0 voids / 0 sinks at the 117-sector
-state). The remaining six zones (Z05-Z10) are 3-4 hours each at the approved
-quality bar (backdrop-heavy zones faster), roughly 20-24 hours total.
+state); Z05 adds 22 seams (16 internal + 6 west; the 2 south seams to Z08 are
+deferred), bringing the accepted stitch to 224 seams / 34,720 rays / 0 voids /
+0 sinks. The remaining five zones (Z06-Z10) are 3-4 hours each at the
+approved quality bar (backdrop-heavy zones faster), roughly 15-20 hours total.
