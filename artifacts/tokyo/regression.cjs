@@ -1,4 +1,4 @@
-// Re-gate the 117 accepted sectors after the Z03/Z04 merge (42 added).
+// Re-gate the 138 accepted sectors after accepting Z06 (21 added).
 //
 // Modes (REGRESSION_MODE):
 //   full     snapshot the accepted survey files, re-run every sector survey at
@@ -46,6 +46,8 @@ const SECTORS = [
   'F04', 'G04', 'H04', 'I04', 'F05', 'G05', 'H05', 'I05', 'F06', 'G06', 'H06', 'I06',
   'J01', 'K01', 'L01', 'J02', 'K02', 'L02', 'J03', 'K03', 'L03', 'J04', 'K04', 'L04',
   'J05', 'K05', 'L05', 'J06', 'K06', 'L06',
+  'A07', 'B07', 'C07', 'D07', 'E07', 'F07', 'G07', 'A08', 'B08', 'D08', 'E08', 'F08',
+  'G08', 'A09', 'B09', 'A10', 'B10', 'A11', 'B11', 'A12', 'B12',
 ];
 const TOLERANCE = 0.05;
 const SINK_LIMIT = 0.005; // acceptance is "0.00 m" at two decimals
