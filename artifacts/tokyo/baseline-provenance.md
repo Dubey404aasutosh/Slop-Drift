@@ -39,6 +39,21 @@ against. Treat it as read-only during Phase 1.
   change inherited the 62-degree gameplay base lens and produced false
   regressions (C12 overview rose from 558 to 640 calls). `tests/autopilot.js`
   now pins survey stills to `SURVEY_FOV = 44`; gameplay FOV is untouched.
+- **Z01 rows added additively (2026-12-04).** The 11 Z01 members (K07, L07,
+  J08, K08, L08, J09, K09, L09, J10, K10, L10) were appended to
+  `accepted-baseline.json` with `REGRESSION_MODE=accept` from their current
+  `survey.json` files. The file now holds 45 rows; the 34 pre-existing rows
+  are byte-identical. No accepted row was re-derived or re-baselined, and no
+  `src/` change was made for Z01 (acceptance build HEAD `0688652`).
+- **Zone batch vantage is evidence-only.** `zone-survey.cjs` now photographs
+  road-less backdrops from the nearest real carriageway instead of a camera
+  inside the empty plate, and it no longer deletes the sector-root survey
+  stills. The regression baseline uses `top`/`overview` and the sector survey
+  stills, not the batch street pose, so this cannot mask a draw-count
+  regression.
+- **Accepted lists extended.** `regression.cjs` and `stitch-probe.cjs` now
+  cover 45 sectors instead of 34. This is an additive list update; the
+  baseline comparison, gates and seam algorithm are unchanged.
 
 ## Phase 1 measurement hooks
 

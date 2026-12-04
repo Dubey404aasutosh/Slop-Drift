@@ -13,7 +13,7 @@ removed globally, so this file is the source of truth for what has actually ship
 
 ## Accepted sectors (verdicts in `artifacts/tokyo/sectors/<ID>/verdict.md`)
 
-C10, C11, D11, D12, C12, D10, D09, C09, C08, E09, E10, E12, F12, F13, G13, H13, F11, F10, G11, G12, H12, H11, E11, G10, G09, H10, F09, H09, H08, H07, I08, I09, I07, J07 - thirty-four sectors (32 active + the E11 and H10 backdrops).
+C10, C11, D11, D12, C12, D10, D09, C09, C08, E09, E10, E12, F12, F13, G13, H13, F11, F10, G11, G12, H12, H11, E11, G10, G09, H10, F09, H09, H08, H07, I08, I09, I07, J07, K07, L07, J08, K08, L08, J09, K09, L09, J10, K10, L10 - forty-five sectors (39 active + the E11, H10, L09, J10, K10 and L10 backdrops).
 
 F11 joins the set as the north rim of the accepted F12 frontage: 11 stations on
 the Grand Tokyo Tour (23.8 m in-sector), 0 obstacle hits, 0 barriers, 0 gaps,
@@ -273,6 +273,8 @@ node artifacts/tokyo/sector-survey.cjs <SECTOR>     # High 1280x720, self-contai
 node artifacts/tokyo/apron-clearance.mjs <SECTOR>   # every apron's measured kerb lap
 node artifacts/tokyo/solid-probe.cjs                # FR-003: index + query, map-wide
 node artifacts/tokyo/void-probe.cjs <SECTOR>        # 17x17 downward rays, 19 m inset
+node artifacts/tokyo/sector-sightline.cjs <SECTOR>  # road stations -> floor grid + edge stills
+node artifacts/tokyo/zone-survey.cjs Z01            # one-boot zone batch (triage + contact sheet)
 node artifacts/tokyo/regression.cjs                 # full: snapshot + re-survey + compare
 REGRESSION_MODE=compare node artifacts/tokyo/regression.cjs   # compare only, no render
 REGRESSION_MODE=accept node artifacts/tokyo/regression.cjs    # add a newly accepted sector only
@@ -288,9 +290,9 @@ records the exact `top` and `overview` poses.
 
 ## Still to do
 
-- Phase 1 is complete: thirty-four sectors accepted (32 active + E11 and H10
-  backdrops), all
-  19 junction corners paved, regression gate green, FR-003 and void evidence recorded.
+- Phase 1 is complete: forty-five sectors accepted (39 active + the E11, H10,
+  L09, J10, K10 and L10 backdrops), all 19 junction corners paved, regression
+  gate green, FR-003 and void evidence recorded.
 - Phase 2 is complete (`027c4bc`): luminance-keyed facade emissive, night tiers,
   Tokyo-only exposure 0.66 and preset-driven anisotropy. Evidence in
   `night-quality.md`; the accepted-sector recheck is PASS with unchanged counts.
@@ -481,18 +483,32 @@ records the exact `top` and `overview` poses.
   1,296,128 top and 3,744 / 1,806,600 overview. The provisional J07 baseline
   row was refreshed to the final hairpin build (documented in
   `baseline-provenance.md`); all other frozen rows are unchanged.
-- Beyond that: the remaining 84 active sectors still need individual passes.
+- Z01 is accepted as the first ten-zone batch: K07, L07, J08, K08, L08, J09,
+  K09 (active) and L09, J10, K10, L10 (backdrops). All 11 passed their own
+  sector survey, void probe (289/289 each), sightline and solid probe; the
+  zone measures 1,194 station samples, 328 sector-owned solids, 0 structure /
+  void / placement / FR-003 failures. The sightline clear points are the
+  covered -0.35 m ground plane or the -0.38 m outer apron; the four backdrop
+  members are the accepted `Tokyo city floor` edge treatment, and L10's
+  0-station result is documented (nearest road 525 m, outside the 300 m
+  sampling radius). The 45-sector regression is PASS; the 71-seam stitch is
+  11,005/11,005 covered, 0 voids, 0 sinks; stitched plates 2,403 / 1,296,128
+  top and 3,744 / 1,806,600 overview. Evidence in `zones/Z01/` (contact.jpg,
+  rollup.md, acceptance.md) and each member's `verdict.md`. No `src/` change.
+- Beyond that: the remaining 77 active sectors (193 sectors total: 77 active,
+  104 backdrop, 12 water) still need individual passes, zone by zone.
 
 ## Ten acceptance zones (batching layer, not a runtime change)
 
 The runtime grid stays at 320 m with all 238 sector IDs and the existing
-budgets. `src/world/tokyoZones.js` groups the 204 remaining sectors into ten
-contiguous acceptance zones for one-boot batch audits; a zone passes only
-when every member sector passes all four gates with its own evidence.
+budgets. `src/world/tokyoZones.js` groups the 204 sectors that were remaining
+at the start of the zone pass into ten contiguous acceptance zones for
+one-boot batch audits; a zone passes only when every member sector passes all
+four gates with its own evidence. Z01 is accepted; 193 sectors remain.
 
 | Zone | Rectangle | Remaining | Active | Water | Backdrop | Role |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| Z01 | J7-L10 | 11 | 7 | 0 | 4 | pilot: hairpin/expressway frontier |
+| Z01 | J7-L10 | 0 | 0 | 0 | 0 | ACCEPTED 2026-12-04: 11 sectors, 71-seam stitch |
 | Z02 | A1-E6 | 30 | 7 | 0 | 23 | northwest backdrop belt |
 | Z03 | F1-I6 | 24 | 11 | 0 | 13 | north central active belt |
 | Z04 | J1-L6 | 18 | 4 | 0 | 14 | northeast backdrop belt |
@@ -503,8 +519,11 @@ when every member sector passes all four gates with its own evidence.
 | Z09 | A13-E17 | 25 | 9 | 0 | 16 | southwest backdrop belt |
 | Z10 | F13-I17 | 17 | 12 | 0 | 5 | south central active belt |
 
-The pilot is `Z01` (including the accepted J07 anchor): one browser boot,
+The pilot was `Z01` (including the accepted J07 anchor): one browser boot,
 three stills per sector, contact sheets, automated placement/void/FR-003/perf
-gates, per-sector verdict drafts and a zone rollup. No zone may mark a sector
-accepted until its own `survey.json`, void grid, sightline and solid probe are
-current.
+gates, per-sector verdict drafts and a zone rollup. It is now accepted; its
+`zones/Z01/acceptance.md` records the zone gate and links the 11 verdicts. No
+zone may mark a sector accepted until its own `survey.json`, void grid,
+sightline and solid probe are current. The remaining nine zones are 3-4 hours
+each at the approved quality bar (backdrop-heavy zones faster), roughly 25-30
+hours total.

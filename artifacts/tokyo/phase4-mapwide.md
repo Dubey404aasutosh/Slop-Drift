@@ -333,3 +333,34 @@ re-measured at the 34-sector state:
   deck, and 0 J07-owned interior points. I07's earlier 23 clear points were
   the same apron seen from J07; the re-check is now closed as a deliberate
   backdrop, not a hole.
+
+## Z01 addendum (45 sectors)
+
+Z01 was accepted after the J07 addendum with no `src/` change: the 11 members
+(K07, L07, J08, K08, L08, J09, K09, L09, J10, K10, L10) passed their own
+sector survey, void probe, sightline, solid probe and visual review, and each
+has a `verdict.md`. The integrated evidence was re-measured at the 45-sector
+state:
+
+- regression `compare` -> **overall PASS** for 45 sectors. The 11 new rows
+  were added additively with `REGRESSION_MODE=accept`; the 34 frozen rows are
+  unchanged. The new rows record 1,194 station samples, 328 sector-owned
+  solids and 0 structure / void / placement / FR-003 failures.
+- FR-003: **9,036 / 9,036** indexed solids, 8,754 answer as themselves, 282
+  masked, **0** no answer; **214 / 214** declared colliders answer;
+  `physicalCount === solidCount === 9,036`.
+- stitch: **71 seams x 11,005 / 11,005 rays covered x 0 voids x 0 sinks**
+  (y -1.37 to 111.63). The Z01 block adds 24 seams; the 52 pre-existing seams
+  are unchanged. Stitched plates are **2,403 / 1,296,128** (top) and
+  **3,744 / 1,806,600** (overview); the new block lies outside the fixed
+  frames, so the plate counts do not change.
+- Visual: the Z01 contact sheet and the per-sector road/edge stills read as a
+  lit road over a covered outer apron with the skyline beyond. The four
+  backdrop members (L09/J10/K10/L10) are the accepted `Tokyo city floor`
+  (#232830) edge treatment, solid at -0.38 m. L10's sightline station count is
+  0 because the nearest carriageway is 525 m away, outside the 300 m sampling
+  radius, while its 289/289 void grid is all solid city floor.
+- Harness: `zone-survey.cjs` now shoots road-less backdrops from the nearest
+  real carriageway instead of an unreachable camera inside the empty plate,
+  and no longer deletes the sector-root survey stills. Both changes are
+  evidence-only and touch no baseline row.

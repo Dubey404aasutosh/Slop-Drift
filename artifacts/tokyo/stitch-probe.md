@@ -1,13 +1,13 @@
-# Stitch probe - 34 accepted sectors
+# Stitch probe - 45 accepted sectors
 
-Profile High 1280x720 · 52 seams · 10 m along the seam · offsets 0, -9, 9, -19, 19 m · from y 300 · 2026-12-03T19:45:50.534Z
+Profile High 1280x720 · 71 seams · 10 m along the seam · offsets 0, -9, 9, -19, 19 m · from y 300 · 2026-12-04T10:55:10.139Z
 
 The per-sector void grids stop 19 m short of every edge. This probe walks
 every seam between two accepted sectors at 10 m spacing and casts down at
 0, ±9 and ±19 m across it, so the unprobed boundary band is covered. A cell
 is a void when no visible surface answers; a sink is a top surface below -1.5 m.
 
-**52 seams · 8060 rays · 8060 covered · 0 voids · 0 sinks · y -1.37 … 111.63**
+**71 seams · 11005 rays · 11005 covered · 0 voids · 0 sinks · y -1.37 … 111.63**
 
 Lowest surface: Tokyo Bay sheen (MeshBasicMaterial) at (1440, 329), y -1.37.
 Highest surface: Mesh (MeshStandardMaterial) at (1430, -19), y 111.63.
@@ -66,7 +66,26 @@ The harbour sheen is water and is expected below 0 m; only a surface below the s
 | z @ 320 | H12 / H13 | 9 | 624 | 155 | 155 | 0 | 0 | -1.37 … 0.16 |
 | z @ -960 | I08 / I09 | 7 | 608 | 155 | 155 | 0 | 0 | -0.38 … -0.35 |
 | z @ -1280 | I07 / I08 | 7 | 588 | 155 | 155 | 0 | 0 | -0.35 … -0.35 |
+| x @ 1920 | I08 / J08 | 7 | 582 | 155 | 155 | 0 | 0 | -0.38 … 88.04 |
+| x @ 1920 | I09 / J09 | 6 | 537 | 155 | 155 | 0 | 0 | -0.38 … 81.66 |
 | x @ 1920 | I07 / J07 | 6 | 549 | 155 | 155 | 0 | 0 | -0.38 … 86 |
+| x @ 2240 | J07 / K07 | 6 | 566 | 155 | 155 | 0 | 0 | -0.38 … 79.13 |
+| z @ -1280 | J07 / J08 | 7 | 609 | 155 | 155 | 0 | 0 | -0.35 … 94.92 |
+| x @ 2560 | K07 / L07 | 6 | 553 | 155 | 155 | 0 | 0 | -0.38 … 57.71 |
+| z @ -1280 | K07 / K08 | 7 | 573 | 155 | 155 | 0 | 0 | -0.35 … 75.29 |
+| z @ -1280 | L07 / L08 | 4 | 515 | 155 | 155 | 0 | 0 | -0.38 … -0.35 |
+| x @ 2240 | J08 / K08 | 7 | 578 | 155 | 155 | 0 | 0 | -0.38 … -0.35 |
+| z @ -960 | J08 / J09 | 7 | 581 | 155 | 155 | 0 | 0 | -0.38 … -0.35 |
+| x @ 2560 | K08 / L08 | 5 | 559 | 155 | 155 | 0 | 0 | -0.35 … 67.1 |
+| z @ -960 | K08 / K09 | 8 | 576 | 155 | 155 | 0 | 0 | -0.35 … 77.47 |
+| z @ -960 | L08 / L09 | 3 | 496 | 155 | 155 | 0 | 0 | -0.38 … 27.95 |
+| x @ 2240 | J09 / K09 | 5 | 532 | 155 | 155 | 0 | 0 | -0.38 … 78.3 |
+| z @ -640 | J09 / J10 | 4 | 533 | 155 | 155 | 0 | 0 | -0.38 … -0.38 |
+| x @ 2560 | K09 / L09 | 4 | 505 | 155 | 155 | 0 | 0 | -0.38 … -0.35 |
+| z @ -640 | K09 / K10 | 2 | 481 | 155 | 155 | 0 | 0 | -0.38 … -0.38 |
+| z @ -640 | L09 / L10 | 1 | 449 | 155 | 155 | 0 | 0 | -0.38 … -0.38 |
+| x @ 2240 | J10 / K10 | 0 | 448 | 155 | 155 | 0 | 0 | -0.38 … -0.38 |
+| x @ 2560 | K10 / L10 | 0 | 448 | 155 | 155 | 0 | 0 | -0.38 … -0.38 |
 
 ## Stitched plates
 

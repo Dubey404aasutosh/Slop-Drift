@@ -9,8 +9,10 @@ import {
   zoneProgress,
 } from '../src/world/tokyoZones.js';
 
-// The 34 sectors accepted when the ten-zone plan was frozen. They must not be
-// members of any zone; J07 is only an anchor for the Z01 pilot.
+// The 34 sectors accepted when the ten-zone plan was frozen (historical). They
+// must not be members of any zone; J07 is only an anchor for the Z01 pilot.
+// Z01's 11 members stay in the zone layer after acceptance so the batch record
+// remains reproducible; acceptance is tracked by the baseline and verdicts.
 const ACCEPTED_AT_PLAN = new Set([
   'C08', 'C09', 'C10', 'C11', 'C12', 'D09', 'D10', 'D11', 'D12', 'E09', 'E10', 'E11', 'E12',
   'F09', 'F10', 'F11', 'F12', 'F13', 'G09', 'G10', 'G11', 'G12', 'G13', 'H07', 'H08', 'H09',
@@ -127,4 +129,4 @@ const predicate = zoneProgress('Z01', (id) => id.endsWith('7'));
 assert.equal(predicate.accepted, 2, 'predicate form: K07 and L07 only');
 assert.equal(zoneProgress('nope', new Set()), null);
 
-console.log('Tokyo ten acceptance zones: 238 cells, 34 accepted, 204 grouped across 10 contiguous batches passed.');
+console.log('Tokyo ten acceptance zones: 238 cells, 34 accepted at plan freeze, 204 grouped across 10 contiguous batches passed.');
