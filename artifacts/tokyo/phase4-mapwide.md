@@ -462,3 +462,50 @@ fixes). The integrated evidence at the 117-sector state:
   (`K03 street`), survey max **489 / 599,090** (`K02 street-left`). All
   stills sit under the 900 calls / 750,000 triangles ceiling and inside the
   accepted maxima (top 660/557,266 C11, street-forward 800/684,194 C12).
+
+## Z06 addendum (138 sectors)
+
+Z06 (West and southwest active ring: A07-G08, A09-B12; 21 sectors: 13 active, 8
+backdrop, 0 water) was taken to individual acceptance on `feat/tokyo-z06`
+(base `46cd978`, render-only horizon cull fix at `d332b69`). The integrated
+evidence at the 138-sector state:
+
+- structure: **2,783** road station samples across 13 active sectors (0 in the 8
+  backdrops); **0** obstacle hits, **0** in-corridor barriers, **0** wheel-line
+  gaps, **0** height mismatches, **0** terminal gates, **0.00 m** max sink, **0**
+  off-road, **48** parking slots probed (**0** blocked, max gap 0.00 m). **17**
+  benign at-grade junction overlap samples (**3** in `A11` road 7 s=1685-1689
+  owned by road 1; **14** in `B12` road 6 s=6030-6044 owned by road 1; 0.00 m
+  mismatch, 0.00 m sink).
+- void: **6,069 / 6,069** rays (21 x 289), **0** voids, **0** sinks; surface range
+  **-0.38 to 107.81 m** (`E08` roof), every backdrop ray landing on the -0.38 m
+  city floor or -0.35 m coarse apron.
+- placement & FR-003: **1,164 / 1,164** registered footprints, **19 / 19** corner
+  aprons, **0** road/sector intrusions; **1,285 / 1,285** Z06-owned solids
+  answer in-sector (**1,229** self, **56** masked, **0** missed, **0** not
+  indexed); map-wide `solid-probe.cjs` **9,036 / 9,036** indexed (8,754 self,
+  282 masked, **0** no answer), **214 / 214** declared colliders answering.
+- sightline & visual: **6,116** road stations within 300 m across 21 sectors,
+  **206 visible / 147 clear** across 11 sectors (`D08` 36/36, `E08` 29/28,
+  `F08` 24/5, `G08` 1/1, `A09` 5/2, `B09` 2/2, `A10` 9/8, `B10` 35/23,
+  `A11` 9/7, `B11` 31/21, `B12` 25/14; other 10 sectors 0/0); every clear ray
+  lands cleanly on the covered -0.35/-0.38 m apron, plaza, or road deck with zero
+  holes. All `cc22e54` tunnel finishes verified intact across `E07, A08, B08, E08,
+  A09, A10, A11, B11`, plus `A11` Shinjuku Yokocho gateway and `B12` Shinjuku
+  Backstreets / Lantern Alley.
+- regression & stitch: `REGRESSION_MODE=accept` appended all 21 Z06 rows
+  additively (0 deletions across the 117 frozen baseline entries);
+  `REGRESSION_MODE=compare` -> **overall PASS** for **138 sectors**.
+  `stitch-probe.cjs` measures **250 seams x 38,750 / 38,750 rays covered x 0
+  voids x 0 sinks** (y -1.37 to 111.9 m; +48 Z06-connected seams including
+  `A06-G06` north boundary and `C07/C08`, `B08/C08`, `C08/D08` anchor seams);
+  stitched plates are **2,403 / 1,296,128** (top) and **3,709 / 1,776,732**
+  (overview); `A12-A13` and `B12-B13` defer to Z09.
+- performance: Pre-fix triage exceeded 750k triangles on `B11 street-back`
+  (893 / 770,404) and `A11 street-left` (829 / 750,706) due to unculled
+  444-mesh far-field `RoadView` sector tiles. Commit `d332b69` adds render-only
+  XZ distance culling (`1800 + Math.max(0, pos.y - 40) * 45`) via `RoadView.update`,
+  bringing `B11 street-back` to **704 / 584,544** (Z06 max calls) and `A11 street-left`
+  to **633 / 584,964** (Z06 max survey tris); batch max **553 / 505,906** (`B11 plan-clay`),
+  sightline/edge max **776 / 614,140** (`A10 edge-w` calls) / **582 / 622,616** (`B12 edge-w` tris).
+  All stills sit inside 900 calls / 750,000 triangles with 0 new draw buckets and 0% regression drift.

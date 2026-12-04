@@ -73,6 +73,17 @@ against. Treat it as read-only during Phase 1.
 - **Accepted lists extended.** `regression.cjs` and `stitch-probe.cjs` now
   cover 117 sectors instead of 75. This is an additive list update; the
   baseline comparison, gates and seam algorithm are unchanged.
+- **Z06 rows added additively (2026-12-05).** The 21 Z06 members (`A07`-`G08`,
+  `A09`-`B12`) were appended to `accepted-baseline.json` with
+  `REGRESSION_MODE=accept` from their `d332b69` `survey.json` files. The file
+  now holds 138 rows; all 117 pre-existing rows are byte-identical (0
+  deletions). Render-only `RoadView` split-tile horizon culling (`d332b69`,
+  base `46cd978`) resolved Gate 4 overflows in `A11`/`B11` with zero collider,
+  instance, or draw-bucket changes and passes `REGRESSION_MODE=compare` across
+  all 138 sectors (`accepted-regression.md`).
+- **Accepted lists extended (138 sectors).** `regression.cjs` and
+  `stitch-probe.cjs` now cover all 138 accepted sectors instead of 117; the
+  baseline comparison, ±5% gate, and seam algorithm are unchanged.
 
 ## Phase 1 measurement hooks
 
