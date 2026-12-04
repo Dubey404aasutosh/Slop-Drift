@@ -933,11 +933,24 @@ export class RoadView {
     });
   }
 
+  /**
+   * Cull distant split road-sector tiles when near street level, expanding the
+   * radius automatically for high overview cameras so elevated views stay whole.
+   */
+  update(pos) {
+    if (!this.sectorTiles?.length || !pos) return;
+    const maxD = 1800 + Math.max(0, pos.y - 40) * 45;
+    for (const t of this.sectorTiles) {
+      t.mesh.visible = Math.hypot(t.cx - pos.x, t.cz - pos.z) - t.r <= maxD;
+    }
+  }
+
   dispose() {
     this.clearGates();
     this.jungle?.ropes.dispose();
     this.disposables.forEach((resource) => resource.dispose());
     this.disposables = [];
+    this.sectorTiles = [];
     this.group.removeFromParent();
   }
 }

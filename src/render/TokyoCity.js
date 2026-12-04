@@ -167,8 +167,8 @@ function facadeEmissive(source,office){
 
 
 export class TokyoCity {
-  constructor({world,quality}){
-    this.world=world;this.group=new T.Group();this.group.name='Tokyo After Hours';
+  constructor({world,quality,roads=null}){
+    this.world=world;this.roads=roads;this.group=new T.Group();this.group.name='Tokyo After Hours';
     this.kit=new CityBatch(this.group);this.rand=createRandom(81086);
     this.materials=[];this.textures=[];this.sources=[];this.slots=[];this.solid=[];this.time=0;
     // Match texture filtering to the selected preset instead of paying for 8x
@@ -2223,6 +2223,7 @@ export class TokyoCity {
     }
     this.life.update(dt,pos,this.weather==='Rain',pos.y<-.8||enclosed,!this.competitiveParking,driver);
     this.kit.update(pos,this.radius,enclosed);this.parkKit.update(pos,this.radius,enclosed);
+    this.roads?.update?.(pos);
     if(!this.lastLight || this.lastLight.distanceToSquared(pos)>12){
       if(!this.lastLight)this.lastLight=new T.Vector3();
       this.lastLight.copy(pos);

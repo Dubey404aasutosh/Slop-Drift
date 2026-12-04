@@ -48,12 +48,15 @@ export function finishTokyoRoads(view){
         for(let k=0;k<3;k++){const v=idx[i+k];b.ids.push(v);b.box.expandByPoint(pt.fromBufferAttribute(pos,v));}
       }
     }
+    const tiles=(view.sectorTiles??=[]);
     for(const b of bins.values()){
       const tile=view.track(new T.BufferGeometry());
       for(const [name,attr] of Object.entries(g.attributes))tile.setAttribute(name,attr);
       tile.setIndex(b.ids);tile.boundingBox=b.box;tile.boundingSphere=b.box.getBoundingSphere(new T.Sphere());
       const mat=Array.isArray(obj.material)?obj.material[b.materialIndex]:obj.material;
-      view.addMesh(tile,mat,obj.name+' sector',{cast:obj.userData.baseCastShadow,receive:obj.userData.baseReceiveShadow});
+      const mesh=view.addMesh(tile,mat,obj.name+' sector',{cast:obj.userData.baseCastShadow,receive:obj.userData.baseReceiveShadow});
+      const sp=tile.boundingSphere;
+      tiles.push({mesh,cx:sp.center.x,cz:sp.center.z,r:sp.radius});
     }
     obj.removeFromParent();
   }
