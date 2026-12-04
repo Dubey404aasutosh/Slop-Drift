@@ -846,8 +846,9 @@ function verdictDraft(sector, gate, zone) {
             // surface carriageway. Road 2 runs at y -9 through the north belt;
             // shooting from inside that tunnel produced a wall-and-ceiling
             // frame that says nothing about the backdrop plate above it. Skip
-            // sub-surface stations and let the sector fall back to interior.
-            if (f.y < 1.5) continue;
+            // only true sub-surface stations (the same y < -2 cut the street
+            // builder uses for tunnel lining) and keep surface roads at y 0.
+            if (f.y < -2) continue;
             const d = Math.hypot(f.x - (${cx}), f.z - (${cz}));
             if (d < 45 || d > 700) continue;
             if (!best || d < best.d) best = { roadId: road.id, s, d, y: f.y };
