@@ -26,10 +26,10 @@
   ],
   "audit": {
     "sector": "F02",
-    "instances": 1184,
+    "instances": 1190,
     "solids": 0,
     "crossingSolids": 0,
-    "glows": 6,
+    "glows": 12,
     "slots": 0,
     "stops": 0,
     "drift": 0
@@ -3006,17 +3006,17 @@
     {
       "name": "plan-clay",
       "calls": 67,
-      "triangles": 203212
+      "triangles": 204732
     },
     {
       "name": "overview",
       "calls": 61,
-      "triangles": 198696
+      "triangles": 198072
     },
     {
       "name": "street",
       "calls": 89,
-      "triangles": 222226
+      "triangles": 221442
     }
   ],
   "gates": {
@@ -3073,19 +3073,19 @@
         {
           "name": "plan-clay",
           "calls": 67,
-          "triangles": 203212,
+          "triangles": 204732,
           "over": false
         },
         {
           "name": "overview",
           "calls": 61,
-          "triangles": 198696,
+          "triangles": 198072,
           "over": false
         },
         {
           "name": "street",
           "calls": 89,
-          "triangles": 222226,
+          "triangles": 221442,
           "over": false
         }
       ]
@@ -3094,5 +3094,5 @@
   "status": "candidate",
   "blocked": [],
   "review": false,
-  "elapsedMs": 701
+  "elapsedMs": 2504
 }

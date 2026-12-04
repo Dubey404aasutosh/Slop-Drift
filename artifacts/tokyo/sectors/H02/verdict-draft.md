@@ -1,6 +1,6 @@
 # H02 — verdict draft (Z03 batch)
 
-Generated 2026-12-04T16:12:19.867Z · High 1280x720 · highway, active
+Generated 2026-12-04T18:36:59.331Z · High 1280x720 · highway, active
 
 **CANDIDATE** — batch triage only; not an acceptance verdict.
 
@@ -10,7 +10,7 @@ Generated 2026-12-04T16:12:19.867Z · High 1280x720 · highway, active
 | Void | PASS | 289/289 covered, 0 voids, 0 sinks, y -0.38 … 83.7 |
 | Placement | PASS | 9036 physical = 9036 solids, 1164 registered, 0 sector intrusions |
 | FR-003 | PASS | 35 self, 0 masked, 0 no answer, 0 not indexed of 35 |
-| Perf sanity | OK | plan-clay 240/238788 · overview 196/242152 · street 141/234696 |
+| Perf sanity | OK | plan-clay 240/238836 · overview 195/242040 · street 140/234248 |
 
 ## Stills
 

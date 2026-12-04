@@ -1,6 +1,6 @@
 # Z03 — North central active belt
 
-Batch survey 2026-12-04T16:12:31.990Z · High 1280x720 · 24/24 members
+Batch survey 2026-12-04T18:37:40.213Z · High 1280x720 · 24/24 members
 
 One browser boot. This is triage evidence: a candidate still needs its own sector survey, void probe, sightline, solid probe, visual review and verdict before acceptance.
 
@@ -40,7 +40,7 @@ One browser boot. This is triage evidence: a candidate still needs its own secto
 - placement pass: **24** / 24
 - FR-003 slice pass: **24** / 24 (399 solids)
 - station samples: **1479**
-- wall time in sectors: **17.6 s**
+- wall time in sectors: **58.5 s**
 
 Anchors: none.
 

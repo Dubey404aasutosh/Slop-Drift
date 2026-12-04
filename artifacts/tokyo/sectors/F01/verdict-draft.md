@@ -1,6 +1,6 @@
 # F01 — verdict draft (Z03 batch)
 
-Generated 2026-12-04T16:12:15.581Z · High 1280x720 · backdrop
+Generated 2026-12-04T18:36:44.712Z · High 1280x720 · backdrop
 
 **CANDIDATE** — batch triage only; not an acceptance verdict.
 
@@ -10,7 +10,7 @@ Generated 2026-12-04T16:12:15.581Z · High 1280x720 · backdrop
 | Void | PASS | 289/289 covered, 0 voids, 0 sinks, y -0.38 … -0.35 |
 | Placement | PASS | 9036 physical = 9036 solids, 1164 registered, 0 sector intrusions |
 | FR-003 | PASS | 0 self, 0 masked, 0 no answer, 0 not indexed of 0 |
-| Perf sanity | OK | plan-clay 75/210956 · overview 32/184416 · street 59/197962 |
+| Perf sanity | OK | plan-clay 76/213332 · overview 32/184192 · street 58/197290 |
 
 ## Stills
 

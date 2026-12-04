@@ -53,6 +53,17 @@ against. Treat it as read-only during Phase 1.
   `REGRESSION_MODE=compare` run passes the +/-5% top/overview gate and the
   three fixes add or remove no collider. No accepted row was re-derived or
   re-baselined. Acceptance build HEAD is `cc22e54`.
+- **Z03/Z04 rows added additively (2026-12-04/05).** The 42 Z03/Z04 members
+  (F01-I06, J01-L06) were appended to `accepted-baseline.json` with
+  `REGRESSION_MODE=accept` from their current `survey.json` files. The file now
+  holds 117 rows; the 75 pre-existing rows are byte-identical. The Z03/Z04 rows
+  are the acceptance evidence: 22 Z03 members and all 18 Z04 members at
+  `8a32e14`, plus the two Z03 tunnel sectors `F02`/`G02` re-probed at
+  `cc22e54` after the render-only tunnel fixes (`9fc0b84`, `3727ff8`,
+  `cc22e54`). The post-merge `REGRESSION_MODE=compare` run passes the +/-5%
+  top/overview gate and the structure/content/FR-003 checks. No accepted row
+  was re-derived or re-baselined. Acceptance build HEAD is `cc22e54`; merge
+  commits are `9f1ce81` (Z03) and `b9bcf92` (Z04).
 - **Zone batch vantage is evidence-only.** `zone-survey.cjs` now photographs
   road-less backdrops from the nearest real carriageway instead of a camera
   inside the empty plate, and it no longer deletes the sector-root survey
@@ -60,7 +71,7 @@ against. Treat it as read-only during Phase 1.
   stills, not the batch street pose, so this cannot mask a draw-count
   regression.
 - **Accepted lists extended.** `regression.cjs` and `stitch-probe.cjs` now
-  cover 75 sectors instead of 45. This is an additive list update; the
+  cover 117 sectors instead of 75. This is an additive list update; the
   baseline comparison, gates and seam algorithm are unchanged.
 
 ## Phase 1 measurement hooks

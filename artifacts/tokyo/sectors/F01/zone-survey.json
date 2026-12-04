@@ -2963,18 +2963,18 @@
   "views": [
     {
       "name": "plan-clay",
-      "calls": 75,
-      "triangles": 210956
+      "calls": 76,
+      "triangles": 213332
     },
     {
       "name": "overview",
       "calls": 32,
-      "triangles": 184416
+      "triangles": 184192
     },
     {
       "name": "street",
-      "calls": 59,
-      "triangles": 197962
+      "calls": 58,
+      "triangles": 197290
     }
   ],
   "gates": {
@@ -3030,20 +3030,20 @@
       "views": [
         {
           "name": "plan-clay",
-          "calls": 75,
-          "triangles": 210956,
+          "calls": 76,
+          "triangles": 213332,
           "over": false
         },
         {
           "name": "overview",
           "calls": 32,
-          "triangles": 184416,
+          "triangles": 184192,
           "over": false
         },
         {
           "name": "street",
-          "calls": 59,
-          "triangles": 197962,
+          "calls": 58,
+          "triangles": 197290,
           "over": false
         }
       ]
@@ -3052,5 +3052,5 @@
   "status": "candidate",
   "blocked": [],
   "review": false,
-  "elapsedMs": 1362
+  "elapsedMs": 3501
 }

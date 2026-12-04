@@ -12,7 +12,7 @@
     ],
     "anchors": []
   },
-  "generated": "2026-12-04T16:12:31.983Z",
+  "generated": "2026-12-04T18:37:40.197Z",
   "quality": "High",
   "size": [
     1280,
@@ -75,7 +75,7 @@
     "sinks": 0,
     "stationSamples": 1479,
     "fr003Solids": 399,
-    "elapsedMs": 17585
+    "elapsedMs": 58486
   },
   "sectors": [
     {
@@ -3043,18 +3043,18 @@
       "views": [
         {
           "name": "plan-clay",
-          "calls": 75,
-          "triangles": 210956
+          "calls": 76,
+          "triangles": 213332
         },
         {
           "name": "overview",
           "calls": 32,
-          "triangles": 184416
+          "triangles": 184192
         },
         {
           "name": "street",
-          "calls": 59,
-          "triangles": 197962
+          "calls": 58,
+          "triangles": 197290
         }
       ],
       "gates": {
@@ -3110,20 +3110,20 @@
           "views": [
             {
               "name": "plan-clay",
-              "calls": 75,
-              "triangles": 210956,
+              "calls": 76,
+              "triangles": 213332,
               "over": false
             },
             {
               "name": "overview",
               "calls": 32,
-              "triangles": 184416,
+              "triangles": 184192,
               "over": false
             },
             {
               "name": "street",
-              "calls": 59,
-              "triangles": 197962,
+              "calls": 58,
+              "triangles": 197290,
               "over": false
             }
           ]
@@ -3132,7 +3132,7 @@
       "status": "candidate",
       "blocked": [],
       "review": false,
-      "elapsedMs": 1362
+      "elapsedMs": 3501
     },
     {
       "id": "G01",
@@ -6100,17 +6100,17 @@
         {
           "name": "plan-clay",
           "calls": 119,
-          "triangles": 212062
+          "triangles": 212182
         },
         {
           "name": "overview",
-          "calls": 60,
-          "triangles": 203800
+          "calls": 59,
+          "triangles": 203760
         },
         {
           "name": "street",
           "calls": 36,
-          "triangles": 184982
+          "triangles": 185030
         }
       ],
       "gates": {
@@ -6167,19 +6167,19 @@
             {
               "name": "plan-clay",
               "calls": 119,
-              "triangles": 212062,
+              "triangles": 212182,
               "over": false
             },
             {
               "name": "overview",
-              "calls": 60,
-              "triangles": 203800,
+              "calls": 59,
+              "triangles": 203760,
               "over": false
             },
             {
               "name": "street",
               "calls": 36,
-              "triangles": 184982,
+              "triangles": 185030,
               "over": false
             }
           ]
@@ -6188,7 +6188,7 @@
       "status": "candidate",
       "blocked": [],
       "review": false,
-      "elapsedMs": 637
+      "elapsedMs": 2255
     },
     {
       "id": "H01",
@@ -9198,17 +9198,17 @@
         {
           "name": "plan-clay",
           "calls": 194,
-          "triangles": 223484
+          "triangles": 223532
         },
         {
           "name": "overview",
           "calls": 151,
-          "triangles": 222174
+          "triangles": 222222
         },
         {
           "name": "street",
-          "calls": 177,
-          "triangles": 239148
+          "calls": 176,
+          "triangles": 238924
         }
       ],
       "gates": {
@@ -9265,19 +9265,19 @@
             {
               "name": "plan-clay",
               "calls": 194,
-              "triangles": 223484,
+              "triangles": 223532,
               "over": false
             },
             {
               "name": "overview",
               "calls": 151,
-              "triangles": 222174,
+              "triangles": 222222,
               "over": false
             },
             {
               "name": "street",
-              "calls": 177,
-              "triangles": 239148,
+              "calls": 176,
+              "triangles": 238924,
               "over": false
             }
           ]
@@ -9286,7 +9286,7 @@
       "status": "candidate",
       "blocked": [],
       "review": false,
-      "elapsedMs": 810
+      "elapsedMs": 2359
     },
     {
       "id": "I01",
@@ -12345,8 +12345,8 @@
         },
         {
           "name": "street",
-          "calls": 247,
-          "triangles": 270070
+          "calls": 246,
+          "triangles": 269958
         }
       ],
       "gates": {
@@ -12414,8 +12414,8 @@
             },
             {
               "name": "street",
-              "calls": 247,
-              "triangles": 270070,
+              "calls": 246,
+              "triangles": 269958,
               "over": false
             }
           ]
@@ -12424,7 +12424,7 @@
       "status": "candidate",
       "blocked": [],
       "review": false,
-      "elapsedMs": 747
+      "elapsedMs": 2629
     },
     {
       "id": "F02",
@@ -12454,10 +12454,10 @@
       ],
       "audit": {
         "sector": "F02",
-        "instances": 1184,
+        "instances": 1190,
         "solids": 0,
         "crossingSolids": 0,
-        "glows": 6,
+        "glows": 12,
         "slots": 0,
         "stops": 0,
         "drift": 0
@@ -15434,17 +15434,17 @@
         {
           "name": "plan-clay",
           "calls": 67,
-          "triangles": 203212
+          "triangles": 204732
         },
         {
           "name": "overview",
           "calls": 61,
-          "triangles": 198696
+          "triangles": 198072
         },
         {
           "name": "street",
           "calls": 89,
-          "triangles": 222226
+          "triangles": 221442
         }
       ],
       "gates": {
@@ -15501,19 +15501,19 @@
             {
               "name": "plan-clay",
               "calls": 67,
-              "triangles": 203212,
+              "triangles": 204732,
               "over": false
             },
             {
               "name": "overview",
               "calls": 61,
-              "triangles": 198696,
+              "triangles": 198072,
               "over": false
             },
             {
               "name": "street",
               "calls": 89,
-              "triangles": 222226,
+              "triangles": 221442,
               "over": false
             }
           ]
@@ -15522,7 +15522,7 @@
       "status": "candidate",
       "blocked": [],
       "review": false,
-      "elapsedMs": 701
+      "elapsedMs": 2504
     },
     {
       "id": "G02",
@@ -15552,10 +15552,10 @@
       ],
       "audit": {
         "sector": "G02",
-        "instances": 1307,
+        "instances": 1311,
         "solids": 37,
         "crossingSolids": 11,
-        "glows": 23,
+        "glows": 27,
         "slots": 0,
         "stops": 0,
         "drift": 0
@@ -18531,18 +18531,18 @@
       "views": [
         {
           "name": "plan-clay",
-          "calls": 132,
-          "triangles": 215248
+          "calls": 131,
+          "triangles": 214800
         },
         {
           "name": "overview",
-          "calls": 115,
-          "triangles": 213452
+          "calls": 114,
+          "triangles": 213004
         },
         {
           "name": "street",
           "calls": 72,
-          "triangles": 209392
+          "triangles": 210976
         }
       ],
       "gates": {
@@ -18598,20 +18598,20 @@
           "views": [
             {
               "name": "plan-clay",
-              "calls": 132,
-              "triangles": 215248,
+              "calls": 131,
+              "triangles": 214800,
               "over": false
             },
             {
               "name": "overview",
-              "calls": 115,
-              "triangles": 213452,
+              "calls": 114,
+              "triangles": 213004,
               "over": false
             },
             {
               "name": "street",
               "calls": 72,
-              "triangles": 209392,
+              "triangles": 210976,
               "over": false
             }
           ]
@@ -18620,7 +18620,7 @@
       "status": "candidate",
       "blocked": [],
       "review": false,
-      "elapsedMs": 692
+      "elapsedMs": 2188
     },
     {
       "id": "H02",
@@ -21631,17 +21631,17 @@
         {
           "name": "plan-clay",
           "calls": 240,
-          "triangles": 238788
+          "triangles": 238836
         },
         {
           "name": "overview",
-          "calls": 196,
-          "triangles": 242152
+          "calls": 195,
+          "triangles": 242040
         },
         {
           "name": "street",
-          "calls": 141,
-          "triangles": 234696
+          "calls": 140,
+          "triangles": 234248
         }
       ],
       "gates": {
@@ -21698,19 +21698,19 @@
             {
               "name": "plan-clay",
               "calls": 240,
-              "triangles": 238788,
+              "triangles": 238836,
               "over": false
             },
             {
               "name": "overview",
-              "calls": 196,
-              "triangles": 242152,
+              "calls": 195,
+              "triangles": 242040,
               "over": false
             },
             {
               "name": "street",
-              "calls": 141,
-              "triangles": 234696,
+              "calls": 140,
+              "triangles": 234248,
               "over": false
             }
           ]
@@ -21719,7 +21719,7 @@
       "status": "candidate",
       "blocked": [],
       "review": false,
-      "elapsedMs": 700
+      "elapsedMs": 2611
     },
     {
       "id": "I02",
@@ -24818,7 +24818,7 @@
       "status": "candidate",
       "blocked": [],
       "review": false,
-      "elapsedMs": 813
+      "elapsedMs": 2580
     },
     {
       "id": "F03",
@@ -27786,17 +27786,17 @@
         {
           "name": "plan-clay",
           "calls": 47,
-          "triangles": 194250
+          "triangles": 193962
         },
         {
           "name": "overview",
           "calls": 61,
-          "triangles": 199740
+          "triangles": 199316
         },
         {
           "name": "street",
           "calls": 302,
-          "triangles": 418858
+          "triangles": 418482
         }
       ],
       "gates": {
@@ -27853,19 +27853,19 @@
             {
               "name": "plan-clay",
               "calls": 47,
-              "triangles": 194250,
+              "triangles": 193962,
               "over": false
             },
             {
               "name": "overview",
               "calls": 61,
-              "triangles": 199740,
+              "triangles": 199316,
               "over": false
             },
             {
               "name": "street",
               "calls": 302,
-              "triangles": 418858,
+              "triangles": 418482,
               "over": false
             }
           ]
@@ -27874,7 +27874,7 @@
       "status": "candidate",
       "blocked": [],
       "review": false,
-      "elapsedMs": 723
+      "elapsedMs": 2180
     },
     {
       "id": "G03",
@@ -30843,7 +30843,7 @@
         {
           "name": "street",
           "calls": 451,
-          "triangles": 583118
+          "triangles": 583166
         }
       ],
       "gates": {
@@ -30912,7 +30912,7 @@
             {
               "name": "street",
               "calls": 451,
-              "triangles": 583118,
+              "triangles": 583166,
               "over": false
             }
           ]
@@ -30921,7 +30921,7 @@
       "status": "candidate",
       "blocked": [],
       "review": false,
-      "elapsedMs": 775
+      "elapsedMs": 2136
     },
     {
       "id": "H03",
@@ -33977,7 +33977,7 @@
       "status": "candidate",
       "blocked": [],
       "review": false,
-      "elapsedMs": 657
+      "elapsedMs": 2266
     },
     {
       "id": "I03",
@@ -37075,7 +37075,7 @@
       "status": "candidate",
       "blocked": [],
       "review": false,
-      "elapsedMs": 769
+      "elapsedMs": 2387
     },
     {
       "id": "F04",
@@ -40043,7 +40043,7 @@
         {
           "name": "street",
           "calls": 51,
-          "triangles": 196490
+          "triangles": 196266
         }
       ],
       "gates": {
@@ -40112,7 +40112,7 @@
             {
               "name": "street",
               "calls": 51,
-              "triangles": 196490,
+              "triangles": 196266,
               "over": false
             }
           ]
@@ -40121,7 +40121,7 @@
       "status": "candidate",
       "blocked": [],
       "review": false,
-      "elapsedMs": 788
+      "elapsedMs": 2294
     },
     {
       "id": "G04",
@@ -43168,7 +43168,7 @@
       "status": "candidate",
       "blocked": [],
       "review": false,
-      "elapsedMs": 746
+      "elapsedMs": 2307
     },
     {
       "id": "H04",
@@ -46267,7 +46267,7 @@
       "status": "candidate",
       "blocked": [],
       "review": false,
-      "elapsedMs": 778
+      "elapsedMs": 2340
     },
     {
       "id": "I04",
@@ -49365,7 +49365,7 @@
       "status": "candidate",
       "blocked": [],
       "review": false,
-      "elapsedMs": 610
+      "elapsedMs": 2303
     },
     {
       "id": "F05",
@@ -52412,7 +52412,7 @@
       "status": "candidate",
       "blocked": [],
       "review": false,
-      "elapsedMs": 572
+      "elapsedMs": 2184
     },
     {
       "id": "G05",
@@ -55459,7 +55459,7 @@
       "status": "candidate",
       "blocked": [],
       "review": false,
-      "elapsedMs": 650
+      "elapsedMs": 2202
     },
     {
       "id": "H05",
@@ -58558,7 +58558,7 @@
       "status": "candidate",
       "blocked": [],
       "review": false,
-      "elapsedMs": 792
+      "elapsedMs": 2440
     },
     {
       "id": "I05",
@@ -61614,7 +61614,7 @@
       "status": "candidate",
       "blocked": [],
       "review": false,
-      "elapsedMs": 730
+      "elapsedMs": 2399
     },
     {
       "id": "F06",
@@ -64573,17 +64573,17 @@
         {
           "name": "plan-clay",
           "calls": 35,
-          "triangles": 188008
+          "triangles": 187808
         },
         {
           "name": "overview",
           "calls": 66,
-          "triangles": 206824
+          "triangles": 206488
         },
         {
           "name": "street",
           "calls": 139,
-          "triangles": 257914
+          "triangles": 257938
         }
       ],
       "gates": {
@@ -64640,19 +64640,19 @@
             {
               "name": "plan-clay",
               "calls": 35,
-              "triangles": 188008,
+              "triangles": 187808,
               "over": false
             },
             {
               "name": "overview",
               "calls": 66,
-              "triangles": 206824,
+              "triangles": 206488,
               "over": false
             },
             {
               "name": "street",
               "calls": 139,
-              "triangles": 257914,
+              "triangles": 257938,
               "over": false
             }
           ]
@@ -64661,7 +64661,7 @@
       "status": "candidate",
       "blocked": [],
       "review": false,
-      "elapsedMs": 597
+      "elapsedMs": 2573
     },
     {
       "id": "G06",
@@ -67717,7 +67717,7 @@
       "status": "candidate",
       "blocked": [],
       "review": false,
-      "elapsedMs": 595
+      "elapsedMs": 2806
     },
     {
       "id": "H06",
@@ -70816,7 +70816,7 @@
       "status": "candidate",
       "blocked": [],
       "review": false,
-      "elapsedMs": 672
+      "elapsedMs": 2587
     },
     {
       "id": "I06",
@@ -73872,7 +73872,7 @@
       "status": "candidate",
       "blocked": [],
       "review": false,
-      "elapsedMs": 669
+      "elapsedMs": 2455
     }
   ]
 }

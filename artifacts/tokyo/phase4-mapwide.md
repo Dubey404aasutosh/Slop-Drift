@@ -406,3 +406,59 @@ evidence at the 75-sector state:
 - performance: heaviest Z02 street view D06 405 / 496,172; heaviest triangle
   view D05 road-2-7656 400 / 521,666; all stills under 900 calls / 750,000
   triangles.
+
+## Z03/Z04 addendum (117 sectors)
+
+Z03 (F01-I06, 24 sectors: 11 active, 13 backdrop) and Z04 (J01-L06, 18
+sectors: 4 active, 14 backdrop) were accepted as separate isolated branches
+(`70d7225` and `4db9ccd`, base `8a32e14`) and merged into
+`feat/tokyo-quality-pass` at `9f1ce81` / `b9bcf92` on top of the
+`44a50da` Z02 acceptance. The merged HEAD is `cc22e54` (render-only tunnel
+fixes). The integrated evidence at the 117-sector state:
+
+- structure: Z03 **1,479** station samples (172 in F02, 160 in G02, 0 in the
+  13 backdrops), Z04 **514** station samples (J01 159, K01 135, K02 135, L02
+  85; 0 in the 14 backdrops). 0 obstacle hits, 0 in-corridor barriers, 0
+  wheel-line gaps, 0 height mismatches, 0 terminal gates, 0 junction overlaps,
+  0.00 m max sink, 0 off-road across both zones. Z04's four highway sectors
+  are the elevated J01/K02 deck at y 16.55..19 m; Z03's F02/G02 are the road 2
+  cut-and-cover tunnel at y -9..0.74 m.
+- void: Z03 **6,936 / 6,936** rays (24 x 289), Z04 **5,202 / 5,202** (18 x
+  289), 0 voids, 0 sinks. Z03 surface range -0.38 to 111.97 m (H05 roof), Z04 -0.38 to
+  107.5 m (J01 roof); every cell lands on the city floor, coarse apron, road
+  deck or a building roof.
+- placement: **1,164 / 1,164** registered footprints, **9,036 / 9,036**
+  physical solids, **19 / 19** corner aprons, 0 road intrusions, 0 sector
+  intrusions, 0 skipped kiosks.
+- FR-003: **9,036 / 9,036** indexed solids, 8,754 self, 282 masked, **0** no
+  answer, **0** not indexed; **214 / 214** declared colliders answer. Z03 owns
+  399 solids (G02 31, F02 0), Z04 owns 154; all answer at their own footprint.
+- sightline: Z03 **2,930** road stations across 24 sectors, **211 visible /
+  162 clear** (F02 25/24 after the tunnel fitting re-probe, G02 35/28, F01
+  36/33, G01 35/29, H01 16/1, H02 22/6, I02 1/1, G03 36/35, I06 5/5; the
+  other 15 sectors 0/0). Z04 **1,526** stations, **10 visible / 10 clear** across 4 sectors
+  (K01 1/1 and K02 1/1 onto the -0.35 m ground plane between roadside
+  buildings; J06 6/6 and K06 2/2 onto the -0.38 m city floor from elevated
+  road 6 stations in accepted Z01 J07/K07, hidden below the parapet line); the
+  other 14 sectors 0/0. Every clear ray lands on the solid apron, road deck or
+  skyline; no bare interior block or ground hole.
+- regression: `REGRESSION_MODE=accept` appended 42 rows (24 Z03 + 18 Z04);
+  `REGRESSION_MODE=compare` at the merged HEAD -> **overall PASS** for 117
+  sectors. The 75 pre-existing rows are byte-identical; the two tunnel rows
+  carry their `cc22e54` re-probe values.
+- stitch: **202 seams x 31,310 / 31,310 rays covered x 0 voids x 0 sinks**
+  (y -1.37 to 111.9). Z03/Z04 add 82 seams to the 120-seam Z02 union. Stitched
+  plates are **2,403 / 1,296,128** (top) and **3,742 / 1,805,928** (overview)
+  - unchanged, because the new sectors sit inside the already-stitched plate
+  bounds.
+- visual: the two tunnel sectors were re-reviewed at `cc22e54`: twin-tube
+  luminaires sit flush on the ceiling, the 1.2 m wall-box overlaps seal the
+  portal joints (teal stripe steps at each joint, no slit or z-fighting), and
+  the exit plate is a flush horizontal 2.4 x 0.68 m sign in the teal-stripe
+  plane. No floating spheres and no portrait banner remain.
+- performance: Z03 batch max **451 / 583,166** (`G03 street`), survey max
+  **593 / 595,244** (`I02 street-back`, `8a32e14`) with F02 412/547,492 and
+  G02 441/568,954 at `cc22e54`; Z04 batch max **473 / 592,874**
+  (`K03 street`), survey max **489 / 599,090** (`K02 street-left`). All
+  stills sit under the 900 calls / 750,000 triangles ceiling and inside the
+  accepted maxima (top 660/557,266 C11, street-forward 800/684,194 C12).

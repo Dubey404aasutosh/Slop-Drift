@@ -1,6 +1,6 @@
 # G05 — verdict draft (Z03 batch)
 
-Generated 2026-12-04T16:12:27.767Z · High 1280x720 · backdrop
+Generated 2026-12-04T18:37:24.535Z · High 1280x720 · backdrop
 
 **CANDIDATE** — batch triage only; not an acceptance verdict.
 

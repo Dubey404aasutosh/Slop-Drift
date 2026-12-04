@@ -1,6 +1,6 @@
 # H06 — verdict draft (Z03 batch)
 
-Generated 2026-12-04T16:12:31.151Z · High 1280x720 · link, active
+Generated 2026-12-04T18:37:37.293Z · High 1280x720 · link, active
 
 **CANDIDATE** — batch triage only; not an acceptance verdict.
 

@@ -13,7 +13,7 @@ removed globally, so this file is the source of truth for what has actually ship
 
 ## Accepted sectors (verdicts in `artifacts/tokyo/sectors/<ID>/verdict.md`)
 
-C10, C11, D11, D12, C12, D10, D09, C09, C08, E09, E10, E12, F12, F13, G13, H13, F11, F10, G11, G12, H12, H11, E11, G10, G09, H10, F09, H09, H08, H07, I08, I09, I07, J07, K07, L07, J08, K08, L08, J09, K09, L09, J10, K10, L10, A01, B01, C01, D01, E01, A02, B02, C02, D02, E02, A03, B03, C03, D03, E03, A04, B04, C04, D04, E04, A05, B05, C05, D05, E05, A06, B06, C06, D06, E06 - seventy-five sectors (46 active + 29 backdrop: E11, H10, L09, J10, K10, L10 and the 23 Z02 backdrops).
+C10, C11, D11, D12, C12, D10, D09, C09, C08, E09, E10, E12, F12, F13, G13, H13, F11, F10, G11, G12, H12, H11, E11, G10, G09, H10, F09, H09, H08, H07, I08, I09, I07, J07, K07, L07, J08, K08, L08, J09, K09, L09, J10, K10, L10, A01, B01, C01, D01, E01, A02, B02, C02, D02, E02, A03, B03, C03, D03, E03, A04, B04, C04, D04, E04, A05, B05, C05, D05, E05, A06, B06, C06, D06, E06, F01, G01, H01, I01, F02, G02, H02, I02, F03, G03, H03, I03, F04, G04, H04, I04, F05, G05, H05, I05, F06, G06, H06, I06, J01, K01, L01, J02, K02, L02, J03, K03, L03, J04, K04, L04, J05, K05, L05, J06, K06, L06 - 117 sectors (61 active + 56 backdrop; the backdrop set is the previously listed 29 plus 27 Z03/Z04 members).
 
 F11 joins the set as the north rim of the accepted F12 frontage: 11 stations on
 the Grand Tokyo Tour (23.8 m in-sector), 0 obstacle hits, 0 barriers, 0 gaps,
@@ -188,6 +188,19 @@ sign floating off the lining (`cc22e54`). No collider changed. Regression
 `compare` is overall PASS for 75 sectors; the stitch is 120 seams x
 18,600/18,600 rays with 0 voids and 0 sinks. Heaviest Z02 views are D06 street
 405 / 496,172 and D05 road-2-7656 400 / 521,666, inside the accepted band.
+
+Z03 (F01-I06, 24 sectors: 11 active, 13 backdrop) and Z04 (J01-L06, 18 sectors:
+4 active, 14 backdrop) join as the north-central active belt and northeast
+backdrop belt. All 42 have current sector surveys, void grids, sightline audits,
+map-wide FR-003 evidence and their own `verdict.md`. Z03 measures 1,479 station
+samples, 6,936/6,936 void rays, 0 voids, 0 sinks, 399/399 owned solids; Z04
+measures 514 station samples, 5,202/5,202 void rays, 0 voids, 0 sinks, 154/154
+owned solids. The merged 117-sector regression `compare` is overall PASS. The
+Z03 tunnel sectors F02/G02 were re-probed at `cc22e54` after the render-only
+tunnel fixes: the flush luminaires and exit plates add 6 instances / 6 glows to
+F02 and 4 / 4 to G02, and F02's sightline drops from 26v/25c to 25v/24c (one
+ray now stops on a fitting); G02 stays 35v/28c. No collider or road geometry
+changed. The 117-sector stitch is recorded in `stitch-probe.md`.
 
 ## Shipped in the placement-integrity pass
 
@@ -512,8 +525,16 @@ records the exact `top` and `overview` poses.
   11,005/11,005 covered, 0 voids, 0 sinks; stitched plates 2,403 / 1,296,128
   top and 3,744 / 1,806,600 overview. Evidence in `zones/Z01/` (contact.jpg,
   rollup.md, acceptance.md) and each member's `verdict.md`. No `src/` change.
-- Beyond that: the remaining 77 active sectors (193 sectors total: 77 active,
-  104 backdrop, 12 water) still need individual passes, zone by zone.
+- Z03 and Z04 are accepted as the north-central active and northeast backdrop
+  belts: 42 sectors, 1,479 + 514 station samples, 6,936 + 5,202 void rays,
+  0 voids / 0 sinks, 399 + 154 owned solids. The merged 117-sector regression
+  `compare` is overall PASS; the 117-sector stitch is 202 seams x
+  31,310/31,310 covered, 0 voids, 0 sinks (plates unchanged at 2,403 /
+  1,296,128 top and 3,742 / 1,805,928 overview, recorded in
+  `stitch-probe.md`). F02/G02 were re-probed at `cc22e54` after the render-only
+  tunnel fixes; no collider or road change.
+- Beyond that: the remaining 121 sectors (55 active, 54 backdrop, 12 water)
+  still need individual passes, zone by zone.
 
 ## Ten acceptance zones (batching layer, not a runtime change)
 
@@ -521,15 +542,14 @@ The runtime grid stays at 320 m with all 238 sector IDs and the existing
 budgets. `src/world/tokyoZones.js` groups the 204 sectors that were remaining
 at the start of the zone pass into ten contiguous acceptance zones for
 one-boot batch audits; a zone passes only when every member sector passes all
-four gates with its own evidence. Z01 and Z02 are accepted; 163 sectors remain.
+four gates with its own evidence. Z01-Z04 are accepted; 121 sectors remain.
 
 | Zone | Rectangle | Remaining | Active | Water | Backdrop | Role |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | Z01 | J7-L10 | 0 | 0 | 0 | 0 | ACCEPTED 2026-12-04: 11 sectors, 71-seam stitch |
 | Z02 | A1-E6 | 30 | 7 | 0 | 23 | ACCEPTED 2026-12-04: 30 sectors, 120-seam stitch |
-| Z03 | F1-I6 | 24 | 11 | 0 | 13 | north central active belt |
-| Z04 | J1-L6 | 18 | 4 | 0 | 14 | northeast backdrop belt |
-| Z05 | M1-N6 | 12 | 7 | 0 | 5 | east waterfront approach |
+| Z03 | F1-I6 | 0 | 11 | 0 | 13 | ACCEPTED 2026-12-04 (merged 2026-12-05): 24 sectors |
+| Z04 | J1-L6 | 0 | 4 | 0 | 14 | ACCEPTED 2026-12-04 (merged 2026-12-05): 18 sectors || Z05 | M1-N6 | 12 | 7 | 0 | 5 | east waterfront approach |
 | Z06 | A7-G8 + A9-B12 | 21 | 13 | 0 | 8 | west/southwest active ring |
 | Z07 | I10-I12 + J11-L17 | 24 | 13 | 0 | 11 | southeast active belt |
 | Z08 | M7-N17 | 22 | 1 | 12 | 9 | east water/backdrop belt |
@@ -541,6 +561,7 @@ three stills per sector, contact sheets, automated placement/void/FR-003/perf
 gates, per-sector verdict drafts and a zone rollup. It is now accepted; its
 `zones/Z01/acceptance.md` records the zone gate and links the 11 verdicts. No
 zone may mark a sector accepted until its own `survey.json`, void grid,
-sightline and solid probe are current. The remaining nine zones are 3-4 hours
-each at the approved quality bar (backdrop-heavy zones faster), roughly 25-30
-hours total.
+sightline and solid probe are current. Z03+Z04 add 82 seams to the 120-seam
+Z02 union (202 seams / 31,310 rays / 0 voids / 0 sinks at the 117-sector
+state). The remaining six zones (Z05-Z10) are 3-4 hours each at the approved
+quality bar (backdrop-heavy zones faster), roughly 20-24 hours total.

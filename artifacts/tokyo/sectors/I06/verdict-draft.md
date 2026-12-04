@@ -1,6 +1,6 @@
 # I06 — verdict draft (Z03 batch)
 
-Generated 2026-12-04T16:12:31.825Z · High 1280x720 · backdrop
+Generated 2026-12-04T18:37:39.787Z · High 1280x720 · backdrop
 
 **CANDIDATE** — batch triage only; not an acceptance verdict.
 

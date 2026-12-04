@@ -2,8 +2,8 @@
  "sector": "F02",
  "stations": 131,
  "targets": 36,
- "visiblePoints": 26,
- "clearPoints": 25,
+ "visiblePoints": 25,
+ "clearPoints": 24,
  "stationRange": [
   0,
   297.2
@@ -267,21 +267,6 @@
   {
    "target": {
     "x": 881.6,
-    "z": -3176
-   },
-   "from": {
-    "road": 2,
-    "s": 5888,
-    "x": 1257.18,
-    "y": 0.21,
-    "z": -3178.09,
-    "d": 297.2
-   },
-   "solidBlocked": false
-  },
-  {
-   "target": {
-    "x": 881.6,
     "z": -3067.2
    },
    "from": {
@@ -401,7 +386,7 @@
   }
  ],
  "blockerKinds": {
-  "instanced": 1386
+  "instanced": 1517
  },
- "blockers": 7425
+ "blockers": 7416
 }
