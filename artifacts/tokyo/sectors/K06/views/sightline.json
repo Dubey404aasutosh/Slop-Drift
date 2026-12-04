@@ -1,0 +1,50 @@
+{
+ "sector": "K06",
+ "stations": 182,
+ "targets": 36,
+ "visiblePoints": 2,
+ "clearPoints": 2,
+ "stationRange": [
+  139.7,
+  298.6
+ ],
+ "hits": [
+  {
+   "target": {
+    "x": 2372.8,
+    "z": -1841.6
+   },
+   "from": {
+    "road": 6,
+    "s": 10616,
+    "x": 2355.04,
+    "y": 23.3,
+    "z": -1356.91,
+    "d": 243.1
+   },
+   "solidBlocked": false
+  },
+  {
+   "target": {
+    "x": 2372.8,
+    "z": -1678.4
+   },
+   "from": {
+    "road": 6,
+    "s": 10624,
+    "x": 2354.69,
+    "y": 23.39,
+    "z": -1364.16,
+    "d": 235.8
+   },
+   "solidBlocked": false
+  }
+ ],
+ "blockerKinds": {
+  "instanced": 6368,
+  "RoadAsphalt sector": 56,
+  "RoadShouldersAndVerges sector": 2,
+  "Guardrails sector": 3
+ },
+ "blockers": 7425
+}
