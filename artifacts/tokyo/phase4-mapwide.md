@@ -463,6 +463,35 @@ fixes). The integrated evidence at the 117-sector state:
   stills sit under the 900 calls / 750,000 triangles ceiling and inside the
   accepted maxima (top 660/557,266 C11, street-forward 800/684,194 C12).
 
+## Z05 addendum (129 sectors; merged into 221-sector union)
+
+Z05 (M01-N06, 12 sectors: 7 active, 5 backdrop) was accepted on `feat/tokyo-quality-pass` (`c62913b`, on top of `46cd978`, 0 `src/` changes). Its sector metrics:
+
+- structure: **843** station samples (M02 87, M03 99, N03 121, N04 160, M05
+  74, N05 87, M06 215; 0 in the 5 backdrops) and **424** raised barrier
+  samples on the Metropolitan Expressway (road 2, flat at y 19.00, 1,703.2 m
+  in-sector). 0 obstacle hits, 0 in-corridor barriers, 0 wheel-line gaps, 0
+  height mismatches, 0 terminal gates, 0 junction overlaps, 0.00 m max sink,
+  0 off-road, 0 parking slots, 0 skipped kiosks.
+- void: **3,468 / 3,468** rays (12 x 289), 0 voids, 0 sinks. The five backdrops
+  (M01, N01, N02, M04, N06) land only on the -0.38 m city floor and -0.35 m
+  coarse ground (-0.38 to -0.35 m); the seven highway sectors span -0.38 to
+  107.37 m (M05 roof) over the deck and building roofs. M01/N01 are the
+  intentionally empty map-edge apron rows (289/289 city floor each).
+- placement & FR-003: **1,164 / 1,164** registered footprints, **9,036 / 9,036**
+  physical solids, **19 / 19** corner aprons, 0 road intrusions, 0 sector
+  intrusions, 0 skipped kiosks; **9,036 / 9,036** indexed solids (8,754 self,
+  282 masked, 0 no answer, 0 not indexed), **214 / 214** declared colliders
+  answer. Z05 owns 254 solids (M02 24, M03 29, N03 39, N04 47, M05 23, N05 25,
+  M06 67), all answering at their own footprint.
+- sightline: **1,227** road stations across 12 sectors, **3 visible / 2 clear**.
+- unified 221-sector state (after merging `c62913b` onto `feat/tokyo-z09` `c099191`):
+  `REGRESSION_MODE=compare` -> **overall PASS for 221 sectors**; unified
+  `stitch-probe.cjs` measures **406 seams · 62,930 / 62,930 rays covered · 0 voids · 0 sinks**
+  (`y -1.41..111.9`, adding Z05's 16 internal, 6 west `L01..L06`, and 2 south
+  Z05↔Z08 seams `M06/M07` + `N06/N07`); stitched `stitch-top` **2,403 / 1,296,097**,
+  `stitch-overview` **3,709 / 1,776,701**.
+
 ## Z06 addendum (138 sectors)
 
 Z06 (West and southwest active ring: A07-G08, A09-B12; 21 sectors: 13 active, 8

@@ -122,6 +122,14 @@ against. Treat it as read-only during Phase 1.
   connected seams — 5 north `A12/A13`-`E12/E13`, 1 east `E13/F13`, and 40
   internal seams — in the 382-seam stitch; 4 east seams `E14/F14`-`E17/F17`
   defer to Z10). Comparison thresholds and seam algorithm remain unchanged.
+- **Z05 union merge (221 sectors, pre-Z10).** Merged `feat/tokyo-quality-pass`
+  (`c62913b`, Z05 `M01`-`N06`, 12 sectors, 0 `src/` changes) onto the Z09
+  acceptance tip (`c099191`). `accepted-baseline.json` now holds **221 rows**
+  (the 209 Z01-Z04+Z06-Z09 `--ours` rows plus the 12 Z05 `--theirs` rows
+  preserved byte-identically without re-baselining). Both `REGRESSION_MODE=compare`
+  (`accepted-regression.md`, 221/221 PASS) and `stitch-probe.cjs` (`406 seams`,
+  `62,930 / 62,930` covered, `0` voids, `0` sinks, including Z05↔Z08 seams
+  `M06/M07` and `N06/N07`) pass cleanly on the unified 221-sector baseline.
 
 ## Phase 1 measurement hooks
 
