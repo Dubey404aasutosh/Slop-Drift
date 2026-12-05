@@ -130,6 +130,18 @@ against. Treat it as read-only during Phase 1.
   (`accepted-regression.md`, 221/221 PASS) and `stitch-probe.cjs` (`406 seams`,
   `62,930 / 62,930` covered, `0` voids, `0` sinks, including Z05↔Z08 seams
   `M06/M07` and `N06/N07`) pass cleanly on the unified 221-sector baseline.
+- **Z10 rows added additively (238 sectors — map complete, 2026-12-05).** All
+  17 Z10 members (`I13`, `F14`–`I17`) were appended to `accepted-baseline.json`
+  with `REGRESSION_MODE=accept` from their `33aac60` `survey.json` files
+  (`1,176` lines inserted, `1` trailing-comma line across the 221 frozen
+  entries). The file now holds all **238 rows** with zero runtime/source
+  modifications on `feat/tokyo-z10`, and `REGRESSION_MODE=compare` passes across
+  all 238 sectors (`accepted-regression.md`, `+0.0%` on Z10).
+- **Accepted lists extended (238 sectors — full 14 × 17 grid).**
+  `regression.cjs` and `stitch-probe.cjs` now cover every sector (`A01`–`N17`:
+  238 unique IDs, 0 remaining), completing the **445-seam** full-map stitch
+  (`68,975 / 68,975` covered, `0` voids, `0` sinks; Z10 adds 39 connected seams)
+  with unchanged comparison thresholds and seam algorithm.
 
 ## Phase 1 measurement hooks
 
