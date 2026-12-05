@@ -95,6 +95,21 @@ against. Treat it as read-only during Phase 1.
   `stitch-probe.cjs` now cover all 162 accepted sectors (including Z07's 44
   connected seams in the 294-seam stitch); the comparison thresholds and seam
   algorithm remain unchanged.
+- **Z08 rows added additively (2026-12-05).** All 22 Z08 members (`M07`-`N17`)
+  were appended to `accepted-baseline.json` with `REGRESSION_MODE=accept` (`1,230`
+  lines inserted, `0` deletions across the 162 pre-existing frozen entries). The
+  file now holds **184 rows**; render-only `src/render/TokyoCity.js` (`buildGround`
+  open-bay floor cutout `x >= 2880, z -320..1600` plus extended `open` sea
+  `x 2825..4525` with world-space UVs) left colliders, solids, and roads
+  unchanged, all six bay-adjacent Z07 neighbors (`L11`-`L16`) were re-probed
+  (`-0.0%` delta, `0` voids), and `REGRESSION_MODE=compare` passes across all 184
+  sectors (`accepted-regression.md`).
+- **Accepted lists extended & sea mesh wired into stitch (184 sectors).**
+  `regression.cjs` and `stitch-probe.cjs` now cover all 184 accepted sectors
+  (including Z08's 42 connected seams in the 336-seam stitch), and
+  `stitch-probe.cjs` now includes `g.scenery.sea` in its surface target list
+  alongside `base`, `basin`, and `sheen` so open-bay seams probe real water
+  hits (`-1.40..-1.41 m`).
 
 ## Phase 1 measurement hooks
 
