@@ -36,6 +36,8 @@ const ACCEPTED = [
   'G08', 'A09', 'B09', 'A10', 'B10', 'A11', 'B11', 'A12', 'B12',
   'I10', 'I11', 'I12', 'J11', 'K11', 'L11', 'J12', 'K12', 'L12', 'J13', 'K13', 'L13',
   'J14', 'K14', 'L14', 'J15', 'K15', 'L15', 'J16', 'K16', 'L16', 'J17', 'K17', 'L17',
+  'M07', 'N07', 'M08', 'N08', 'M09', 'N09', 'M10', 'N10', 'M11', 'N11', 'M12', 'N12',
+  'M13', 'N13', 'M14', 'N14', 'M15', 'N15', 'M16', 'N16', 'M17', 'N17',
 ];
 const STEP = 10;
 const OFFSETS = [0, -9, 9, -19, 19];
@@ -193,10 +195,10 @@ function writeImage(name, data) {
       const targets = [];
       for (const tile of tiles) tile.traverse(o => { if (o.isMesh || o.isInstancedMesh) targets.push(o); });
       g.roads.group.traverse(o => { if (o.isMesh) targets.push(o); });
-      // The city floor and the harbour basin are single regular meshes, not
-      // instanced tiles. Without them a seam over the backdrop floor answers
-      // with no hit and reads as a false void.
-      for (const mesh of [g.scenery.base, g.scenery.basin, g.scenery.sheen]) {
+      // The city floor, harbour basin, and open-bay sea sheet are single regular
+      // meshes, not instanced tiles. Without them a seam over the backdrop
+      // floor or open water answers with no hit and reads as a false void.
+      for (const mesh of [g.scenery.base, g.scenery.basin, g.scenery.sheen, g.scenery.sea]) {
         if (mesh) targets.push(mesh);
       }
       const sky = new Set([g.scenery.skyDome, g.scenery.skyGlow, g.scenery.horizon].filter(Boolean));
