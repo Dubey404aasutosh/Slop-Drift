@@ -1,4 +1,4 @@
-// Re-gate the 221 accepted sectors (Z01-Z09 union before Z10).
+// Re-gate all 238 accepted sectors (complete Tokyo: After Hours map, core + Z01-Z10).
 //
 // Modes (REGRESSION_MODE):
 //   full     snapshot the accepted survey files, re-run every sector survey at
@@ -56,6 +56,8 @@ const SECTORS = [
   'A15', 'B15', 'C15', 'D15', 'E15', 'A16', 'B16', 'C16', 'D16', 'E16',
   'A17', 'B17', 'C17', 'D17', 'E17',
   'M01', 'N01', 'M02', 'N02', 'M03', 'N03', 'M04', 'N04', 'M05', 'N05', 'M06', 'N06',
+  'I13', 'F14', 'G14', 'H14', 'I14', 'F15', 'G15', 'H15', 'I15',
+  'F16', 'G16', 'H16', 'I16', 'F17', 'G17', 'H17', 'I17',
 ];
 const TOLERANCE = 0.05;
 const SINK_LIMIT = 0.005; // acceptance is "0.00 m" at two decimals
