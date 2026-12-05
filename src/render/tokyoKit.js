@@ -15,7 +15,7 @@ const labels=[
 // pulls in a neighbour. Horizontal signs fill a 7x12 grid; vertical blades a
 // 2x5 strip on the right. three.js downsizes the canvas on a 2048-max GPU.
 const ATLAS_W=4096,ATLAS_H=2048,PAD=8;
-const SIGN={h:{w:512,h:144,cols:7,rows:12,x0:0},v:{w:128,h:384,cols:2,rows:5,x0:7*(512+2*PAD)}};
+const SIGN={h:{w:512,h:144,cols:6,rows:12,x0:0},v:{w:128,h:384,cols:6,rows:5,x0:6*(512+2*PAD)}};
 export function signAtlas(){
   const canvas=document.createElement('canvas');canvas.width=ATLAS_W;canvas.height=ATLAS_H;
   const tex=new T.CanvasTexture(canvas);tex.colorSpace=T.SRGBColorSpace;
