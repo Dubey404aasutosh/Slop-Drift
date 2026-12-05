@@ -1,6 +1,6 @@
 # Accepted-sector regression - 238 sectors
 
-Generated 2026-12-05T05:58:53.625Z · mode `compare` (data from the last full re-survey) · profile High 1280×720 (same as acceptance).
+Generated 2026-12-05T10:51:07.431Z · mode `compare` (data from the last full re-survey) · profile High 1280×720 (same as acceptance).
 
 Gate: top and overview draw calls and triangles within **±5%** (two-sided); the
 FR-003 drive probe (1.05 m radius at wheel height) finds no obstacle, barrier,
@@ -789,7 +789,7 @@ deliberate content drops.
 
 ## Stitch
 
-- 406 seams · 62,930 rays · 62,930 covered · 0 voids · 0 sinks at 10 m spacing, offsets 0 / -9 / 9 / -19 / 19 m across each seam; surface y -1.41 … 111.9.
+- 445 seams · 68,975 rays · 68,975 covered · 0 voids · 0 sinks at 10 m spacing, offsets 0 / -9 / 9 / -19 / 19 m across each seam; surface y -1.41 … 111.9.
 - Lowest surface: Tokyo Bay at (3370, 1591), y -1.41 — water, not a sink; highest: Mesh at y 111.9.
 - `stitch-top.jpg` and `stitch-overview.jpg` cover the accepted union; the per-seam table is in `stitch-probe.md`.
 

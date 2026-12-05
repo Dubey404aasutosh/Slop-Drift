@@ -1,6 +1,6 @@
 # Stitch probe - 238 accepted sectors
 
-Profile High 1280x720 · 445 seams · 10 m along the seam · offsets 0, -9, 9, -19, 19 m · from y 300 · 2026-12-05T05:59:39.491Z
+Profile High 1280x720 · 445 seams · 10 m along the seam · offsets 0, -9, 9, -19, 19 m · from y 300 · 2026-12-05T11:01:45.671Z
 
 The per-sector void grids stop 19 m short of every edge. This probe walks
 every seam between two accepted sectors at 10 m spacing and casts down at
