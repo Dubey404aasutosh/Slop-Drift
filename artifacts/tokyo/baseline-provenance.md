@@ -110,6 +110,18 @@ against. Treat it as read-only during Phase 1.
   `stitch-probe.cjs` now includes `g.scenery.sea` in its surface target list
   alongside `base`, `basin`, and `sheen` so open-bay seams probe real water
   hits (`-1.40..-1.41 m`).
+- **Z09 rows added additively (2026-12-05).** All 25 Z09 members (`A13`-`E17`)
+  were appended to `accepted-baseline.json` with `REGRESSION_MODE=accept` (`1,551`
+  lines inserted, `0` deletions across the 184 pre-existing frozen entries). The
+  file now holds **209 rows** with zero runtime/source modifications on
+  `feat/tokyo-z09` (evaluated at clean `feat/tokyo-z08` base `a296d65`), and
+  `REGRESSION_MODE=compare` passes across all 209 sectors
+  (`accepted-regression.md`).
+- **Accepted lists extended (209 sectors).** `regression.cjs` and
+  `stitch-probe.cjs` now cover all 209 accepted sectors (including Z09's 46
+  connected seams — 5 north `A12/A13`-`E12/E13`, 1 east `E13/F13`, and 40
+  internal seams — in the 382-seam stitch; 4 east seams `E14/F14`-`E17/F17`
+  defer to Z10). Comparison thresholds and seam algorithm remain unchanged.
 
 ## Phase 1 measurement hooks
 
