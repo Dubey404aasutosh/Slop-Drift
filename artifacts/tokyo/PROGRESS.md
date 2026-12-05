@@ -13,7 +13,7 @@ removed globally, so this file is the source of truth for what has actually ship
 
 ## Accepted sectors (verdicts in `artifacts/tokyo/sectors/<ID>/verdict.md`)
 
-C10, C11, D11, D12, C12, D10, D09, C09, C08, E09, E10, E12, F12, F13, G13, H13, F11, F10, G11, G12, H12, H11, E11, G10, G09, H10, F09, H09, H08, H07, I08, I09, I07, J07, K07, L07, J08, K08, L08, J09, K09, L09, J10, K10, L10, A01, B01, C01, D01, E01, A02, B02, C02, D02, E02, A03, B03, C03, D03, E03, A04, B04, C04, D04, E04, A05, B05, C05, D05, E05, A06, B06, C06, D06, E06, F01, G01, H01, I01, F02, G02, H02, I02, F03, G03, H03, I03, F04, G04, H04, I04, F05, G05, H05, I05, F06, G06, H06, I06, J01, K01, L01, J02, K02, L02, J03, K03, L03, J04, K04, L04, J05, K05, L05, J06, K06, L06, A07, B07, C07, D07, E07, F07, G07, A08, B08, D08, E08, F08, G08, A09, B09, A10, B10, A11, B11, A12, B12 - 138 sectors (74 active + 64 backdrop; the backdrop set is the previously listed 56 plus 8 Z06 members: A07, B07, C07, D07, D08, F08, G08, B09).
+C10, C11, D11, D12, C12, D10, D09, C09, C08, E09, E10, E12, F12, F13, G13, H13, F11, F10, G11, G12, H12, H11, E11, G10, G09, H10, F09, H09, H08, H07, I08, I09, I07, J07, K07, L07, J08, K08, L08, J09, K09, L09, J10, K10, L10, A01, B01, C01, D01, E01, A02, B02, C02, D02, E02, A03, B03, C03, D03, E03, A04, B04, C04, D04, E04, A05, B05, C05, D05, E05, A06, B06, C06, D06, E06, F01, G01, H01, I01, F02, G02, H02, I02, F03, G03, H03, I03, F04, G04, H04, I04, F05, G05, H05, I05, F06, G06, H06, I06, J01, K01, L01, J02, K02, L02, J03, K03, L03, J04, K04, L04, J05, K05, L05, J06, K06, L06, A07, B07, C07, D07, E07, F07, G07, A08, B08, D08, E08, F08, G08, A09, B09, A10, B10, A11, B11, A12, B12, I10, I11, I12, J11, K11, L11, J12, K12, L12, J13, K13, L13, J14, K14, L14, J15, K15, L15, J16, K16, L16, J17, K17, L17 - 162 sectors (87 active + 75 backdrop; the backdrop set is the previously listed 64 plus 11 Z07 members: I10, I11, J11, K11, L11, K12, L12, L15, L16, K17, L17).
 
 F11 joins the set as the north rim of the accepted F12 frontage: 11 stations on
 the Grand Tokyo Tour (23.8 m in-sector), 0 obstacle hits, 0 barriers, 0 gaps,
@@ -533,7 +533,7 @@ records the exact `top` and `overview` poses.
   1,296,128 top and 3,742 / 1,805,928 overview, recorded in
   `stitch-probe.md`). F02/G02 were re-probed at `cc22e54` after the render-only
   tunnel fixes; no collider or road change.
-- Beyond that: the remaining 100 sectors (42 active, 46 backdrop, 12 water)
+- Beyond that: the remaining 76 sectors (29 active, 35 backdrop, 12 water)
   still need individual passes, zone by zone.
 
 ## Ten acceptance zones (batching layer, not a runtime change)
@@ -542,7 +542,7 @@ The runtime grid stays at 320 m with all 238 sector IDs and the existing
 budgets. `src/world/tokyoZones.js` groups the 204 sectors that were remaining
 at the start of the zone pass into ten contiguous acceptance zones for
 one-boot batch audits; a zone passes only when every member sector passes all
-four gates with its own evidence. Z01-Z04 and Z06 are accepted; 100 sectors remain.
+four gates with its own evidence. Z01-Z04, Z06, and Z07 are accepted; 76 sectors remain.
 
 | Zone | Rectangle | Remaining | Active | Water | Backdrop | Role |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
@@ -552,7 +552,7 @@ four gates with its own evidence. Z01-Z04 and Z06 are accepted; 100 sectors rema
 | Z04 | J1-L6 | 0 | 4 | 0 | 14 | ACCEPTED 2026-12-04 (merged 2026-12-05): 18 sectors |
 | Z05 | M1-N6 | 12 | 7 | 0 | 5 | east waterfront approach |
 | Z06 | A7-G8 + A9-B12 | 0 | 13 | 0 | 8 | ACCEPTED 2026-12-05: 21 sectors |
-| Z07 | I10-I12 + J11-L17 | 24 | 13 | 0 | 11 | southeast active belt |
+| Z07 | I10-I12 + J11-L17 | 0 | 0 | 0 | 0 | ACCEPTED 2026-12-05: 24 sectors, 294-seam stitch |
 | Z08 | M7-N17 | 22 | 1 | 12 | 9 | east water/backdrop belt |
 | Z09 | A13-E17 | 25 | 9 | 0 | 16 | southwest backdrop belt |
 | Z10 | F13-I17 | 17 | 12 | 0 | 5 | south central active belt |
@@ -564,4 +564,4 @@ gates, per-sector verdict drafts and a zone rollup. It is now accepted; its
 zone may mark a sector accepted until its own `survey.json`, void grid,
 sightline and solid probe are current. Z03+Z04 add 82 seams to the 120-seam
 Z02 union (202 seams / 31,310 rays / 0 voids / 0 sinks at the 117-sector
-state). Z06 adds 48 Z06-connected seams to reach **250 seams / 38,750 rays / 0 voids / 0 sinks** at the 138-sector state (`d332b69` on `feat/tokyo-z06`: render-only `RoadView` split-tile horizon cull resolving Z06 Gate 4 `A11`/`B11` triangle overflows with 0/117 regression impact). The remaining five zones (Z05, Z07-Z10, 100 sectors) are 3-4 hours each at the approved quality bar.
+state). Z06 adds 48 Z06-connected seams to reach **250 seams / 38,750 rays / 0 voids / 0 sinks** at the 138-sector state (`d332b69` on `feat/tokyo-z06`: render-only `RoadView` split-tile horizon cull resolving Z06 Gate 4 `A11`/`B11` triangle overflows with 0/117 regression impact). Z07 (24 sectors: `I10-I12`, `J11-L17`; 13 active, 11 backdrop, 0 water; `zones/Z07/acceptance.md`) adds 44 Z07-connected seams at clean base `87ceb7c` (`0` source edits, peak `680 / 644,978` on `J15 overview`, `779/779` Z07 FR-003 solids, `9,036/9,036` map-wide, 162-sector regression **PASS**) to reach **294 seams / 45,570 rays / 0 voids / 0 sinks**. The remaining four zones (Z05, Z08-Z10, 76 sectors) remain at the approved quality bar.

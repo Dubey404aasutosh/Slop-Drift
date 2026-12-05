@@ -84,6 +84,17 @@ against. Treat it as read-only during Phase 1.
 - **Accepted lists extended (138 sectors).** `regression.cjs` and
   `stitch-probe.cjs` now cover all 138 accepted sectors instead of 117; the
   baseline comparison, ±5% gate, and seam algorithm are unchanged.
+- **Z07 rows added additively (2026-12-05).** All 24 Z07 members (`I10`-`I12`,
+  `J11`-`L17`) were appended to `accepted-baseline.json` with
+  `REGRESSION_MODE=accept` from their `87ceb7c` `survey.json` files (`1,644`
+  lines inserted, `0` deletions across the 138 pre-existing frozen entries). The
+  file now holds **162 rows** with zero runtime/source modifications on
+  `feat/tokyo-z07`, and `REGRESSION_MODE=compare` passes across all 162 sectors
+  (`accepted-regression.md`).
+- **Accepted lists extended (162 sectors).** `regression.cjs` and
+  `stitch-probe.cjs` now cover all 162 accepted sectors (including Z07's 44
+  connected seams in the 294-seam stitch); the comparison thresholds and seam
+  algorithm remain unchanged.
 
 ## Phase 1 measurement hooks
 
