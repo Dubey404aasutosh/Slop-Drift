@@ -1,0 +1,47 @@
+{
+ "sector": "A14",
+ "stations": 108,
+ "targets": 36,
+ "visiblePoints": 2,
+ "clearPoints": 2,
+ "stationRange": [
+  0,
+  298
+ ],
+ "hits": [
+  {
+   "target": {
+    "x": -881.6,
+    "z": 664
+   },
+   "from": {
+    "road": 6,
+    "s": 5448,
+    "x": -744.34,
+    "y": 0,
+    "z": 599.04,
+    "d": 41
+   },
+   "solidBlocked": false
+  },
+  {
+   "target": {
+    "x": -664,
+    "z": 664
+   },
+   "from": {
+    "road": 6,
+    "s": 4992,
+    "x": -354.26,
+    "y": 0,
+    "z": 828.37,
+    "d": 285.7
+   },
+   "solidBlocked": false
+  }
+ ],
+ "blockerKinds": {
+  "instanced": 3763
+ },
+ "blockers": 7087
+}
