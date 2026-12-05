@@ -709,10 +709,28 @@ export class TokyoCity {
     // row 2 outside any ground at all; the 17x17 void probe read it as 0/289
     // covered. The extra 500 m is the same dark apron already accepted on the
     // outer edges, still one mesh and one draw call.
-    outer.moveTo(-2350,-3380);outer.lineTo(4050,-3380);outer.lineTo(4050,3520);outer.lineTo(-2350,3520);outer.closePath();
+    outer.moveTo(-2350,-3380);outer.lineTo(4500,-3380);outer.lineTo(4500,3520);outer.lineTo(-2350,3520);outer.closePath();
     if(contour){
+      const pts=contour.pts;
       const hole=new T.Path();
-      contour.pts.forEach(([x,z],i)=>{if(i===0)hole.moveTo(x,-z);else hole.lineTo(x,-z);});
+      // Merge the eastern open bay (Z08 water cols M..N, x >= 2880, z -320..1600)
+      // directly into the basin contour across the elevated Bay Run skyway so
+      // no strip of -0.38 m floor covers open water east of road 3 while
+      // preserving adjacent land backdrops in L11-L16, M10/N10 and M17/N17.
+      const i0=pts.findIndex(([x])=>x>2828);
+      let i1=-1;
+      for(let i=pts.length-1;i>=0;i--)if(pts[i][0]>2826){i1=i;break;}
+      if(i0>=0&&i1>i0){
+        const z0=pts[i0][1],z1=pts[i1][1];
+        const spliced=[
+          ...pts.slice(0,i0+1),
+          [2880,z0],[2880,-320],[4500,-320],[4500,1600],[2880,1600],[2880,z1],
+          ...pts.slice(i1),
+        ];
+        spliced.forEach(([x,z],i)=>{if(i===0)hole.moveTo(x,-z);else hole.lineTo(x,-z);});
+      }else{
+        pts.forEach(([x,z],i)=>{if(i===0)hole.moveTo(x,-z);else hole.lineTo(x,-z);});
+      }
       hole.closePath();outer.holes.push(hole);
     }
     const baseGeo=new T.ShapeGeometry(outer);
@@ -784,9 +802,13 @@ export class TokyoCity {
     // Open water outside the elevated span. It sits five millimetres lower
     // than the basin so the strip where the two sheets overlap (under the
     // skyway) cannot z-fight; from the quay the join is invisible.
-    const open=new T.Mesh(new T.PlaneGeometry(1210,2200),this.bay);
-    open.rotation.x=-Math.PI/2;
-    open.position.set(3430,this.bayLevel-.005,600);
+    const openGeo=new T.PlaneGeometry(1700,2200);
+    openGeo.rotateX(-Math.PI/2);
+    const ouv=openGeo.attributes.uv,opos=openGeo.attributes.position;
+    for(let i=0;i<ouv.count;i++)ouv.setXY(i,(opos.getX(i)+3675)/132+.18,(opos.getZ(i)+600)/132+.31);
+    ouv.needsUpdate=true;
+    const open=new T.Mesh(openGeo,this.bay);
+    open.position.set(3675,this.bayLevel-.005,600);
     open.name='Tokyo Bay';open.renderOrder=-2;
     this.group.add(open);this.sea=open;
   }
