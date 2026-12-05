@@ -574,6 +574,9 @@ export class RoadView {
     const points = RAIL_PROFILE.length;
 
     for (const road of world.roads) {
+      // The parkade has a concrete parapet built by TokyoCity. Its generic
+      // road rail would float past the slab edge and read as broken metal.
+      if (road.id === 4) continue;
       const count = road.count;
       for (const side of [-1, 1]) {
         const flags = side < 0 ? road.railLeft : road.railRight;
@@ -933,11 +936,24 @@ export class RoadView {
     });
   }
 
+  /**
+   * Cull distant split road-sector tiles when near street level, expanding the
+   * radius automatically for high overview cameras so elevated views stay whole.
+   */
+  update(pos) {
+    if (!this.sectorTiles?.length || !pos) return;
+    const maxD = 1800 + Math.max(0, pos.y - 40) * 45;
+    for (const t of this.sectorTiles) {
+      t.mesh.visible = Math.hypot(t.cx - pos.x, t.cz - pos.z) - t.r <= maxD;
+    }
+  }
+
   dispose() {
     this.clearGates();
     this.jungle?.ropes.dispose();
     this.disposables.forEach((resource) => resource.dispose());
     this.disposables = [];
+    this.sectorTiles = [];
     this.group.removeFromParent();
   }
 }

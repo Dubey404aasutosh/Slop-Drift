@@ -1,0 +1,571 @@
+{
+  "sector": "K13",
+  "quality": "High",
+  "size": [
+    1280,
+    720
+  ],
+  "generated": "2026-12-04T23:44:40.500Z",
+  "record": {
+    "index": 178,
+    "id": "K13",
+    "col": 10,
+    "row": 12,
+    "role": "port",
+    "district": "bay",
+    "priority": "P1",
+    "active": true,
+    "water": true,
+    "parkade": false,
+    "bounds": {
+      "minX": 2240,
+      "minZ": 320,
+      "maxX": 2560,
+      "maxZ": 640
+    },
+    "center": {
+      "x": 2400,
+      "z": 480
+    },
+    "roads": [
+      {
+        "id": 3,
+        "name": "Tokyo Bay Run",
+        "metres": 326.53,
+        "spans": [
+          [
+            960.5,
+            1283.5
+          ]
+        ],
+        "yMin": 0,
+        "yMax": 5.54
+      }
+    ],
+    "roadMetres": 326.53,
+    "strata": [
+      "S"
+    ],
+    "routes": [
+      "bay"
+    ],
+    "landmarks": [],
+    "activities": [],
+    "parkadeFloors": [],
+    "budget": {
+      "draws": 14,
+      "tris": 40000,
+      "l1Draws": 5,
+      "l2Draws": 1
+    },
+    "status": "raw"
+  },
+  "anchors": [],
+  "landmarks": [],
+  "scramble": {
+    "x": 0.07,
+    "y": 0,
+    "z": -0.04,
+    "at": "D11",
+    "nearestJunction": null
+  },
+  "junctions": [],
+  "audit": {
+    "sector": "K13",
+    "instances": 491,
+    "solids": 26,
+    "crossingSolids": 2,
+    "glows": 6,
+    "slots": 5,
+    "stops": 0,
+    "drift": 0
+  },
+  "placement": {
+    "registered": 1164,
+    "registeredPhysical": 1164,
+    "registeredCollidable": 214,
+    "physicalCount": 9036,
+    "solidCount": 9036,
+    "skippedKiosks": 0,
+    "cornerAprons": 19,
+    "corners": 19,
+    "aprons": [
+      {
+        "x": 649.6565569136774,
+        "z": -812.51858099827,
+        "y": 0.155
+      },
+      {
+        "x": 671.5487248807814,
+        "z": -812.5948973189152,
+        "y": 0.155
+      },
+      {
+        "x": 643.9761164415119,
+        "z": -833.6610841263973,
+        "y": 0.155
+      },
+      {
+        "x": 665.8682844086159,
+        "z": -833.7374004470425,
+        "y": 0.155
+      },
+      {
+        "x": 1374.6148547825685,
+        "z": 447.01887523179107,
+        "y": 0.155
+      },
+      {
+        "x": 967.4777013078119,
+        "z": 524.8904447816794,
+        "y": 0.155
+      },
+      {
+        "x": 955.0841574094025,
+        "z": 542.6527800988474,
+        "y": 0.155
+      },
+      {
+        "x": 934.8870812142019,
+        "z": 500.05212268281673,
+        "y": 0.155
+      },
+      {
+        "x": 921.3535842654522,
+        "z": 516.9806594780689,
+        "y": 0.155
+      },
+      {
+        "x": -236.97499094732035,
+        "z": -182.1944347077702,
+        "y": 0.155
+      },
+      {
+        "x": -207.923774814616,
+        "z": -172.08278300747662,
+        "y": 0.155
+      },
+      {
+        "x": -266.443559917493,
+        "z": -173.37275109593475,
+        "y": 0.155
+      },
+      {
+        "x": -237.3923437847887,
+        "z": -163.26109939564117,
+        "y": 0.155
+      },
+      {
+        "x": -603.7650335840005,
+        "z": 32.13709808783368,
+        "y": 0.155
+      },
+      {
+        "x": -584.3961628463801,
+        "z": 26.437063525733308,
+        "y": 0.155
+      },
+      {
+        "x": 2091.042327717035,
+        "z": 793.5870779015047,
+        "y": 0.155
+      },
+      {
+        "x": 2113.1503987580927,
+        "z": 786.3890564031894,
+        "y": 0.155
+      }
+    ],
+    "roadIntrusions": 0,
+    "sectorIntrusions": 0,
+    "records": []
+  },
+  "content": {
+    "shapes": {
+      "box": {
+        "triangles": 12,
+        "geometry": "BoxGeometry"
+      },
+      "round": {
+        "triangles": 48,
+        "geometry": "CylinderGeometry"
+      },
+      "lamp": {
+        "triangles": 80,
+        "geometry": "SphereGeometry"
+      },
+      "plane": {
+        "triangles": 2,
+        "geometry": "PlaneGeometry"
+      },
+      "wheel": {
+        "triangles": 56,
+        "geometry": "CylinderGeometry"
+      },
+      "body": {
+        "triangles": 44,
+        "geometry": "BufferGeometry"
+      },
+      "coupe": {
+        "triangles": 28,
+        "geometry": "BufferGeometry"
+      },
+      "hatch": {
+        "triangles": 28,
+        "geometry": "BufferGeometry"
+      }
+    },
+    "tiles": {
+      "count": 5,
+      "meshes": 53,
+      "triangles": 15964,
+      "sharedTiles": 3,
+      "materials": {
+        "city:b20d9fbb:PlaneGeometry": {
+          "meshes": 4,
+          "triangles": 432,
+          "instances": 216
+        },
+        "city:5dda1028:BoxGeometry": {
+          "meshes": 3,
+          "triangles": 1188,
+          "instances": 99
+        },
+        "city:b20d9fbb:BoxGeometry": {
+          "meshes": 4,
+          "triangles": 5952,
+          "instances": 496
+        },
+        "city:b4b7fe4f:BoxGeometry": {
+          "meshes": 4,
+          "triangles": 4164,
+          "instances": 347
+        },
+        "city:39084285:BoxGeometry": {
+          "meshes": 4,
+          "triangles": 492,
+          "instances": 41
+        },
+        "city:f5796d33:PlaneGeometry": {
+          "meshes": 4,
+          "triangles": 40,
+          "instances": 20
+        },
+        "city:b20d9fbb:CylinderGeometry": {
+          "meshes": 3,
+          "triangles": 384,
+          "instances": 8
+        },
+        "city:39084285:CylinderGeometry": {
+          "meshes": 3,
+          "triangles": 432,
+          "instances": 9
+        },
+        "city:914f3e6b:BoxGeometry": {
+          "meshes": 1,
+          "triangles": 12,
+          "instances": 1
+        },
+        "city:39084285:SphereGeometry": {
+          "meshes": 2,
+          "triangles": 1040,
+          "instances": 13
+        },
+        "city:50e0c1d5:BoxGeometry": {
+          "meshes": 3,
+          "triangles": 96,
+          "instances": 8
+        },
+        "city:4ab89dae:BoxGeometry": {
+          "meshes": 1,
+          "triangles": 12,
+          "instances": 1
+        },
+        "city:f8a8d08a:PlaneGeometry": {
+          "meshes": 2,
+          "triangles": 30,
+          "instances": 15
+        },
+        "city:b4b7fe4f:CylinderGeometry": {
+          "meshes": 3,
+          "triangles": 1008,
+          "instances": 21
+        },
+        "city:ee97335d:BoxGeometry": {
+          "meshes": 1,
+          "triangles": 12,
+          "instances": 1
+        },
+        "city:edc88c2d:PlaneGeometry": {
+          "meshes": 2,
+          "triangles": 6,
+          "instances": 3
+        },
+        "city:48df51fb:BoxGeometry": {
+          "meshes": 1,
+          "triangles": 12,
+          "instances": 1
+        },
+        "city:b3938d1f:BoxGeometry": {
+          "meshes": 1,
+          "triangles": 12,
+          "instances": 1
+        },
+        "parking:b4b7fe4f:BufferGeometry": {
+          "meshes": 2,
+          "triangles": 72,
+          "instances": 2
+        },
+        "parking:b4b7fe4f:BoxGeometry": {
+          "meshes": 1,
+          "triangles": 48,
+          "instances": 4
+        },
+        "parking:b20d9fbb:BoxGeometry": {
+          "meshes": 1,
+          "triangles": 24,
+          "instances": 2
+        },
+        "parking:b20d9fbb:CylinderGeometry": {
+          "meshes": 1,
+          "triangles": 224,
+          "instances": 4
+        },
+        "parking:b4b7fe4f:CylinderGeometry": {
+          "meshes": 1,
+          "triangles": 224,
+          "instances": 4
+        },
+        "parking:39084285:BoxGeometry": {
+          "meshes": 1,
+          "triangles": 48,
+          "instances": 4
+        }
+      },
+      "skipped": []
+    },
+    "roads": {
+      "meshes": 444,
+      "triangles": 433302,
+      "names": [
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector"
+      ]
+    }
+  },
+  "probes": [
+    {
+      "roadId": 3,
+      "name": "Tokyo Bay Run",
+      "samples": 162,
+      "inSector": 162,
+      "clearance": [],
+      "height": [],
+      "owner": 0,
+      "ownerSamples": [],
+      "surface": [],
+      "offRoad": 0,
+      "sinkMax": 0,
+      "barrier": [],
+      "edgeGap": [],
+      "surfaceMismatches": 0
+    }
+  ],
+  "terminals": [],
+  "slots": [
+    {
+      "floor": null,
+      "road": 3,
+      "s": 983,
+      "side": -6.45,
+      "x": 2259.9,
+      "z": 409.9,
+      "y": 0,
+      "maxGap": 0,
+      "span": 0,
+      "roadAtGround": 3,
+      "heights": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "floor": null,
+      "road": 3,
+      "s": 1015,
+      "side": 6.45,
+      "x": 2289.9,
+      "z": 420.7,
+      "y": 0,
+      "maxGap": 0,
+      "span": 0,
+      "roadAtGround": 3,
+      "heights": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "floor": null,
+      "road": 3,
+      "s": 1047,
+      "side": -6.45,
+      "x": 2321.4,
+      "z": 426.1,
+      "y": 0,
+      "maxGap": 0,
+      "span": 0,
+      "roadAtGround": 3,
+      "heights": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "floor": null,
+      "road": 3,
+      "s": 1079,
+      "side": 6.45,
+      "x": 2353.4,
+      "z": 427.9,
+      "y": 0,
+      "maxGap": 0,
+      "span": 0,
+      "roadAtGround": 3,
+      "heights": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "floor": null,
+      "road": 3,
+      "s": 1111,
+      "side": -6.45,
+      "x": 2385.4,
+      "z": 428,
+      "y": 0.76,
+      "maxGap": 0.05,
+      "span": 0.11,
+      "roadAtGround": 3,
+      "heights": [
+        0.71,
+        0.71,
+        0.71,
+        0.76,
+        0.76,
+        0.76,
+        0.81,
+        0.81,
+        0.81
+      ]
+    }
+  ],
+  "barriers": [
+    {
+      "roadId": 3,
+      "name": "Tokyo Bay Run",
+      "samples": 36,
+      "halfWidth": 7.5,
+      "railInset": null,
+      "edgeMin": 8.55,
+      "edgeMax": 8.55,
+      "openings": 0,
+      "misses": []
+    }
+  ],
+  "views": [
+    {
+      "name": "top",
+      "file": "top.jpg",
+      "calls": 178,
+      "triangles": 271416
+    },
+    {
+      "name": "clay",
+      "file": "clay.jpg",
+      "calls": 176,
+      "triangles": 270664
+    },
+    {
+      "name": "plan",
+      "file": "plan.jpg",
+      "calls": 178,
+      "triangles": 271416
+    },
+    {
+      "name": "overview",
+      "file": "overview.jpg",
+      "calls": 451,
+      "triangles": 569294
+    },
+    {
+      "name": "road-3-1122",
+      "file": "road-3-1122.jpg",
+      "calls": 70,
+      "triangles": 206158
+    },
+    {
+      "name": "street-forward",
+      "file": "street-forward.jpg",
+      "calls": 67,
+      "triangles": 205490
+    },
+    {
+      "name": "street-back",
+      "file": "street-back.jpg",
+      "calls": 340,
+      "triangles": 376714
+    },
+    {
+      "name": "street-left",
+      "file": "street-left.jpg",
+      "calls": 118,
+      "triangles": 272034
+    },
+    {
+      "name": "street-right",
+      "file": "street-right.jpg",
+      "calls": 280,
+      "triangles": 310470
+    }
+  ]
+}

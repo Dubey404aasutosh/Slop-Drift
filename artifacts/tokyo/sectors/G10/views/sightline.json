@@ -1,0 +1,66 @@
+{
+ "sector": "G10",
+ "stations": 544,
+ "targets": 36,
+ "visiblePoints": 3,
+ "clearPoints": 1,
+ "stationRange": [
+  0,
+  300
+ ],
+ "hits": [
+  {
+   "target": {
+    "x": 984,
+    "z": -616
+   },
+   "from": {
+    "road": 0,
+    "s": 1568,
+    "x": 938.62,
+    "y": 0,
+    "z": -791.31,
+    "d": 152.8
+   },
+   "solidBlocked": true
+  },
+  {
+   "target": {
+    "x": 984,
+    "z": -344
+   },
+   "from": {
+    "road": 0,
+    "s": 1952,
+    "x": 961.6,
+    "y": 0,
+    "z": -413.41,
+    "d": 0
+   },
+   "solidBlocked": true
+  },
+  {
+   "target": {
+    "x": 1256,
+    "z": -398.4
+   },
+   "from": {
+    "road": 6,
+    "s": 12592,
+    "x": 1515.62,
+    "y": 5.82,
+    "z": -764.18,
+    "d": 266.3
+   },
+   "solidBlocked": false
+  }
+ ],
+ "blockerKinds": {
+  "instanced": 17988,
+  "RoadAsphalt sector": 298,
+  "RoadShouldersAndVerges sector": 14,
+  "RoadMarkings sector": 7,
+  "Guardrails sector": 1
+ },
+ "blockers": 7385
+}

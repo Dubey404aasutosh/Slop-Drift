@@ -1,0 +1,490 @@
+{
+  "sector": "M05",
+  "quality": "High",
+  "size": [
+    1280,
+    720
+  ],
+  "generated": "2026-12-04T19:17:29.238Z",
+  "record": {
+    "index": 68,
+    "id": "M05",
+    "col": 12,
+    "row": 4,
+    "role": "highway",
+    "district": "expressway",
+    "priority": "P2",
+    "active": true,
+    "water": false,
+    "parkade": false,
+    "bounds": {
+      "minX": 2880,
+      "minZ": -2240,
+      "maxX": 3200,
+      "maxZ": -1920
+    },
+    "center": {
+      "x": 3040,
+      "z": -2080
+    },
+    "roads": [
+      {
+        "id": 2,
+        "name": "Metropolitan Expressway",
+        "metres": 149.6,
+        "spans": [
+          [
+            2911.9,
+            3058.1
+          ]
+        ],
+        "yMin": 19,
+        "yMax": 19
+      }
+    ],
+    "roadMetres": 149.6,
+    "strata": [
+      "E2"
+    ],
+    "routes": [
+      "express"
+    ],
+    "landmarks": [],
+    "activities": [],
+    "parkadeFloors": [],
+    "budget": {
+      "draws": 12,
+      "tris": 55000,
+      "l1Draws": 4,
+      "l2Draws": 1
+    },
+    "status": "raw"
+  },
+  "anchors": [],
+  "landmarks": [],
+  "scramble": {
+    "x": 0.07,
+    "y": 0,
+    "z": -0.04,
+    "at": "D11",
+    "nearestJunction": null
+  },
+  "junctions": [],
+  "audit": {
+    "sector": "M05",
+    "instances": 357,
+    "solids": 29,
+    "crossingSolids": 12,
+    "glows": 2,
+    "slots": 0,
+    "stops": 0,
+    "drift": 0
+  },
+  "placement": {
+    "registered": 1164,
+    "registeredPhysical": 1164,
+    "registeredCollidable": 214,
+    "physicalCount": 9036,
+    "solidCount": 9036,
+    "skippedKiosks": 0,
+    "cornerAprons": 19,
+    "corners": 19,
+    "aprons": [
+      {
+        "x": 649.6565569136774,
+        "z": -812.51858099827,
+        "y": 0.155
+      },
+      {
+        "x": 671.5487248807814,
+        "z": -812.5948973189152,
+        "y": 0.155
+      },
+      {
+        "x": 643.9761164415119,
+        "z": -833.6610841263973,
+        "y": 0.155
+      },
+      {
+        "x": 665.8682844086159,
+        "z": -833.7374004470425,
+        "y": 0.155
+      },
+      {
+        "x": 1374.6148547825685,
+        "z": 447.01887523179107,
+        "y": 0.155
+      },
+      {
+        "x": 967.4777013078119,
+        "z": 524.8904447816794,
+        "y": 0.155
+      },
+      {
+        "x": 955.0841574094025,
+        "z": 542.6527800988474,
+        "y": 0.155
+      },
+      {
+        "x": 934.8870812142019,
+        "z": 500.05212268281673,
+        "y": 0.155
+      },
+      {
+        "x": 921.3535842654522,
+        "z": 516.9806594780689,
+        "y": 0.155
+      },
+      {
+        "x": -236.97499094732035,
+        "z": -182.1944347077702,
+        "y": 0.155
+      },
+      {
+        "x": -207.923774814616,
+        "z": -172.08278300747662,
+        "y": 0.155
+      },
+      {
+        "x": -266.443559917493,
+        "z": -173.37275109593475,
+        "y": 0.155
+      },
+      {
+        "x": -237.3923437847887,
+        "z": -163.26109939564117,
+        "y": 0.155
+      },
+      {
+        "x": -603.7650335840005,
+        "z": 32.13709808783368,
+        "y": 0.155
+      },
+      {
+        "x": -584.3961628463801,
+        "z": 26.437063525733308,
+        "y": 0.155
+      },
+      {
+        "x": 2091.042327717035,
+        "z": 793.5870779015047,
+        "y": 0.155
+      },
+      {
+        "x": 2113.1503987580927,
+        "z": 786.3890564031894,
+        "y": 0.155
+      }
+    ],
+    "roadIntrusions": 0,
+    "sectorIntrusions": 0,
+    "records": []
+  },
+  "content": {
+    "shapes": {
+      "box": {
+        "triangles": 12,
+        "geometry": "BoxGeometry"
+      },
+      "round": {
+        "triangles": 48,
+        "geometry": "CylinderGeometry"
+      },
+      "lamp": {
+        "triangles": 80,
+        "geometry": "SphereGeometry"
+      },
+      "plane": {
+        "triangles": 2,
+        "geometry": "PlaneGeometry"
+      },
+      "wheel": {
+        "triangles": 56,
+        "geometry": "CylinderGeometry"
+      },
+      "body": {
+        "triangles": 44,
+        "geometry": "BufferGeometry"
+      },
+      "coupe": {
+        "triangles": 28,
+        "geometry": "BufferGeometry"
+      },
+      "hatch": {
+        "triangles": 28,
+        "geometry": "BufferGeometry"
+      }
+    },
+    "tiles": {
+      "count": 5,
+      "meshes": 75,
+      "triangles": 14084,
+      "sharedTiles": 4,
+      "materials": {
+        "city:bf91a8a4:PlaneGeometry": {
+          "meshes": 5,
+          "triangles": 72,
+          "instances": 36
+        },
+        "city:d83c8635:BoxGeometry": {
+          "meshes": 3,
+          "triangles": 84,
+          "instances": 7
+        },
+        "city:ecf960e9:BoxGeometry": {
+          "meshes": 3,
+          "triangles": 4476,
+          "instances": 373
+        },
+        "city:bf91a8a4:BoxGeometry": {
+          "meshes": 3,
+          "triangles": 5592,
+          "instances": 466
+        },
+        "city:c32d419d:BoxGeometry": {
+          "meshes": 2,
+          "triangles": 108,
+          "instances": 9
+        },
+        "city:b55107d0:BoxGeometry": {
+          "meshes": 3,
+          "triangles": 120,
+          "instances": 10
+        },
+        "city:5c606151:BoxGeometry": {
+          "meshes": 2,
+          "triangles": 60,
+          "instances": 5
+        },
+        "city:d41ae160:BoxGeometry": {
+          "meshes": 3,
+          "triangles": 492,
+          "instances": 41
+        },
+        "city:cfa01711:BoxGeometry": {
+          "meshes": 3,
+          "triangles": 204,
+          "instances": 17
+        },
+        "city:d41ae160:SphereGeometry": {
+          "meshes": 3,
+          "triangles": 640,
+          "instances": 8
+        },
+        "city:0befa520:PlaneGeometry": {
+          "meshes": 3,
+          "triangles": 64,
+          "instances": 32
+        },
+        "city:92738888:BoxGeometry": {
+          "meshes": 2,
+          "triangles": 48,
+          "instances": 4
+        },
+        "city:a27fcc85:BoxGeometry": {
+          "meshes": 1,
+          "triangles": 48,
+          "instances": 4
+        },
+        "city:2412ad89:BoxGeometry": {
+          "meshes": 3,
+          "triangles": 156,
+          "instances": 13
+        },
+        "city:5b8349f8:BoxGeometry": {
+          "meshes": 3,
+          "triangles": 60,
+          "instances": 5
+        },
+        "city:33230185:BoxGeometry": {
+          "meshes": 3,
+          "triangles": 60,
+          "instances": 5
+        },
+        "city:5e06228f:BoxGeometry": {
+          "meshes": 3,
+          "triangles": 60,
+          "instances": 5
+        },
+        "city:bf91a8a4:CylinderGeometry": {
+          "meshes": 3,
+          "triangles": 624,
+          "instances": 13
+        },
+        "city:ecf960e9:CylinderGeometry": {
+          "meshes": 3,
+          "triangles": 624,
+          "instances": 13
+        },
+        "city:06e2a12b:BoxGeometry": {
+          "meshes": 1,
+          "triangles": 24,
+          "instances": 2
+        },
+        "city:a0974ed7:BoxGeometry": {
+          "meshes": 2,
+          "triangles": 48,
+          "instances": 4
+        },
+        "city:f1b1221a:BoxGeometry": {
+          "meshes": 2,
+          "triangles": 48,
+          "instances": 4
+        },
+        "city:8cef9ef8:BoxGeometry": {
+          "meshes": 2,
+          "triangles": 24,
+          "instances": 2
+        },
+        "city:e6ef05a4:BoxGeometry": {
+          "meshes": 2,
+          "triangles": 48,
+          "instances": 4
+        },
+        "city:5bf36705:BoxGeometry": {
+          "meshes": 1,
+          "triangles": 24,
+          "instances": 2
+        },
+        "city:85ae8cda:BoxGeometry": {
+          "meshes": 2,
+          "triangles": 60,
+          "instances": 5
+        },
+        "city:0cd3bb43:BoxGeometry": {
+          "meshes": 2,
+          "triangles": 60,
+          "instances": 5
+        },
+        "city:9023e7a1:BoxGeometry": {
+          "meshes": 2,
+          "triangles": 60,
+          "instances": 5
+        },
+        "city:7f161da0:BoxGeometry": {
+          "meshes": 1,
+          "triangles": 24,
+          "instances": 2
+        },
+        "city:5402c138:BoxGeometry": {
+          "meshes": 2,
+          "triangles": 36,
+          "instances": 3
+        },
+        "city:4529ff27:BoxGeometry": {
+          "meshes": 2,
+          "triangles": 36,
+          "instances": 3
+        }
+      },
+      "skipped": []
+    },
+    "roads": {
+      "meshes": 444,
+      "triangles": 433302,
+      "names": [
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector"
+      ]
+    }
+  },
+  "probes": [
+    {
+      "roadId": 2,
+      "name": "Metropolitan Expressway",
+      "samples": 74,
+      "inSector": 74,
+      "clearance": [],
+      "height": [],
+      "owner": 0,
+      "ownerSamples": [],
+      "surface": [],
+      "offRoad": 0,
+      "sinkMax": 0,
+      "barrier": [],
+      "edgeGap": [],
+      "surfaceMismatches": 0
+    }
+  ],
+  "terminals": [],
+  "slots": [],
+  "barriers": [
+    {
+      "roadId": 2,
+      "name": "Metropolitan Expressway",
+      "samples": 37,
+      "halfWidth": 8.5,
+      "railInset": null,
+      "edgeMin": 9.55,
+      "edgeMax": 9.55,
+      "openings": 0,
+      "misses": []
+    }
+  ],
+  "views": [
+    {
+      "name": "top",
+      "file": "top.jpg",
+      "calls": 162,
+      "triangles": 225354
+    },
+    {
+      "name": "clay",
+      "file": "clay.jpg",
+      "calls": 160,
+      "triangles": 224602
+    },
+    {
+      "name": "plan",
+      "file": "plan.jpg",
+      "calls": 162,
+      "triangles": 225354
+    },
+    {
+      "name": "overview",
+      "file": "overview.jpg",
+      "calls": 226,
+      "triangles": 271354
+    },
+    {
+      "name": "road-2-2985",
+      "file": "road-2-2985.jpg",
+      "calls": 200,
+      "triangles": 225824
+    },
+    {
+      "name": "street-forward",
+      "file": "street-forward.jpg",
+      "calls": 195,
+      "triangles": 225650
+    },
+    {
+      "name": "street-back",
+      "file": "street-back.jpg",
+      "calls": 357,
+      "triangles": 378722
+    },
+    {
+      "name": "street-left",
+      "file": "street-left.jpg",
+      "calls": 262,
+      "triangles": 417246
+    },
+    {
+      "name": "street-right",
+      "file": "street-right.jpg",
+      "calls": 56,
+      "triangles": 188912
+    }
+  ]
+}

@@ -37,3 +37,6 @@ my-game/
 !.dev.vars.example
 *.pem
 *.key
+
+# Local worktree checkouts
+.worktrees/

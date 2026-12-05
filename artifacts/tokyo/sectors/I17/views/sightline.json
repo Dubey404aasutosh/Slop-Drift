@@ -1,0 +1,35 @@
+{
+ "sector": "I17",
+ "stations": 191,
+ "targets": 36,
+ "visiblePoints": 1,
+ "clearPoints": 1,
+ "stationRange": [
+  0,
+  299.2
+ ],
+ "hits": [
+  {
+   "target": {
+    "x": 1841.6,
+    "z": 1896
+   },
+   "from": {
+    "road": 6,
+    "s": 1880,
+    "x": 1809.05,
+    "y": 14.35,
+    "z": 1809.14,
+    "d": 0
+   },
+   "solidBlocked": false
+  }
+ ],
+ "blockerKinds": {
+  "instanced": 5138,
+  "RoadAsphalt sector": 1495,
+  "RoadMarkings sector": 32,
+  "RoadShouldersAndVerges sector": 73
+ },
+ "blockers": 7098
+}

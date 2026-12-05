@@ -128,6 +128,11 @@ export function resolveAtmospherePreset(name, mapId = null) {
     : mapId === 'jungle' ? JUNGLE_OVERRIDES
     : mapId === 'fujimi' ? FUJIMI_OVERRIDES
     : null;
+  // Tokyo's masked facade emissive leaves the unlit walls darker than the old
+  // whole-albedo glow, so night exposure is lifted a touch to keep the street
+  // readable. This is a Tokyo-only override; every other map keeps the shared
+  // night preset untouched.
+  if(mapId==='tokyo'&&key==='night')return {...base,exposure:.66};
   if(mapId==='apex')return {...base,exposure:base.exposure*.83,sunIntensity:base.sunIntensity*.81,envIntensity:base.envIntensity*.51,hemiIntensity:base.hemiIntensity*.83,lightElevation:key==='day'?36:base.lightElevation,skyElevation:key==='day'?36:base.skyElevation};
   if (!overrides) return base;
   return Object.freeze({ ...base, ...(overrides[key] || {}) });

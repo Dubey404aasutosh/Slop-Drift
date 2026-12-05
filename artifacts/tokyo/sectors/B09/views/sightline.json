@@ -1,0 +1,47 @@
+{
+ "sector": "B09",
+ "stations": 271,
+ "targets": 36,
+ "visiblePoints": 2,
+ "clearPoints": 2,
+ "stationRange": [
+  12.3,
+  298.8
+ ],
+ "hits": [
+  {
+   "target": {
+    "x": -344,
+    "z": -936
+   },
+   "from": {
+    "road": 1,
+    "s": 808,
+    "x": -385.73,
+    "y": 0,
+    "z": -565.17,
+    "d": 74.8
+   },
+   "solidBlocked": false
+  },
+  {
+   "target": {
+    "x": -344,
+    "z": -881.6
+   },
+   "from": {
+    "road": 1,
+    "s": 808,
+    "x": -385.73,
+    "y": 0,
+    "z": -565.17,
+    "d": 74.8
+   },
+   "solidBlocked": false
+  }
+ ],
+ "blockerKinds": {
+  "instanced": 9276
+ },
+ "blockers": 7147
+}

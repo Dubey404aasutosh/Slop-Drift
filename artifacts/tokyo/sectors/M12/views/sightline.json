@@ -1,0 +1,64 @@
+{
+ "sector": "M12",
+ "stations": 51,
+ "targets": 36,
+ "visiblePoints": 3,
+ "clearPoints": 1,
+ "stationRange": [
+  137.5,
+  297.8
+ ],
+ "hits": [
+  {
+   "target": {
+    "x": 2904,
+    "z": 187.2
+   },
+   "from": {
+    "road": 3,
+    "s": 1640,
+    "x": 2854.4,
+    "y": 12,
+    "z": 523.55,
+    "d": 205.2
+   },
+   "solidBlocked": false
+  },
+  {
+   "target": {
+    "x": 3121.6,
+    "z": 296
+   },
+   "from": {
+    "road": 3,
+    "s": 1328,
+    "x": 2602.49,
+    "y": 6.77,
+    "z": 427.97,
+    "d": 297.8
+   },
+   "solidBlocked": true
+  },
+  {
+   "target": {
+    "x": 3176,
+    "z": 296
+   },
+   "from": {
+    "road": 3,
+    "s": 1328,
+    "x": 2602.49,
+    "y": 6.77,
+    "z": 427.97,
+    "d": 297.8
+   },
+   "solidBlocked": true
+  }
+ ],
+ "blockerKinds": {
+  "instanced": 1672,
+  "RoadShouldersAndVerges sector": 2,
+  "RoadAsphalt sector": 48
+ },
+ "blockers": 7113
+}

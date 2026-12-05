@@ -34,6 +34,25 @@ for(let s=3;s<decks.length-3;s+=2){
   const loc=w.locate(f.x,f.z,{},4,f.y+.6);
   assert.ok(Math.abs(loc.s-s)<1,'incorrect floor progress at '+s);
 }
+// The parkade's collider must sit on its concrete parapet. The generic gravel
+// shoulder offset put a rail 0.75 m outboard of the visible wall, so a car
+// crossed concrete and stopped on nothing.
+assert.equal(decks.railInset, 1.185, 'parapet inset');
+let wall = null;
+for (let s = 20; s < decks.length - 20 && !wall; s += 7) {
+  const f = decks.frameAt(s, {});
+  if (f.y < 8) continue;
+  const near = f.u < .5 ? f.index : (f.index + 1) % decks.count;
+  if (!decks.railRight[near]) continue;
+  wall = { f, lateral: f.halfWidth + decks.railInset };
+}
+assert.ok(wall, 'a raised parkade station with a right-hand parapet');
+const intoWall = w.collideBarrier(wall.f.x + wall.f.rx * wall.lateral, wall.f.y + .6,
+  wall.f.z + wall.f.rz * wall.lateral, 1.05, {});
+assert.ok(intoWall.hit, 'parapet collider on the deck edge');
+const onAsphalt = w.collideBarrier(wall.f.x + wall.f.rx * wall.f.halfWidth, wall.f.y + .6,
+  wall.f.z + wall.f.rz * wall.f.halfWidth, 1.05, {});
+assert.ok(!onAsphalt.hit, 'asphalt edge stays drivable');
 for(const d of [0,1,2,3,4,5,6,7,8]){
   const f=decks.frameAt(28+268*d,{}),v=new Vehicle({world:w});
   v.teleport(w.getSpawn(mode.route,28+268*d));

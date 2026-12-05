@@ -321,7 +321,7 @@ export class Game {
         else if (this.world.bridge) ({ JungleCanopy: Forest } = await import('../render/JungleCanopy.js'));
         else if (this.world.apex) ({ApexPark:Forest}=await import('../render/ApexPark.js'));
         else Forest = Scenery;
-        this.scenery = new Forest({ world: this.world, quality: activeQuality, cutRock:this.terrain?.cutRock });
+        this.scenery = new Forest({ world: this.world, quality: activeQuality, cutRock:this.terrain?.cutRock, roads:this.roads });
         this.scene.add(this.scenery.group);
         if (this.scenery.ready) await this.scenery.ready;
         if (this.scenery.towerReady) await this.scenery.towerReady;

@@ -7,6 +7,13 @@
 // Stepping by hand also works when the tab is hidden and requestAnimationFrame is throttled.
 import * as THREE from 'three';
 
+// The accepted-sector baselines were recorded while the menu camera held its
+// 44 degree cinematic lens. Pinning stills to the gameplay base lens (62)
+// changed the measured frustum and produced false regressions (C12 overview
+// +82 calls). Keep the audit lens fixed at the value the evidence was taken
+// with; gameplay FOV remains CONFIG.camera.fovBase.
+const SURVEY_FOV = 44;
+
 const location = {};
 const ahead = {};
 const probe = {};
@@ -110,6 +117,10 @@ export function view(roadId, s, { side = 0, back = 10, up = 3, look = 25, lookSi
   const camera = g.cameraRig.camera;
   camera.position.set(from.x + (from.rx / rightLength) * side, from.y + up, from.z + (from.rz / rightLength) * side);
   camera.lookAt(new THREE.Vector3(to.x + (to.rx / toRight) * lookSide, to.y + 1 + lookUp, to.z + (to.rz / toRight) * lookSide));
+  // Fixed audit lens: the play camera widens with speed, so inheriting its
+  // live FOV made a parked screenshot depend on whether the car happened to
+  // still be coasting when the survey ran.
+  camera.fov = SURVEY_FOV;
   camera.updateProjectionMatrix();
   return renderStill();
 }
@@ -120,6 +131,8 @@ export function look(position, target) {
   const camera = g.cameraRig.camera;
   camera.position.set(position[0], position[1], position[2]);
   camera.lookAt(target[0], target[1], target[2]);
+  camera.fov = SURVEY_FOV;
+  camera.updateProjectionMatrix();
   return renderStill();
 }
 

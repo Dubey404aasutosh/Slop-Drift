@@ -65,6 +65,17 @@ The new art and audio were authored for this project. The reference photographs,
 | [Expressway](expressway.jpg) · [Tunnel](tunnel.jpg) | [3F](3f.jpg) · [4F](4f.jpg) |
 | [Tokyo Bay](bay.jpg) · [Midnight Auto Meet](meet.jpg) | [5F](5f.jpg) · [6F](6f.jpg) · [7F rooftop](roof.jpg) |
 
+## Sector workflow (Phase 0)
+
+The city is split into **238 plan cells** of 320 m: 14 columns (A–N) × 17 rows (01–17), envelope x −960…3520, z −3520…1920. Vertical strata separate the street, tunnel, flyover, expressway and the nine parkade decks. Midnight Parkade is the two-cell C10/C11 landmark zone.
+
+- `node tools/tokyo-sectors.mjs` rebuilds [`sector-map.json`](sector-map.json) and the readable [`sector-map.md`](sector-map.md) workbook from the live road network. It fails if any road sample leaves the envelope, a named anchor is unmapped, or the road-length total disagrees with the network.
+- `node artifacts/tokyo/baseline-sectors.cjs` writes [`baseline-sectors.json`](baseline-sectors.json) and [`baseline-sectors.md`](baseline-sectors.md): content totals, one still view per active sector, and free-roam/parkade frame benchmarks. `SECTOR_LIMIT` and `TOKYO_SECTORS` shorten a run.
+- `node tests/tokyo-sectors.test.mjs` covers grid math, solid bucketing, batch instrumentation, all 238 manifest cells, the parkade zone, anchors, routes and the shipped workbook.
+- `TokyoCity.sectorReport()` exposes the live manifest plus per-sector instances, solids, glow sources, slots, stops and drift zones. Parked-car density changes refresh the audit. The counters are measurement only and do not change batching or draws.
+
+Phase 0 capture (2026-12-01, Low, 942 × 504, headless Intel UHD): 116 active sectors, 45.592 km of road, 0 road samples outside the envelope, 165,956 instanced props, 9,510 solids, 2,876 glow sources, 409 bays. Free roam measured 714 draws / 611,219 triangles at 18.7 ms median; the B2 parkade measured 329 draws / 352,406 triangles. Six batching instances sit 24 m west of the envelope; they are listed in the baseline workbook. These are single-pose captures for sector work, not a replacement for the earlier 56-pose sweep.
+
 ## Implementation and verification
 
 - [x] Based on owner main `fe27e49`. Map selection, roads, layered wheel contact, camera, checkpoint timing and minimap integrate with the shared game. Tokyo-specific scenery, missions and audio live in separate modules.

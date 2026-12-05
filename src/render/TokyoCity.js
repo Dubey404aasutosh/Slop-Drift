@@ -6,6 +6,8 @@ import { createRandom } from '../world/noise.js';
 import { FLOOR_NAMES, FLOOR_RISE } from '../world/Tokyo.js';
 import { CityBatch, cityColors, reflectionTexture, signAtlas, drawSign, useSignRect } from './tokyoKit.js';
 import { nextTask } from '../core/yield.js';
+import { buildSectorMap, sectorIdAt, sectorsForSolid } from '../world/tokyoSectors.js';
+import { createPlacementRegistry, registerProp, auditRoadIntrusions as auditPlacementIntrusions } from '../world/tokyoPlacement.js';
 
 const towerUrl=new URL('../assets/maps/tokyo-tower.glb',import.meta.url).href;
 const facades={
@@ -31,7 +33,7 @@ const yawOf=f=>Math.atan2(-f.tz,f.tx);
 // Weathered concrete-block walls for the service alleys and corner compounds.
 // Cinder courses, damp staining and a couple of patched panels keep the backs
 // of the city from reading as untextured grey slabs.
-function wallTexture(){
+function wallTexture(aniso=4){
   const c=document.createElement('canvas');c.width=256;c.height=256;
   const ctx=c.getContext('2d'),rand=createRandom(3187);
   ctx.fillStyle='#55544f';ctx.fillRect(0,0,256,256);
@@ -60,7 +62,7 @@ function wallTexture(){
     ctx.fillRect(x,y,1+rand()*3,1+rand()*8);
   }
   const tex=new T.CanvasTexture(c);
-  tex.colorSpace=T.SRGBColorSpace;tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.anisotropy=4;
+  tex.colorSpace=T.SRGBColorSpace;tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.anisotropy=aniso;
   return tex;
 }
 
@@ -68,7 +70,7 @@ function wallTexture(){
 // reflections from the far shore. The sheet is tileable in both axes so the
 // basin fill never shows a seam, and the streaks run across it rather than
 // reading as painted slabs when the camera looks along the quay.
-function waterTexture(){
+function waterTexture(aniso=8){
   const c=document.createElement('canvas');c.width=512;c.height=512;
   const ctx=c.getContext('2d'),rand=createRandom(90210);
   ctx.fillStyle='#1d3447';ctx.fillRect(0,0,512,512);
@@ -107,13 +109,13 @@ function waterTexture(){
     ctx.fillRect(0,y,512,1);
   }
   const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;
-  tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.anisotropy=8;
+  tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.anisotropy=aniso;
   return tex;
 }
 
 // Interlocking concrete pavers with grime in the joints and a few wet patches.
 // One texture covers a 9 m street section, so each paver reads about 55 cm.
-function pavementTexture(){
+function pavementTexture(aniso=4){
   const c=document.createElement('canvas');c.width=512;c.height=256;
   const ctx=c.getContext('2d'),rand=createRandom(4471);
   ctx.fillStyle='#585754';ctx.fillRect(0,0,512,256);
@@ -140,18 +142,43 @@ function pavementTexture(){
     ctx.fillRect(rand()*512,rand()*256,1.2,1.2);
   }
   const tex=new T.CanvasTexture(c);
-  tex.colorSpace=T.SRGBColorSpace;tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.anisotropy=4;
+  tex.colorSpace=T.SRGBColorSpace;tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.anisotropy=aniso;
   return tex;
+}
+
+// A whole-albedo emissive map turns every lit wall, awning and tiled frontage
+// into a light source, so at night the facades glow like lightboxes and the
+// windows lose their shape. Keying the emissive to luminance keeps the neon,
+// window interiors and signage that actually emit, and leaves brick, tile and
+// concrete to be lit by the street instead. The ramp is deliberately wide so
+// the transition reads as a lit room rather than a hard cut-out.
+function facadeEmissive(source,office){
+  const c=document.createElement('canvas');c.width=source.width;c.height=source.height;
+  const ctx=c.getContext('2d');ctx.drawImage(source,0,0);
+  const data=ctx.getImageData(0,0,c.width,c.height),d=data.data;
+  const lo=office?.24:.20,hi=office?.62:.58;
+  for(let i=0;i<d.length;i+=4){
+    const l=(.2126*d[i]+.7152*d[i+1]+.0722*d[i+2])/255;
+    let t=(l-lo)/(hi-lo);t=t<0?0:t>1?1:t;t=t*t*(3-2*t);
+    d[i]*=t;d[i+1]*=t;d[i+2]*=t;
+  }
+  ctx.putImageData(data,0,0);
+  return c;
 }
 
 
 export class TokyoCity {
-  constructor({world,quality}){
-    this.world=world;this.group=new T.Group();this.group.name='Tokyo After Hours';
+  constructor({world,quality,roads=null}){
+    this.world=world;this.roads=roads;this.group=new T.Group();this.group.name='Tokyo After Hours';
     this.kit=new CityBatch(this.group);this.rand=createRandom(81086);
     this.materials=[];this.textures=[];this.sources=[];this.slots=[];this.solid=[];this.time=0;
+    // Match texture filtering to the selected preset instead of paying for 8x
+    // anisotropy on Low/Medium. High and Ultra keep the current 8x.
+    this.anisotropy=Math.max(1,quality?.anisotropy||4);
+    this.emissiveMasks={};
     this.lots=new Map();this.junctionSites=[];this.gapStats={sealed:0,cross:0,corners:0,signals:0,crossings:0,shops:0,wide:0,shopMiss:0};
     this.world.tokyoPavements=[];
+    this.placement=createPlacementRegistry();
     this.concrete=this.material({color:0xffffff,roughness:.78});
     this.steel=this.material({color:0xffffff,roughness:.39,metalness:.54});
     this.lit=this.material({color:0xffffff},true);
@@ -165,17 +192,17 @@ export class TokyoCity {
     // The harbour basin itself. Unlike the asphalt, this is deliberately
     // unlit: at night the bay only carries the reflected shore, and a
     // standard material with three point lights turns it into a grey slab.
-    const bayTex=this.texture(waterTexture());
+    const bayTex=this.texture(waterTexture(this.anisotropy));
     this.bayTex=bayTex;
     this.bayLevel=-1.40;
     this.bayPoly=null;
     this.bay=this.material({map:bayTex,color:0xa9bccb},true);
-    this.pavement=this.material({map:this.texture(pavementTexture()),roughness:.6,metalness:.06,envMapIntensity:.95});
+    this.pavement=this.material({map:this.texture(pavementTexture(this.anisotropy)),roughness:.6,metalness:.06,envMapIntensity:.95});
     // The working pier is floodlit all night; a faint emissive lift keeps its
     // apron from collapsing into the same black as the water at distance.
     this.pierDeck=this.material({color:0x5a6067,roughness:.9,metalness:.03,
       emissive:0x20262c,emissiveIntensity:.8});
-    const wallTex=this.texture(wallTexture());
+    const wallTex=this.texture(wallTexture(this.anisotropy));
     this.wall=this.material({map:wallTex,color:0xd6d2c8,emissive:0xffffff,emissiveMap:wallTex,
       emissiveIntensity:.30,roughness:.86,metalness:.02,envMapIntensity:.3});
     // Road paint is not a light source. A matte standard material keeps zebra
@@ -187,14 +214,19 @@ export class TokyoCity {
     this.signAtlas=signAtlas();
     this.signMaterial=useSignRect(this.material({map:this.texture(this.signAtlas.tex)},true));
     for(const [key,url] of Object.entries(facades)){
-      const tex=this.texture(new T.TextureLoader().load(url));
-      tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;
+      const ad=key.startsWith('ad');
+      // Billboards are self-lit posters: their whole albedo stays emissive. A
+      // painted frontage is not, so its emissive copy is built from the lit
+      // parts of the albedo once the image decodes.
+      const tex=this.texture(new T.TextureLoader().load(url,ad?undefined:()=>this.maskFacade(key)));
+      tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=this.anisotropy;
       this.skin[key]=this.material({map:tex,emissiveMap:tex,emissive:0xffffff,
         emissiveIntensity:key==='office'?.68:.85,roughness:.52,metalness:.11});
     }
     this.advertTextures=Array.from({length:4},(_,i)=>this.skin['ad'+i].map);
     const panorama=this.texture(new T.TextureLoader().load(new URL('../assets/maps/tokyo-skyline.webp',import.meta.url).href));
     panorama.colorSpace=T.SRGBColorSpace;panorama.wrapS=T.RepeatWrapping;panorama.repeat.x=3;
+    panorama.anisotropy=this.anisotropy;
     this.panorama=panorama;
     const horizon=this.material({map:panorama,side:T.BackSide,fog:false,depthWrite:false,toneMapped:false},true);
     this.horizon=new T.Mesh(new T.CylinderGeometry(850,850,520,64,1,true),horizon);
@@ -207,6 +239,7 @@ export class TokyoCity {
       this.buildGround();
       await nextTask();
       this.buildStreets();
+      this.fillBackBlocks();
       await nextTask();
       this.kit.layered=true;
       this.buildParkade();
@@ -222,6 +255,8 @@ export class TokyoCity {
       this.kit.flush();
       this.setParking(false);
       this.world.setObstacles([]);
+      this.sectorMap=buildSectorMap(world);
+      this.refreshSectorAudit();
     })();
     this.lights=Array.from({length:3},()=>{
       const l=new T.PointLight(0xffffff,0,38,2);this.group.add(l);return l;
@@ -230,12 +265,37 @@ export class TokyoCity {
       if(this.disposed){scene.traverse(n=>{n.geometry?.dispose();n.material?.dispose()});return}
       scene.position.set(world.tower.x,0,world.tower.z);this.group.add(scene);this.tower=scene;
     });
+    this.quality=quality;
+    this.world.tokyoSolids=[...this.solid,...(this.parkSolids||[])];
+    this.world.indexTokyoSolids();
   }
   material(params,basic=false){
     const m=basic?new T.MeshBasicMaterial(params):new T.MeshStandardMaterial(params);
     this.materials.push(m);return m;
   }
   texture(t){this.textures.push(t);return t;}
+  // Rebuild a facade's emissive map once its albedo has decoded, and keep the
+  // lit-window mask with the other textures so dispose() releases it.
+  maskFacade(key){
+    if(this.disposed)return;
+    const mat=this.skin[key],tex=mat?.map;
+    if(!tex?.image?.width)return;
+    const mask=this.texture(new T.CanvasTexture(facadeEmissive(tex.image,key==='office')));
+    mask.colorSpace=tex.colorSpace;mask.wrapS=tex.wrapS;mask.wrapT=tex.wrapT;
+    mask.anisotropy=tex.anisotropy;mask.flipY=tex.flipY;
+    mask.repeat.copy(tex.repeat);mask.offset.copy(tex.offset);mask.center.copy(tex.center);mask.rotation=tex.rotation;
+    this.emissiveMasks[key]=mask;
+    mat.emissiveMap=mask;mat.needsUpdate=true;
+  }
+  // Keying the emissive to the lit parts of each facade removes most of its
+  // average energy, so windows need a higher gain at night to keep their
+  // street-level punch. Billboards stay on their whole-poster emissive.
+  applyNightEmissive(night){
+    for(const [key,mat] of Object.entries(this.skin)){
+      if(key.startsWith('ad'))continue;
+      mat.emissiveIntensity=night?(key==='office'?1.05:1.25):(key==='office'?.68:.85);
+    }
+  }
   sign(id,vertical=false,custom=null,bg){
     const key=(custom?.join('|')||id)+'/'+vertical;
     if(!this.signs.has(key))this.signs.set(key,{atlas:this.signMaterial,rect:drawSign(this.signAtlas,id,bg||shopColors[id%8],vertical,custom)});
@@ -355,6 +415,7 @@ export class TokyoCity {
       const f=r.frameAt(s,{});
       if(Math.abs(f.y)>1.6||!this.clearsRoads(f,off,.7,.7,10,r)){prev=null;continue;}
       const base={...f};
+      registerProp(this.placement,{x:base.x+off*base.rx,z:base.z+off*base.rz,radius:.12,height:9.2,category:'utility-pole',baseY:base.y,collides:true});
       this.part(base,0,off,4.6,.20,9.2,.20,this.concrete,0x64615a,'round');
       this.part(base,0,off,7.7,.12,.14,2.5,this.steel,0x4a4640);
       this.part(base,0,off,8.25,.12,.14,2.0,this.steel,0x4a4640);
@@ -383,7 +444,7 @@ export class TokyoCity {
       const side=(Math.floor(s/32)%2?1:-1),off=side*(curb-1.05);
       if(this.stops?.some(st=>Math.hypot(st.point.x-f.x,st.point.z-f.z)<10))continue;
       if(!this.clearsRoads(f,off,4.6,2.1,2.2,r))continue;
-      this.slots.push({f:{...f},side:off,floor:null});
+      this.slots.push({f:{...f},side:off,floor:null,road:r.id,s});
     }
   }
 
@@ -454,6 +515,25 @@ export class TokyoCity {
     }
     return true;
   }
+  // Radial counterpart to clearsRoads() for round props. clearsRoads probes a
+  // box, so its corner probes sit sqrt(2) times the half-extent out: a 5.6 m
+  // corner apron was being judged by its 7.9 m diagonal, which no corner wedge
+  // can pass. That is how the two-road exception in dressJunction crept in.
+  // Probe the circle boundary itself. A carriageway is >= 9 m wide and the
+  // probes are 0.73 m apart on a 2.8 m radius, so a lane cannot slip between
+  // samples. A negative margin allows a measured kerb return.
+  clearsDisc(f,side,radius,height,except=null,except2=null,margin=2){
+    const q={};
+    const cx=f.x+side*f.rx,cz=f.z+side*f.rz;
+    const segments=24;
+    for(let i=0;i<segments;i++){
+      const a=(i+.5)*Math.PI*2/segments;
+      const px=cx+Math.cos(a)*radius,pz=cz+Math.sin(a)*radius;
+      if(this.world.roads.some(r=>r!==except && r!==except2 && r.locate(px,pz,q) && !q.beyondEnd &&
+        q.y>=f.y-1.3 && q.y<=f.y+height+1 && q.distance<q.halfWidth+margin))return false;
+    }
+    return true;
+  }
   // The harbour basin fills the whole interior of the Bay Run plus the open
   // water east of its elevated span. The generator used to keep building
   // frontage inside the ring, leaving apartment blocks standing in the bay;
@@ -504,7 +584,7 @@ export class TokyoCity {
     }
     return true;
   }
-  building(r,s,side,style){
+  building(r,s,side,style,force=false){
     const f=r.frameAt(s,{}),rand=this.rand;
     const w=style==='alley'?11+rand()*6:16+rand()*10,d=10+rand()*7;
     f.y=0;
@@ -514,7 +594,7 @@ export class TokyoCity {
     const dx=p.x-garage.cx,dz=p.z-garage.cz;
     if(Math.abs(dx*garage.ax+dz*garage.az)<73 && Math.abs(dx*garage.bx+dz*garage.bz)<47)return;
     if(Math.hypot(p.x-this.world.tower.x,p.z-this.world.tower.z)<44 || (r.id===0 && side===1 && s>745 && s<974))return;
-    if(this.world.roads.some(other=>other!==r && other.locate(p.x,p.z,q) && q.y>-3 && q.distance<q.halfWidth+Math.hypot(w,d)*.53))return;
+    if(!force && this.world.roads.some(other=>other!==r && other.locate(p.x,p.z,q) && q.y>-3 && q.distance<q.halfWidth+Math.hypot(w,d)*.53))return;
     // A hairpin can put a second part of this same road behind a shop.
     // Validate the full facade footprint against both sides of that bend.
     for(const u of [-.48,0,.48])for(const offset of [-.44,.44]){
@@ -634,10 +714,33 @@ export class TokyoCity {
     // showing the sky dome through a hole, while the bay keeps its full depth.
     const contour=this.bayContour();
     const outer=new T.Shape();
-    outer.moveTo(-2350,-3380);outer.lineTo(4050,-3380);outer.lineTo(4050,3020);outer.lineTo(-2350,3020);outer.closePath();
+    // Cover the full sector envelope (z -3520..1920). The plate used to stop
+    // at z -3020, leaving the far north row (A01-E01) and the north strip of
+    // row 2 outside any ground at all; the 17x17 void probe read it as 0/289
+    // covered. The extra 500 m is the same dark apron already accepted on the
+    // outer edges, still one mesh and one draw call.
+    outer.moveTo(-2350,-3380);outer.lineTo(4500,-3380);outer.lineTo(4500,3520);outer.lineTo(-2350,3520);outer.closePath();
     if(contour){
+      const pts=contour.pts;
       const hole=new T.Path();
-      contour.pts.forEach(([x,z],i)=>{if(i===0)hole.moveTo(x,-z);else hole.lineTo(x,-z);});
+      // Merge the eastern open bay (Z08 water cols M..N, x >= 2880, z -320..1600)
+      // directly into the basin contour across the elevated Bay Run skyway so
+      // no strip of -0.38 m floor covers open water east of road 3 while
+      // preserving adjacent land backdrops in L11-L16, M10/N10 and M17/N17.
+      const i0=pts.findIndex(([x])=>x>2828);
+      let i1=-1;
+      for(let i=pts.length-1;i>=0;i--)if(pts[i][0]>2826){i1=i;break;}
+      if(i0>=0&&i1>i0){
+        const z0=pts[i0][1],z1=pts[i1][1];
+        const spliced=[
+          ...pts.slice(0,i0+1),
+          [2880,z0],[2880,-320],[4500,-320],[4500,1600],[2880,1600],[2880,z1],
+          ...pts.slice(i1),
+        ];
+        spliced.forEach(([x,z],i)=>{if(i===0)hole.moveTo(x,-z);else hole.lineTo(x,-z);});
+      }else{
+        pts.forEach(([x,z],i)=>{if(i===0)hole.moveTo(x,-z);else hole.lineTo(x,-z);});
+      }
       hole.closePath();outer.holes.push(hole);
     }
     const baseGeo=new T.ShapeGeometry(outer);
@@ -709,9 +812,13 @@ export class TokyoCity {
     // Open water outside the elevated span. It sits five millimetres lower
     // than the basin so the strip where the two sheets overlap (under the
     // skyway) cannot z-fight; from the quay the join is invisible.
-    const open=new T.Mesh(new T.PlaneGeometry(1210,2200),this.bay);
-    open.rotation.x=-Math.PI/2;
-    open.position.set(3430,this.bayLevel-.005,600);
+    const openGeo=new T.PlaneGeometry(1700,2200);
+    openGeo.rotateX(-Math.PI/2);
+    const ouv=openGeo.attributes.uv,opos=openGeo.attributes.position;
+    for(let i=0;i<ouv.count;i++)ouv.setXY(i,(opos.getX(i)+3675)/132+.18,(opos.getZ(i)+600)/132+.31);
+    ouv.needsUpdate=true;
+    const open=new T.Mesh(openGeo,this.bay);
+    open.position.set(3675,this.bayLevel-.005,600);
     open.name='Tokyo Bay';open.renderOrder=-2;
     this.group.add(open);this.sea=open;
   }
@@ -735,17 +842,36 @@ export class TokyoCity {
         mid.rx=-mid.tz;mid.rz=mid.tx;
         if(f.y<-1.8){
           for(const side of [-1,1]){
-            this.part(mid,0,side*(roadWidth+1.6),2.9,span+.25,6.6,.7,this.concrete,0xaaa9a4);
+            // 1.2 m of end overlap, not 0.25 m. On a curve the offset wall
+            // chord is longer than the centreline chord, and two 9 m boxes
+            // hinged at different tangents opened a thin vertical slit at
+            // the joint. C05's sightline probe found it: two surface targets
+            // were visible through the west wall at y -7.3 m. The longer
+            // boxes overlap the joint instead of meeting at a wedge.
+            this.part(mid,0,side*(roadWidth+1.6),2.9,span+1.2,6.6,.7,this.concrete,0xaaa9a4);
             this.part(mid,0,side*(roadWidth+1.19),1.25,span+.15,.28,.08,this.lit,0x748a92);
           }
-          this.part(mid,0,0,6.18,span+.25,.45,2*roadWidth+4,this.concrete,0x7b8183);
+          this.part(mid,0,0,6.18,span+1.2,.45,2*roadWidth+4,this.concrete,0x7b8183);
           this.part(mid,0,0,5.87,1.5,.12,5.2,this.lit,s%144<72?0xffd799:0xc9f0ff);
           if(s%54===0)this.glow(mid,0,0,4.9,0xffd6a0,122);
           if(s%108===0){
-            for(const side of [-1,1])this.part(mid,0,side*4,4.73,2.2,.98,.98,this.steel,0x848991,'lamp');
+            // Surface-mounted twin-tube luminaires. The old fittings were
+            // 0.98 m spheres centred at 4.73 m: their tops stopped 0.73 m
+            // below the 5.955 m ceiling, so they read as black orbs floating
+            // over the lanes in every close tunnel still. A slim housing
+            // flush to the ceiling and a lit underside keeps the fixture
+            // attached and gives the tunnel another warm pool of light.
+            for(const side of [-1,1]){
+              this.part(mid,0,side*4,5.72,2.2,.28,.72,this.steel,0x6d7275);
+              this.part(mid,0,side*4,5.55,2.0,.06,.55,this.lit,0xffe2b0);
+              this.glow(mid,0,side*4,5.4,0xffd9a0,62);
+            }
             this.part(mid,0,roadWidth+1.05,2.9,.20,5.4,.24,this.concrete,0x577078);
           }
-          if(s%126===0)this.part(mid,0,-roadWidth-.98,1.65,1.5,2.8,.15,this.sign(13));
+          // Exit signage: the horizontal 512x144 plate belongs on the wall at
+          // barrier height, not as a 2.8 m portrait banner floating 0.2 m off
+          // the lining. Mount it flush in the teal-stripe plane, above the rail.
+          if(s%126===0)this.part(mid,0,-roadWidth-1.19,2.45,2.4,.68,.10,this.sign(13));
         }else if(f.y>1.6){
           this.part(mid,0,0,-.57,span+.25,1.1,2*roadWidth+1.9,this.concrete,0x77808b);
           if(s%45===0){
@@ -758,12 +884,33 @@ export class TokyoCity {
               this.block(base,0,offset,0,1.8,height,1.8);
             }
           }
+          // A 9 m chord cannot follow the inside of a tight bend: around the
+          // tour hairpin the inner parapet face is a 5 m radius, so the boxes
+          // fan out into spaced blocks. Subdivide the wall on those bends only;
+          // gentle elevated spans keep their original single box.
+          const turnRadius=Math.abs(r.curvature[f.index])>1e-6?1/Math.abs(r.curvature[f.index]):Infinity;
+          const pieces=turnRadius-(roadWidth+1)<20?Math.max(2,Math.ceil(span/1.2)):1;
           for(const side of [-1,1]){
             const rail=side<0?r.railLeft:r.railRight;
             if(!rail[f.index])continue;
-            this.part(mid,0,side*(roadWidth+1),.69,span+.25,1.35,.45,this.concrete,0x9a9e9b);
-            this.part(mid,0,side*(roadWidth+1),1.38,span+.25,.12,.55,this.concrete,0x74797a);
-            if(s%27===0)this.part(mid,0,side*(roadWidth+.76),.69,.07,1.3,.03,this.concrete,0x606567);
+            for(let k=0;k<pieces;k++){
+              const a=s+(Math.min(s+9,r.length)-s)*k/pieces;
+              const b=s+(Math.min(s+9,r.length)-s)*(k+1)/pieces;
+              const fa=r.frameAt(a,{}),fb=r.frameAt(b,{});
+              // Measure the chord where the wall actually sits, not on the
+              // centreline: on a 14 m hairpin the outer face travels 2 m per
+              // piece while the centreline chord is only 1.2 m.
+              const off=side*(roadWidth+1);
+              const len=Math.hypot(fb.x+off*fb.rx-fa.x-off*fa.rx,fb.z+off*fb.rz-fa.z-off*fa.rz);
+              if(len<.05)continue;
+              // Keep the frame's smoothly interpolated tangent. Using the chord
+              // direction instead made the boxes jump at every 3.4 m sample and
+              // reopen the gaps this subdivision is meant to close.
+              const m=r.frameAt((a+b)/2,{});
+              this.part(m,0,side*(roadWidth+1),.69,len+.15,1.35,.45,this.concrete,0x9a9e9b);
+              this.part(m,0,side*(roadWidth+1),1.38,len+.15,.12,.55,this.concrete,0x74797a);
+              if(k===Math.floor(pieces/2)&&s%27===0)this.part(m,0,side*(roadWidth+.76),.69,.07,1.3,.03,this.concrete,0x606567);
+            }
           }
           if(s%27===0)this.part(mid,0,0,.008,.22,.016,2*roadWidth-.3,this.steel,0x34393b);
         }else if(r!==entry){
@@ -794,15 +941,313 @@ export class TokyoCity {
         }
         if(mid.y>=-1.8 && s%45===0){
           const side=s%90===0?1:-1;
-          this.part(mid,0,side*(roadWidth+1.6),4.45,.18,8.9,.18,this.steel,0xaeb0aa);
-          this.part(mid,0,side*roadWidth,8.8,.17,.18,3.4,this.steel);
-          this.part(mid,0,side*(roadWidth-.9),8.6,.55,.13,1.6,this.lit,0xffdfb7);
-          this.part(mid,0,side*(roadWidth-.8),.045,4,1,8,this.reflect,0xbfa47d,'plane');
-          if(s%135===0)this.glow(mid,0,side*(roadWidth-1),7.2,0xffe4ca,115);
+          // Test the lamp's own road too. On the inside of a tight bend the
+          // 1.6 m kerb offset folds back across the carriageway, and a lamp
+          // standing in a lane is worse than a missing lamp: two on the Grand
+          // Tokyo Tour switchback were exactly that.
+          if(this.clearsRoads(mid,side*(roadWidth+1.6),.2,.2,8.9,null,null,0)){
+            registerProp(this.placement,{x:mid.x+side*(roadWidth+1.6)*mid.rx,z:mid.z+side*(roadWidth+1.6)*mid.rz,radius:.1,height:8.9,category:'street-lamp',baseY:mid.y});
+            this.part(mid,0,side*(roadWidth+1.6),4.45,.18,8.9,.18,this.steel,0xaeb0aa);
+            this.part(mid,0,side*roadWidth,8.8,.17,.18,3.4,this.steel);
+            this.part(mid,0,side*(roadWidth-.9),8.6,.55,.13,1.6,this.lit,0xffdfb7);
+            this.part(mid,0,side*(roadWidth-.8),.045,4,1,8,this.reflect,0xbfa47d,'plane');
+            if(s%135===0)this.glow(mid,0,side*(roadWidth-1),7.2,0xffe4ca,115);
+          }
         }
       }
     }
+    this.fillTourGap();
     this.sealFrontages();
+    this.fillDistrictLink();
+  }
+  // The Grand Tokyo Tour's west frontage jumps from a block at s 13294 to the
+  // 63 m tower at s 13382. The 67 m gap is centred on the District link
+  // crossing at s 13330, so the link accounts for its middle but leaves ~30 m
+  // of bare coarse ground north of the junction facing the carriageway. Fill
+  // that side from a private random stream so no other block moves;
+  // sealFrontages() then closes the 5.5 m slot to the tower.
+  fillTourGap(){
+    const r=this.world.roads[6];
+    if(!r)return;
+    const lots=this.lots.get(r.id+':-1')||[];
+    if(lots.some(l=>l.s>13320&&l.s<13370))return;
+    const kept=this.rand;
+    this.rand=createRandom(0x13352);
+    this.building(r,13352,-1,'office',true);
+    this.rand=kept;
+  }
+  // The District link leaves the Midnight Circuit at a T junction and runs
+  // close beside it before the two diverge. Each road's frontage pass treated
+  // the other as an obstruction across the whole wedge, so the first ~90 m of
+  // the link's south side stayed bare base floor - open ground directly beside
+  // the pavement, readable from both carriageways. Fill that single interval
+  // and its two alleys from a private random stream, after the city's own
+  // frontages have been sealed, so no other block moves.
+  fillDistrictLink(){
+    const r=this.world.roads.find(v=>v.name==='District link' &&
+      v.frameAt(30,{}).x>=960 && v.frameAt(30,{}).x<1280 &&
+      v.frameAt(30,{}).z>=320 && v.frameAt(30,{}).z<640);
+    if(!r)return;
+    const lots=this.lots.get(r.id+':1')||[];
+    if(lots.some(l=>l.s<80))return;
+    const kept=this.rand;
+    this.rand=createRandom(0x51ed270b);
+    const before=lots.slice();
+    for(const s of [30,60])this.building(r,s,1,'office',true);
+    const added=lots.filter(l=>!before.includes(l));
+    if(added.length){
+      lots.sort((a,b)=>a.s-b.s);
+      for(let i=0;i<lots.length-1;i++){
+        const a=lots[i],b=lots[i+1];
+        if(!added.includes(a)&&!added.includes(b))continue;
+        const gap=(b.s-b.w/2)-(a.s+a.w/2);
+        if(gap<.55)continue;
+        const s=(a.s+a.w/2+b.s-b.w/2)/2;
+        const cross=this.gapStats.cross;
+        this.sealGap(r,1,s,gap,a,b);
+        // The full-depth alley cannot fit where the link still hugs the
+        // circuit, but the slot must not open onto bare ground. Close it with
+        // a narrow low-rise shop instead.
+        if(this.gapStats.cross>cross)this.districtInfill(r,1,s,gap,a,b);
+      }
+    }
+    this.rand=kept;
+  }
+  districtInfill(r,side,s,gap,a,b){
+    const f=r.frameAt(s,{}),front=Math.min(a.front,b.front),d=Math.min(a.d,b.d);
+    const h=13,run=Math.max(4,gap-.05);
+    if(!this.clearsRoads(f,side*(front+d/2),run,d,h) ||
+       !this.basinClear(f,side*(front+d/2),run+.4,d+.4))return;
+    this.part(f,0,side*(front+d/2),h/2,run,h,d,this.skin.shops);
+    this.part(f,0,side*(front+d/2),h+.21,run+.34,.42,d+.34,this.steel,0x565965);
+    this.part(f,0,side*(front-.4),2,run-.4,4,.9,this.skin.market);
+    this.part(f,0,side*(front-1),4.1,run+.2,.28,2.2,this.steel,0x314963);
+    this.part(f,0,side*(front-1.1),4.85,run*.9,1.2,.22,this.sign(5));
+    this.part(f,0,side*(front-.8),3.95,run*.86,.09,.15,this.lit,cityColors[2]);
+    this.part(f,0,side*(r.halfWidth[0]-1.65),.034,run*.7,1,3,this.reflect,cityColors[2],'plane');
+    this.glow(f,0,side*(front-2),3.6,cityColors[2],64);
+  }
+  // Two core superblocks are enclosed by frontage rows that buildStreets()
+  // could only line along the roads, leaving large bare cores behind the shops.
+  // G10 (Akihabara south) had a ~150 x 250 m core; G09 (Akihabara north) is the
+  // same failure at district scale, with four roads crossing open ground. Both
+  // are filled with real back blocks on fixed grids, service alleys and a
+  // stepped skyline. The footprints are fixed because these are one-off
+  // superblocks, but every lot is still checked against the live road
+  // corridors and every collider before it is built, so a future change can
+  // only remove a lot, never push one into a carriageway.
+  fillBackBlocks(){
+    this.fillLotGroup({minX:966,maxX:1274,minZ:-634,maxZ:-326},[
+      // x, z, width, depth, height, facade, detail seed
+      [1042,-602,34,28,26,'shops',2],
+      [1082,-605,40,28,44,'office',5],
+      [1130,-605,42,28,58,'office',8],
+      [1048,-560,38,40,36,'electric',11],
+      [1102,-560,44,40,88,'office',14],
+      [1138,-560,20,40,22,'flats',17],
+      [1048,-505,38,36,30,'shops',20],
+      [1102,-505,44,36,72,'office',23],
+      [1138,-505,20,36,30,'flats',26],
+      [1048,-452,38,38,24,'shops',29],
+      [1102,-452,44,38,56,'electric',32],
+      [1136,-452,20,38,34,'flats',35],
+      [1048,-405,38,32,22,'flats',38],
+      [1102,-410,44,30,40,'office',41],
+    ],[[1022,-568],[1073,-535],[1023,-476],[1073,-430]]);
+    this.fillLotGroup({minX:962,maxX:1278,minZ:-958,maxZ:-642},[
+      // North of the elevated expressway: a full back row off the G08 edge
+      // and a second row where the expressway frontage leaves room.
+      [1004,-932,44,30,30,'office',44],
+      [1056,-932,44,30,22,'shops',47],
+      [1108,-932,44,30,48,'office',50],
+      [1152,-934,30,26,36,'flats',53],
+      [1010,-880,40,24,20,'shops',56],
+      [1058,-880,40,24,28,'office',59],
+      // Central block: the expressway cuts the north edge, the tour the south.
+      // Twelve back blocks on a stepped grid fill the 150 m gap, leaving 4-11 m
+      // service alleys. The rows follow the two diagonal roads, so the block
+      // reads as one dense superblock instead of axis-aligned islands in a
+      // bare plain. Heights step up to a 76 m tower in the middle.
+      [1033,-713,46,38,44,'shops',62],
+      [1087,-726,46,38,58,'office',65],
+      [1139,-741,46,38,52,'gamehall',68],
+      [1035,-756,46,38,26,'flats',71],
+      [1135,-784,46,38,76,'office',74],
+      [1193,-799,46,38,30,'shops',77],
+      [1077,-761,26,20,22,'market',80],
+      [1181,-765,26,20,26,'flats',83],
+      [1179,-735,22,18,20,'shops',86],
+      [997,-760,22,18,24,'flats',89],
+      [1155,-816,22,18,32,'office',92],
+      [1231,-826,22,18,28,'gamehall',95],
+    ],[[1030,-932],[1082,-932],[1034,-734.5],[1060,-720],[1113,-733],[1137,-762.5],[1163,-770],[1181,-749.5],[1182,-777.5]]);
+    // H10 (Akihabara east) is a 320 x 320 backdrop wedge between the accepted
+    // G10 and H11. Its south edge already carries the Midnight Circuit
+    // frontage, but everything behind it was a bare floor plain visible from
+    // the circuit and the diagnostic overview. The new grid starts about 26 m
+    // north of that frontage and runs to within 10 m of the H09 edge, with
+    // 4-12 m service alleys. The south-east strip (east of where the circuit
+    // curves away) gets its own two lots so the corner is not left open.
+    this.fillLotGroup({minX:1282,maxX:1594,minZ:-634,maxZ:-374},[
+      // x, z, width, depth, height, facade, detail seed, backdrop
+      [1309,-608,50,44,34,'shops',100,true],
+      [1364.8,-608,44,44,62,'office',101,true],
+      [1414.6,-608,38,44,26,'shops',102,true],
+      [1467.4,-608,50,44,78,'office',103,true],
+      [1523.2,-608,44,44,48,'office',104,true],
+      [1573,-608,38,44,30,'shops',105,true],
+      [1306,-554,44,40,46,'shops',106,true],
+      [1361.8,-554,50,40,70,'office',107,true],
+      [1414.6,-554,38,40,22,'shops',108,true],
+      [1464.4,-554,44,40,54,'office',109,true],
+      [1520.2,-554,50,40,88,'office',110,true],
+      [1573,-554,38,40,36,'shops',111,true],
+      [1303,-502,38,44,28,'shops',112,true],
+      [1353,-502,46,44,64,'office',113,true],
+      [1409,-502,50,44,40,'shops',114,true],
+      [1461,-502,38,44,24,'shops',115,true],
+      [1511,-502,46,44,74,'office',116,true],
+      [1567,-502,50,44,52,'office',117,true],
+      [1309,-450,50,40,38,'shops',118,true],
+      [1361.8,-450,38,40,26,'shops',119,true],
+      [1411.6,-450,44,40,58,'office',120,true],
+      [1467.4,-450,50,40,32,'shops',121,true],
+      [1520.2,-450,38,40,46,'shops',122,true],
+      [1570,-450,44,40,66,'office',123,true],
+      [1306,-402,44,36,24,'shops',124,true],
+      [1355.8,-402,38,36,44,'shops',125,true],
+      [1408.6,-402,50,36,30,'shops',126,true],
+      [1464.4,-402,44,36,56,'office',127,true],
+      [1514.2,-402,38,36,22,'shops',128,true],
+      [1567,-402,50,36,38,'shops',129,true],
+    ],[[1336,-580],[1400,-580],[1480,-580],[1560,-580],[1330,-528],[1420,-528],[1520,-528],[1360,-476],[1470,-476],[1580,-476],[1400,-428],[1540,-428]]);
+    this.fillLotGroup({minX:1468,maxX:1594,minZ:-420,maxZ:-326},[
+      [1492,-350,46,34,34,'shops',130,true],
+      [1556,-350,46,34,42,'office',131,true],
+    ],[]);
+  }
+  fillLotGroup(bounds,lots,alleys){
+    for(const [x,z,w,d,h,style,seed,backdrop] of lots){
+      const f={x,y:0,z,tx:1,tz:0,rx:0,rz:1};
+      if(x-w/2<bounds.minX||x+w/2>bounds.maxX||z-d/2<bounds.minZ||z+d/2>bounds.maxZ)continue;
+      if(!this.clearsRoads(f,0,w,d,h)||!this.basinClear(f,0,w+.4,d+.4))continue;
+      if(!this.backBlockClear(x,z,w,d,1.1))continue;
+      this.backBlock(x,z,w,d,h,style,seed,backdrop);
+    }
+    // Service-alley clutter. Every cluster sits in a gap between the new
+    // blocks, not in a street, and is collision-checked against the massing
+    // that was actually built rather than the nominal lot list.
+    for(let i=0;i<alleys.length;i++){
+      const [x,z]=alleys[i];
+      if(!this.backBlockClear(x,z,3.6,2.6,.35))continue;
+      const f={x,y:0,z,tx:1,tz:0,rx:0,rz:1};
+      this.part(f,-.4,0,.78,2.4,1.55,1.3,this.steel,0x3e4a44);
+      this.part(f,-.45,0,1.58,2.2,.14,1.2,this.steel,0x68736b);
+      this.part(f,1.55,-.25,1.0,1.0,2.0,.85,this.steel,0xa83932);
+      this.part(f,1.55,-.25,1.04,1.02,.86,.06,this.lit,0xf6dfb8);
+      this.block(f,-.4,0,0,2.4,1.7,1.3);
+      this.block(f,1.55,-.25,0,1.0,2.1,.85);
+      this.glow(f,.4,0,3.4,[0xffd2a0,0xcfe6ff][i%2],64);
+    }
+  }
+  // True when an axis-aligned new footprint clears every existing collider.
+  // Existing box solids are oriented, so use a four-axis separating test
+  // instead of a radius that would reject every close-packed Tokyo lot.
+  backBlockClear(x,z,w,d,pad=1){
+    const hw=w/2+pad,hd=d/2+pad;
+    for(const s of this.solid){
+      if(s.box){
+        const ux=s.box.tx,uz=s.box.tz,vx=-uz,vz=ux,dx=x-s.p.x,dz=z-s.p.z;
+        let separated=false;
+        for(const [ax,az] of [[1,0],[0,1],[ux,uz],[vx,vz]]){
+          const ra=Math.abs(ax)*hw+Math.abs(az)*hd;
+          const rb=Math.abs(ax*ux+az*uz)*s.box.length+Math.abs(ax*vx+az*vz)*s.box.width;
+          if(Math.abs(dx*ax+dz*az)>ra+rb){separated=true;break;}
+        }
+        if(!separated)return false;
+      }else if(s.r&&Math.hypot(s.p.x-x,s.p.z-z)<s.r+Math.hypot(hw,hd))return false;
+    }
+    return true;
+  }
+  // A single back-block building. Towers step in at 70% height; the lower
+  // mass keeps the full footprint so the alleys stay narrow at ground level
+  // while the skyline gets a crown instead of another flat slab.
+  backBlock(x,z,w,d,h,style,seed,backdrop=false){
+    const f={x,y:0,z,tx:1,tz:0,rx:0,rz:1};
+    const rand=createRandom(0x6b1000+seed),base=-.45;
+    const skin=this.skin[style]||this.skin.office;
+    const split=h>62?h*.70:h,topW=split<h?w*.84:w,topD=split<h?d*.84:d;
+    this.part(f,0,0,(split+base)/2,w,split-base,d,skin);
+    if(split<h)this.part(f,0,0,(h+split)/2,topW,h-split,topD,skin);
+    // Ground floor: a deeper service/retail base for the low blocks, a glazed
+    // lobby band for the towers. The lit strip wraps all four faces because
+    // the alleys, not a single street, are what these buildings front.
+    const baseH=h>40?7.1:5.4,baseY=h>40?6.75:4.98;
+    // Backdrop lots keep the base in the same facade material so a distant
+    // fill does not spend a separate market/office bucket in every 180 m cell.
+    this.part(f,0,0,baseH/2,w+.72,baseH,d+.72,backdrop?skin:(h>40?this.skin.office:this.skin.market));
+    for(const s of [-1,1]){
+      this.part(f,0,s*(d/2+.44),baseY,w*.78,.12,.14,this.lit,cityColors[seed%6]);
+      this.part(f,s*(w/2+.44),0,baseY,.14,.12,d*.78,this.lit,cityColors[seed%6]);
+    }
+    this.part(f,0,0,baseH+.16,w+.95,.22,d+.95,this.steel,0x4b525b);
+    // Flat dark roof cap hides the facade texture on the top face and gives
+    // the roof plant something to sit on.
+    this.part(f,0,0,h+.27,topW+.55,.54,topD+.55,this.concrete,0x383d44);
+    if(split<h)this.part(f,0,0,split+.26,w+.5,.52,d+.5,this.steel,0x555d66);
+    const ry=h+.55;
+    this.part(f,topW*.16,topD*.08,ry+1.55,topW*.28,3.1,topD*.30,this.concrete,0x626870);
+    const units=2+seed%3;
+    for(let k=0;k<units;k++){
+      const ux=(rand()*2-1)*Math.max(0,topW/2-3),uz=(rand()*2-1)*Math.max(0,topD/2-3);
+      this.part(f,ux,uz,ry+.5,1.3+rand()*1.4,.9+rand()*.8,1.1+rand()*1.1,this.steel,0x686e76);
+    }
+    if(h>34){
+      this.part(f,-topW*.27,-topD*.18,ry+1.35,2.2,2.7,2.2,this.concrete,0x8a8c8f,'round');
+      this.part(f,-topW*.27,-topD*.18,ry+2.75,.95,.14,.95,this.steel,0x5b6066,'round');
+    }
+    if(h>48&&!backdrop){
+      const mast=7+seed%4;
+      this.kit.beam(this.steel,at(f,topW*.31,0,ry),at(f,topW*.31,0,ry+mast),.08,0x3c4045);
+      this.part(f,topW*.31,0,ry+mast+.15,.24,.24,.24,this.lit,0xef493b,'lamp');
+    }
+    // Lit crown on the tall towers, kept to a thin band so the roof does not
+    // turn into a glowing slab at distance.
+    if(h>55){
+      for(const s of [-1,1]){
+        this.part(f,0,s*(topD/2+.10),h-1.2,topW+.22,.16,.18,this.lit,0xffd7a0);
+        this.part(f,s*(topW/2+.10),0,h-1.2,.18,.16,topD+.22,this.lit,0xffd7a0);
+      }
+    }
+    if(style==='office'&&!backdrop){
+      for(const ax of [-1,1])for(const az of [-1,1]){
+        this.part(f,ax*(w/2-.18),az*(d/2-.18),split/2,.36,split,.36,this.steel,0x4a525c);
+        if(split<h)this.part(f,ax*(topW/2-.12),az*(topD/2-.12),(h+split)/2,.24,h-split,.24,this.steel,0x4a525c);
+      }
+      for(const s of [-1,1])for(const k of [.36,.66]){
+        this.part(f,0,s*(d/2+.14),split*k,w*.92,.22,.34,this.concrete,0x707784);
+      }
+    }
+    // A lit blade on the alley side, and one large poster high on the face
+    // that looks toward the nearest carriageway. Backdrop fills skip both:
+    // they are read over a frontage at 30-300 m, and one sign material per
+    // lot would add a textured draw to every 180 m cell for no visible gain.
+    if(!backdrop&&h>24&&seed%2===0){
+      const sx=seed%4<2?1:-1,sh=Math.min(9,split*.34);
+      this.part(f,sx*(w/2+.08),0,split*.62,.2,sh,1.5,this.steel,0x4a4f57);
+      this.part(f,sx*(w/2+.34),0,split*.62,.46,sh,1.9,this.sign(seed,true));
+    }
+    if(!backdrop&&h>30&&seed%3===0){
+      const ad=this.skin['ad'+seed%4],face=z<-580?-1:1;
+      const fw=split<h?topW:w,fy=split<h?split+(h-split)*.55:h*.64,fz=split<h?topD/2:d/2;
+      const bh=Math.min(11,h*.24);
+      this.part(f,0,face*(fz+.30),fy,fw*.58,bh,.44,ad);
+      this.part(f,0,face*(fz+.08),fy,fw*.58,bh,.14,this.steel,0x3b4047);
+    }
+    // One warm entrance light per building. It only becomes one of the three
+    // recycled point lights inside the block, never from the circuit.
+    this.glow(f,0,0,3.2,cityColors[seed%6],seed%2?55:72);
+    this.block(f,0,0,0,w,h,d);
   }
   sealFrontages(){
     for(const [key,lots] of this.lots){
@@ -1173,28 +1618,100 @@ export class TokyoCity {
     this.part(vf,size*.34,size*.3,h+2.0,.12,3.4,.12,this.steel,0x46484c);
     this.block(vf,0,0,0,size,h,size);
     this.glow(vf,-size*.5-.2,0,5.2,0xffcf9c,54);
-    // Corner apron and kerbside furniture.
+    // Corner apron and kerbside furniture. The apron is a 5.6 m paved disc laid
+    // on the corner, so it is a kerb return by design: it may round its own two
+    // junction roads by up to KERB_RETURN, which is what makes the corner read
+    // as a buildout instead of a square notch. It may not reach a lane centre
+    // (that is a slab dumped on the road) and it may not lap any third road at
+    // all. The old test excepted A and B outright and used a 5.2 m box, so a pad
+    // whose centre was on the asphalt still passed.
+    const KERB_RETURN=1.6;
     const pad=j.x+dx*r*.74,pz=j.z+dz*r*.74;
     const pf={x:pad,y:j.y,z:pz,tx:dx,tz:dz,rx:-dz,rz:dx};
-    if(this.clearsRoads(pf,0,5.2,5.2,.3,A,B) &&
-       this.basinClear(pf,0,5.2,5.2)){
+    // A negative margin allows the lap: +margin demands clearance outside the
+    // kerb, -margin permits that much intrusion.
+    if(this.clearsDisc(pf,0,2.8,.3,null,null,-KERB_RETURN) &&
+       this.clearsDisc(pf,0,2.8,.3,A,B,0) &&
+       this.basinClear(pf,0,5.6,5.6)){
+      this.cornerAprons=(this.cornerAprons||0)+1;
       this.part(pf,0,0,-.043,5.6,.4,5.6,this.pavement,0xffffff,'round');
       for(const t of [-1,1])this.part(pf,t*1.55,0,.168,3.2,.006,.3,this.concrete,0xc7a03a,'plane');
       this.world.tokyoPavements.push({x:pad,z:pz,tx:dx,tz:dz,hl:2.7,hw:2.7,y:j.y+.155});
       for(const t of [-1,1]){
         this.part(pf,t*1.9,1.65,.46,.14,.92,.14,this.steel,0x555a5d,'round');
         this.part(pf,t*1.9,1.65,.8,.11,.13,.11,this.lit,0xffe0a8);
+        registerProp(this.placement,{x:pf.x+t*1.9*pf.tx+1.65*pf.rx,z:pf.z+t*1.9*pf.tz+1.65*pf.rz,radius:.1,height:.92,category:'corner-furniture',baseY:pf.y,exceptRoadIds:[A.id,B.id]});
       }
       if(rand()>.55){
         this.part(pf,1.7,1.65,1.9,.11,3.7,.11,this.steel,0x5d6264,'round');
+        registerProp(this.placement,{x:pf.x+1.7*pf.tx+1.65*pf.rx,z:pf.z+1.7*pf.tz+1.65*pf.rz,radius:.06,height:3.7,category:'corner-furniture',baseY:pf.y,exceptRoadIds:[A.id,B.id]});
         this.part(pf,1.7,1.65,3.75,.7,.7,.07,this.steel,0xc7d0d0);
         this.part(pf,1.7,1.65,3.75,.58,.58,.03,this.steel,0x6d7b80);
         this.part(pf,1.7,1.65,4.15,.1,.5,.1,this.steel,0x4c5052);
       }
       if(rand()>.6)this.part(pf,-1.6,-1.2,.96,.9,1.92,.7,this.sign(2+Math.floor(rand()*3)),0xffffff);
+    }else{
+      // A corner wedge too tight for the 5.6 m disc still needs its pavement.
+      // Dropping the disc left a measured notch of bare base floor at F13
+      // (33 of 129 rays 0.38 m below the kerb). Build instead the largest
+      // star-shaped apron that is still a legal kerb return: 36 radial spokes,
+      // each taken out in 0.2 m steps until it would cross more than
+      // KERB_RETURN into a lane or touch a third road. One flat mesh, so the
+      // boundary meets the adjacent pavement run without overlapping slabs.
+      if(this.clippedApron(j,pad,pz,dx,dz,A,B))this.cornerAprons=(this.cornerAprons||0)+1;
     }
     this.gapStats.corners++;
     this.gapStats.signals+=0;
+  }
+  // A disc that cannot fit its corner is replaced by a star-shaped apron. Each
+  // of 36 spokes is extended in 0.2 m steps to the largest radius that still
+  // clears every road within the kerb-return budget, so the paved edge follows
+  // the kerb instead of stopping short and leaving a trench.
+  clippedApron(j,pad,pz,dx,dz,A,B){
+    const KERB_RETURN=1.6,R=3.6,N=36,STEP=.2;
+    const point=(x,z)=>{
+      const f={x,y:j.y,z,tx:1,tz:0,rx:0,rz:1};
+      return this.clearsRoads(f,0,.12,.12,.4,null,null,-KERB_RETURN) &&
+        this.clearsRoads(f,0,.12,.12,.4,A,B,0) &&
+        this.basinClear(f,0,.12,.12);
+    };
+    const spokes=[];
+    for(let k=0;k<N;k++){
+      const a=(k+.5)/N*Math.PI*2;
+      const tx=dx*Math.cos(a)-dz*Math.sin(a),tz=dz*Math.cos(a)+dx*Math.sin(a);
+      let r=0;
+      for(let t=R;t>=STEP;t-=STEP)if(point(pad+tx*t,pz+tz*t)){r=t;break;}
+      spokes.push({tx,tz,r});
+    }
+    if(!spokes.some(s=>s.r>=STEP))return false;
+    const y=j.y+.157,bottom=j.y-.243;
+    const pos=[],uv=[],uvAt=(x,z)=>[(x-pad)/5.6+.5,(z-pz)/5.6+.5];
+    const ring=spokes.map(s=>[pad+s.tx*s.r,pz+s.tz*s.r]);
+    for(let k=0;k<N;k++){
+      const a=ring[k],b=ring[(k+1)%N];
+      // Top fan, wound so the face normal is +Y.
+      for(const [x,z] of [[pad,pz],b,a]){pos.push(x,y,z);uv.push(...uvAt(x,z));}
+      // A full 0.4 m skirt matches the kerb slab and reaches the same depth as
+      // the neighbouring pavement boxes; winding faces outward.
+      const quad=[[b[0],bottom,b[1]],[a[0],bottom,a[1]],[a[0],y,a[1]],[b[0],y,b[1]]];
+      for(const i of [0,1,2,0,2,3]){const v=quad[i];pos.push(v[0],v[1],v[2]);uv.push(...uvAt(v[0],v[2]));}
+    }
+    const g=new T.BufferGeometry();
+    g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+    g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+    g.computeVertexNormals();
+    const mesh=new T.Mesh(g,this.pavement);
+    mesh.name='corner-apron';mesh.matrixAutoUpdate=false;this.group.add(mesh);
+    (this.apronGeometry||(this.apronGeometry=[])).push(g);
+    // Ground contact follows the paved shape, one thin OBB per spoke. A single
+    // square would lift a car onto pavement height up to 7.2 m across, including
+    // over the base floor and the kerb lane where no slab exists.
+    for(const s of spokes){
+      if(s.r<.4)continue;
+      const hl=s.r*.5;
+      this.world.tokyoPavements.push({x:pad+s.tx*hl,z:pz+s.tz*hl,tx:s.tx,tz:s.tz,hl,hw:.33,y:j.y+.155});
+    }
+    return true;
   }
   junctionMarkings(j){
     const {a,b}=j,A=a,B=b,fa=j.fa,fb=j.fb;
@@ -1226,12 +1743,17 @@ export class TokyoCity {
         const f=r.frameAt(s,{});
         if(Math.abs(f.y-j.y)>1.6)continue;
         const side=dir,pole=side*(half+1.15);
-        if(!this.clearsRoads(f,pole,.7,.7,6.2,A,B))continue;
+        // The pole must clear every carriageway, not just the two approaches:
+        // at a skewed junction one road's kerb can fall inside the other's
+        // lane, and a signal mast standing in the racing line is a hard bug.
+        if(!this.clearsRoads(f,pole,.7,.7,6.2,A,B) ||
+           !this.clearsRoads(f,pole,.7,.7,6.2,null,null,.35))continue;
         const key=Math.round(f.x*2)+','+Math.round(f.z*2);
         this.signalKeys||=new Set();
         if(this.signalKeys.has(key))continue;
         this.signalKeys.add(key);
         this.part(f,0,pole,2.9,.17,5.8,.17,this.steel,0x5b6064,'round');
+        registerProp(this.placement,{x:f.x+pole*f.rx,z:f.z+pole*f.rz,radius:.09,height:5.8,category:'traffic-signal',baseY:f.y,collides:true});
         this.part(f,0,pole,.28,.34,.56,.34,this.concrete,0x767970);
         const head=side*half*.42;
         this.part(f,0,(pole+head)/2,5.74,.13,.11,Math.abs(pole-head),this.steel,0x555a5e);
@@ -1287,7 +1809,9 @@ export class TokyoCity {
       }
       if(idx%3===0){
         this.part(f,0,6.4,.055,.09,.026,3.35,this.lit,0xbdbdb6);
-        if(Math.abs(f.grade)<.006)this.slots.push({f,side:6.6,floor});
+        // A slot needs its whole footprint on the deck. The first and last
+        // bays would sit across the terminal gates and off the ramp edge.
+        if(Math.abs(f.grade)<.006&&s>6&&s<r.length-6)this.slots.push({f,side:6.6,floor,road:r.id,s});
       }
       if(floor<8 && idx%3===0){
         this.part(f,0,0,4.71,.46,.17,11.5,this.steel,0x6a727d);
@@ -1365,6 +1889,9 @@ export class TokyoCity {
     this.kit.flush();this.kit=original;
     this.world.tokyoSolids=[...this.solid,...this.parkSolids];
     this.world.indexTokyoSolids();
+    // Parked cars are part of the solid and draw budget, so the audit has to
+    // follow a live density change, not just the build-time set.
+    if(this.sectorAudit)this.refreshSectorAudit();
   }
   buildLandmarks(){
     const {roads}=this.world,shibuya=roads[0].frameAt(0,{});
@@ -1385,6 +1912,7 @@ export class TokyoCity {
       if(![-span,span].every(side=>this.clearsRoads(f,side,.55,.55,7)))continue;
       for(const side of [-span,span]){
         this.part(f,0,side,3.7,.5,7.4,.5,this.steel,0x443e43);
+        registerProp(this.placement,{x:f.x+side*f.rx,z:f.z+side*f.rz,radius:.2,height:7.4,category:'gateway-post',baseY:f.y,collides:true});
         this.block(f,0,side,0,.5,7.4,.5);
         this.part(f,0,side,4.4,.54,4.7,.54,this.lit,color);
       }
@@ -1529,8 +2057,12 @@ export class TokyoCity {
     for(const s of [1560,1810]){
       const f=roads[3].frameAt(s,{});
       if(f.y<4)continue;
+      // One prop: if either post base is blocked the whole gantry goes, so the
+      // beam can never be left floating over a carriageway.
+      if(![-1,1].every(k=>this.clearsRoads(f,k*8.5,.5,.5,7.8,roads[3],null,0)))continue;
       for(const side of [-1,1]){
         this.part(f,0,side*8.5,4.55,.34,6.5,.34,this.steel,0x7d8488);
+        registerProp(this.placement,{x:f.x+side*8.5*f.rx,z:f.z+side*8.5*f.rz,radius:.25,height:7.8,category:'gantry-post',baseY:f.y,exceptRoadId:roads[3].id});
         this.part(f,0,side*8.5,1.36,.7,.16,.7,this.concrete,0x8e918e);
       }
       this.part(f,0,0,7.65,.42,.42,17.4,this.steel,0x8b9298);
@@ -1539,7 +2071,10 @@ export class TokyoCity {
     // Container gantries stand behind the yard, orange against the navy sky.
     for(const s of [470,900,1210]){
       const f=roads[3].frameAt(s,{});
-      if(f.y>1.2||!this.clearsRoads(f,-62,4,4,24))continue;
+      // Both uprights must clear, not just a 4 m box around the centre: the
+      // posts stand at along +/-5.5 and used to fall outside the tested area.
+      const posts=[-5.5,5.5].map(a=>({...f,x:f.x+a*f.tx,z:f.z+a*f.tz}));
+      if(f.y>1.2||!posts.every(p=>this.clearsRoads(p,-62,.8,.8,24,null,null,0)))continue;
       for(const v of [-5.5,5.5])this.part(f,v,-62,10,.72,20,.72,this.steel,0xcb7145);
       this.part(f,0,-62,20.2,.8,1.2,17,this.steel,0xfa9c56);
       this.part(f,0,-56,19.3,1.8,1.1,1.5,this.steel,0xca7145);
@@ -1555,6 +2090,8 @@ export class TokyoCity {
         // parapet. They used to sit 1.9 m outboard of the deck and float.
         const p=at(f,0,side*8.1);
         const top=16-8*Math.abs(Math.sin((s-1350)*Math.PI/140));
+        if(!this.clearsRoads(f,side*8.1,.25,.25,top,roads[3],null,0))continue;
+        registerProp(this.placement,{x:p.x,z:p.z,radius:.13,height:top,category:'catenary-pole',baseY:p.y,exceptRoadId:roads[3].id});
         this.part(f,0,side*8.1,top/2,.11,top,.11,this.steel,0xe5d5ac);
         this.kit.put('lamp',this.lit,p.x,p.y+top,p.z,.4,.4,.4,0,0xffd69b);
       }
@@ -1577,6 +2114,8 @@ export class TokyoCity {
     }
     for(const i of [4,5,6]){
       const site=this.world.tokyoSites[i];
+      const posts=[-4.2,4.2].map(a=>at(site,a,16));
+      if(!posts.every(p=>this.clearsRoads({...site,x:p.x,z:p.z},0,.4,.4,3.3,null,null,0)))continue;
       this.part(site,0,16,3.5,8,1.55,.38,this.sign(14));
       this.part(site,-4.2,16,1.65,.2,3.3,.2,this.steel);
       this.part(site,4.2,16,1.65,.2,3.3,.2,this.steel);
@@ -1586,7 +2125,13 @@ export class TokyoCity {
       const f=roads[0].frameAt(3700+i*7,{});
       const slot=at(f,0,-14),q={};
       if(roads.some(other=>other.id!==0&&other.locate(slot.x,slot.z,q,0)&&Math.abs(q.y)<3&&q.distance<q.halfWidth+4))continue;
+      registerProp(this.placement,{x:slot.x,z:slot.z,radius:2.2,height:1.5,category:'meet-car',baseY:f.y});
       this.part(f,0,-15,-.08,7.2,.25,11,this.concrete,0x78787d);
+      // Register the apron with the ground sampler like the alley and corner
+      // platforms: without this the slab is visible but the wheels fall to the
+      // -0.35 m city fill underneath it.
+      const apron=at(f,0,-15);
+      this.world.tokyoPavements.push({x:apron.x,z:apron.z,tx:f.tx,tz:f.tz,hl:3.6,hw:5.5,y:f.y+.045});
       this.slots.push({f,side:-14,floor:null});
       if(i===6)this.part(f,0,-20,3.8,11,2.3,.4,this.sign(14));
     }
@@ -1600,9 +2145,90 @@ export class TokyoCity {
     const a=this.world.parkade,x=p.x-a.cx,z=p.z-a.cz;
     return p.y<6*FLOOR_RISE-.8 && ((x*a.ax+z*a.az)/67)**2+((x*a.bx+z*a.bz)/41)**2<1;
   }
+  // Phase 0 measurement only. Counts what actually exists per plan sector:
+  // instanced props, collision solids, emitted light sources, parking slots,
+  // street stops and drift zones. Nothing here changes a draw or a transform.
+  refreshSectorAudit(){
+    const sectors=new Map();
+    const touch=id=>{
+      let entry=sectors.get(id);
+      if(!entry){
+        entry={sector:id,instances:0,solids:0,crossingSolids:0,glows:0,slots:0,stops:0,drift:0};
+        sectors.set(id,entry);
+      }
+      return entry;
+    };
+    const city=this.kit.stats();
+    const parking=this.parkKit?this.parkKit.stats():null;
+    for(const batch of [city,parking]){
+      if(!batch)continue;
+      for(const {sector,instances} of batch.sectors)touch(sector).instances+=instances;
+    }
+    for(const solid of [...this.solid,...(this.parkSolids||[])]){
+      const ids=sectorsForSolid(solid);
+      if(!ids.length)continue;
+      for(const id of ids){
+        touch(id).solids+=1;
+        if(ids.length>1)touch(id).crossingSolids+=1;
+      }
+    }
+    for(const source of this.sources){
+      const id=sectorIdAt(source.p.x,source.p.z);
+      if(id)touch(id).glows+=1;
+    }
+    for(const slot of this.slots){
+      const id=sectorIdAt(slot.f.x,slot.f.z);
+      if(id)touch(id).slots+=1;
+    }
+    for(const stop of this.stops){
+      const id=sectorIdAt(stop.point.x,stop.point.z);
+      if(id)touch(id).stops+=1;
+    }
+    for(const zone of this.driftSectors){
+      const frame=this.world.roads[zone.road].frameAt(zone.s,{});
+      const id=sectorIdAt(frame.x,frame.z);
+      if(id)touch(id).drift+=1;
+    }
+    const totals={instances:0,solids:0,crossingSolids:0,glows:0,slots:0,stops:0,drift:0,
+      outside:city.outside+(parking?.outside||0),sectors:sectors.size};
+    for(const entry of sectors.values()){
+      for(const key of ['instances','solids','crossingSolids','glows','slots','stops','drift'])totals[key]+=entry[key];
+    }
+    const roadIntrusions=this.auditRoadIntrusions(0);
+    this.sectorAudit={
+      totals,
+      sectors:[...sectors.values()].sort((a,b)=>a.sector.localeCompare(b.sector)),
+      batches:{city,parking},
+      outsideSamples:[...city.outsideSamples,...(parking?.outsideSamples||[])],
+      roadIntrusions:{count:roadIntrusions.length,first:roadIntrusions.slice(0,10)},
+    };
+    return this.sectorAudit;
+  }
+  // Height-aware, all-roads clearance over every registered prop footprint.
+  // Uses the same probe rule as clearsRoads() but reports instead of gating.
+  auditRoadIntrusions(margin=0){
+    return auditPlacementIntrusions(this.placement,this.world.roads,{margin});
+  }
+  sectorReport(){
+    const audit=this.sectorAudit||this.refreshSectorAudit();
+    const placement=this.placement.entries;
+    // physicalCount counts the colliders actually in the spatial index;
+    // solidCount counts the colliders that exist. They match unless a block()
+    // was added after the last indexTokyoSolids(), which is the staleness check.
+    return {map:this.sectorMap,audit,roadIntrusions:audit.roadIntrusions,
+      physicalCount:this.world.tokyoSolids.length,
+      solidCount:this.solid.length+(this.parkSolids?.length||0),
+      registeredCount:placement.length,
+      registeredPhysicalCount:placement.filter(e=>e.physical!==false).length,
+      registeredCollidableCount:placement.filter(e=>e.collides).length,
+      skippedKiosks:this.skippedKiosks||0,
+      cornerAprons:this.cornerAprons||0,
+      corners:this.gapStats.corners};
+  }
   setQuality(q){this.radius=q?.shadowMapSize===0?420:650;}
   update(pos,dt=0,night=true,driver=pos){
     this.time+=dt;this.horizon.position.set(pos.x,110,pos.z);
+    if(night!==this.night){this.night=night;this.applyNightEmissive(night);}
     if(this.bayTex){
       // Two slow drifts at different rates keep the basin alive at rest.
       this.bayTex.offset.x=(this.bayTex.offset.x+dt*.0035)%1;
@@ -1629,6 +2255,7 @@ export class TokyoCity {
     }
     this.life.update(dt,pos,this.weather==='Rain',pos.y<-.8||enclosed,!this.competitiveParking,driver);
     this.kit.update(pos,this.radius,enclosed);this.parkKit.update(pos,this.radius,enclosed);
+    this.roads?.update?.(pos);
     if(!this.lastLight || this.lastLight.distanceToSquared(pos)>12){
       if(!this.lastLight)this.lastLight=new T.Vector3();
       this.lastLight.copy(pos);
@@ -1647,6 +2274,7 @@ export class TokyoCity {
   }
   dispose(){
     this.disposed=true;this.beaconGeometry.dispose();this.haloGeometry.dispose();this.life.dispose();this.horizon.geometry.dispose();this.base?.geometry.dispose();this.basin?.geometry.dispose();this.sea?.geometry.dispose();this.kit.dispose();this.parkKit.dispose();
+    this.apronGeometry?.forEach(g=>g.dispose());
     this.materials.forEach(m=>m.dispose());this.textures.forEach(t=>t.dispose());
     this.tower?.traverse(n=>{n.geometry?.dispose();n.material?.dispose()});
   }

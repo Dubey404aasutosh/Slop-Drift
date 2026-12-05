@@ -1001,7 +1001,7 @@ export class World {
       const current = physical[r];
       if (!current.locate(x, z, scratchLocation, this.layered ? y : undefined) || scratchLocation.beyondEnd) continue;
       if (this.layered && !this.apex && y < scratchLocation.y - 0.6) continue;
-      const railAt = scratchLocation.halfWidth + road.shoulder + road.railOffset + current.escapeAt(scratchLocation);
+      const railAt = scratchLocation.halfWidth + (current.railInset ?? (road.shoulder + road.railOffset)) + current.escapeAt(scratchLocation);
       const a = Math.abs(scratchLocation.lateral);
       // Only the road side of a rail is solid; a car that is already beyond it is left alone.
       if (a + radius <= railAt || a > railAt + 1.1) continue;
@@ -1126,13 +1126,13 @@ export class World {
             if(depth<=out.depth)continue;
             const nu=gap>0?Math.sign(u)*Math.max(0,du)/gap:du>=dv?(Math.sign(u)||1):0;
             const nv=gap>0?Math.sign(v)*Math.max(0,dv)/gap:dv>du?(Math.sign(v)||1):0;
-            out.hit=true;out.depth=depth;out.nx=nu*box.tx-nv*box.tz;out.nz=nu*box.tz+nv*box.tx;
+            out.hit=true;out.depth=depth;out.nx=nu*box.tx-nv*box.tz;out.nz=nu*box.tz+nv*box.tx;out.solid=item;
             continue;
           }
           const {p,r,h}=item;
           if(y<p.y-1.8 || y>p.y+h)continue;
           const a=x-p.x,b=z-p.z,d=Math.hypot(a,b),depth=r+radius-d;
-          if(depth>out.depth && d>.001){out.hit=true;out.depth=depth;out.nx=a/d;out.nz=b/d;}
+          if(depth>out.depth && d>.001){out.hit=true;out.depth=depth;out.nx=a/d;out.nz=b/d;out.solid=item;}
         }
       }
     }

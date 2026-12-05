@@ -1,0 +1,33 @@
+{
+ "sector": "G17",
+ "stations": 43,
+ "targets": 36,
+ "visiblePoints": 1,
+ "clearPoints": 1,
+ "stationRange": [
+  256.9,
+  298.6
+ ],
+ "hits": [
+  {
+   "target": {
+    "x": 1201.6,
+    "z": 1624
+   },
+   "from": {
+    "road": 10,
+    "s": 1152,
+    "x": 1556.09,
+    "y": 12.1,
+    "z": 1510.19,
+    "d": 290.3
+   },
+   "solidBlocked": false
+  }
+ ],
+ "blockerKinds": {
+  "instanced": 1538,
+  "RoadAsphalt sector": 6
+ },
+ "blockers": 7114
+}

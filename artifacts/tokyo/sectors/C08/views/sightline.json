@@ -1,0 +1,92 @@
+{
+ "sector": "C08",
+ "stations": 142,
+ "targets": 36,
+ "visiblePoints": 5,
+ "clearPoints": 1,
+ "stationRange": [
+  0,
+  299.5
+ ],
+ "hits": [
+  {
+   "target": {
+    "x": -78.4,
+    "z": -1256
+   },
+   "from": {
+    "road": 6,
+    "s": 8080,
+    "x": 131.66,
+    "y": -1.55,
+    "z": -865.1,
+    "d": 162.3
+   },
+   "solidBlocked": true
+  },
+  {
+   "target": {
+    "x": -78.4,
+    "z": -984
+   },
+   "from": {
+    "road": 0,
+    "s": 864,
+    "x": 245.57,
+    "y": 0,
+    "z": -799.75,
+    "d": 293.2
+   },
+   "solidBlocked": false
+  },
+  {
+   "target": {
+    "x": -24,
+    "z": -1256
+   },
+   "from": {
+    "road": 6,
+    "s": 8080,
+    "x": 131.66,
+    "y": -1.55,
+    "z": -865.1,
+    "d": 162.3
+   },
+   "solidBlocked": true
+  },
+  {
+   "target": {
+    "x": -24,
+    "z": -1201.6
+   },
+   "from": {
+    "road": 6,
+    "s": 8080,
+    "x": 131.66,
+    "y": -1.55,
+    "z": -865.1,
+    "d": 162.3
+   },
+   "solidBlocked": true
+  },
+  {
+   "target": {
+    "x": -24,
+    "z": -1147.2
+   },
+   "from": {
+    "road": 6,
+    "s": 8080,
+    "x": 131.66,
+    "y": -1.55,
+    "z": -865.1,
+    "d": 162.3
+   },
+   "solidBlocked": true
+  }
+ ],
+ "blockerKinds": {
+  "instanced": 4908
+ },
+ "blockers": 7421
+}

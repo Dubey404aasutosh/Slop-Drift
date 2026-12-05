@@ -1,0 +1,1095 @@
+{
+  "sector": "F13",
+  "quality": "High",
+  "size": [
+    1280,
+    720
+  ],
+  "generated": "2026-12-03T17:18:31.384Z",
+  "record": {
+    "index": 173,
+    "id": "F13",
+    "col": 5,
+    "row": 12,
+    "role": "core",
+    "district": "meet",
+    "priority": "P0",
+    "active": true,
+    "water": false,
+    "parkade": false,
+    "bounds": {
+      "minX": 640,
+      "minZ": 320,
+      "maxX": 960,
+      "maxZ": 640
+    },
+    "center": {
+      "x": 800,
+      "z": 480
+    },
+    "roads": [
+      {
+        "id": 6,
+        "name": "Grand Tokyo Tour",
+        "metres": 353.35,
+        "spans": [
+          [
+            3450.9,
+            3800.9
+          ]
+        ],
+        "yMin": 0,
+        "yMax": 0.13
+      },
+      {
+        "id": 0,
+        "name": "Tokyo Midnight Circuit",
+        "metres": 268.45,
+        "spans": [
+          [
+            3719,
+            3984
+          ]
+        ],
+        "yMin": 0,
+        "yMax": 0
+      }
+    ],
+    "roadMetres": 621.8,
+    "strata": [
+      "S"
+    ],
+    "routes": [
+      "loop",
+      "tour"
+    ],
+    "landmarks": [
+      {
+        "kind": "district",
+        "name": "Midnight Auto Meet",
+        "road": 0,
+        "station": 3760
+      }
+    ],
+    "activities": [
+      {
+        "kind": "street-stop",
+        "name": "Pit Lane",
+        "road": 0,
+        "station": 3760
+      },
+      {
+        "kind": "drift-zone",
+        "name": "Meet Showcase",
+        "road": 0,
+        "station": 3718
+      }
+    ],
+    "parkadeFloors": [],
+    "budget": {
+      "draws": 24,
+      "tris": 60000,
+      "l1Draws": 6,
+      "l2Draws": 2
+    },
+    "status": "raw"
+  },
+  "anchors": [
+    {
+      "road": 0,
+      "station": 3760,
+      "name": "Pit Lane",
+      "jp": "深夜走行会",
+      "color": 11203944,
+      "sector": "F13",
+      "kind": "street stop"
+    },
+    {
+      "road": 0,
+      "from": 3330,
+      "to": 3830,
+      "name": "Meet Showcase",
+      "station": 3718,
+      "sector": "F13",
+      "kind": "drift zone"
+    }
+  ],
+  "landmarks": [
+    {
+      "kind": "district",
+      "name": "Midnight Auto Meet",
+      "road": 0,
+      "station": 3760,
+      "x": 926.81,
+      "y": 0,
+      "z": 507.01,
+      "at": "F13",
+      "nearestJunction": {
+        "x": 928.12,
+        "y": 0,
+        "z": 508.52,
+        "roads": [
+          0,
+          6
+        ],
+        "names": [
+          "Tokyo Midnight Circuit",
+          "Grand Tokyo Tour"
+        ],
+        "sA": 3758,
+        "sB": 3487.9,
+        "at": "F13",
+        "distance": 2
+      }
+    }
+  ],
+  "scramble": {
+    "x": 0.07,
+    "y": 0,
+    "z": -0.04,
+    "at": "D11",
+    "nearestJunction": {
+      "x": 928.12,
+      "y": 0,
+      "z": 508.52,
+      "roads": [
+        0,
+        6
+      ],
+      "names": [
+        "Tokyo Midnight Circuit",
+        "Grand Tokyo Tour"
+      ],
+      "sA": 3758,
+      "sB": 3487.9,
+      "at": "F13",
+      "distance": 1058.3
+    }
+  },
+  "junctions": [
+    {
+      "x": 961.28,
+      "y": 0,
+      "z": 533.77,
+      "roads": [
+        0,
+        6
+      ],
+      "names": [
+        "Tokyo Midnight Circuit",
+        "Grand Tokyo Tour"
+      ],
+      "sA": 3716,
+      "sB": 3446.1,
+      "at": "G13"
+    },
+    {
+      "x": 928.12,
+      "y": 0,
+      "z": 508.52,
+      "roads": [
+        0,
+        6
+      ],
+      "names": [
+        "Tokyo Midnight Circuit",
+        "Grand Tokyo Tour"
+      ],
+      "sA": 3758,
+      "sB": 3487.9,
+      "at": "F13"
+    }
+  ],
+  "audit": {
+    "sector": "F13",
+    "instances": 3827,
+    "solids": 239,
+    "crossingSolids": 16,
+    "glows": 89,
+    "slots": 13,
+    "stops": 1,
+    "drift": 1
+  },
+  "placement": {
+    "registered": 1164,
+    "registeredPhysical": 1164,
+    "registeredCollidable": 214,
+    "physicalCount": 9036,
+    "solidCount": 9036,
+    "skippedKiosks": 0,
+    "cornerAprons": 19,
+    "corners": 19,
+    "aprons": [
+      {
+        "x": 649.6565569136774,
+        "z": -812.51858099827,
+        "y": 0.155
+      },
+      {
+        "x": 671.5487248807814,
+        "z": -812.5948973189152,
+        "y": 0.155
+      },
+      {
+        "x": 643.9761164415119,
+        "z": -833.6610841263973,
+        "y": 0.155
+      },
+      {
+        "x": 665.8682844086159,
+        "z": -833.7374004470425,
+        "y": 0.155
+      },
+      {
+        "x": 1374.6148547825685,
+        "z": 447.01887523179107,
+        "y": 0.155
+      },
+      {
+        "x": 967.4777013078119,
+        "z": 524.8904447816794,
+        "y": 0.155
+      },
+      {
+        "x": 955.0841574094025,
+        "z": 542.6527800988474,
+        "y": 0.155
+      },
+      {
+        "x": 934.8870812142019,
+        "z": 500.05212268281673,
+        "y": 0.155
+      },
+      {
+        "x": 921.3535842654522,
+        "z": 516.9806594780689,
+        "y": 0.155
+      },
+      {
+        "x": -236.97499094732035,
+        "z": -182.1944347077702,
+        "y": 0.155
+      },
+      {
+        "x": -207.923774814616,
+        "z": -172.08278300747662,
+        "y": 0.155
+      },
+      {
+        "x": -266.443559917493,
+        "z": -173.37275109593475,
+        "y": 0.155
+      },
+      {
+        "x": -237.3923437847887,
+        "z": -163.26109939564117,
+        "y": 0.155
+      },
+      {
+        "x": -603.7650335840005,
+        "z": 32.13709808783368,
+        "y": 0.155
+      },
+      {
+        "x": -584.3961628463801,
+        "z": 26.437063525733308,
+        "y": 0.155
+      },
+      {
+        "x": 2091.042327717035,
+        "z": 793.5870779015047,
+        "y": 0.155
+      },
+      {
+        "x": 2113.1503987580927,
+        "z": 786.3890564031894,
+        "y": 0.155
+      }
+    ],
+    "roadIntrusions": 0,
+    "sectorIntrusions": 0,
+    "records": []
+  },
+  "content": {
+    "shapes": {
+      "box": {
+        "triangles": 12,
+        "geometry": "BoxGeometry"
+      },
+      "round": {
+        "triangles": 48,
+        "geometry": "CylinderGeometry"
+      },
+      "lamp": {
+        "triangles": 80,
+        "geometry": "SphereGeometry"
+      },
+      "plane": {
+        "triangles": 2,
+        "geometry": "PlaneGeometry"
+      },
+      "wheel": {
+        "triangles": 56,
+        "geometry": "CylinderGeometry"
+      },
+      "body": {
+        "triangles": 44,
+        "geometry": "BufferGeometry"
+      },
+      "coupe": {
+        "triangles": 28,
+        "geometry": "BufferGeometry"
+      },
+      "hatch": {
+        "triangles": 28,
+        "geometry": "BufferGeometry"
+      }
+    },
+    "tiles": {
+      "count": 10,
+      "meshes": 251,
+      "triangles": 105106,
+      "sharedTiles": 9,
+      "materials": {
+        "city:a2d839f3:PlaneGeometry": {
+          "meshes": 7,
+          "triangles": 1066,
+          "instances": 533
+        },
+        "city:c5731591:BoxGeometry": {
+          "meshes": 6,
+          "triangles": 1068,
+          "instances": 89
+        },
+        "city:fbed2609:BoxGeometry": {
+          "meshes": 6,
+          "triangles": 30384,
+          "instances": 2532
+        },
+        "city:a2d839f3:BoxGeometry": {
+          "meshes": 6,
+          "triangles": 13632,
+          "instances": 1136
+        },
+        "city:791ac98c:BoxGeometry": {
+          "meshes": 5,
+          "triangles": 216,
+          "instances": 18
+        },
+        "city:06f97f68:BoxGeometry": {
+          "meshes": 5,
+          "triangles": 192,
+          "instances": 16
+        },
+        "city:6309eeeb:BoxGeometry": {
+          "meshes": 5,
+          "triangles": 204,
+          "instances": 17
+        },
+        "city:65429186:BoxGeometry": {
+          "meshes": 6,
+          "triangles": 5928,
+          "instances": 494
+        },
+        "city:b3746476:BoxGeometry": {
+          "meshes": 6,
+          "triangles": 324,
+          "instances": 27
+        },
+        "city:9db0619c:BoxGeometry": {
+          "meshes": 5,
+          "triangles": 108,
+          "instances": 9
+        },
+        "city:d7dc50c7:PlaneGeometry": {
+          "meshes": 6,
+          "triangles": 168,
+          "instances": 84
+        },
+        "city:0c93dbfc:BoxGeometry": {
+          "meshes": 5,
+          "triangles": 132,
+          "instances": 11
+        },
+        "city:18ac80f3:BoxGeometry": {
+          "meshes": 5,
+          "triangles": 216,
+          "instances": 18
+        },
+        "city:413761d8:BoxGeometry": {
+          "meshes": 6,
+          "triangles": 840,
+          "instances": 70
+        },
+        "city:0ddb09f4:BoxGeometry": {
+          "meshes": 5,
+          "triangles": 204,
+          "instances": 17
+        },
+        "city:6286aade:BoxGeometry": {
+          "meshes": 5,
+          "triangles": 192,
+          "instances": 16
+        },
+        "city:65429186:SphereGeometry": {
+          "meshes": 6,
+          "triangles": 7840,
+          "instances": 98
+        },
+        "city:1dded668:BoxGeometry": {
+          "meshes": 6,
+          "triangles": 612,
+          "instances": 51
+        },
+        "city:58849298:BoxGeometry": {
+          "meshes": 5,
+          "triangles": 96,
+          "instances": 8
+        },
+        "city:a2d839f3:CylinderGeometry": {
+          "meshes": 6,
+          "triangles": 6768,
+          "instances": 141
+        },
+        "city:fbed2609:CylinderGeometry": {
+          "meshes": 6,
+          "triangles": 12768,
+          "instances": 266
+        },
+        "city:62af15c3:BoxGeometry": {
+          "meshes": 6,
+          "triangles": 180,
+          "instances": 15
+        },
+        "city:16b7cdce:BoxGeometry": {
+          "meshes": 6,
+          "triangles": 1236,
+          "instances": 103
+        },
+        "city:d2099eba:BoxGeometry": {
+          "meshes": 4,
+          "triangles": 84,
+          "instances": 7
+        },
+        "city:1a016d00:BoxGeometry": {
+          "meshes": 6,
+          "triangles": 468,
+          "instances": 39
+        },
+        "city:191cbafa:BoxGeometry": {
+          "meshes": 6,
+          "triangles": 696,
+          "instances": 58
+        },
+        "city:105a0570:BoxGeometry": {
+          "meshes": 6,
+          "triangles": 5628,
+          "instances": 469
+        },
+        "city:bc04ffe8:BoxGeometry": {
+          "meshes": 2,
+          "triangles": 24,
+          "instances": 2
+        },
+        "city:c701aa48:BoxGeometry": {
+          "meshes": 6,
+          "triangles": 1668,
+          "instances": 139
+        },
+        "city:f8955f1f:PlaneGeometry": {
+          "meshes": 6,
+          "triangles": 102,
+          "instances": 51
+        },
+        "city:4f33b817:BoxGeometry": {
+          "meshes": 6,
+          "triangles": 468,
+          "instances": 39
+        },
+        "city:a2d839f3:SphereGeometry": {
+          "meshes": 2,
+          "triangles": 2240,
+          "instances": 28
+        },
+        "city:34a369db:BoxGeometry": {
+          "meshes": 1,
+          "triangles": 24,
+          "instances": 2
+        },
+        "city:e7407f1b:BoxGeometry": {
+          "meshes": 1,
+          "triangles": 12,
+          "instances": 1
+        },
+        "city:e2b8dea2:BoxGeometry": {
+          "meshes": 1,
+          "triangles": 12,
+          "instances": 1
+        },
+        "city:f47e19d7:BoxGeometry": {
+          "meshes": 2,
+          "triangles": 168,
+          "instances": 14
+        },
+        "city:65429186:PlaneGeometry": {
+          "meshes": 4,
+          "triangles": 182,
+          "instances": 91
+        },
+        "city:65429186:CylinderGeometry": {
+          "meshes": 4,
+          "triangles": 624,
+          "instances": 13
+        },
+        "city:e22450ff:BoxGeometry": {
+          "meshes": 6,
+          "triangles": 672,
+          "instances": 56
+        },
+        "city:105a0570:CylinderGeometry": {
+          "meshes": 2,
+          "triangles": 192,
+          "instances": 4
+        },
+        "city:6124f95a:BoxGeometry": {
+          "meshes": 6,
+          "triangles": 360,
+          "instances": 30
+        },
+        "city:b4a06fc6:PlaneGeometry": {
+          "meshes": 2,
+          "triangles": 96,
+          "instances": 48
+        },
+        "city:eac85ae9:BoxGeometry": {
+          "meshes": 1,
+          "triangles": 24,
+          "instances": 2
+        },
+        "city:8bd88259:BoxGeometry": {
+          "meshes": 6,
+          "triangles": 264,
+          "instances": 22
+        },
+        "city:dccc97a1:BoxGeometry": {
+          "meshes": 1,
+          "triangles": 24,
+          "instances": 2
+        },
+        "city:d397afab:BoxGeometry": {
+          "meshes": 4,
+          "triangles": 108,
+          "instances": 9
+        },
+        "city:d54a1dce:BoxGeometry": {
+          "meshes": 5,
+          "triangles": 132,
+          "instances": 11
+        },
+        "city:98329a20:BoxGeometry": {
+          "meshes": 5,
+          "triangles": 156,
+          "instances": 13
+        },
+        "city:dac94562:BoxGeometry": {
+          "meshes": 2,
+          "triangles": 48,
+          "instances": 4
+        },
+        "parking:fbed2609:BufferGeometry": {
+          "meshes": 9,
+          "triangles": 720,
+          "instances": 20
+        },
+        "parking:fbed2609:BoxGeometry": {
+          "meshes": 3,
+          "triangles": 336,
+          "instances": 28
+        },
+        "parking:a2d839f3:BoxGeometry": {
+          "meshes": 3,
+          "triangles": 240,
+          "instances": 20
+        },
+        "parking:a2d839f3:CylinderGeometry": {
+          "meshes": 3,
+          "triangles": 2240,
+          "instances": 40
+        },
+        "parking:fbed2609:CylinderGeometry": {
+          "meshes": 3,
+          "triangles": 2240,
+          "instances": 40
+        },
+        "parking:65429186:BoxGeometry": {
+          "meshes": 3,
+          "triangles": 480,
+          "instances": 40
+        }
+      },
+      "skipped": []
+    },
+    "roads": {
+      "meshes": 444,
+      "triangles": 433302,
+      "names": [
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector",
+        "RoadAsphalt sector"
+      ]
+    }
+  },
+  "probes": [
+    {
+      "roadId": 6,
+      "name": "Grand Tokyo Tour",
+      "samples": 175,
+      "inSector": 175,
+      "clearance": [],
+      "height": [],
+      "owner": 13,
+      "ownerSamples": [
+        {
+          "s": 3483,
+          "road": 0
+        },
+        {
+          "s": 3485,
+          "road": 0
+        },
+        {
+          "s": 3487,
+          "road": 0
+        },
+        {
+          "s": 3489,
+          "road": 0
+        },
+        {
+          "s": 3491,
+          "road": 0
+        },
+        {
+          "s": 3493,
+          "road": 0
+        },
+        {
+          "s": 3495,
+          "road": 0
+        },
+        {
+          "s": 3497,
+          "road": 0
+        }
+      ],
+      "surface": [],
+      "offRoad": 0,
+      "sinkMax": 0,
+      "barrier": [],
+      "edgeGap": [],
+      "surfaceMismatches": 0
+    },
+    {
+      "roadId": 0,
+      "name": "Tokyo Midnight Circuit",
+      "samples": 133,
+      "inSector": 133,
+      "clearance": [],
+      "height": [],
+      "owner": 0,
+      "ownerSamples": [],
+      "surface": [],
+      "offRoad": 0,
+      "sinkMax": 0,
+      "barrier": [],
+      "edgeGap": [],
+      "surfaceMismatches": 0
+    }
+  ],
+  "terminals": [],
+  "slots": [
+    {
+      "floor": null,
+      "road": 0,
+      "s": null,
+      "side": -14,
+      "x": 956.8,
+      "z": 531.5,
+      "y": 0,
+      "maxGap": 0.15,
+      "span": 0.11,
+      "roadAtGround": 0,
+      "heights": [
+        0.04,
+        0.04,
+        0.15,
+        0.04,
+        0.04,
+        0.15,
+        0.04,
+        0.04,
+        0.15
+      ]
+    },
+    {
+      "floor": null,
+      "road": 0,
+      "s": null,
+      "side": -14,
+      "x": 950.8,
+      "z": 528,
+      "y": 0,
+      "maxGap": 0.15,
+      "span": 0.11,
+      "roadAtGround": 0,
+      "heights": [
+        0.04,
+        0.04,
+        0.15,
+        0.04,
+        0.04,
+        0.15,
+        0.04,
+        0.04,
+        0.15
+      ]
+    },
+    {
+      "floor": null,
+      "road": 0,
+      "s": null,
+      "side": -14,
+      "x": 945.1,
+      "z": 524,
+      "y": 0,
+      "maxGap": 0.15,
+      "span": 0.11,
+      "roadAtGround": 0,
+      "heights": [
+        0.04,
+        0.04,
+        0.15,
+        0.04,
+        0.04,
+        0.15,
+        0.04,
+        0.04,
+        0.15
+      ]
+    },
+    {
+      "floor": null,
+      "road": 0,
+      "s": null,
+      "side": -14,
+      "x": 939.6,
+      "z": 519.7,
+      "y": 0,
+      "maxGap": 0.15,
+      "span": 0.11,
+      "roadAtGround": 0,
+      "heights": [
+        0.04,
+        0.04,
+        0.15,
+        0.04,
+        0.04,
+        0.15,
+        0.04,
+        0.04,
+        0.15
+      ]
+    },
+    {
+      "floor": null,
+      "road": 0,
+      "s": null,
+      "side": -14,
+      "x": 934.4,
+      "z": 515,
+      "y": 0,
+      "maxGap": 0.15,
+      "span": 0.11,
+      "roadAtGround": 0,
+      "heights": [
+        0.04,
+        0.04,
+        0.15,
+        0.04,
+        0.04,
+        0.15,
+        0.04,
+        0.04,
+        0.15
+      ]
+    },
+    {
+      "floor": null,
+      "road": 0,
+      "s": null,
+      "side": -14,
+      "x": 929.5,
+      "z": 510,
+      "y": 0,
+      "maxGap": 0.15,
+      "span": 0.11,
+      "roadAtGround": 0,
+      "heights": [
+        0.04,
+        0.04,
+        0.15,
+        0.04,
+        0.04,
+        0.15,
+        0.04,
+        0.04,
+        0.15
+      ]
+    },
+    {
+      "floor": null,
+      "road": 0,
+      "s": 3735,
+      "side": -7.95,
+      "x": 945.1,
+      "z": 524,
+      "y": 0,
+      "maxGap": 0,
+      "span": 0,
+      "roadAtGround": 0,
+      "heights": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "floor": null,
+      "road": 0,
+      "s": 3799,
+      "side": -7.95,
+      "x": 904.2,
+      "z": 475.3,
+      "y": 0,
+      "maxGap": 0,
+      "span": 0,
+      "roadAtGround": 0,
+      "heights": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "floor": null,
+      "road": 0,
+      "s": 3831,
+      "side": 7.95,
+      "x": 886.4,
+      "z": 448.6,
+      "y": 0,
+      "maxGap": 0,
+      "span": 0,
+      "roadAtGround": 0,
+      "heights": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "floor": null,
+      "road": 0,
+      "s": 3863,
+      "side": -7.95,
+      "x": 868.7,
+      "z": 422,
+      "y": 0,
+      "maxGap": 0,
+      "span": 0,
+      "roadAtGround": 0,
+      "heights": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "floor": null,
+      "road": 0,
+      "s": 3895,
+      "side": 7.95,
+      "x": 850.9,
+      "z": 395.4,
+      "y": 0,
+      "maxGap": 0,
+      "span": 0,
+      "roadAtGround": 0,
+      "heights": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "floor": null,
+      "road": 0,
+      "s": 3927,
+      "side": -7.95,
+      "x": 833.2,
+      "z": 368.7,
+      "y": 0,
+      "maxGap": 0,
+      "span": 0,
+      "roadAtGround": 0,
+      "heights": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "floor": null,
+      "road": 0,
+      "s": 3959,
+      "side": 7.95,
+      "x": 815.4,
+      "z": 342.1,
+      "y": 0,
+      "maxGap": 0,
+      "span": 0,
+      "roadAtGround": 0,
+      "heights": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "barriers": [],
+  "views": [
+    {
+      "name": "top",
+      "file": "top.jpg",
+      "calls": 452,
+      "triangles": 378816
+    },
+    {
+      "name": "clay",
+      "file": "clay.jpg",
+      "calls": 450,
+      "triangles": 378064
+    },
+    {
+      "name": "plan",
+      "file": "plan.jpg",
+      "calls": 452,
+      "triangles": 378816
+    },
+    {
+      "name": "overview",
+      "file": "overview.jpg",
+      "calls": 501,
+      "triangles": 487306
+    },
+    {
+      "name": "road-6-3626",
+      "file": "road-6-3626.jpg",
+      "calls": 242,
+      "triangles": 279240
+    },
+    {
+      "name": "road-0-3852",
+      "file": "road-0-3852.jpg",
+      "calls": 434,
+      "triangles": 473420
+    },
+    {
+      "name": "landmark-0-3760",
+      "file": "landmark-0-3760.jpg",
+      "calls": 451,
+      "triangles": 467130
+    },
+    {
+      "name": "street-forward",
+      "file": "street-forward.jpg",
+      "calls": 250,
+      "triangles": 283734
+    },
+    {
+      "name": "street-back",
+      "file": "street-back.jpg",
+      "calls": 554,
+      "triangles": 517128
+    },
+    {
+      "name": "street-left",
+      "file": "street-left.jpg",
+      "calls": 282,
+      "triangles": 315746
+    },
+    {
+      "name": "street-right",
+      "file": "street-right.jpg",
+      "calls": 457,
+      "triangles": 478934
+    },
+    {
+      "name": "stop-pit-lane",
+      "file": "stop-pit-lane.jpg",
+      "calls": 459,
+      "triangles": 479096
+    }
+  ]
+}
