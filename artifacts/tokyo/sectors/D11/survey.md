@@ -1,6 +1,6 @@
 # D11 — shibuya / core — survey
 
-Generated 2026-12-03T17:11:37.873Z · High · 1280×720
+Generated 2026-12-05T20:51:35.044Z · High · 1280×720
 
 ## Content
 
@@ -34,20 +34,20 @@ Generated 2026-12-03T17:11:37.873Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 500 | 476,324 | [top.jpg](top.jpg) |
-| clay | 498 | 475,572 | [clay.jpg](clay.jpg) |
-| plan | 500 | 476,324 | [plan.jpg](plan.jpg) |
-| overview | 486 | 443,246 | [overview.jpg](overview.jpg) |
-| road-7-857 | 606 | 516,962 | [road-7-857.jpg](road-7-857.jpg) |
-| road-0-272 | 449 | 465,782 | [road-0-272.jpg](road-0-272.jpg) |
-| road-1-36 | 703 | 563,600 | [road-1-36.jpg](road-1-36.jpg) |
-| landmark-0-235 | 462 | 484,860 | [landmark-0-235.jpg](landmark-0-235.jpg) |
-| crossing-plan | 222 | 296,180 | [crossing-plan.jpg](crossing-plan.jpg) |
-| crossing-se | 700 | 542,822 | [crossing-se.jpg](crossing-se.jpg) |
-| crossing-sw | 758 | 660,070 | [crossing-sw.jpg](crossing-sw.jpg) |
-| crossing-ne | 387 | 386,872 | [crossing-ne.jpg](crossing-ne.jpg) |
-| crossing-nw | 492 | 434,200 | [crossing-nw.jpg](crossing-nw.jpg) |
-| street-forward | 573 | 495,088 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 443 | 517,222 | [street-back.jpg](street-back.jpg) |
-| street-left | 466 | 444,898 | [street-left.jpg](street-left.jpg) |
-| street-right | 385 | 370,640 | [street-right.jpg](street-right.jpg) |
+| top | 500 | 476,571 | [top.jpg](top.jpg) |
+| clay | 498 | 475,819 | [clay.jpg](clay.jpg) |
+| plan | 500 | 476,571 | [plan.jpg](plan.jpg) |
+| overview | 486 | 443,493 | [overview.jpg](overview.jpg) |
+| road-7-857 | 606 | 517,209 | [road-7-857.jpg](road-7-857.jpg) |
+| road-0-272 | 348 | 392,075 | [road-0-272.jpg](road-0-272.jpg) |
+| road-1-36 | 662 | 534,695 | [road-1-36.jpg](road-1-36.jpg) |
+| landmark-0-235 | 361 | 411,163 | [landmark-0-235.jpg](landmark-0-235.jpg) |
+| crossing-plan | 222 | 296,427 | [crossing-plan.jpg](crossing-plan.jpg) |
+| crossing-se | 700 | 543,069 | [crossing-se.jpg](crossing-se.jpg) |
+| crossing-sw | 658 | 583,669 | [crossing-sw.jpg](crossing-sw.jpg) |
+| crossing-ne | 387 | 387,119 | [crossing-ne.jpg](crossing-ne.jpg) |
+| crossing-nw | 456 | 403,035 | [crossing-nw.jpg](crossing-nw.jpg) |
+| street-forward | 573 | 495,335 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 323 | 397,643 | [street-back.jpg](street-back.jpg) |
+| street-left | 427 | 409,057 | [street-left.jpg](street-left.jpg) |
+| street-right | 352 | 348,139 | [street-right.jpg](street-right.jpg) |

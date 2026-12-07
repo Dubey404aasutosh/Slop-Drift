@@ -1,6 +1,6 @@
 # K16 — tour / tour — survey
 
-Generated 2026-12-04T23:52:00.736Z · High · 1280×720
+Generated 2026-12-05T22:08:27.023Z · High · 1280×720
 
 ## Content
 
@@ -30,12 +30,12 @@ Generated 2026-12-04T23:52:00.736Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 203 | 253,926 | [top.jpg](top.jpg) |
-| clay | 201 | 253,174 | [clay.jpg](clay.jpg) |
-| plan | 203 | 253,926 | [plan.jpg](plan.jpg) |
-| overview | 475 | 559,034 | [overview.jpg](overview.jpg) |
-| road-6-1259 | 186 | 217,964 | [road-6-1259.jpg](road-6-1259.jpg) |
-| street-forward | 115 | 205,042 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 321 | 332,220 | [street-back.jpg](street-back.jpg) |
-| street-left | 48 | 190,252 | [street-left.jpg](street-left.jpg) |
-| street-right | 400 | 326,686 | [street-right.jpg](street-right.jpg) |
+| top | 203 | 254,173 | [top.jpg](top.jpg) |
+| clay | 201 | 253,421 | [clay.jpg](clay.jpg) |
+| plan | 203 | 254,173 | [plan.jpg](plan.jpg) |
+| overview | 475 | 559,281 | [overview.jpg](overview.jpg) |
+| road-6-1259 | 186 | 218,211 | [road-6-1259.jpg](road-6-1259.jpg) |
+| street-forward | 115 | 205,289 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 321 | 332,467 | [street-back.jpg](street-back.jpg) |
+| street-left | 48 | 190,499 | [street-left.jpg](street-left.jpg) |
+| street-right | 400 | 326,933 | [street-right.jpg](street-right.jpg) |

@@ -1,6 +1,6 @@
 # J12 — bay / port — survey
 
-Generated 2026-12-04T23:41:28.650Z · High · 1280×720
+Generated 2026-12-05T22:03:55.083Z · High · 1280×720
 
 ## Content
 
@@ -39,19 +39,19 @@ Junctions within 45 m: **1**
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 222 | 279,860 | [top.jpg](top.jpg) |
-| clay | 220 | 279,108 | [clay.jpg](clay.jpg) |
-| plan | 222 | 279,860 | [plan.jpg](plan.jpg) |
-| overview | 458 | 532,794 | [overview.jpg](overview.jpg) |
-| road-3-680 | 184 | 264,876 | [road-3-680.jpg](road-3-680.jpg) |
-| road-6-14859 | 135 | 233,556 | [road-6-14859.jpg](road-6-14859.jpg) |
-| road-11-185 | 97 | 222,248 | [road-11-185.jpg](road-11-185.jpg) |
-| road-11-22 | 249 | 303,120 | [road-11-22.jpg](road-11-22.jpg) |
-| road-6-20 | 255 | 305,874 | [road-6-20.jpg](road-6-20.jpg) |
-| landmark-3-820 | 231 | 290,594 | [landmark-3-820.jpg](landmark-3-820.jpg) |
-| landmark-11-120 | 232 | 355,318 | [landmark-11-120.jpg](landmark-11-120.jpg) |
-| landmark-11-195 | 89 | 214,246 | [landmark-11-195.jpg](landmark-11-195.jpg) |
-| street-forward | 158 | 251,998 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 335 | 386,444 | [street-back.jpg](street-back.jpg) |
-| street-left | 71 | 222,934 | [street-left.jpg](street-left.jpg) |
-| street-right | 224 | 332,840 | [street-right.jpg](street-right.jpg) |
+| top | 222 | 280,107 | [top.jpg](top.jpg) |
+| clay | 220 | 279,355 | [clay.jpg](clay.jpg) |
+| plan | 222 | 280,107 | [plan.jpg](plan.jpg) |
+| overview | 458 | 533,041 | [overview.jpg](overview.jpg) |
+| road-3-680 | 184 | 265,123 | [road-3-680.jpg](road-3-680.jpg) |
+| road-6-14859 | 135 | 233,803 | [road-6-14859.jpg](road-6-14859.jpg) |
+| road-11-185 | 97 | 222,495 | [road-11-185.jpg](road-11-185.jpg) |
+| road-11-22 | 249 | 303,367 | [road-11-22.jpg](road-11-22.jpg) |
+| road-6-20 | 255 | 306,121 | [road-6-20.jpg](road-6-20.jpg) |
+| landmark-3-820 | 231 | 290,841 | [landmark-3-820.jpg](landmark-3-820.jpg) |
+| landmark-11-120 | 232 | 355,565 | [landmark-11-120.jpg](landmark-11-120.jpg) |
+| landmark-11-195 | 89 | 214,493 | [landmark-11-195.jpg](landmark-11-195.jpg) |
+| street-forward | 158 | 252,245 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 335 | 386,691 | [street-back.jpg](street-back.jpg) |
+| street-left | 71 | 223,181 | [street-left.jpg](street-left.jpg) |
+| street-right | 224 | 333,087 | [street-right.jpg](street-right.jpg) |

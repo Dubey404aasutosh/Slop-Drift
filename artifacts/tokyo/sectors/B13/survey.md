@@ -1,6 +1,6 @@
 # B13 — shibuya / core — survey
 
-Generated 2026-12-05T04:46:09.013Z · High · 1280×720
+Generated 2026-12-05T22:18:14.010Z · High · 1280×720
 
 ## Content
 
@@ -31,12 +31,12 @@ Generated 2026-12-05T04:46:09.013Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 426 | 414,497 | [top.jpg](top.jpg) |
-| clay | 424 | 413,745 | [clay.jpg](clay.jpg) |
-| plan | 426 | 414,497 | [plan.jpg](plan.jpg) |
-| overview | 358 | 397,823 | [overview.jpg](overview.jpg) |
-| road-1-2244 | 388 | 428,015 | [road-1-2244.jpg](road-1-2244.jpg) |
-| street-forward | 418 | 427,279 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 227 | 301,759 | [street-back.jpg](street-back.jpg) |
-| street-left | 422 | 457,643 | [street-left.jpg](street-left.jpg) |
-| street-right | 252 | 276,769 | [street-right.jpg](street-right.jpg) |
+| top | 426 | 414,775 | [top.jpg](top.jpg) |
+| clay | 424 | 414,023 | [clay.jpg](clay.jpg) |
+| plan | 426 | 414,775 | [plan.jpg](plan.jpg) |
+| overview | 358 | 398,101 | [overview.jpg](overview.jpg) |
+| road-1-2244 | 388 | 428,293 | [road-1-2244.jpg](road-1-2244.jpg) |
+| street-forward | 418 | 427,557 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 227 | 302,037 | [street-back.jpg](street-back.jpg) |
+| street-left | 421 | 458,103 | [street-left.jpg](street-left.jpg) |
+| street-right | 252 | 277,047 | [street-right.jpg](street-right.jpg) |

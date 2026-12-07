@@ -1,6 +1,6 @@
 # F11 — tour / tour — survey
 
-Generated 2026-12-03T17:17:28.292Z · High · 1280×720
+Generated 2026-12-05T21:03:13.528Z · High · 1280×720
 
 ## Content
 
@@ -26,11 +26,11 @@ Generated 2026-12-03T17:17:28.292Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 340 | 376,344 | [top.jpg](top.jpg) |
-| clay | 338 | 375,592 | [clay.jpg](clay.jpg) |
-| plan | 340 | 376,344 | [plan.jpg](plan.jpg) |
-| overview | 354 | 431,478 | [overview.jpg](overview.jpg) |
-| street-forward | 408 | 451,506 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 524 | 488,788 | [street-back.jpg](street-back.jpg) |
-| street-left | 617 | 502,310 | [street-left.jpg](street-left.jpg) |
-| street-right | 339 | 409,512 | [street-right.jpg](street-right.jpg) |
+| top | 340 | 376,591 | [top.jpg](top.jpg) |
+| clay | 338 | 375,839 | [clay.jpg](clay.jpg) |
+| plan | 340 | 376,591 | [plan.jpg](plan.jpg) |
+| overview | 354 | 431,725 | [overview.jpg](overview.jpg) |
+| street-forward | 375 | 428,147 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 492 | 466,113 | [street-back.jpg](street-back.jpg) |
+| street-left | 565 | 465,167 | [street-left.jpg](street-left.jpg) |
+| street-right | 336 | 409,173 | [street-right.jpg](street-right.jpg) |

@@ -1,6 +1,6 @@
 # L02 — expressway / highway — survey
 
-Generated 2026-12-04T17:37:18.742Z · High · 1280×720
+Generated 2026-12-05T21:50:01.248Z · High · 1280×720
 
 ## Content
 
@@ -30,12 +30,12 @@ Generated 2026-12-04T17:37:18.742Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 235 | 241,856 | [top.jpg](top.jpg) |
-| clay | 233 | 241,104 | [clay.jpg](clay.jpg) |
-| plan | 235 | 241,856 | [plan.jpg](plan.jpg) |
-| overview | 168 | 227,200 | [overview.jpg](overview.jpg) |
-| road-2-4369 | 197 | 238,460 | [road-2-4369.jpg](road-2-4369.jpg) |
-| street-forward | 184 | 233,300 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 170 | 219,662 | [street-back.jpg](street-back.jpg) |
-| street-left | 477 | 592,212 | [street-left.jpg](street-left.jpg) |
-| street-right | 53 | 187,272 | [street-right.jpg](street-right.jpg) |
+| top | 235 | 242,103 | [top.jpg](top.jpg) |
+| clay | 233 | 241,351 | [clay.jpg](clay.jpg) |
+| plan | 235 | 242,103 | [plan.jpg](plan.jpg) |
+| overview | 168 | 227,447 | [overview.jpg](overview.jpg) |
+| road-2-4369 | 185 | 231,755 | [road-2-4369.jpg](road-2-4369.jpg) |
+| street-forward | 176 | 227,319 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 170 | 219,909 | [street-back.jpg](street-back.jpg) |
+| street-left | 161 | 264,385 | [street-left.jpg](street-left.jpg) |
+| street-right | 53 | 187,519 | [street-right.jpg](street-right.jpg) |

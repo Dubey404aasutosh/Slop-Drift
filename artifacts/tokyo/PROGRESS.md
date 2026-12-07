@@ -581,3 +581,56 @@ zone may mark a sector accepted until its own `survey.json`, void grid,
 sightline and solid probe are current. Z03+Z04 add 82 seams to the 120-seam
 Z02 union (202 seams / 31,310 rays / 0 voids / 0 sinks at the 117-sector
 state). Z06 adds 48 Z06-connected seams to reach **250 seams / 38,750 rays / 0 voids / 0 sinks** at the 138-sector state (`d332b69` on `feat/tokyo-z06`: render-only `RoadView` split-tile horizon cull resolving Z06 Gate 4 `A11`/`B11` triangle overflows with 0/117 regression impact). Z07 (24 sectors: `I10-I12`, `J11-L17`; 13 active, 11 backdrop, 0 water; `zones/Z07/acceptance.md`) adds 44 Z07-connected seams at clean base `87ceb7c` (`0` source edits, peak `680 / 644,978` on `J15 overview`, `779/779` Z07 FR-003 solids, `9,036/9,036` map-wide, 162-sector regression **PASS**) to reach **294 seams / 45,570 rays / 0 voids / 0 sinks**. Z08 (22 sectors: `M07-N17`; 1 active `M07`, 12 water `M11-N16`, 9 backdrop; `zones/Z08/acceptance.md`) adds 42 Z08-connected seams (`6,510/6,510` covered, `0` voids, `0` sinks) to reach **336 seams / 52,080 rays / 0 voids / 0 sinks** at the 184-sector state, with render-only open-bay `Tokyo city floor` cutout (`x >= 2880, z -320..1600`), extended `open` sea geometry (`x 2825..4525`) with world-space UVs in `TokyoCity.js`, `g.scenery.sea` added to `stitch-probe.cjs`, full re-probe of bay-adjacent `L11`-`L16` (`-0.0%` delta, `0` voids), peak `375 / 571,373` on `N17 overview`, `9,036/9,036` map-wide solids, and 184-sector regression **PASS**. Z09 (25 sectors: `A13-E17`; 9 active `A13-C14`, `E14`, `D15-E15`, 16 backdrop, 0 water; `zones/Z09/acceptance.md`) adds 46 Z09-connected seams (`5` north `A12/A13..E12/E13`, `1` east `E13/F13`, `40` internal = `7,130/7,130` covered, `0` voids, `0` sinks) at clean `feat/tokyo-z08` base `a296d65` (`0` source edits, `1,230` road stations, `18` parking slots, `7,225/7,225` void rays, `1,093/1,093` Z09 FR-003 solids, `9,036/9,036` map-wide solids, peak `510 / 504,347` on `B13 edge-s`, 209-sector regression **PASS**) to reach **382 seams / 59,210 rays / 0 voids / 0 sinks** (`E14/F14..E17/F17` east seams defer to Z10). Merging Z05 (`M01-N06`: 16 internal + 6 west seams + 2 Z05↔Z08 south seams `M06/M07` and `N06/N07`) brings the unified pre-Z10 accepted baseline to **221 sectors (Z01–Z09)** with **406 seams · 62,930 / 62,930 rays covered · 0 voids · 0 sinks**. Z10 (`I13`, `F14`–`I17`) adds the final 39 seams (`4` north Core, `1` west Core, `5` east Z07, `4` west Z09, `25` internal = `6,045/6,045` covered, `0` voids, `0` sinks) at `33aac60` (`0` source edits, peak `559 / 509,959` on `G14 overview` and `581,983 / 530` on `I15 overview`, `451/451` Z10 FR-003 solids, `9,036/9,036` map-wide, 238-sector regression **PASS**), closing the complete `14 × 17` Tokyo map at **238 / 238 accepted sectors (`0` remaining)** and **445 seams · 68,975 / 68,975 rays covered · 0 voids · 0 sinks**.
+
+## Tunnel approaches and portals (2026-12-06)
+
+Both expressway tunnels (`x` 5913-6183 and 8512-8974) and the Grand Tokyo Tour
+tunnel (`x` 6115-6399 and 7655-8185) carried cars under the city plate, but the
+descent was capped by the plate itself. The city base floor sits at
+`CITY_PLATE = -0.38` while the bore ceiling stayed at `TUNNEL_ROOF = 6.405`
+above the deck, so between the plate crossing and roof clearance the tube
+poked through the plate (a black mound over the road) and, where the plate won,
+the road surface and the car sank below it: the "submerge then pop" seen at
+both mouths. Artifact, not collision: the road profile and `circuit` are
+unchanged, only the render was wrong.
+
+The fix is render-only and lives entirely in `src/render/TokyoCity.js`:
+
+- `tunnelInfo()` returns each portal's deck height `f.y` and a `face`, plus
+  the open-cut spans, so both ends are driven independently.
+- `buildGround()` cuts the plate along each approach as a ribbon sampled every
+  **12 m** (was 3 m). The retaining-wall chords are 9 m and the sharpest
+  approach curve is R 311 m (0.06 m sagitta), so the 0.7 m wall swallows the
+  cut rim; the plate is one global mesh, and a finer rim would inflate the
+  top-view triangle count of every sector. Rays at `s` 6000/8565/8700/8900/
+  6300/7700/8000 return `base: []` with first hit `y = -14`, so the plate is
+  genuinely open over the cuts (`baseTris` 585).
+- `buildStreets()` splits each tunnel into a covered bore, kept only where the
+  ceiling is below the plate, and an open cut: hoarding walls both sides down
+  to grade, road ribbon, shoulders and verge from `RoadView` covering the
+  trench floor. Deep stations keep the wall-bracket lamps at the 54 m rhythm;
+  shallow cuts mount the same fixtures on the parapet/coping so their pools
+  stay over the road instead of falling below `y = -1.8`.
+- `buildTunnelPortals()` puts a headwall at all four mouths: piers, lintel,
+  cornice, hazard band from `portalHazardTexture()`, district name sign and a
+  lit collar. Opening half-width is `roadWidth + 1.27` while the bore walls
+  sit at `roadWidth + 1.6`, so the small cut-to-bore step hides behind the
+  piers; the lintel bottom is at `openTop` and covers the roof edge.
+
+Re-probed with the portal harness at `x-entry-face`, `x-fwd-5950/6050/6120`,
+`x-exit-8565`, `x-rev-8600/8880/8450`, `t-entry-face`, `t-fwd-6230/6300/6370`,
+`t-exit-face` and `t-rev-7950/8150`: no submerge, no pop, car and road stay on
+the surface, and `t-cut-top`/`x-cut-top` show the parapet lamps and pools.
+
+Gate: every sector re-rendered against the frozen baseline, verdict taken with
+`REGRESSION_MODE=compare` (data from the full re-survey) -- **Overall PASS,
+238/238**, FR-003 PASS (`9,036/9,036` solids indexed, bucketed and answering).
+Only the intended deltas move: `A01 overview 7,164 -> 7,411` (**+3.4%**, from
+the shared plate's hole triangulation, +262 triangles on that one mesh, inside
+the +5% ceiling), `C08` glows `5 -> 17`, `D09` glows `48 -> 54`, instances up
+in the cut sectors and no glows dropped anywhere. No threshold, ceiling or
+baseline value was touched and `accepted-baseline.json` is unchanged.
+
+The temporary probe harnesses used here (`_probe_*.mjs`, `_probe_rays.cjs`,
+`portal-capture.cjs`, `artifacts/tokyo/_probe/`) were deleted before the
+commit; the accepted evidence is the usual `sectors/*/survey.json|md` + stills.

@@ -1,6 +1,6 @@
 # D13 — backdrop / backdrop — survey
 
-Generated 2026-12-05T04:48:36.760Z · High · 1280×720
+Generated 2026-12-05T22:19:00.696Z · High · 1280×720
 
 ## Content
 
@@ -25,7 +25,7 @@ Generated 2026-12-05T04:48:36.760Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 255 | 301,513 | [top.jpg](top.jpg) |
-| clay | 253 | 300,761 | [clay.jpg](clay.jpg) |
-| plan | 255 | 301,513 | [plan.jpg](plan.jpg) |
-| overview | 320 | 360,153 | [overview.jpg](overview.jpg) |
+| top | 255 | 301,791 | [top.jpg](top.jpg) |
+| clay | 253 | 301,039 | [clay.jpg](clay.jpg) |
+| plan | 255 | 301,791 | [plan.jpg](plan.jpg) |
+| overview | 320 | 360,431 | [overview.jpg](overview.jpg) |

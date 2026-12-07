@@ -1,6 +1,6 @@
 # K13 — bay / port — survey
 
-Generated 2026-12-04T23:44:40.500Z · High · 1280×720
+Generated 2026-12-05T22:05:27.766Z · High · 1280×720
 
 ## Content
 
@@ -35,12 +35,12 @@ Generated 2026-12-04T23:44:40.500Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 178 | 271,416 | [top.jpg](top.jpg) |
-| clay | 176 | 270,664 | [clay.jpg](clay.jpg) |
-| plan | 178 | 271,416 | [plan.jpg](plan.jpg) |
-| overview | 451 | 569,294 | [overview.jpg](overview.jpg) |
-| road-3-1122 | 70 | 206,158 | [road-3-1122.jpg](road-3-1122.jpg) |
-| street-forward | 67 | 205,490 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 340 | 376,714 | [street-back.jpg](street-back.jpg) |
-| street-left | 118 | 272,034 | [street-left.jpg](street-left.jpg) |
-| street-right | 280 | 310,470 | [street-right.jpg](street-right.jpg) |
+| top | 178 | 271,663 | [top.jpg](top.jpg) |
+| clay | 176 | 270,911 | [clay.jpg](clay.jpg) |
+| plan | 178 | 271,663 | [plan.jpg](plan.jpg) |
+| overview | 451 | 569,541 | [overview.jpg](overview.jpg) |
+| road-3-1122 | 70 | 206,405 | [road-3-1122.jpg](road-3-1122.jpg) |
+| street-forward | 67 | 205,737 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 340 | 376,961 | [street-back.jpg](street-back.jpg) |
+| street-left | 118 | 272,281 | [street-left.jpg](street-left.jpg) |
+| street-right | 280 | 310,717 | [street-right.jpg](street-right.jpg) |

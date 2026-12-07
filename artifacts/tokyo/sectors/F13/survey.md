@@ -1,6 +1,6 @@
 # F13 — meet / core — survey
 
-Generated 2026-12-03T17:18:31.384Z · High · 1280×720
+Generated 2026-12-05T21:04:20.425Z · High · 1280×720
 
 ## Content
 
@@ -37,15 +37,15 @@ Junctions within 45 m: **2**
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 452 | 378,816 | [top.jpg](top.jpg) |
-| clay | 450 | 378,064 | [clay.jpg](clay.jpg) |
-| plan | 452 | 378,816 | [plan.jpg](plan.jpg) |
-| overview | 501 | 487,306 | [overview.jpg](overview.jpg) |
-| road-6-3626 | 242 | 279,240 | [road-6-3626.jpg](road-6-3626.jpg) |
-| road-0-3852 | 434 | 473,420 | [road-0-3852.jpg](road-0-3852.jpg) |
-| landmark-0-3760 | 451 | 467,130 | [landmark-0-3760.jpg](landmark-0-3760.jpg) |
-| street-forward | 250 | 283,734 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 554 | 517,128 | [street-back.jpg](street-back.jpg) |
-| street-left | 282 | 315,746 | [street-left.jpg](street-left.jpg) |
-| street-right | 457 | 478,934 | [street-right.jpg](street-right.jpg) |
-| stop-pit-lane | 459 | 479,096 | [stop-pit-lane.jpg](stop-pit-lane.jpg) |
+| top | 452 | 379,063 | [top.jpg](top.jpg) |
+| clay | 450 | 378,311 | [clay.jpg](clay.jpg) |
+| plan | 452 | 379,063 | [plan.jpg](plan.jpg) |
+| overview | 501 | 487,553 | [overview.jpg](overview.jpg) |
+| road-6-3626 | 242 | 279,487 | [road-6-3626.jpg](road-6-3626.jpg) |
+| road-0-3852 | 386 | 436,645 | [road-0-3852.jpg](road-0-3852.jpg) |
+| landmark-0-3760 | 406 | 431,211 | [landmark-0-3760.jpg](landmark-0-3760.jpg) |
+| street-forward | 250 | 283,981 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 466 | 435,743 | [street-back.jpg](street-back.jpg) |
+| street-left | 282 | 315,993 | [street-left.jpg](street-left.jpg) |
+| street-right | 405 | 440,271 | [street-right.jpg](street-right.jpg) |
+| stop-pit-lane | 406 | 435,439 | [stop-pit-lane.jpg](stop-pit-lane.jpg) |

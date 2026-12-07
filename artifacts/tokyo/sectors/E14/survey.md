@@ -1,6 +1,6 @@
 # E14 — tour / tour — survey
 
-Generated 2026-12-05T04:55:20.101Z · High · 1280×720
+Generated 2026-12-05T22:21:12.874Z · High · 1280×720
 
 ## Content
 
@@ -26,12 +26,12 @@ Generated 2026-12-05T04:55:20.101Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 286 | 314,421 | [top.jpg](top.jpg) |
-| clay | 284 | 313,669 | [clay.jpg](clay.jpg) |
-| plan | 286 | 314,421 | [plan.jpg](plan.jpg) |
-| overview | 398 | 427,411 | [overview.jpg](overview.jpg) |
-| road-6-4047 | 216 | 265,215 | [road-6-4047.jpg](road-6-4047.jpg) |
-| street-forward | 219 | 264,735 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 505 | 460,063 | [street-back.jpg](street-back.jpg) |
-| street-left | 120 | 251,917 | [street-left.jpg](street-left.jpg) |
-| street-right | 262 | 340,865 | [street-right.jpg](street-right.jpg) |
+| top | 286 | 314,699 | [top.jpg](top.jpg) |
+| clay | 284 | 313,947 | [clay.jpg](clay.jpg) |
+| plan | 286 | 314,699 | [plan.jpg](plan.jpg) |
+| overview | 398 | 427,689 | [overview.jpg](overview.jpg) |
+| road-6-4047 | 216 | 265,493 | [road-6-4047.jpg](road-6-4047.jpg) |
+| street-forward | 219 | 265,013 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 505 | 460,341 | [street-back.jpg](street-back.jpg) |
+| street-left | 120 | 252,195 | [street-left.jpg](street-left.jpg) |
+| street-right | 262 | 341,143 | [street-right.jpg](street-right.jpg) |

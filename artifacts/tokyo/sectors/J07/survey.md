@@ -1,6 +1,6 @@
 # J07 — expressway / highway — survey
 
-Generated 2026-12-03T19:41:39.719Z · High · 1280×720
+Generated 2026-12-05T21:20:40.049Z · High · 1280×720
 
 ## Content
 
@@ -32,14 +32,14 @@ Generated 2026-12-03T19:41:39.719Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 302 | 286,048 | [top.jpg](top.jpg) |
-| clay | 300 | 285,296 | [clay.jpg](clay.jpg) |
-| plan | 302 | 286,048 | [plan.jpg](plan.jpg) |
-| overview | 334 | 345,570 | [overview.jpg](overview.jpg) |
-| road-6-10334 | 304 | 280,850 | [road-6-10334.jpg](road-6-10334.jpg) |
-| road-6-10879 | 304 | 290,788 | [road-6-10879.jpg](road-6-10879.jpg) |
-| road-2-1708 | 241 | 274,086 | [road-2-1708.jpg](road-2-1708.jpg) |
-| street-forward | 364 | 340,266 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 127 | 265,610 | [street-back.jpg](street-back.jpg) |
-| street-left | 187 | 261,296 | [street-left.jpg](street-left.jpg) |
-| street-right | 567 | 525,714 | [street-right.jpg](street-right.jpg) |
+| top | 302 | 286,295 | [top.jpg](top.jpg) |
+| clay | 300 | 285,543 | [clay.jpg](clay.jpg) |
+| plan | 302 | 286,295 | [plan.jpg](plan.jpg) |
+| overview | 334 | 345,817 | [overview.jpg](overview.jpg) |
+| road-6-10334 | 304 | 281,097 | [road-6-10334.jpg](road-6-10334.jpg) |
+| road-6-10879 | 291 | 273,563 | [road-6-10879.jpg](road-6-10879.jpg) |
+| road-2-1708 | 241 | 274,333 | [road-2-1708.jpg](road-2-1708.jpg) |
+| street-forward | 320 | 290,495 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 99 | 242,589 | [street-back.jpg](street-back.jpg) |
+| street-left | 187 | 261,543 | [street-left.jpg](street-left.jpg) |
+| street-right | 430 | 394,451 | [street-right.jpg](street-right.jpg) |

@@ -28,6 +28,18 @@ const shopColors=['#982b32','#13559d','#9b4522','#16736c','#9e2563','#70451e','#
 const levelColors=[0x70caff,0xffdb94,0xb4f9da,0xd6f1ff,0xff5655,0xc2e7f5,0xffc16b,0x81abff,0xe4b4ff];
 const at=(f,along,side,up=0)=>new T.Vector3(f.x+along*f.tx+side*f.rx,f.y+up,f.z+along*f.tz+side*f.rz);
 const yawOf=f=>Math.atan2(-f.tz,f.tx);
+// The covered expressway bore is a constant 6.4 m tube above its deck. Where the
+// deck is higher than `PORTAL_Y` the roof would stand proud of the city plate,
+// so the road runs in an open approach cut there instead: retaining walls up to
+// the street, the plate cut away above the deck, and a headwall where the tube
+// starts. Below `PORTAL_Y` the roof is buried and the bore is covered.
+const CITY_PLATE=-0.38;               // the continuous city floor
+const TUNNEL_ROOF=6.405;              // deck -> top of the 0.45 m ceiling slab
+// 0.35 m of headroom under the plate, not 0.12: a 9 m tube segment is laid on
+// its midpoint, so the uphill end of the segment that starts the bore is up to
+// ~0.12 m above the portal station. The larger cushion keeps the whole first
+// segment's roof under the plate, and the headwall covers the small step.
+const PORTAL_Y=CITY_PLATE-TUNNEL_ROOF-0.35; // roof sits under the city plate
 
 // Weathered concrete-block walls for the service alleys and corner compounds.
 // Cinder courses, damp staining and a couple of patched panels keep the backs
@@ -165,6 +177,21 @@ function facadeEmissive(source,office){
   return c;
 }
 
+// Diagonal yellow/black hazard banding for the portal lintels. A small 128x48
+// canvas tiles cleanly across the 5 m band and reads at speed from the approach.
+function portalHazardTexture(){
+  const c=document.createElement('canvas');c.width=128;c.height=48;
+  const ctx=c.getContext('2d');
+  ctx.fillStyle='#d8a521';ctx.fillRect(0,0,128,48);
+  ctx.fillStyle='#16181a';
+  for(let x=-48;x<128+48;x+=32){
+    ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+16,0);ctx.lineTo(x+16-48,48);ctx.lineTo(x-48,48);ctx.closePath();ctx.fill();
+  }
+  const tex=new T.CanvasTexture(c);
+  tex.colorSpace=T.SRGBColorSpace;tex.wrapS=tex.wrapT=T.RepeatWrapping;
+  return tex;
+}
+
 
 export class TokyoCity {
   constructor({world,quality,roads=null}){
@@ -290,6 +317,77 @@ export class TokyoCity {
     const key=(custom?.join('|')||id)+'/'+vertical;
     if(!this.signs.has(key))this.signs.set(key,this.material({map:this.texture(signTexture(id,bg||shopColors[id%8],vertical,custom))},true));
     return this.signs.get(key);
+  }
+  hazard(){
+    if(!this._hazard)this._hazard=this.material({map:this.texture(portalHazardTexture())},true);
+    return this._hazard;
+  }
+  // Locate every stretch where a circuit drops under the city plate. The
+  // covered bore can only start once its ceiling slab has cleared the plate,
+  // so the gap between those two points is an open approach cut: the plate is
+  // cut away there and retaining walls carry the street edge up to grade.
+  tunnelInfo(){
+    if(this._tunnelInfo)return this._tunnelInfo;
+    const spans=[],portals=[];
+    const yAt=(r,s)=>r.frameAt(Math.max(0,Math.min(r.length,s)),{}).y;
+    const crossings=(r,threshold)=>{
+      const out=[];
+      let ps=0,py=yAt(r,0);
+      for(let s=2;s<=r.length;s+=2){
+        const y=yAt(r,s);
+        if((py-threshold)*(y-threshold)<0){
+          let lo=ps,hi=s,ly=py;
+          for(let k=0;k<20;k+=1){
+            const m=(lo+hi)/2,my=yAt(r,m);
+            if((ly-threshold)*(my-threshold)<=0)hi=m;else{lo=m;ly=my;}
+          }
+          out.push((lo+hi)/2);
+        }
+        ps=s;py=y;
+      }
+      return out;
+    };
+    for(const r of this.world.roads){
+      if(!r||!(r.length>0)||!Number.isFinite(r.halfWidth?.[0])||/parkade/i.test(r.name))continue;
+      const plate=crossings(r,CITY_PLATE),portal=crossings(r,PORTAL_Y);
+      if(!plate.length&&!portal.length)continue;
+      const events=[
+        ...plate.map(s=>({s,type:'plate'})),
+        ...portal.map(s=>({s,type:'portal'})),
+      ].sort((a,b)=>a.s-b.s);
+      let below=yAt(r,0)<CITY_PLATE,covered=below&&yAt(r,0)<PORTAL_Y;
+      let start=below&&!covered?0:null;
+      for(const e of events){
+        if(e.type==='plate'){
+          if(!below){
+            below=true;covered=false;start=e.s;
+          }else{
+            if(start!==null)spans.push({road:r,a:Math.min(start,e.s),b:Math.max(start,e.s)});
+            below=false;covered=false;start=null;
+          }
+        }else{
+          if(!below)continue;
+          if(!covered){
+            if(start!==null)spans.push({road:r,a:Math.min(start,e.s),b:Math.max(start,e.s)});
+            portals.push({road:r,s:e.s});
+            covered=true;start=null;
+          }else{
+            // Coming back up out of the bore: the approach starts here, and
+            // this is the second (exit) portal. Both mouths need a headwall.
+            covered=false;
+            portals.push({road:r,s:e.s});
+            start=e.s;
+          }
+        }
+      }
+      if(start!==null&&below){
+        const end=r.length;
+        spans.push({road:r,a:Math.min(start,end),b:Math.max(start,end)});
+      }
+    }
+    for(const p of portals)p.face=yAt(p.road,p.s-5)>yAt(p.road,p.s+5)?-1:1;
+    this._tunnelInfo={spans,portals};
+    return this._tunnelInfo;
   }
   part(f,along,side,up,w,h,d,mat=this.concrete,tint=0xffffff,shape='box',turn=0){
     const p=at(f,along,side,up);
@@ -733,6 +831,30 @@ export class TokyoCity {
       }
       hole.closePath();outer.holes.push(hole);
     }
+    // Open-cut approaches: cut the plate away above every stretch where the
+    // deck is below the street but the covered bore's ceiling has not cleared
+    // it yet. Each ribbon ends on the retaining-wall centreline so the wall
+    // itself caps the plate edge, and it stops at the portal station where the
+    // headwall's lintel and piers hide the cut. The ribbon resolves the cut at
+    // 12 m: the wall boxes are 9 m chords, the sharpest approach curve here is
+    // R 311 m (0.06 m sagitta at 12 m), so the 0.7 m wall swallows the rim. The
+    // plate is the one global mesh in the map, so a finer rim would show up as
+    // added triangles in every sector's top view.
+    for(const sp of this.tunnelInfo().spans){
+      const road=sp.road,half=road.halfWidth[0]+1.6,steps=Math.max(2,Math.ceil((sp.b-sp.a)/12));
+      const edge=(i,side)=>{
+        const f=road.frameAt(sp.a+(sp.b-sp.a)*i/steps,{});
+        const l=Math.hypot(f.rx,f.rz)||1;
+        return [f.x+side*half*f.rx/l,f.z+side*half*f.rz/l];
+      };
+      const hole=new T.Path();
+      for(let i=0;i<=steps;i+=1){
+        const [x,z]=edge(i,1);
+        if(i===0)hole.moveTo(x,-z);else hole.lineTo(x,-z);
+      }
+      for(let i=steps;i>=0;i-=1){const [x,z]=edge(i,-1);hole.lineTo(x,-z);}
+      hole.closePath();outer.holes.push(hole);
+    }
     const baseGeo=new T.ShapeGeometry(outer);
     baseGeo.rotateX(-Math.PI/2);
     const floor=this.floor||(this.floor=this.material({color:0x232830,roughness:.92,metalness:.02,envMapIntensity:.22}));
@@ -830,7 +952,7 @@ export class TokyoCity {
         if(span<.1)continue;
         const mid={...f,x:(f.x+n.x)/2,y:(f.y+n.y)/2,z:(f.z+n.z)/2,tx:(n.x-f.x)/span,tz:(n.z-f.z)/span};
         mid.rx=-mid.tz;mid.rz=mid.tx;
-        if(f.y<-1.8){
+        if(mid.y<PORTAL_Y){
           for(const side of [-1,1]){
             // 1.2 m of end overlap, not 0.25 m. On a curve the offset wall
             // chord is longer than the centreline chord, and two 9 m boxes
@@ -862,6 +984,33 @@ export class TokyoCity {
           // barrier height, not as a 2.8 m portrait banner floating 0.2 m off
           // the lining. Mount it flush in the teal-stripe plane, above the rail.
           if(s%126===0)this.part(mid,0,-roadWidth-1.19,2.45,2.4,.68,.10,this.sign(13));
+        }else if(mid.y<CITY_PLATE){
+          // Open approach cut: the deck is under the street but the covered
+          // bore's ceiling is still above it. Retaining walls run from below
+          // the deck to 0.55 m over the street, carrying the same teal edge
+          // stripe as the bore so the line reads continuously into the portal.
+          const depth=CITY_PLATE-mid.y,top=depth+.55,bottom=-.5,stripe=Math.min(1.25,top-.45);
+          for(const side of [-1,1]){
+            this.part(mid,0,side*(roadWidth+1.6),(top+bottom)/2,span+.15,top-bottom,.7,this.concrete,0x9a9e9b);
+            this.part(mid,0,side*(roadWidth+1.6),top+.07,span+.15,.14,.88,this.concrete,0x6f7370);
+            if(stripe>.35)this.part(mid,0,side*(roadWidth+1.19),stripe,span+.15,.28,.08,this.lit,0x748a92);
+            if(s%54===0){
+              if(depth>3.2){
+                // Deep part of the cut: a bracket luminaire on the wall face.
+                this.part(mid,0,side*(roadWidth+1.2),3.3,1.1,.22,.14,this.steel,0x5b6168);
+                this.part(mid,0,side*(roadWidth+1.14),3.2,1.0,.10,.07,this.lit,0xffdca8);
+                this.glow(mid,0,side*(roadWidth+.95),3.05,0xffd6a0,62);
+              }else{
+                // Shallow part: the wall is only a parapet, so the fixture
+                // stands on the coping at street level instead of hanging
+                // underground. Same 54 m rhythm as the covered bore, so the
+                // run of light never breaks between portal and open street.
+                this.part(mid,0,side*(roadWidth+1.6),top+.95,1.05,1.9,.12,this.steel,0x5b6168);
+                this.part(mid,0,side*(roadWidth+1.2),top+1.8,.72,.13,.30,this.lit,0xffdca8);
+                this.glow(mid,0,side*(roadWidth+1.15),top+1.68,0xffd6a0,62);
+              }
+            }
+          }
         }else if(f.y>1.6){
           this.part(mid,0,0,-.57,span+.25,1.1,2*roadWidth+1.9,this.concrete,0x77808b);
           if(s%45===0){
@@ -906,14 +1055,14 @@ export class TokyoCity {
         }else if(r!==entry){
           this.part(mid,0,0,-.48,span+.35,.5,2*roadWidth+10,this.concrete,0x484c54);
         }
-        if(!dense && s%270===0 && r!==entry && r.name!=='District link' && Math.abs(f.y)<1.6 &&
+        if(!dense && s%270===0 && r!==entry && r.name!=='District link' && mid.y>=CITY_PLATE && Math.abs(f.y)<1.6 &&
           this.clearsRoads(mid,-roadWidth-.45,.8,.8,7.8,r)){
           this.part(mid,0,-roadWidth-.45,3.9,.30,7.8,.30,this.steel,0xb0b1af);
           this.part(mid,0,-roadWidth*.42,6.75,.25,.28,roadWidth*1.2,this.steel);
           this.part(mid,0,-roadWidth*.42,7.1,.22,2.15,6.4,this.sign(10,false,['湾岸線 ↑','BAYSHORE ROUTE  /  B'],'#17654e'));
         }
         // The pavement and its wheel contact surface share a +0.155 m deck.
-        if(r!==entry && Math.abs(f.y)<1.6){
+        if(r!==entry && mid.y>=CITY_PLATE && Math.abs(f.y)<1.6){
           const curb=r.halfWidth[0];
           for(const side of [-1,1]){
             // The bay road's inner pavement is the quay walk. Stop it at the
@@ -929,7 +1078,7 @@ export class TokyoCity {
             this.part(mid,0,center,.161,.045,.006,walk-.04,this.concrete,0x66645f,'plane');
           }
         }
-        if(mid.y>=-1.8 && s%45===0){
+        if(mid.y>=CITY_PLATE && s%45===0){
           const side=s%90===0?1:-1;
           // Test the lamp's own road too. On the inside of a tight bend the
           // 1.6 m kerb offset folds back across the carriageway, and a lamp
@@ -946,9 +1095,58 @@ export class TokyoCity {
         }
       }
     }
+    this.buildTunnelPortals();
     this.fillTourGap();
     this.sealFrontages();
     this.fillDistrictLink();
+  }
+  // A real tunnel mouth instead of the open end of a rectangular box: raised
+  // concrete headwall with a lintel and piers around the bore, a hazard band,
+  // its route sign, sodium floods over the threshold and a short lining collar
+  // inside so the bore and the approach cut meet without a seam.
+  buildTunnelPortals(){
+    for(const p of this.tunnelInfo().portals){
+      const r=p.road,s=p.s,face=p.face,f=r.frameAt(s,{});
+      const roadWidth=r.halfWidth[0],openHalf=roadWidth+1.27,outerHalf=openHalf+1.9;
+      const openTop=5.98,top=CITY_PLATE+1.35-f.y,bottom=-.4,thick=1.8;
+      if(top<=openTop+.7)continue;
+      const pier=outerHalf-openHalf,pierMid=(openHalf+outerHalf)/2;
+      for(const side of [-1,1]){
+        this.part(f,0,side*pierMid,(top+bottom)/2,thick,top-bottom,pier,this.concrete,0x8f918c);
+        this.part(f,face*(thick/2+.07),side*pierMid,(top+bottom)/2, .14,top-bottom-.9,pier-.55,this.concrete,0x7c807b);
+      }
+      this.part(f,0,0,(openTop+top)/2,thick,top-openTop,2*openHalf+.2,this.concrete,0x8f918c);
+      this.part(f,0,0,top+.18,thick+.55,.36,2*outerHalf+.5,this.concrete,0x6f7370);
+      this.part(f,face*(thick/2+.04),0,openTop+.62,.06,.55,2*openHalf-.5,this.hazard());
+      const expressway=r.id===2;
+      this.part(f,face*(thick/2+.10),0,openTop+1.4,.08,.95,4.8,
+        this.sign(expressway?10:11,false,expressway?['首都高速','METROPOLITAN EXPWY']:['東京湾トンネル','TOKYO BAY TUNNEL'],'#0f4f40'));
+      for(const side of [-1,1]){
+        this.part(f,face*(thick/2+.12),side*(openHalf-1.1),openTop-.24,.18,.26,.55,this.lit,0xffdca8);
+        this.glow(f,face*(thick/2+.35),side*(openHalf-1.1),openTop-.38,0xffcf92,92);
+        this.part(f,face*(thick/2+.10),side*(openHalf+.28),4.2,.16,.5,.5,this.lit,0xffc98a);
+        this.glow(f,face*(thick/2+.30),side*(openHalf+.28),4.2,0xffb979,48);
+      }
+      // Lining collar: two 6.5 m sections continuing inward from the mouth so
+      // the first sampled bore segment can start where its roof clears the plate.
+      const inward=-face;
+      for(let k=0;k<2;k+=1){
+        const a=Math.max(0,Math.min(r.length,s+inward*k*6.5));
+        const b=Math.max(0,Math.min(r.length,s+inward*(k+1)*6.5));
+        if(Math.abs(b-a)<.5)continue;
+        const fa=r.frameAt(a,{}),fb=r.frameAt(b,{}),len=Math.hypot(fb.x-fa.x,fb.z-fa.z);
+        if(len<.5)continue;
+        const m={...fa,x:(fa.x+fb.x)/2,y:(fa.y+fb.y)/2,z:(fa.z+fb.z)/2,tx:(fb.x-fa.x)/len,tz:(fb.z-fa.z)/len};
+        m.rx=-m.tz;m.rz=m.tx;
+        for(const side of [-1,1]){
+          this.part(m,0,side*(roadWidth+1.6),2.9,len+.4,6.6,.7,this.concrete,0xaaa9a4);
+          this.part(m,0,side*(roadWidth+1.19),1.25,len+.1,.28,.08,this.lit,0x748a92);
+        }
+        this.part(m,0,0,6.18,len+.4,.45,2*roadWidth+4,this.concrete,0x7b8183);
+        this.part(m,0,0,5.87,1.2,.12,5.2,this.lit,0xffd799);
+        this.glow(m,0,0,4.9,0xffd6a0,120);
+      }
+    }
   }
   // The Grand Tokyo Tour's west frontage jumps from a block at s 13294 to the
   // 63 m tower at s 13382. The 67 m gap is centred on the District link

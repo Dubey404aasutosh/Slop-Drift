@@ -1,6 +1,6 @@
 # G15 — tour / tour — survey
 
-Generated 2026-12-05T05:42:45.311Z · High · 1280×720
+Generated 2026-12-06T12:58:52.143Z · High · 1280×720
 
 ## Content
 
@@ -30,12 +30,12 @@ Generated 2026-12-05T05:42:45.311Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 180 | 232,525 | [top.jpg](top.jpg) |
-| clay | 178 | 231,773 | [clay.jpg](clay.jpg) |
-| plan | 180 | 232,525 | [plan.jpg](plan.jpg) |
-| overview | 389 | 430,477 | [overview.jpg](overview.jpg) |
-| road-6-2888 | 486 | 410,317 | [road-6-2888.jpg](road-6-2888.jpg) |
-| street-forward | 488 | 416,661 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 237 | 242,367 | [street-back.jpg](street-back.jpg) |
-| street-left | 80 | 199,321 | [street-left.jpg](street-left.jpg) |
-| street-right | 180 | 289,561 | [street-right.jpg](street-right.jpg) |
+| top | 180 | 232,803 | [top.jpg](top.jpg) |
+| clay | 178 | 232,051 | [clay.jpg](clay.jpg) |
+| plan | 180 | 232,803 | [plan.jpg](plan.jpg) |
+| overview | 389 | 430,755 | [overview.jpg](overview.jpg) |
+| road-6-2888 | 486 | 410,595 | [road-6-2888.jpg](road-6-2888.jpg) |
+| street-forward | 488 | 416,939 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 237 | 242,645 | [street-back.jpg](street-back.jpg) |
+| street-left | 80 | 199,599 | [street-left.jpg](street-left.jpg) |
+| street-right | 180 | 289,839 | [street-right.jpg](street-right.jpg) |

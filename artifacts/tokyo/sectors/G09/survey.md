@@ -1,6 +1,6 @@
 # G09 — akihabara / core — survey
 
-Generated 2026-12-03T17:19:17.648Z · High · 1280×720
+Generated 2026-12-05T21:05:53.761Z · High · 1280×720
 
 ## Content
 
@@ -40,16 +40,16 @@ Generated 2026-12-03T17:19:17.648Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 483 | 373,390 | [top.jpg](top.jpg) |
-| clay | 481 | 372,638 | [clay.jpg](clay.jpg) |
-| plan | 483 | 373,390 | [plan.jpg](plan.jpg) |
-| overview | 499 | 446,240 | [overview.jpg](overview.jpg) |
-| road-2-534 | 410 | 375,978 | [road-2-534.jpg](road-2-534.jpg) |
-| road-8-490 | 430 | 390,512 | [road-8-490.jpg](road-8-490.jpg) |
-| road-6-12991 | 591 | 543,916 | [road-6-12991.jpg](road-6-12991.jpg) |
-| road-0-1672 | 571 | 531,282 | [road-0-1672.jpg](road-0-1672.jpg) |
-| street-forward | 430 | 377,458 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 595 | 533,074 | [street-back.jpg](street-back.jpg) |
-| street-left | 297 | 345,880 | [street-left.jpg](street-left.jpg) |
-| street-right | 594 | 523,546 | [street-right.jpg](street-right.jpg) |
-| stop-electric-town | 541 | 517,794 | [stop-electric-town.jpg](stop-electric-town.jpg) |
+| top | 483 | 373,637 | [top.jpg](top.jpg) |
+| clay | 481 | 372,885 | [clay.jpg](clay.jpg) |
+| plan | 483 | 373,637 | [plan.jpg](plan.jpg) |
+| overview | 500 | 446,499 | [overview.jpg](overview.jpg) |
+| road-2-534 | 366 | 346,847 | [road-2-534.jpg](road-2-534.jpg) |
+| road-8-490 | 354 | 336,535 | [road-8-490.jpg](road-8-490.jpg) |
+| road-6-12991 | 568 | 534,935 | [road-6-12991.jpg](road-6-12991.jpg) |
+| road-0-1672 | 521 | 492,917 | [road-0-1672.jpg](road-0-1672.jpg) |
+| street-forward | 386 | 348,327 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 561 | 515,535 | [street-back.jpg](street-back.jpg) |
+| street-left | 259 | 319,455 | [street-left.jpg](street-left.jpg) |
+| street-right | 535 | 469,369 | [street-right.jpg](street-right.jpg) |
+| stop-electric-town | 491 | 481,535 | [stop-electric-town.jpg](stop-electric-town.jpg) |

@@ -1,6 +1,6 @@
 # K07 — expressway / highway — survey
 
-Generated 2026-12-03T21:25:31.935Z · High · 1280×720
+Generated 2026-12-05T21:21:03.079Z · High · 1280×720
 
 ## Content
 
@@ -33,15 +33,15 @@ Generated 2026-12-03T21:25:31.935Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 295 | 278,252 | [top.jpg](top.jpg) |
-| clay | 293 | 277,500 | [clay.jpg](clay.jpg) |
-| plan | 295 | 278,252 | [plan.jpg](plan.jpg) |
-| overview | 338 | 340,610 | [overview.jpg](overview.jpg) |
-| road-2-1921 | 184 | 237,930 | [road-2-1921.jpg](road-2-1921.jpg) |
-| road-6-10626 | 232 | 317,574 | [road-6-10626.jpg](road-6-10626.jpg) |
-| road-6-11070 | 208 | 257,486 | [road-6-11070.jpg](road-6-11070.jpg) |
-| landmark-2-1820 | 210 | 257,740 | [landmark-2-1820.jpg](landmark-2-1820.jpg) |
-| street-forward | 182 | 236,062 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 538 | 534,282 | [street-back.jpg](street-back.jpg) |
-| street-left | 151 | 275,964 | [street-left.jpg](street-left.jpg) |
-| street-right | 277 | 313,498 | [street-right.jpg](street-right.jpg) |
+| top | 295 | 278,499 | [top.jpg](top.jpg) |
+| clay | 293 | 277,747 | [clay.jpg](clay.jpg) |
+| plan | 295 | 278,499 | [plan.jpg](plan.jpg) |
+| overview | 338 | 340,857 | [overview.jpg](overview.jpg) |
+| road-2-1921 | 184 | 238,177 | [road-2-1921.jpg](road-2-1921.jpg) |
+| road-6-10626 | 184 | 282,289 | [road-6-10626.jpg](road-6-10626.jpg) |
+| road-6-11070 | 204 | 251,543 | [road-6-11070.jpg](road-6-11070.jpg) |
+| landmark-2-1820 | 210 | 257,987 | [landmark-2-1820.jpg](landmark-2-1820.jpg) |
+| street-forward | 182 | 236,309 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 400 | 400,831 | [street-back.jpg](street-back.jpg) |
+| street-left | 119 | 253,303 | [street-left.jpg](street-left.jpg) |
+| street-right | 223 | 261,899 | [street-right.jpg](street-right.jpg) |

@@ -1,6 +1,6 @@
 # N05 — expressway / highway — survey
 
-Generated 2026-12-04T19:18:41.737Z · High · 1280×720
+Generated 2026-12-06T12:55:29.183Z · High · 1280×720
 
 ## Content
 
@@ -30,12 +30,12 @@ Generated 2026-12-04T19:18:41.737Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 162 | 225,354 | [top.jpg](top.jpg) |
-| clay | 160 | 224,602 | [clay.jpg](clay.jpg) |
-| plan | 162 | 225,354 | [plan.jpg](plan.jpg) |
-| overview | 243 | 267,564 | [overview.jpg](overview.jpg) |
-| road-2-3148 | 167 | 215,262 | [road-2-3148.jpg](road-2-3148.jpg) |
-| street-forward | 208 | 222,136 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 363 | 402,116 | [street-back.jpg](street-back.jpg) |
-| street-left | 236 | 383,428 | [street-left.jpg](street-left.jpg) |
-| street-right | 58 | 188,010 | [street-right.jpg](street-right.jpg) |
+| top | 162 | 225,601 | [top.jpg](top.jpg) |
+| clay | 160 | 224,849 | [clay.jpg](clay.jpg) |
+| plan | 162 | 225,601 | [plan.jpg](plan.jpg) |
+| overview | 243 | 267,811 | [overview.jpg](overview.jpg) |
+| road-2-3148 | 167 | 215,509 | [road-2-3148.jpg](road-2-3148.jpg) |
+| street-forward | 208 | 222,383 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 201 | 249,369 | [street-back.jpg](street-back.jpg) |
+| street-left | 114 | 242,065 | [street-left.jpg](street-left.jpg) |
+| street-right | 58 | 188,257 | [street-right.jpg](street-right.jpg) |

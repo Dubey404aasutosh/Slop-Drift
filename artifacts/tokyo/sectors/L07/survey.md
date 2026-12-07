@@ -1,6 +1,6 @@
 # L07 — expressway / highway — survey
 
-Generated 2026-12-03T21:25:47.357Z · High · 1280×720
+Generated 2026-12-05T21:21:25.986Z · High · 1280×720
 
 ## Content
 
@@ -30,12 +30,12 @@ Generated 2026-12-03T21:25:47.357Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 243 | 263,132 | [top.jpg](top.jpg) |
-| clay | 241 | 262,380 | [clay.jpg](clay.jpg) |
-| plan | 243 | 263,132 | [plan.jpg](plan.jpg) |
-| overview | 298 | 328,688 | [overview.jpg](overview.jpg) |
-| road-2-2268 | 185 | 224,192 | [road-2-2268.jpg](road-2-2268.jpg) |
-| street-forward | 183 | 222,220 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 559 | 549,748 | [street-back.jpg](street-back.jpg) |
-| street-left | 129 | 247,766 | [street-left.jpg](street-left.jpg) |
-| street-right | 150 | 271,646 | [street-right.jpg](street-right.jpg) |
+| top | 243 | 263,379 | [top.jpg](top.jpg) |
+| clay | 241 | 262,627 | [clay.jpg](clay.jpg) |
+| plan | 243 | 263,379 | [plan.jpg](plan.jpg) |
+| overview | 298 | 328,935 | [overview.jpg](overview.jpg) |
+| road-2-2268 | 185 | 224,439 | [road-2-2268.jpg](road-2-2268.jpg) |
+| street-forward | 183 | 222,467 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 376 | 365,839 | [street-back.jpg](street-back.jpg) |
+| street-left | 101 | 226,059 | [street-left.jpg](street-left.jpg) |
+| street-right | 99 | 216,423 | [street-right.jpg](street-right.jpg) |

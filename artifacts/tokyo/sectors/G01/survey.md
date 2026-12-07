@@ -1,13 +1,13 @@
 # G01 — backdrop / backdrop — survey
 
-Generated 2026-12-04T16:18:17.881Z · High · 1280×720
+Generated 2026-12-05T21:38:08.161Z · High · 1280×720
 
 ## Content
 
 - Instances (exact): **279**
 - Solids (exact): **7** (6 crossing)
 - Glow sources: **0** · parking slots: **0**
-- City tiles touching: **5** (4 shared) → **76** instanced meshes, **22,672** triangles
+- City tiles touching: **5** (4 shared) → **74** instanced meshes, **22,818** triangles
 - Road meshes intersecting: **444** → **433,302** triangles
 
 ## Landmark placement
@@ -25,7 +25,7 @@ Generated 2026-12-04T16:18:17.881Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 162 | 236,164 | [top.jpg](top.jpg) |
-| clay | 160 | 235,412 | [clay.jpg](clay.jpg) |
-| plan | 162 | 236,164 | [plan.jpg](plan.jpg) |
-| overview | 60 | 203,800 | [overview.jpg](overview.jpg) |
+| top | 163 | 236,937 | [top.jpg](top.jpg) |
+| clay | 161 | 236,185 | [clay.jpg](clay.jpg) |
+| plan | 163 | 236,937 | [plan.jpg](plan.jpg) |
+| overview | 58 | 204,043 | [overview.jpg](overview.jpg) |

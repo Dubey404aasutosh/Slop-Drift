@@ -1,13 +1,13 @@
 # E08 — expressway / highway — survey
 
-Generated 2026-12-04T23:07:01.939Z · High · 1280×720
+Generated 2026-12-05T19:30:19.826Z · High · 1280×720
 
 ## Content
 
-- Instances (exact): **1559**
+- Instances (exact): **1569**
 - Solids (exact): **55** (5 crossing)
-- Glow sources: **19** · parking slots: **0**
-- City tiles touching: **7** (6 shared) → **146** instanced meshes, **25,418** triangles
+- Glow sources: **20** · parking slots: **0**
+- City tiles touching: **7** (6 shared) → **145** instanced meshes, **25,812** triangles
 - Road meshes intersecting: **444** → **433,302** triangles
 
 ## Landmark placement
@@ -32,13 +32,13 @@ Generated 2026-12-04T23:07:01.939Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 273 | 313,776 | [top.jpg](top.jpg) |
-| clay | 271 | 313,024 | [clay.jpg](clay.jpg) |
-| plan | 273 | 313,776 | [plan.jpg](plan.jpg) |
-| overview | 252 | 309,374 | [overview.jpg](overview.jpg) |
-| road-6-8609 | 223 | 273,354 | [road-6-8609.jpg](road-6-8609.jpg) |
-| road-2-8693 | 417 | 387,158 | [road-2-8693.jpg](road-2-8693.jpg) |
-| street-forward | 222 | 273,494 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 429 | 402,154 | [street-back.jpg](street-back.jpg) |
-| street-left | 72 | 213,202 | [street-left.jpg](street-left.jpg) |
-| street-right | 386 | 412,466 | [street-right.jpg](street-right.jpg) |
+| top | 273 | 314,773 | [top.jpg](top.jpg) |
+| clay | 271 | 314,021 | [clay.jpg](clay.jpg) |
+| plan | 273 | 314,773 | [plan.jpg](plan.jpg) |
+| overview | 253 | 310,097 | [overview.jpg](overview.jpg) |
+| road-6-8609 | 224 | 273,925 | [road-6-8609.jpg](road-6-8609.jpg) |
+| road-2-8693 | 416 | 387,629 | [road-2-8693.jpg](road-2-8693.jpg) |
+| street-forward | 223 | 274,065 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 428 | 402,535 | [street-back.jpg](street-back.jpg) |
+| street-left | 71 | 213,497 | [street-left.jpg](street-left.jpg) |
+| street-right | 383 | 412,817 | [street-right.jpg](street-right.jpg) |

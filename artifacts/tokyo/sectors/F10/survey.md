@@ -1,6 +1,6 @@
 # F10 — tour / tour — survey
 
-Generated 2026-12-03T17:16:42.881Z · High · 1280×720
+Generated 2026-12-05T21:02:14.752Z · High · 1280×720
 
 ## Content
 
@@ -27,13 +27,13 @@ Generated 2026-12-03T17:16:42.881Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 476 | 437,172 | [top.jpg](top.jpg) |
-| clay | 474 | 436,420 | [clay.jpg](clay.jpg) |
-| plan | 476 | 437,172 | [plan.jpg](plan.jpg) |
-| overview | 504 | 488,238 | [overview.jpg](overview.jpg) |
-| road-6-13341 | 412 | 441,234 | [road-6-13341.jpg](road-6-13341.jpg) |
-| road-7-167 | 355 | 395,028 | [road-7-167.jpg](road-7-167.jpg) |
-| street-forward | 361 | 393,590 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 660 | 528,634 | [street-back.jpg](street-back.jpg) |
-| street-left | 361 | 423,718 | [street-left.jpg](street-left.jpg) |
-| street-right | 507 | 458,880 | [street-right.jpg](street-right.jpg) |
+| top | 476 | 437,371 | [top.jpg](top.jpg) |
+| clay | 474 | 436,619 | [clay.jpg](clay.jpg) |
+| plan | 476 | 437,371 | [plan.jpg](plan.jpg) |
+| overview | 504 | 488,485 | [overview.jpg](overview.jpg) |
+| road-6-13341 | 367 | 402,243 | [road-6-13341.jpg](road-6-13341.jpg) |
+| road-7-167 | 352 | 394,681 | [road-7-167.jpg](road-7-167.jpg) |
+| street-forward | 358 | 393,241 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 613 | 492,907 | [street-back.jpg](street-back.jpg) |
+| street-left | 313 | 379,347 | [street-left.jpg](street-left.jpg) |
+| street-right | 444 | 416,353 | [street-right.jpg](street-right.jpg) |

@@ -1,6 +1,6 @@
 # N03 — expressway / highway — survey
 
-Generated 2026-12-04T19:13:53.834Z · High · 1280×720
+Generated 2026-12-06T12:53:55.966Z · High · 1280×720
 
 ## Content
 
@@ -30,12 +30,12 @@ Generated 2026-12-04T19:13:53.834Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 188 | 229,310 | [top.jpg](top.jpg) |
-| clay | 186 | 228,558 | [clay.jpg](clay.jpg) |
-| plan | 188 | 229,310 | [plan.jpg](plan.jpg) |
-| overview | 176 | 238,924 | [overview.jpg](overview.jpg) |
-| road-2-3682 | 190 | 223,334 | [road-2-3682.jpg](road-2-3682.jpg) |
-| street-forward | 180 | 217,186 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 218 | 253,566 | [street-back.jpg](street-back.jpg) |
-| street-left | 470 | 561,172 | [street-left.jpg](street-left.jpg) |
-| street-right | 49 | 185,130 | [street-right.jpg](street-right.jpg) |
+| top | 188 | 229,557 | [top.jpg](top.jpg) |
+| clay | 186 | 228,805 | [clay.jpg](clay.jpg) |
+| plan | 188 | 229,557 | [plan.jpg](plan.jpg) |
+| overview | 176 | 239,171 | [overview.jpg](overview.jpg) |
+| road-2-3682 | 190 | 223,581 | [road-2-3682.jpg](road-2-3682.jpg) |
+| street-forward | 180 | 217,433 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 182 | 215,269 | [street-back.jpg](street-back.jpg) |
+| street-left | 198 | 284,519 | [street-left.jpg](street-left.jpg) |
+| street-right | 49 | 185,377 | [street-right.jpg](street-right.jpg) |

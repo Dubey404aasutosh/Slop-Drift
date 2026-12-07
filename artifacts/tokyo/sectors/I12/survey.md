@@ -1,6 +1,6 @@
 # I12 — bay / port — survey
 
-Generated 2026-12-04T23:38:48.448Z · High · 1280×720
+Generated 2026-12-05T22:02:30.686Z · High · 1280×720
 
 ## Content
 
@@ -32,13 +32,13 @@ Generated 2026-12-04T23:38:48.448Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 328 | 368,494 | [top.jpg](top.jpg) |
-| clay | 326 | 367,742 | [clay.jpg](clay.jpg) |
-| plan | 328 | 368,494 | [plan.jpg](plan.jpg) |
-| overview | 506 | 560,332 | [overview.jpg](overview.jpg) |
-| road-3-330 | 183 | 257,654 | [road-3-330.jpg](road-3-330.jpg) |
-| road-6-14565 | 186 | 265,112 | [road-6-14565.jpg](road-6-14565.jpg) |
-| street-forward | 180 | 255,094 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 498 | 460,026 | [street-back.jpg](street-back.jpg) |
-| street-left | 241 | 350,862 | [street-left.jpg](street-left.jpg) |
-| street-right | 190 | 325,584 | [street-right.jpg](street-right.jpg) |
+| top | 328 | 368,741 | [top.jpg](top.jpg) |
+| clay | 326 | 367,989 | [clay.jpg](clay.jpg) |
+| plan | 328 | 368,741 | [plan.jpg](plan.jpg) |
+| overview | 506 | 560,579 | [overview.jpg](overview.jpg) |
+| road-3-330 | 183 | 257,901 | [road-3-330.jpg](road-3-330.jpg) |
+| road-6-14565 | 186 | 265,359 | [road-6-14565.jpg](road-6-14565.jpg) |
+| street-forward | 180 | 255,341 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 498 | 460,273 | [street-back.jpg](street-back.jpg) |
+| street-left | 241 | 351,109 | [street-left.jpg](street-left.jpg) |
+| street-right | 190 | 325,831 | [street-right.jpg](street-right.jpg) |

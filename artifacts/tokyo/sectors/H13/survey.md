@@ -1,6 +1,6 @@
 # H13 — bay / port — survey
 
-Generated 2026-12-03T17:26:05.491Z · High · 1280×720
+Generated 2026-12-05T21:18:57.596Z · High · 1280×720
 
 ## Content
 
@@ -36,14 +36,14 @@ Junctions within 45 m: **1**
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 282 | 323,510 | [top.jpg](top.jpg) |
-| clay | 280 | 322,758 | [clay.jpg](clay.jpg) |
-| plan | 282 | 323,510 | [plan.jpg](plan.jpg) |
-| overview | 536 | 541,232 | [overview.jpg](overview.jpg) |
-| road-3-3701 | 568 | 549,774 | [road-3-3701.jpg](road-3-3701.jpg) |
-| road-9-389 | 165 | 306,760 | [road-9-389.jpg](road-9-389.jpg) |
-| road-0-3250 | 479 | 378,352 | [road-0-3250.jpg](road-0-3250.jpg) |
-| street-forward | 166 | 304,970 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 494 | 420,390 | [street-back.jpg](street-back.jpg) |
-| street-left | 544 | 548,580 | [street-left.jpg](street-left.jpg) |
-| street-right | 230 | 282,114 | [street-right.jpg](street-right.jpg) |
+| top | 282 | 323,757 | [top.jpg](top.jpg) |
+| clay | 280 | 323,005 | [clay.jpg](clay.jpg) |
+| plan | 282 | 323,757 | [plan.jpg](plan.jpg) |
+| overview | 536 | 541,479 | [overview.jpg](overview.jpg) |
+| road-3-3701 | 423 | 434,441 | [road-3-3701.jpg](road-3-3701.jpg) |
+| road-9-389 | 161 | 301,815 | [road-9-389.jpg](road-9-389.jpg) |
+| road-0-3250 | 464 | 366,309 | [road-0-3250.jpg](road-0-3250.jpg) |
+| street-forward | 166 | 305,217 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 466 | 392,091 | [street-back.jpg](street-back.jpg) |
+| street-left | 412 | 442,529 | [street-left.jpg](street-left.jpg) |
+| street-right | 230 | 282,361 | [street-right.jpg](street-right.jpg) |

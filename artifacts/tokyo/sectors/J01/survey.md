@@ -1,6 +1,6 @@
 # J01 — expressway / highway — survey
 
-Generated 2026-12-04T17:36:16.695Z · High · 1280×720
+Generated 2026-12-05T21:47:49.034Z · High · 1280×720
 
 ## Content
 
@@ -30,12 +30,12 @@ Generated 2026-12-04T17:36:16.695Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 242 | 241,448 | [top.jpg](top.jpg) |
-| clay | 240 | 240,696 | [clay.jpg](clay.jpg) |
-| plan | 242 | 241,448 | [plan.jpg](plan.jpg) |
-| overview | 193 | 220,194 | [overview.jpg](overview.jpg) |
-| road-2-5059 | 319 | 290,756 | [road-2-5059.jpg](road-2-5059.jpg) |
-| street-forward | 300 | 275,392 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 180 | 220,104 | [street-back.jpg](street-back.jpg) |
-| street-left | 437 | 537,700 | [street-left.jpg](street-left.jpg) |
-| street-right | 50 | 186,190 | [street-right.jpg](street-right.jpg) |
+| top | 242 | 241,695 | [top.jpg](top.jpg) |
+| clay | 240 | 240,943 | [clay.jpg](clay.jpg) |
+| plan | 242 | 241,695 | [plan.jpg](plan.jpg) |
+| overview | 193 | 220,441 | [overview.jpg](overview.jpg) |
+| road-2-5059 | 268 | 242,709 | [road-2-5059.jpg](road-2-5059.jpg) |
+| street-forward | 260 | 242,325 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 180 | 220,351 | [street-back.jpg](street-back.jpg) |
+| street-left | 185 | 280,275 | [street-left.jpg](street-left.jpg) |
+| street-right | 50 | 186,437 | [street-right.jpg](street-right.jpg) |

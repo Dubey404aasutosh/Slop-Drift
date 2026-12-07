@@ -1,6 +1,6 @@
 # N04 — expressway / highway — survey
 
-Generated 2026-12-04T19:16:17.523Z · High · 1280×720
+Generated 2026-12-06T12:54:41.386Z · High · 1280×720
 
 ## Content
 
@@ -30,12 +30,12 @@ Generated 2026-12-04T19:16:17.523Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 162 | 221,560 | [top.jpg](top.jpg) |
-| clay | 160 | 220,808 | [clay.jpg](clay.jpg) |
-| plan | 162 | 221,560 | [plan.jpg](plan.jpg) |
-| overview | 221 | 248,548 | [overview.jpg](overview.jpg) |
-| road-2-3398 | 167 | 209,578 | [road-2-3398.jpg](road-2-3398.jpg) |
-| street-forward | 182 | 213,806 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 381 | 435,306 | [street-back.jpg](street-back.jpg) |
-| street-left | 212 | 332,990 | [street-left.jpg](street-left.jpg) |
-| street-right | 46 | 184,582 | [street-right.jpg](street-right.jpg) |
+| top | 162 | 221,807 | [top.jpg](top.jpg) |
+| clay | 160 | 221,055 | [clay.jpg](clay.jpg) |
+| plan | 162 | 221,807 | [plan.jpg](plan.jpg) |
+| overview | 221 | 248,795 | [overview.jpg](overview.jpg) |
+| road-2-3398 | 167 | 209,825 | [road-2-3398.jpg](road-2-3398.jpg) |
+| street-forward | 182 | 214,053 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 198 | 250,549 | [street-back.jpg](street-back.jpg) |
+| street-left | 106 | 228,861 | [street-left.jpg](street-left.jpg) |
+| street-right | 46 | 184,829 | [street-right.jpg](street-right.jpg) |

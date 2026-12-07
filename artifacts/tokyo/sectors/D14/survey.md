@@ -1,6 +1,6 @@
 # D14 — backdrop / backdrop — survey
 
-Generated 2026-12-05T04:54:23.196Z · High · 1280×720
+Generated 2026-12-05T22:20:49.585Z · High · 1280×720
 
 ## Content
 
@@ -25,7 +25,7 @@ Generated 2026-12-05T04:54:23.196Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 281 | 303,211 | [top.jpg](top.jpg) |
-| clay | 279 | 302,459 | [clay.jpg](clay.jpg) |
-| plan | 281 | 303,211 | [plan.jpg](plan.jpg) |
-| overview | 328 | 370,095 | [overview.jpg](overview.jpg) |
+| top | 281 | 303,489 | [top.jpg](top.jpg) |
+| clay | 279 | 302,737 | [clay.jpg](clay.jpg) |
+| plan | 281 | 303,489 | [plan.jpg](plan.jpg) |
+| overview | 328 | 370,373 | [overview.jpg](overview.jpg) |

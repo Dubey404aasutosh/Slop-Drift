@@ -1,6 +1,6 @@
 # G14 — tour / tour — survey
 
-Generated 2026-12-05T05:39:46.301Z · High · 1280×720
+Generated 2026-12-06T12:57:22.018Z · High · 1280×720
 
 ## Content
 
@@ -30,12 +30,12 @@ Generated 2026-12-05T05:39:46.301Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 256 | 294,751 | [top.jpg](top.jpg) |
-| clay | 254 | 293,999 | [clay.jpg](clay.jpg) |
-| plan | 256 | 294,751 | [plan.jpg](plan.jpg) |
-| overview | 559 | 509,959 | [overview.jpg](overview.jpg) |
-| road-6-3125 | 527 | 471,507 | [road-6-3125.jpg](road-6-3125.jpg) |
-| street-forward | 517 | 465,923 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 195 | 233,975 | [street-back.jpg](street-back.jpg) |
-| street-left | 124 | 222,369 | [street-left.jpg](street-left.jpg) |
-| street-right | 275 | 328,899 | [street-right.jpg](street-right.jpg) |
+| top | 256 | 295,029 | [top.jpg](top.jpg) |
+| clay | 254 | 294,277 | [clay.jpg](clay.jpg) |
+| plan | 256 | 295,029 | [plan.jpg](plan.jpg) |
+| overview | 559 | 510,237 | [overview.jpg](overview.jpg) |
+| road-6-3125 | 527 | 471,785 | [road-6-3125.jpg](road-6-3125.jpg) |
+| street-forward | 517 | 466,201 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 195 | 234,253 | [street-back.jpg](street-back.jpg) |
+| street-left | 124 | 222,647 | [street-left.jpg](street-left.jpg) |
+| street-right | 275 | 329,177 | [street-right.jpg](street-right.jpg) |

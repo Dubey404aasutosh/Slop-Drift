@@ -1,6 +1,6 @@
 # A01 — backdrop / backdrop — survey
 
-Generated 2026-12-04T15:47:50.869Z · High · 1280×720
+Generated 2026-12-05T20:23:28.001Z · High · 1280×720
 
 ## Content
 
@@ -25,7 +25,7 @@ Generated 2026-12-04T15:47:50.869Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 58 | 195,946 | [top.jpg](top.jpg) |
-| clay | 56 | 195,194 | [clay.jpg](clay.jpg) |
-| plan | 58 | 195,946 | [plan.jpg](plan.jpg) |
-| overview | 13 | 7,164 | [overview.jpg](overview.jpg) |
+| top | 58 | 196,193 | [top.jpg](top.jpg) |
+| clay | 56 | 195,441 | [clay.jpg](clay.jpg) |
+| plan | 58 | 196,193 | [plan.jpg](plan.jpg) |
+| overview | 13 | 7,411 | [overview.jpg](overview.jpg) |

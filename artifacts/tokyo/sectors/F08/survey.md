@@ -1,13 +1,13 @@
 # F08 — backdrop / backdrop — survey
 
-Generated 2026-12-04T23:07:56.724Z · High · 1280×720
+Generated 2026-12-05T21:58:02.313Z · High · 1280×720
 
 ## Content
 
 - Instances (exact): **179**
 - Solids (exact): **0** (0 crossing)
 - Glow sources: **0** · parking slots: **0**
-- City tiles touching: **7** (6 shared) → **121** instanced meshes, **24,330** triangles
+- City tiles touching: **7** (6 shared) → **118** instanced meshes, **24,472** triangles
 - Road meshes intersecting: **444** → **433,302** triangles
 
 ## Landmark placement
@@ -25,7 +25,7 @@ Generated 2026-12-04T23:07:56.724Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 302 | 343,382 | [top.jpg](top.jpg) |
-| clay | 300 | 342,630 | [clay.jpg](clay.jpg) |
-| plan | 302 | 343,382 | [plan.jpg](plan.jpg) |
-| overview | 304 | 346,474 | [overview.jpg](overview.jpg) |
+| top | 302 | 344,167 | [top.jpg](top.jpg) |
+| clay | 300 | 343,415 | [clay.jpg](clay.jpg) |
+| plan | 302 | 344,167 | [plan.jpg](plan.jpg) |
+| overview | 302 | 346,861 | [overview.jpg](overview.jpg) |

@@ -1,6 +1,6 @@
 # H15 — tour / tour — survey
 
-Generated 2026-12-05T05:43:31.974Z · High · 1280×720
+Generated 2026-12-06T12:59:14.125Z · High · 1280×720
 
 ## Content
 
@@ -30,12 +30,12 @@ Generated 2026-12-05T05:43:31.974Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 206 | 247,195 | [top.jpg](top.jpg) |
-| clay | 204 | 246,443 | [clay.jpg](clay.jpg) |
-| plan | 206 | 247,195 | [plan.jpg](plan.jpg) |
-| overview | 453 | 487,103 | [overview.jpg](overview.jpg) |
-| road-6-2708 | 320 | 328,567 | [road-6-2708.jpg](road-6-2708.jpg) |
-| street-forward | 370 | 346,773 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 216 | 228,545 | [street-back.jpg](street-back.jpg) |
-| street-left | 67 | 192,173 | [street-left.jpg](street-left.jpg) |
-| street-right | 200 | 274,635 | [street-right.jpg](street-right.jpg) |
+| top | 206 | 247,473 | [top.jpg](top.jpg) |
+| clay | 204 | 246,721 | [clay.jpg](clay.jpg) |
+| plan | 206 | 247,473 | [plan.jpg](plan.jpg) |
+| overview | 453 | 487,381 | [overview.jpg](overview.jpg) |
+| road-6-2708 | 320 | 328,845 | [road-6-2708.jpg](road-6-2708.jpg) |
+| street-forward | 370 | 347,051 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 216 | 228,823 | [street-back.jpg](street-back.jpg) |
+| street-left | 67 | 192,451 | [street-left.jpg](street-left.jpg) |
+| street-right | 200 | 274,913 | [street-right.jpg](street-right.jpg) |

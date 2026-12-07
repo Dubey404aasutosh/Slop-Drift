@@ -1,6 +1,6 @@
 # H02 — expressway / highway — survey
 
-Generated 2026-12-04T16:20:11.250Z · High · 1280×720
+Generated 2026-12-05T21:40:01.091Z · High · 1280×720
 
 ## Content
 
@@ -30,12 +30,12 @@ Generated 2026-12-04T16:20:11.250Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 283 | 261,978 | [top.jpg](top.jpg) |
-| clay | 281 | 261,226 | [clay.jpg](clay.jpg) |
-| plan | 283 | 261,978 | [plan.jpg](plan.jpg) |
-| overview | 196 | 242,152 | [overview.jpg](overview.jpg) |
-| road-2-5788 | 149 | 236,882 | [road-2-5788.jpg](road-2-5788.jpg) |
-| street-forward | 141 | 234,696 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 245 | 248,508 | [street-back.jpg](street-back.jpg) |
-| street-left | 535 | 588,172 | [street-left.jpg](street-left.jpg) |
-| street-right | 54 | 188,802 | [street-right.jpg](street-right.jpg) |
+| top | 282 | 262,343 | [top.jpg](top.jpg) |
+| clay | 280 | 261,591 | [clay.jpg](clay.jpg) |
+| plan | 282 | 262,343 | [plan.jpg](plan.jpg) |
+| overview | 193 | 242,345 | [overview.jpg](overview.jpg) |
+| road-2-5788 | 134 | 225,957 | [road-2-5788.jpg](road-2-5788.jpg) |
+| street-forward | 131 | 225,687 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 229 | 238,059 | [street-back.jpg](street-back.jpg) |
+| street-left | 250 | 289,495 | [street-left.jpg](street-left.jpg) |
+| street-right | 54 | 189,001 | [street-right.jpg](street-right.jpg) |

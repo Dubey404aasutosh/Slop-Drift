@@ -1,6 +1,6 @@
 # J08 — expressway / highway — survey
 
-Generated 2026-12-03T21:26:02.581Z · High · 1280×720
+Generated 2026-12-05T21:21:50.767Z · High · 1280×720
 
 ## Content
 
@@ -31,13 +31,13 @@ Generated 2026-12-03T21:26:02.581Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 366 | 319,912 | [top.jpg](top.jpg) |
-| clay | 364 | 319,160 | [clay.jpg](clay.jpg) |
-| plan | 366 | 319,912 | [plan.jpg](plan.jpg) |
-| overview | 417 | 384,526 | [overview.jpg](overview.jpg) |
-| road-2-1533 | 282 | 287,892 | [road-2-1533.jpg](road-2-1533.jpg) |
-| landmark-2-1520 | 294 | 285,604 | [landmark-2-1520.jpg](landmark-2-1520.jpg) |
-| street-forward | 310 | 285,300 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 533 | 496,676 | [street-back.jpg](street-back.jpg) |
-| street-left | 239 | 294,576 | [street-left.jpg](street-left.jpg) |
-| street-right | 309 | 344,150 | [street-right.jpg](street-right.jpg) |
+| top | 366 | 320,159 | [top.jpg](top.jpg) |
+| clay | 364 | 319,407 | [clay.jpg](clay.jpg) |
+| plan | 366 | 320,159 | [plan.jpg](plan.jpg) |
+| overview | 417 | 384,773 | [overview.jpg](overview.jpg) |
+| road-2-1533 | 275 | 283,631 | [road-2-1533.jpg](road-2-1533.jpg) |
+| landmark-2-1520 | 287 | 281,343 | [landmark-2-1520.jpg](landmark-2-1520.jpg) |
+| street-forward | 303 | 281,039 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 423 | 392,503 | [street-back.jpg](street-back.jpg) |
+| street-left | 187 | 255,599 | [street-left.jpg](street-left.jpg) |
+| street-right | 249 | 289,577 | [street-right.jpg](street-right.jpg) |

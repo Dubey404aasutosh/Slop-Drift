@@ -1,6 +1,6 @@
 # D06 — expressway / highway — survey
 
-Generated 2026-12-04T16:10:30.584Z · High · 1280×720
+Generated 2026-12-05T21:37:03.293Z · High · 1280×720
 
 ## Content
 
@@ -30,12 +30,12 @@ Generated 2026-12-04T16:10:30.584Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 101 | 219,974 | [top.jpg](top.jpg) |
-| clay | 99 | 219,222 | [clay.jpg](clay.jpg) |
-| plan | 101 | 219,974 | [plan.jpg](plan.jpg) |
-| overview | 65 | 198,334 | [overview.jpg](overview.jpg) |
-| road-2-7883 | 402 | 493,586 | [road-2-7883.jpg](road-2-7883.jpg) |
-| street-forward | 404 | 495,684 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 77 | 203,134 | [street-back.jpg](street-back.jpg) |
-| street-left | 152 | 284,724 | [street-left.jpg](street-left.jpg) |
-| street-right | 78 | 226,546 | [street-right.jpg](street-right.jpg) |
+| top | 101 | 220,221 | [top.jpg](top.jpg) |
+| clay | 99 | 219,469 | [clay.jpg](clay.jpg) |
+| plan | 101 | 220,221 | [plan.jpg](plan.jpg) |
+| overview | 65 | 198,581 | [overview.jpg](overview.jpg) |
+| road-2-7883 | 245 | 346,949 | [road-2-7883.jpg](road-2-7883.jpg) |
+| street-forward | 245 | 346,949 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 77 | 203,381 | [street-back.jpg](street-back.jpg) |
+| street-left | 92 | 234,341 | [street-left.jpg](street-left.jpg) |
+| street-right | 64 | 213,769 | [street-right.jpg](street-right.jpg) |

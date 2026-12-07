@@ -1,6 +1,6 @@
 # E10 — link / link — survey
 
-Generated 2026-12-03T17:13:55.129Z · High · 1280×720
+Generated 2026-12-05T20:56:51.166Z · High · 1280×720
 
 ## Content
 
@@ -26,12 +26,12 @@ Generated 2026-12-03T17:13:55.129Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 377 | 373,144 | [top.jpg](top.jpg) |
-| clay | 375 | 372,392 | [clay.jpg](clay.jpg) |
-| plan | 377 | 373,144 | [plan.jpg](plan.jpg) |
-| overview | 448 | 433,834 | [overview.jpg](overview.jpg) |
-| road-7-500 | 461 | 411,150 | [road-7-500.jpg](road-7-500.jpg) |
-| street-forward | 511 | 428,080 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 604 | 531,258 | [street-back.jpg](street-back.jpg) |
-| street-left | 250 | 328,854 | [street-left.jpg](street-left.jpg) |
-| street-right | 468 | 400,148 | [street-right.jpg](street-right.jpg) |
+| top | 377 | 373,371 | [top.jpg](top.jpg) |
+| clay | 375 | 372,619 | [clay.jpg](clay.jpg) |
+| plan | 377 | 373,371 | [plan.jpg](plan.jpg) |
+| overview | 448 | 434,067 | [overview.jpg](overview.jpg) |
+| road-7-500 | 461 | 411,397 | [road-7-500.jpg](road-7-500.jpg) |
+| street-forward | 511 | 428,327 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 524 | 461,043 | [street-back.jpg](street-back.jpg) |
+| street-left | 206 | 290,673 | [street-left.jpg](street-left.jpg) |
+| street-right | 420 | 365,623 | [street-right.jpg](street-right.jpg) |

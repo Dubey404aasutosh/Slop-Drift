@@ -1,6 +1,6 @@
 # K11 — backdrop / backdrop — survey
 
-Generated 2026-12-04T23:40:11.537Z · High · 1280×720
+Generated 2026-12-05T22:03:15.062Z · High · 1280×720
 
 ## Content
 
@@ -25,7 +25,7 @@ Generated 2026-12-04T23:40:11.537Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 65 | 198,630 | [top.jpg](top.jpg) |
-| clay | 63 | 197,878 | [clay.jpg](clay.jpg) |
-| plan | 65 | 198,630 | [plan.jpg](plan.jpg) |
-| overview | 252 | 423,310 | [overview.jpg](overview.jpg) |
+| top | 65 | 198,877 | [top.jpg](top.jpg) |
+| clay | 63 | 198,125 | [clay.jpg](clay.jpg) |
+| plan | 65 | 198,877 | [plan.jpg](plan.jpg) |
+| overview | 252 | 423,557 | [overview.jpg](overview.jpg) |

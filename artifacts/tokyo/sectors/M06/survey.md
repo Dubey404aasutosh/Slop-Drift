@@ -1,6 +1,6 @@
 # M06 — expressway / highway — survey
 
-Generated 2026-12-04T19:20:01.319Z · High · 1280×720
+Generated 2026-12-06T12:55:50.932Z · High · 1280×720
 
 ## Content
 
@@ -30,12 +30,12 @@ Generated 2026-12-04T19:20:01.319Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 210 | 235,594 | [top.jpg](top.jpg) |
-| clay | 208 | 234,842 | [clay.jpg](clay.jpg) |
-| plan | 210 | 235,594 | [plan.jpg](plan.jpg) |
-| overview | 286 | 284,874 | [overview.jpg](overview.jpg) |
-| road-2-2694 | 172 | 218,384 | [road-2-2694.jpg](road-2-2694.jpg) |
-| street-forward | 164 | 214,684 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 550 | 576,040 | [street-back.jpg](street-back.jpg) |
-| street-left | 155 | 260,800 | [street-left.jpg](street-left.jpg) |
-| street-right | 44 | 184,898 | [street-right.jpg](street-right.jpg) |
+| top | 210 | 235,841 | [top.jpg](top.jpg) |
+| clay | 208 | 235,089 | [clay.jpg](clay.jpg) |
+| plan | 210 | 235,841 | [plan.jpg](plan.jpg) |
+| overview | 286 | 285,121 | [overview.jpg](overview.jpg) |
+| road-2-2694 | 172 | 218,631 | [road-2-2694.jpg](road-2-2694.jpg) |
+| street-forward | 164 | 214,931 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 286 | 299,599 | [street-back.jpg](street-back.jpg) |
+| street-left | 107 | 225,515 | [street-left.jpg](street-left.jpg) |
+| street-right | 44 | 185,145 | [street-right.jpg](street-right.jpg) |

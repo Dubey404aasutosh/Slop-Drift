@@ -1,6 +1,6 @@
 # B16 — backdrop / backdrop — survey
 
-Generated 2026-12-05T05:04:53.724Z · High · 1280×720
+Generated 2026-12-05T22:23:41.012Z · High · 1280×720
 
 ## Content
 
@@ -25,7 +25,7 @@ Generated 2026-12-05T05:04:53.724Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 58 | 195,915 | [top.jpg](top.jpg) |
-| clay | 56 | 195,163 | [clay.jpg](clay.jpg) |
-| plan | 58 | 195,915 | [plan.jpg](plan.jpg) |
-| overview | 63 | 215,441 | [overview.jpg](overview.jpg) |
+| top | 58 | 196,193 | [top.jpg](top.jpg) |
+| clay | 56 | 195,441 | [clay.jpg](clay.jpg) |
+| plan | 58 | 196,193 | [plan.jpg](plan.jpg) |
+| overview | 63 | 215,719 | [overview.jpg](overview.jpg) |

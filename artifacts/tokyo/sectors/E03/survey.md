@@ -1,6 +1,6 @@
 # E03 — expressway / highway — survey
 
-Generated 2026-12-04T15:59:24.190Z · High · 1280×720
+Generated 2026-12-05T21:31:54.331Z · High · 1280×720
 
 ## Content
 
@@ -30,12 +30,12 @@ Generated 2026-12-04T15:59:24.190Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 110 | 224,448 | [top.jpg](top.jpg) |
-| clay | 108 | 223,696 | [clay.jpg](clay.jpg) |
-| plan | 110 | 224,448 | [plan.jpg](plan.jpg) |
-| overview | 69 | 199,532 | [overview.jpg](overview.jpg) |
-| road-2-6885 | 262 | 370,628 | [road-2-6885.jpg](road-2-6885.jpg) |
-| street-forward | 247 | 352,970 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 88 | 220,458 | [street-back.jpg](street-back.jpg) |
-| street-left | 282 | 441,814 | [street-left.jpg](street-left.jpg) |
-| street-right | 32 | 185,648 | [street-right.jpg](street-right.jpg) |
+| top | 110 | 224,695 | [top.jpg](top.jpg) |
+| clay | 108 | 223,943 | [clay.jpg](clay.jpg) |
+| plan | 110 | 224,695 | [plan.jpg](plan.jpg) |
+| overview | 69 | 199,779 | [overview.jpg](overview.jpg) |
+| road-2-6885 | 160 | 274,037 | [road-2-6885.jpg](road-2-6885.jpg) |
+| street-forward | 157 | 268,035 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 84 | 217,461 | [street-back.jpg](street-back.jpg) |
+| street-left | 85 | 234,417 | [street-left.jpg](street-left.jpg) |
+| street-right | 32 | 185,895 | [street-right.jpg](street-right.jpg) |

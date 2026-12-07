@@ -1,6 +1,6 @@
 # E06 — expressway / highway — survey
 
-Generated 2026-12-04T16:11:05.622Z · High · 1280×720
+Generated 2026-12-05T21:37:25.029Z · High · 1280×720
 
 ## Content
 
@@ -30,12 +30,12 @@ Generated 2026-12-04T16:11:05.622Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 102 | 219,978 | [top.jpg](top.jpg) |
-| clay | 100 | 219,226 | [clay.jpg](clay.jpg) |
-| plan | 102 | 219,978 | [plan.jpg](plan.jpg) |
-| overview | 74 | 208,218 | [overview.jpg](overview.jpg) |
-| road-2-8061 | 381 | 450,200 | [road-2-8061.jpg](road-2-8061.jpg) |
-| street-forward | 385 | 464,174 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 80 | 208,492 | [street-back.jpg](street-back.jpg) |
-| street-left | 154 | 287,782 | [street-left.jpg](street-left.jpg) |
-| street-right | 87 | 248,262 | [street-right.jpg](street-right.jpg) |
+| top | 102 | 220,225 | [top.jpg](top.jpg) |
+| clay | 100 | 219,473 | [clay.jpg](clay.jpg) |
+| plan | 102 | 220,225 | [plan.jpg](plan.jpg) |
+| overview | 74 | 208,465 | [overview.jpg](overview.jpg) |
+| road-2-8061 | 246 | 323,303 | [road-2-8061.jpg](road-2-8061.jpg) |
+| street-forward | 250 | 337,571 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 80 | 208,739 | [street-back.jpg](street-back.jpg) |
+| street-left | 90 | 232,965 | [street-left.jpg](street-left.jpg) |
+| street-right | 71 | 238,359 | [street-right.jpg](street-right.jpg) |

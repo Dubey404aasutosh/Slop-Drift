@@ -1,6 +1,6 @@
 # L13 — bay / port — survey
 
-Generated 2026-12-05T00:17:21.969Z · High · 1280×720
+Generated 2026-12-05T22:05:49.935Z · High · 1280×720
 
 ## Content
 
@@ -30,12 +30,12 @@ Generated 2026-12-05T00:17:21.969Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 107 | 230,253 | [top.jpg](top.jpg) |
-| clay | 105 | 229,501 | [clay.jpg](clay.jpg) |
-| plan | 107 | 230,253 | [plan.jpg](plan.jpg) |
-| overview | 408 | 560,537 | [overview.jpg](overview.jpg) |
-| road-3-1522 | 35 | 190,921 | [road-3-1522.jpg](road-3-1522.jpg) |
-| street-forward | 35 | 190,921 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 237 | 321,627 | [street-back.jpg](street-back.jpg) |
-| street-left | 63 | 223,635 | [street-left.jpg](street-left.jpg) |
-| street-right | 116 | 250,449 | [street-right.jpg](street-right.jpg) |
+| top | 107 | 230,531 | [top.jpg](top.jpg) |
+| clay | 105 | 229,779 | [clay.jpg](clay.jpg) |
+| plan | 107 | 230,531 | [plan.jpg](plan.jpg) |
+| overview | 408 | 560,815 | [overview.jpg](overview.jpg) |
+| road-3-1522 | 35 | 191,199 | [road-3-1522.jpg](road-3-1522.jpg) |
+| street-forward | 35 | 191,199 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 237 | 321,905 | [street-back.jpg](street-back.jpg) |
+| street-left | 63 | 223,913 | [street-left.jpg](street-left.jpg) |
+| street-right | 116 | 250,727 | [street-right.jpg](street-right.jpg) |

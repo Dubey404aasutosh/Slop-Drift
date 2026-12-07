@@ -5,7 +5,7 @@
     1280,
     720
   ],
-  "generated": "2026-12-04T23:05:35.451Z",
+  "generated": "2026-12-05T21:57:18.632Z",
   "record": {
     "index": 99,
     "id": "B08",
@@ -81,8 +81,8 @@
     "drift": 0
   },
   "placement": {
-    "registered": 1164,
-    "registeredPhysical": 1164,
+    "registered": 1156,
+    "registeredPhysical": 1156,
     "registeredCollidable": 214,
     "physicalCount": 9036,
     "solidCount": 9036,
@@ -217,34 +217,44 @@
     },
     "tiles": {
       "count": 6,
-      "meshes": 26,
-      "triangles": 9038,
+      "meshes": 27,
+      "triangles": 9326,
       "sharedTiles": 5,
       "materials": {
-        "city:f22d5e94:PlaneGeometry": {
+        "city:5b432ed9:PlaneGeometry": {
           "meshes": 6,
           "triangles": 3506,
           "instances": 1753
         },
-        "city:f22d5e94:BoxGeometry": {
+        "city:5b432ed9:BoxGeometry": {
           "meshes": 6,
-          "triangles": 2628,
-          "instances": 219
+          "triangles": 2856,
+          "instances": 238
         },
-        "city:c8e6792e:BoxGeometry": {
+        "city:fa9e4563:BoxGeometry": {
           "meshes": 6,
-          "triangles": 2700,
-          "instances": 225
+          "triangles": 2736,
+          "instances": 228
         },
-        "city:bafd4431:BoxGeometry": {
+        "city:f358da00:BoxGeometry": {
           "meshes": 4,
-          "triangles": 144,
-          "instances": 12
+          "triangles": 156,
+          "instances": 13
         },
-        "city:14b7546f:BoxGeometry": {
-          "meshes": 4,
-          "triangles": 60,
-          "instances": 5
+        "city:53481829:BoxGeometry": {
+          "meshes": 3,
+          "triangles": 48,
+          "instances": 4
+        },
+        "city:b097af74:BoxGeometry": {
+          "meshes": 1,
+          "triangles": 12,
+          "instances": 1
+        },
+        "city:da1af342:BoxGeometry": {
+          "meshes": 1,
+          "triangles": 12,
+          "instances": 1
         }
       },
       "skipped": []
@@ -305,56 +315,56 @@
     {
       "name": "top",
       "file": "top.jpg",
-      "calls": 108,
-      "triangles": 222778
+      "calls": 110,
+      "triangles": 223421
     },
     {
       "name": "clay",
       "file": "clay.jpg",
-      "calls": 106,
-      "triangles": 222026
+      "calls": 108,
+      "triangles": 222669
     },
     {
       "name": "plan",
       "file": "plan.jpg",
-      "calls": 108,
-      "triangles": 222778
+      "calls": 110,
+      "triangles": 223421
     },
     {
       "name": "overview",
       "file": "overview.jpg",
       "calls": 61,
-      "triangles": 198312
+      "triangles": 198835
     },
     {
       "name": "road-6-7376",
       "file": "road-6-7376.jpg",
-      "calls": 121,
-      "triangles": 278768
+      "calls": 122,
+      "triangles": 279363
     },
     {
       "name": "street-forward",
       "file": "street-forward.jpg",
-      "calls": 115,
-      "triangles": 274492
+      "calls": 119,
+      "triangles": 275149
     },
     {
       "name": "street-back",
       "file": "street-back.jpg",
       "calls": 105,
-      "triangles": 232568
+      "triangles": 232815
     },
     {
       "name": "street-left",
       "file": "street-left.jpg",
       "calls": 29,
-      "triangles": 182928
+      "triangles": 183175
     },
     {
       "name": "street-right",
       "file": "street-right.jpg",
       "calls": 315,
-      "triangles": 389162
+      "triangles": 389745
     }
   ]
 }
