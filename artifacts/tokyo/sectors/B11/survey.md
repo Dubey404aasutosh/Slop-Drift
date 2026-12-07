@@ -1,13 +1,13 @@
 # B11 — shibuya / core — survey
 
-Generated 2026-12-04T23:15:17.563Z · High · 1280×720
+Generated 2026-12-05T22:00:38.580Z · High · 1280×720
 
 ## Content
 
-- Instances (exact): **3153**
+- Instances (exact): **3139**
 - Solids (exact): **182** (31 crossing)
-- Glow sources: **68** · parking slots: **5**
-- City tiles touching: **8** (7 shared) → **176** instanced meshes, **79,132** triangles
+- Glow sources: **70** · parking slots: **5**
+- City tiles touching: **8** (7 shared) → **175** instanced meshes, **79,350** triangles
 - Road meshes intersecting: **444** → **433,302** triangles
 
 ## Landmark placement
@@ -36,15 +36,15 @@ Junctions within 45 m: **1**
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 596 | 529,206 | [top.jpg](top.jpg) |
-| clay | 594 | 528,454 | [clay.jpg](clay.jpg) |
-| plan | 596 | 529,206 | [plan.jpg](plan.jpg) |
-| overview | 500 | 456,638 | [overview.jpg](overview.jpg) |
-| road-7-1500 | 267 | 349,744 | [road-7-1500.jpg](road-7-1500.jpg) |
-| road-1-484 | 329 | 353,538 | [road-1-484.jpg](road-1-484.jpg) |
-| road-6-6135 | 359 | 366,152 | [road-6-6135.jpg](road-6-6135.jpg) |
-| road-1-1744 | 448 | 474,926 | [road-1-1744.jpg](road-1-1744.jpg) |
-| street-forward | 257 | 349,134 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 704 | 584,544 | [street-back.jpg](street-back.jpg) |
-| street-left | 407 | 452,202 | [street-left.jpg](street-left.jpg) |
-| street-right | 405 | 386,154 | [street-right.jpg](street-right.jpg) |
+| top | 597 | 529,935 | [top.jpg](top.jpg) |
+| clay | 595 | 529,183 | [clay.jpg](clay.jpg) |
+| plan | 597 | 529,935 | [plan.jpg](plan.jpg) |
+| overview | 501 | 457,367 | [overview.jpg](overview.jpg) |
+| road-7-1500 | 265 | 350,413 | [road-7-1500.jpg](road-7-1500.jpg) |
+| road-1-484 | 329 | 353,785 | [road-1-484.jpg](road-1-484.jpg) |
+| road-6-6135 | 360 | 366,881 | [road-6-6135.jpg](road-6-6135.jpg) |
+| road-1-1744 | 448 | 475,367 | [road-1-1744.jpg](road-1-1744.jpg) |
+| street-forward | 255 | 349,803 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 704 | 584,791 | [street-back.jpg](street-back.jpg) |
+| street-left | 407 | 452,325 | [street-left.jpg](street-left.jpg) |
+| street-right | 408 | 386,913 | [street-right.jpg](street-right.jpg) |

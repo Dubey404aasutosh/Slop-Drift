@@ -1,13 +1,13 @@
 # F02 — expressway / highway — survey
 
-Generated 2026-12-04T18:29:17.154Z · High · 1280×720
+Generated 2026-12-05T21:39:16.560Z · High · 1280×720
 
 ## Content
 
-- Instances (exact): **1190**
+- Instances (exact): **1196**
 - Solids (exact): **0** (0 crossing)
-- Glow sources: **12** · parking slots: **0**
-- City tiles touching: **6** (5 shared) → **20** instanced meshes, **8,516** triangles
+- Glow sources: **13** · parking slots: **0**
+- City tiles touching: **6** (5 shared) → **21** instanced meshes, **8,828** triangles
 - Road meshes intersecting: **444** → **433,302** triangles
 
 ## Landmark placement
@@ -30,12 +30,12 @@ Generated 2026-12-04T18:29:17.154Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 110 | 227,674 | [top.jpg](top.jpg) |
-| clay | 108 | 226,922 | [clay.jpg](clay.jpg) |
-| plan | 110 | 227,674 | [plan.jpg](plan.jpg) |
-| overview | 61 | 198,072 | [overview.jpg](overview.jpg) |
-| road-2-6361 | 103 | 239,150 | [road-2-6361.jpg](road-2-6361.jpg) |
-| street-forward | 89 | 221,442 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 166 | 249,198 | [street-back.jpg](street-back.jpg) |
-| street-left | 412 | 547,492 | [street-left.jpg](street-left.jpg) |
-| street-right | 29 | 181,926 | [street-right.jpg](street-right.jpg) |
+| top | 110 | 228,449 | [top.jpg](top.jpg) |
+| clay | 108 | 227,697 | [clay.jpg](clay.jpg) |
+| plan | 110 | 228,449 | [plan.jpg](plan.jpg) |
+| overview | 62 | 198,631 | [overview.jpg](overview.jpg) |
+| road-2-6361 | 73 | 205,805 | [road-2-6361.jpg](road-2-6361.jpg) |
+| street-forward | 73 | 205,805 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 145 | 236,413 | [street-back.jpg](street-back.jpg) |
+| street-left | 148 | 263,917 | [street-left.jpg](street-left.jpg) |
+| street-right | 29 | 182,173 | [street-right.jpg](street-right.jpg) |

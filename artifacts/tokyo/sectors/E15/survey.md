@@ -1,6 +1,6 @@
 # E15 — tour / tour — survey
 
-Generated 2026-12-05T05:02:35.037Z · High · 1280×720
+Generated 2026-12-05T22:23:00.283Z · High · 1280×720
 
 ## Content
 
@@ -26,11 +26,11 @@ Generated 2026-12-05T05:02:35.037Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 174 | 264,935 | [top.jpg](top.jpg) |
-| clay | 172 | 264,183 | [clay.jpg](clay.jpg) |
-| plan | 174 | 264,935 | [plan.jpg](plan.jpg) |
-| overview | 333 | 383,371 | [overview.jpg](overview.jpg) |
-| street-forward | 195 | 258,423 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 307 | 368,571 | [street-back.jpg](street-back.jpg) |
-| street-left | 88 | 223,875 | [street-left.jpg](street-left.jpg) |
-| street-right | 237 | 356,887 | [street-right.jpg](street-right.jpg) |
+| top | 174 | 265,213 | [top.jpg](top.jpg) |
+| clay | 172 | 264,461 | [clay.jpg](clay.jpg) |
+| plan | 174 | 265,213 | [plan.jpg](plan.jpg) |
+| overview | 333 | 383,649 | [overview.jpg](overview.jpg) |
+| street-forward | 195 | 258,701 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 307 | 368,849 | [street-back.jpg](street-back.jpg) |
+| street-left | 88 | 224,153 | [street-left.jpg](street-left.jpg) |
+| street-right | 237 | 357,165 | [street-right.jpg](street-right.jpg) |

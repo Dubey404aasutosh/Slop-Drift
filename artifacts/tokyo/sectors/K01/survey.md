@@ -1,6 +1,6 @@
 # K01 — expressway / highway — survey
 
-Generated 2026-12-04T17:36:26.281Z · High · 1280×720
+Generated 2026-12-05T21:48:22.085Z · High · 1280×720
 
 ## Content
 
@@ -30,12 +30,12 @@ Generated 2026-12-04T17:36:26.281Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 203 | 230,916 | [top.jpg](top.jpg) |
-| clay | 201 | 230,164 | [clay.jpg](clay.jpg) |
-| plan | 203 | 230,916 | [plan.jpg](plan.jpg) |
-| overview | 157 | 210,186 | [overview.jpg](overview.jpg) |
-| road-2-4763 | 199 | 240,270 | [road-2-4763.jpg](road-2-4763.jpg) |
-| street-forward | 187 | 231,720 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 166 | 217,932 | [street-back.jpg](street-back.jpg) |
-| street-left | 480 | 586,708 | [street-left.jpg](street-left.jpg) |
-| street-right | 48 | 185,154 | [street-right.jpg](street-right.jpg) |
+| top | 203 | 231,163 | [top.jpg](top.jpg) |
+| clay | 201 | 230,411 | [clay.jpg](clay.jpg) |
+| plan | 203 | 231,163 | [plan.jpg](plan.jpg) |
+| overview | 157 | 210,433 | [overview.jpg](overview.jpg) |
+| road-2-4763 | 183 | 227,159 | [road-2-4763.jpg](road-2-4763.jpg) |
+| street-forward | 175 | 222,831 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 167 | 218,181 | [street-back.jpg](street-back.jpg) |
+| street-left | 164 | 258,669 | [street-left.jpg](street-left.jpg) |
+| street-right | 48 | 185,401 | [street-right.jpg](street-right.jpg) |

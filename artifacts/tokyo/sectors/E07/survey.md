@@ -1,13 +1,13 @@
 # E07 — expressway / highway — survey
 
-Generated 2026-12-04T23:02:05.867Z · High · 1280×720
+Generated 2026-12-05T21:55:51.491Z · High · 1280×720
 
 ## Content
 
-- Instances (exact): **1385**
+- Instances (exact): **1408**
 - Solids (exact): **19** (8 crossing)
-- Glow sources: **14** · parking slots: **0**
-- City tiles touching: **5** (5 shared) → **48** instanced meshes, **10,666** triangles
+- Glow sources: **20** · parking slots: **0**
+- City tiles touching: **5** (5 shared) → **50** instanced meshes, **10,942** triangles
 - Road meshes intersecting: **444** → **433,302** triangles
 
 ## Landmark placement
@@ -32,13 +32,13 @@ Generated 2026-12-04T23:02:05.867Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 172 | 242,922 | [top.jpg](top.jpg) |
-| clay | 170 | 242,170 | [clay.jpg](clay.jpg) |
-| plan | 172 | 242,922 | [plan.jpg](plan.jpg) |
-| overview | 144 | 240,018 | [overview.jpg](overview.jpg) |
-| road-2-8358 | 332 | 358,280 | [road-2-8358.jpg](road-2-8358.jpg) |
-| road-6-8842 | 218 | 294,744 | [road-6-8842.jpg](road-6-8842.jpg) |
-| street-forward | 427 | 401,620 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 87 | 220,160 | [street-back.jpg](street-back.jpg) |
-| street-left | 171 | 280,538 | [street-left.jpg](street-left.jpg) |
-| street-right | 95 | 263,812 | [street-right.jpg](street-right.jpg) |
+| top | 174 | 243,517 | [top.jpg](top.jpg) |
+| clay | 172 | 242,765 | [clay.jpg](clay.jpg) |
+| plan | 174 | 243,517 | [plan.jpg](plan.jpg) |
+| overview | 146 | 240,613 | [overview.jpg](overview.jpg) |
+| road-2-8358 | 331 | 358,921 | [road-2-8358.jpg](road-2-8358.jpg) |
+| road-6-8842 | 219 | 295,399 | [road-6-8842.jpg](road-6-8842.jpg) |
+| street-forward | 426 | 402,247 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 87 | 220,623 | [street-back.jpg](street-back.jpg) |
+| street-left | 171 | 281,025 | [street-left.jpg](street-left.jpg) |
+| street-right | 94 | 264,275 | [street-right.jpg](street-right.jpg) |

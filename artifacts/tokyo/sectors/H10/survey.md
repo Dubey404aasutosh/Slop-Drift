@@ -1,6 +1,6 @@
 # H10 — backdrop / backdrop — survey
 
-Generated 2026-12-03T17:24:10.712Z · High · 1280×720
+Generated 2026-12-05T21:17:46.029Z · High · 1280×720
 
 ## Content
 
@@ -25,7 +25,7 @@ Generated 2026-12-03T17:24:10.712Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 350 | 388,310 | [top.jpg](top.jpg) |
-| clay | 348 | 387,558 | [clay.jpg](clay.jpg) |
-| plan | 350 | 388,310 | [plan.jpg](plan.jpg) |
-| overview | 462 | 440,206 | [overview.jpg](overview.jpg) |
+| top | 350 | 388,557 | [top.jpg](top.jpg) |
+| clay | 348 | 387,805 | [clay.jpg](clay.jpg) |
+| plan | 350 | 388,557 | [plan.jpg](plan.jpg) |
+| overview | 462 | 440,453 | [overview.jpg](overview.jpg) |

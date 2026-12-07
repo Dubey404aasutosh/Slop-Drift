@@ -1,6 +1,6 @@
 # A08 — tour / tour — survey
 
-Generated 2026-12-04T23:04:51.577Z · High · 1280×720
+Generated 2026-12-05T21:56:57.766Z · High · 1280×720
 
 ## Content
 
@@ -30,11 +30,11 @@ Generated 2026-12-04T23:04:51.577Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 88 | 213,246 | [top.jpg](top.jpg) |
-| clay | 86 | 212,494 | [clay.jpg](clay.jpg) |
-| plan | 88 | 213,246 | [plan.jpg](plan.jpg) |
-| overview | 39 | 191,160 | [overview.jpg](overview.jpg) |
-| street-forward | 96 | 232,576 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 193 | 281,484 | [street-back.jpg](street-back.jpg) |
-| street-left | 39 | 189,408 | [street-left.jpg](street-left.jpg) |
-| street-right | 366 | 404,172 | [street-right.jpg](street-right.jpg) |
+| top | 88 | 213,493 | [top.jpg](top.jpg) |
+| clay | 86 | 212,741 | [clay.jpg](clay.jpg) |
+| plan | 88 | 213,493 | [plan.jpg](plan.jpg) |
+| overview | 39 | 191,407 | [overview.jpg](overview.jpg) |
+| street-forward | 98 | 233,219 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 193 | 281,731 | [street-back.jpg](street-back.jpg) |
+| street-left | 39 | 189,655 | [street-left.jpg](street-left.jpg) |
+| street-right | 366 | 404,479 | [street-right.jpg](street-right.jpg) |

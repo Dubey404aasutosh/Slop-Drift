@@ -1,6 +1,6 @@
 # I13 — link / link — survey
 
-Generated 2026-12-05T05:38:20.726Z · High · 1280×720
+Generated 2026-12-06T12:56:36.396Z · High · 1280×720
 
 ## Content
 
@@ -26,12 +26,12 @@ Generated 2026-12-05T05:38:20.726Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 210 | 315,819 | [top.jpg](top.jpg) |
-| clay | 208 | 315,067 | [clay.jpg](clay.jpg) |
-| plan | 210 | 315,819 | [plan.jpg](plan.jpg) |
-| overview | 464 | 548,979 | [overview.jpg](overview.jpg) |
-| road-9-714 | 189 | 269,751 | [road-9-714.jpg](road-9-714.jpg) |
-| street-forward | 186 | 269,497 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 364 | 361,083 | [street-back.jpg](street-back.jpg) |
-| street-left | 317 | 413,427 | [street-left.jpg](street-left.jpg) |
-| street-right | 227 | 293,557 | [street-right.jpg](street-right.jpg) |
+| top | 210 | 316,097 | [top.jpg](top.jpg) |
+| clay | 208 | 315,345 | [clay.jpg](clay.jpg) |
+| plan | 210 | 316,097 | [plan.jpg](plan.jpg) |
+| overview | 464 | 549,257 | [overview.jpg](overview.jpg) |
+| road-9-714 | 189 | 270,029 | [road-9-714.jpg](road-9-714.jpg) |
+| street-forward | 186 | 269,775 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 364 | 361,361 | [street-back.jpg](street-back.jpg) |
+| street-left | 317 | 413,705 | [street-left.jpg](street-left.jpg) |
+| street-right | 227 | 293,835 | [street-right.jpg](street-right.jpg) |

@@ -1,6 +1,6 @@
 # C12 — shibuya / core — survey
 
-Generated 2026-12-03T19:34:43.577Z · High · 1280×720
+Generated 2026-12-05T20:49:09.474Z · High · 1280×720
 
 ## Content
 
@@ -31,17 +31,17 @@ Generated 2026-12-03T19:34:43.577Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 439 | 486,406 | [top.jpg](top.jpg) |
-| clay | 437 | 485,654 | [clay.jpg](clay.jpg) |
-| plan | 439 | 486,406 | [plan.jpg](plan.jpg) |
-| overview | 558 | 493,130 | [overview.jpg](overview.jpg) |
-| road-1-2833 | 824 | 688,252 | [road-1-2833.jpg](road-1-2833.jpg) |
-| crossing-plan | 214 | 285,150 | [crossing-plan.jpg](crossing-plan.jpg) |
-| crossing-se | 700 | 542,822 | [crossing-se.jpg](crossing-se.jpg) |
-| crossing-sw | 758 | 660,070 | [crossing-sw.jpg](crossing-sw.jpg) |
-| crossing-ne | 387 | 386,872 | [crossing-ne.jpg](crossing-ne.jpg) |
-| crossing-nw | 492 | 434,200 | [crossing-nw.jpg](crossing-nw.jpg) |
-| street-forward | 800 | 684,194 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 254 | 328,632 | [street-back.jpg](street-back.jpg) |
-| street-left | 413 | 484,832 | [street-left.jpg](street-left.jpg) |
-| street-right | 398 | 441,176 | [street-right.jpg](street-right.jpg) |
+| top | 439 | 486,653 | [top.jpg](top.jpg) |
+| clay | 437 | 485,901 | [clay.jpg](clay.jpg) |
+| plan | 439 | 486,653 | [plan.jpg](plan.jpg) |
+| overview | 558 | 493,377 | [overview.jpg](overview.jpg) |
+| road-1-2833 | 700 | 586,257 | [road-1-2833.jpg](road-1-2833.jpg) |
+| crossing-plan | 214 | 285,397 | [crossing-plan.jpg](crossing-plan.jpg) |
+| crossing-se | 700 | 543,069 | [crossing-se.jpg](crossing-se.jpg) |
+| crossing-sw | 658 | 583,669 | [crossing-sw.jpg](crossing-sw.jpg) |
+| crossing-ne | 387 | 387,119 | [crossing-ne.jpg](crossing-ne.jpg) |
+| crossing-nw | 456 | 403,035 | [crossing-nw.jpg](crossing-nw.jpg) |
+| street-forward | 675 | 581,253 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 254 | 328,879 | [street-back.jpg](street-back.jpg) |
+| street-left | 411 | 485,149 | [street-left.jpg](street-left.jpg) |
+| street-right | 313 | 355,681 | [street-right.jpg](street-right.jpg) |

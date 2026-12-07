@@ -1,6 +1,6 @@
 # K02 — expressway / highway — survey
 
-Generated 2026-12-04T17:37:05.824Z · High · 1280×720
+Generated 2026-12-05T21:49:38.746Z · High · 1280×720
 
 ## Content
 
@@ -30,12 +30,12 @@ Generated 2026-12-04T17:37:05.824Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 194 | 235,878 | [top.jpg](top.jpg) |
-| clay | 192 | 235,126 | [clay.jpg](clay.jpg) |
-| plan | 194 | 235,878 | [plan.jpg](plan.jpg) |
-| overview | 165 | 222,278 | [overview.jpg](overview.jpg) |
-| road-2-4591 | 188 | 230,084 | [road-2-4591.jpg](road-2-4591.jpg) |
-| street-forward | 197 | 230,528 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 172 | 220,590 | [street-back.jpg](street-back.jpg) |
-| street-left | 489 | 599,090 | [street-left.jpg](street-left.jpg) |
-| street-right | 59 | 190,998 | [street-right.jpg](street-right.jpg) |
+| top | 194 | 236,125 | [top.jpg](top.jpg) |
+| clay | 192 | 235,373 | [clay.jpg](clay.jpg) |
+| plan | 194 | 236,125 | [plan.jpg](plan.jpg) |
+| overview | 165 | 222,525 | [overview.jpg](overview.jpg) |
+| road-2-4591 | 180 | 224,103 | [road-2-4591.jpg](road-2-4591.jpg) |
+| street-forward | 189 | 224,547 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 172 | 220,837 | [street-back.jpg](street-back.jpg) |
+| street-left | 165 | 262,473 | [street-left.jpg](street-left.jpg) |
+| street-right | 59 | 191,245 | [street-right.jpg](street-right.jpg) |

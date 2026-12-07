@@ -1,6 +1,6 @@
 # I14 — bay / port — survey
 
-Generated 2026-12-05T05:41:22.340Z · High · 1280×720
+Generated 2026-12-06T12:58:07.145Z · High · 1280×720
 
 ## Content
 
@@ -31,12 +31,12 @@ Generated 2026-12-05T05:41:22.340Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 235 | 288,155 | [top.jpg](top.jpg) |
-| clay | 233 | 287,403 | [clay.jpg](clay.jpg) |
-| plan | 235 | 288,155 | [plan.jpg](plan.jpg) |
-| overview | 439 | 547,463 | [overview.jpg](overview.jpg) |
-| road-3-3142 | 391 | 362,793 | [road-3-3142.jpg](road-3-3142.jpg) |
-| street-forward | 389 | 362,009 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 310 | 306,663 | [street-back.jpg](street-back.jpg) |
-| street-left | 213 | 232,509 | [street-left.jpg](street-left.jpg) |
-| street-right | 189 | 330,325 | [street-right.jpg](street-right.jpg) |
+| top | 235 | 288,433 | [top.jpg](top.jpg) |
+| clay | 233 | 287,681 | [clay.jpg](clay.jpg) |
+| plan | 235 | 288,433 | [plan.jpg](plan.jpg) |
+| overview | 439 | 547,741 | [overview.jpg](overview.jpg) |
+| road-3-3142 | 391 | 363,071 | [road-3-3142.jpg](road-3-3142.jpg) |
+| street-forward | 389 | 362,287 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 310 | 306,941 | [street-back.jpg](street-back.jpg) |
+| street-left | 213 | 232,787 | [street-left.jpg](street-left.jpg) |
+| street-right | 189 | 330,603 | [street-right.jpg](street-right.jpg) |

@@ -1,6 +1,6 @@
 # M02 — expressway / highway — survey
 
-Generated 2026-12-04T19:10:08.732Z · High · 1280×720
+Generated 2026-12-05T22:27:18.534Z · High · 1280×720
 
 ## Content
 
@@ -30,12 +30,12 @@ Generated 2026-12-04T19:10:08.732Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 183 | 227,274 | [top.jpg](top.jpg) |
-| clay | 181 | 226,522 | [clay.jpg](clay.jpg) |
-| plan | 183 | 227,274 | [plan.jpg](plan.jpg) |
-| overview | 168 | 226,856 | [overview.jpg](overview.jpg) |
-| road-2-4093 | 200 | 242,490 | [road-2-4093.jpg](road-2-4093.jpg) |
-| street-forward | 199 | 242,478 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 197 | 211,718 | [street-back.jpg](street-back.jpg) |
-| street-left | 460 | 583,564 | [street-left.jpg](street-left.jpg) |
-| street-right | 40 | 181,212 | [street-right.jpg](street-right.jpg) |
+| top | 183 | 227,521 | [top.jpg](top.jpg) |
+| clay | 181 | 226,769 | [clay.jpg](clay.jpg) |
+| plan | 183 | 227,521 | [plan.jpg](plan.jpg) |
+| overview | 168 | 227,103 | [overview.jpg](overview.jpg) |
+| road-2-4093 | 180 | 227,281 | [road-2-4093.jpg](road-2-4093.jpg) |
+| street-forward | 179 | 227,269 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 197 | 211,965 | [street-back.jpg](street-back.jpg) |
+| street-left | 148 | 258,945 | [street-left.jpg](street-left.jpg) |
+| street-right | 40 | 181,459 | [street-right.jpg](street-right.jpg) |

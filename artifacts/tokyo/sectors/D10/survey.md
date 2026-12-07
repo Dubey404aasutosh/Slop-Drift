@@ -1,6 +1,6 @@
 # D10 — minato / core — survey
 
-Generated 2026-12-03T17:10:58.875Z · High · 1280×720
+Generated 2026-12-05T20:50:05.714Z · High · 1280×720
 
 ## Content
 
@@ -32,13 +32,13 @@ Generated 2026-12-03T17:10:58.875Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 381 | 407,330 | [top.jpg](top.jpg) |
-| clay | 379 | 406,578 | [clay.jpg](clay.jpg) |
-| plan | 381 | 407,330 | [plan.jpg](plan.jpg) |
-| overview | 517 | 475,946 | [overview.jpg](overview.jpg) |
-| road-0-501 | 497 | 418,054 | [road-0-501.jpg](road-0-501.jpg) |
-| road-7-691 | 713 | 536,492 | [road-7-691.jpg](road-7-691.jpg) |
-| street-forward | 511 | 429,716 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 648 | 511,568 | [street-back.jpg](street-back.jpg) |
-| street-left | 305 | 344,524 | [street-left.jpg](street-left.jpg) |
-| street-right | 421 | 499,988 | [street-right.jpg](street-right.jpg) |
+| top | 381 | 407,557 | [top.jpg](top.jpg) |
+| clay | 379 | 406,805 | [clay.jpg](clay.jpg) |
+| plan | 381 | 407,557 | [plan.jpg](plan.jpg) |
+| overview | 516 | 476,353 | [overview.jpg](overview.jpg) |
+| road-0-501 | 410 | 360,195 | [road-0-501.jpg](road-0-501.jpg) |
+| road-7-691 | 713 | 536,739 | [road-7-691.jpg](road-7-691.jpg) |
+| street-forward | 420 | 367,789 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 648 | 511,815 | [street-back.jpg](street-back.jpg) |
+| street-left | 304 | 344,087 | [street-left.jpg](street-left.jpg) |
+| street-right | 309 | 382,235 | [street-right.jpg](street-right.jpg) |

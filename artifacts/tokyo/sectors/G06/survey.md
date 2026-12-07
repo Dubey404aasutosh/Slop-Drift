@@ -1,6 +1,6 @@
 # G06 — backdrop / backdrop — survey
 
-Generated 2026-12-04T16:24:31.460Z · High · 1280×720
+Generated 2026-12-05T21:46:17.839Z · High · 1280×720
 
 ## Content
 
@@ -25,7 +25,7 @@ Generated 2026-12-04T16:24:31.460Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 173 | 231,728 | [top.jpg](top.jpg) |
-| clay | 171 | 230,976 | [clay.jpg](clay.jpg) |
-| plan | 173 | 231,728 | [plan.jpg](plan.jpg) |
-| overview | 81 | 225,350 | [overview.jpg](overview.jpg) |
+| top | 173 | 231,975 | [top.jpg](top.jpg) |
+| clay | 171 | 231,223 | [clay.jpg](clay.jpg) |
+| plan | 173 | 231,975 | [plan.jpg](plan.jpg) |
+| overview | 81 | 225,597 | [overview.jpg](overview.jpg) |

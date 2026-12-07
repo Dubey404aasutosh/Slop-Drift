@@ -1,6 +1,6 @@
 # G10 — akihabara / core — survey
 
-Generated 2026-12-03T17:20:03.747Z · High · 1280×720
+Generated 2026-12-05T21:07:02.798Z · High · 1280×720
 
 ## Content
 
@@ -34,14 +34,14 @@ Generated 2026-12-03T17:20:03.747Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 530 | 450,616 | [top.jpg](top.jpg) |
-| clay | 528 | 449,864 | [clay.jpg](clay.jpg) |
-| plan | 530 | 450,616 | [plan.jpg](plan.jpg) |
-| overview | 657 | 514,974 | [overview.jpg](overview.jpg) |
-| road-0-1910 | 416 | 425,918 | [road-0-1910.jpg](road-0-1910.jpg) |
-| road-8-163 | 558 | 485,238 | [road-8-163.jpg](road-8-163.jpg) |
-| landmark-0-1730 | 554 | 521,490 | [landmark-0-1730.jpg](landmark-0-1730.jpg) |
-| street-forward | 561 | 484,554 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 470 | 456,556 | [street-back.jpg](street-back.jpg) |
-| street-left | 594 | 561,812 | [street-left.jpg](street-left.jpg) |
-| street-right | 311 | 359,162 | [street-right.jpg](street-right.jpg) |
+| top | 530 | 450,863 | [top.jpg](top.jpg) |
+| clay | 528 | 450,111 | [clay.jpg](clay.jpg) |
+| plan | 530 | 450,863 | [plan.jpg](plan.jpg) |
+| overview | 657 | 515,221 | [overview.jpg](overview.jpg) |
+| road-0-1910 | 384 | 405,311 | [road-0-1910.jpg](road-0-1910.jpg) |
+| road-8-163 | 466 | 420,901 | [road-8-163.jpg](road-8-163.jpg) |
+| landmark-0-1730 | 504 | 483,125 | [landmark-0-1730.jpg](landmark-0-1730.jpg) |
+| street-forward | 465 | 416,837 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 437 | 439,915 | [street-back.jpg](street-back.jpg) |
+| street-left | 582 | 556,449 | [street-left.jpg](street-left.jpg) |
+| street-right | 310 | 358,433 | [street-right.jpg](street-right.jpg) |

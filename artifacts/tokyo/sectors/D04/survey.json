@@ -5,7 +5,7 @@
     1280,
     720
   ],
-  "generated": "2026-12-04T16:02:42.424Z",
+  "generated": "2026-12-05T21:33:22.620Z",
   "record": {
     "index": 45,
     "id": "D04",
@@ -111,8 +111,8 @@
     "drift": 0
   },
   "placement": {
-    "registered": 1164,
-    "registeredPhysical": 1164,
+    "registered": 1156,
+    "registeredPhysical": 1156,
     "registeredCollidable": 214,
     "physicalCount": 9036,
     "solidCount": 9036,
@@ -251,27 +251,27 @@
       "triangles": 8400,
       "sharedTiles": 5,
       "materials": {
-        "city:19dbcee6:PlaneGeometry": {
+        "city:7111d542:PlaneGeometry": {
           "meshes": 6,
           "triangles": 3408,
           "instances": 1704
         },
-        "city:19dbcee6:BoxGeometry": {
+        "city:7111d542:BoxGeometry": {
           "meshes": 4,
           "triangles": 2364,
           "instances": 197
         },
-        "city:7e70b2aa:BoxGeometry": {
+        "city:e828fc5c:BoxGeometry": {
           "meshes": 4,
           "triangles": 2436,
           "instances": 203
         },
-        "city:321c3c68:BoxGeometry": {
+        "city:c84a580e:BoxGeometry": {
           "meshes": 4,
           "triangles": 132,
           "instances": 11
         },
-        "city:b8711634:BoxGeometry": {
+        "city:5aa8979c:BoxGeometry": {
           "meshes": 4,
           "triangles": 60,
           "instances": 5
@@ -336,61 +336,61 @@
       "name": "top",
       "file": "top.jpg",
       "calls": 99,
-      "triangles": 219494
+      "triangles": 219741
     },
     {
       "name": "clay",
       "file": "clay.jpg",
       "calls": 97,
-      "triangles": 218742
+      "triangles": 218989
     },
     {
       "name": "plan",
       "file": "plan.jpg",
       "calls": 99,
-      "triangles": 219494
+      "triangles": 219741
     },
     {
       "name": "overview",
       "file": "overview.jpg",
       "calls": 65,
-      "triangles": 199616
+      "triangles": 199863
     },
     {
       "name": "road-2-7298",
       "file": "road-2-7298.jpg",
-      "calls": 248,
-      "triangles": 358438
+      "calls": 161,
+      "triangles": 270009
     },
     {
       "name": "landmark-2-7400",
       "file": "landmark-2-7400.jpg",
-      "calls": 352,
-      "triangles": 464020
+      "calls": 184,
+      "triangles": 302351
     },
     {
       "name": "street-forward",
       "file": "street-forward.jpg",
-      "calls": 231,
-      "triangles": 341266
+      "calls": 156,
+      "triangles": 264493
     },
     {
       "name": "street-back",
       "file": "street-back.jpg",
-      "calls": 104,
-      "triangles": 227080
+      "calls": 91,
+      "triangles": 218045
     },
     {
       "name": "street-left",
       "file": "street-left.jpg",
-      "calls": 307,
-      "triangles": 466976
+      "calls": 119,
+      "triangles": 273395
     },
     {
       "name": "street-right",
       "file": "street-right.jpg",
       "calls": 32,
-      "triangles": 184548
+      "triangles": 184795
     }
   ]
 }

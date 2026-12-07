@@ -1,6 +1,6 @@
 # K15 — link / link — survey
 
-Generated 2026-12-04T23:49:38.608Z · High · 1280×720
+Generated 2026-12-05T22:07:20.175Z · High · 1280×720
 
 ## Content
 
@@ -30,12 +30,12 @@ Generated 2026-12-04T23:49:38.608Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 272 | 297,120 | [top.jpg](top.jpg) |
-| clay | 270 | 296,368 | [clay.jpg](clay.jpg) |
-| plan | 272 | 297,120 | [plan.jpg](plan.jpg) |
-| overview | 588 | 622,954 | [overview.jpg](overview.jpg) |
-| road-10-240 | 330 | 306,494 | [road-10-240.jpg](road-10-240.jpg) |
-| street-forward | 323 | 303,818 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 135 | 228,728 | [street-back.jpg](street-back.jpg) |
-| street-left | 110 | 211,388 | [street-left.jpg](street-left.jpg) |
-| street-right | 371 | 389,106 | [street-right.jpg](street-right.jpg) |
+| top | 272 | 297,367 | [top.jpg](top.jpg) |
+| clay | 270 | 296,615 | [clay.jpg](clay.jpg) |
+| plan | 272 | 297,367 | [plan.jpg](plan.jpg) |
+| overview | 588 | 623,201 | [overview.jpg](overview.jpg) |
+| road-10-240 | 330 | 306,741 | [road-10-240.jpg](road-10-240.jpg) |
+| street-forward | 323 | 304,065 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 135 | 228,975 | [street-back.jpg](street-back.jpg) |
+| street-left | 110 | 211,635 | [street-left.jpg](street-left.jpg) |
+| street-right | 371 | 389,353 | [street-right.jpg](street-right.jpg) |

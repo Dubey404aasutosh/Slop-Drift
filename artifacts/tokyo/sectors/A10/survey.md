@@ -1,13 +1,13 @@
 # A10 — shibuya / core — survey
 
-Generated 2026-12-04T23:12:12.546Z · High · 1280×720
+Generated 2026-12-05T21:59:31.110Z · High · 1280×720
 
 ## Content
 
 - Instances (exact): **3795**
 - Solids (exact): **192** (9 crossing)
 - Glow sources: **80** · parking slots: **9**
-- City tiles touching: **11** (6 shared) → **170** instanced meshes, **90,788** triangles
+- City tiles touching: **11** (6 shared) → **172** instanced meshes, **91,088** triangles
 - Road meshes intersecting: **444** → **433,302** triangles
 
 ## Landmark placement
@@ -36,13 +36,13 @@ Generated 2026-12-04T23:12:12.546Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 300 | 345,600 | [top.jpg](top.jpg) |
-| clay | 298 | 344,848 | [clay.jpg](clay.jpg) |
-| plan | 300 | 345,600 | [plan.jpg](plan.jpg) |
-| overview | 212 | 296,052 | [overview.jpg](overview.jpg) |
-| road-6-6608 | 66 | 216,376 | [road-6-6608.jpg](road-6-6608.jpg) |
-| road-1-1212 | 307 | 349,824 | [road-1-1212.jpg](road-1-1212.jpg) |
-| street-forward | 59 | 211,744 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 451 | 446,066 | [street-back.jpg](street-back.jpg) |
-| street-left | 39 | 199,548 | [street-left.jpg](street-left.jpg) |
-| street-right | 561 | 510,198 | [street-right.jpg](street-right.jpg) |
+| top | 301 | 346,099 | [top.jpg](top.jpg) |
+| clay | 299 | 345,347 | [clay.jpg](clay.jpg) |
+| plan | 301 | 346,099 | [plan.jpg](plan.jpg) |
+| overview | 212 | 296,463 | [overview.jpg](overview.jpg) |
+| road-6-6608 | 66 | 216,623 | [road-6-6608.jpg](road-6-6608.jpg) |
+| road-1-1212 | 308 | 350,553 | [road-1-1212.jpg](road-1-1212.jpg) |
+| street-forward | 59 | 211,991 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 452 | 446,795 | [street-back.jpg](street-back.jpg) |
+| street-left | 39 | 199,795 | [street-left.jpg](street-left.jpg) |
+| street-right | 561 | 510,445 | [street-right.jpg](street-right.jpg) |

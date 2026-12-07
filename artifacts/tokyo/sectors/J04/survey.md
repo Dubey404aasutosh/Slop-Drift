@@ -1,6 +1,6 @@
 # J04 — backdrop / backdrop — survey
 
-Generated 2026-12-04T17:38:11.138Z · High · 1280×720
+Generated 2026-12-05T21:51:37.368Z · High · 1280×720
 
 ## Content
 
@@ -25,7 +25,7 @@ Generated 2026-12-04T17:38:11.138Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 65 | 199,810 | [top.jpg](top.jpg) |
-| clay | 63 | 199,058 | [clay.jpg](clay.jpg) |
-| plan | 65 | 199,810 | [plan.jpg](plan.jpg) |
-| overview | 77 | 213,248 | [overview.jpg](overview.jpg) |
+| top | 65 | 200,057 | [top.jpg](top.jpg) |
+| clay | 63 | 199,305 | [clay.jpg](clay.jpg) |
+| plan | 65 | 200,057 | [plan.jpg](plan.jpg) |
+| overview | 77 | 213,495 | [overview.jpg](overview.jpg) |

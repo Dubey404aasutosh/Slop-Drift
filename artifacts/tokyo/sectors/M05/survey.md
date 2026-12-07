@@ -1,6 +1,6 @@
 # M05 — expressway / highway — survey
 
-Generated 2026-12-04T19:17:29.238Z · High · 1280×720
+Generated 2026-12-06T12:55:05.155Z · High · 1280×720
 
 ## Content
 
@@ -30,12 +30,12 @@ Generated 2026-12-04T19:17:29.238Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 162 | 225,354 | [top.jpg](top.jpg) |
-| clay | 160 | 224,602 | [clay.jpg](clay.jpg) |
-| plan | 162 | 225,354 | [plan.jpg](plan.jpg) |
-| overview | 226 | 271,354 | [overview.jpg](overview.jpg) |
-| road-2-2985 | 200 | 225,824 | [road-2-2985.jpg](road-2-2985.jpg) |
-| street-forward | 195 | 225,650 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 357 | 378,722 | [street-back.jpg](street-back.jpg) |
-| street-left | 262 | 417,246 | [street-left.jpg](street-left.jpg) |
-| street-right | 56 | 188,912 | [street-right.jpg](street-right.jpg) |
+| top | 162 | 225,601 | [top.jpg](top.jpg) |
+| clay | 160 | 224,849 | [clay.jpg](clay.jpg) |
+| plan | 162 | 225,601 | [plan.jpg](plan.jpg) |
+| overview | 226 | 271,601 | [overview.jpg](overview.jpg) |
+| road-2-2985 | 200 | 226,071 | [road-2-2985.jpg](road-2-2985.jpg) |
+| street-forward | 195 | 225,897 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 213 | 242,457 | [street-back.jpg](street-back.jpg) |
+| street-left | 125 | 262,665 | [street-left.jpg](street-left.jpg) |
+| street-right | 57 | 189,161 | [street-right.jpg](street-right.jpg) |

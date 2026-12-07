@@ -1,6 +1,6 @@
 # I04 — link / link — survey
 
-Generated 2026-12-04T16:22:58.852Z · High · 1280×720
+Generated 2026-12-05T21:43:32.442Z · High · 1280×720
 
 ## Content
 
@@ -30,11 +30,11 @@ Generated 2026-12-04T16:22:58.852Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 163 | 222,950 | [top.jpg](top.jpg) |
-| clay | 161 | 222,198 | [clay.jpg](clay.jpg) |
-| plan | 163 | 222,950 | [plan.jpg](plan.jpg) |
-| overview | 210 | 234,046 | [overview.jpg](overview.jpg) |
-| street-forward | 238 | 237,090 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 523 | 580,366 | [street-back.jpg](street-back.jpg) |
-| street-left | 93 | 217,320 | [street-left.jpg](street-left.jpg) |
-| street-right | 104 | 231,362 | [street-right.jpg](street-right.jpg) |
+| top | 163 | 223,197 | [top.jpg](top.jpg) |
+| clay | 161 | 222,445 | [clay.jpg](clay.jpg) |
+| plan | 163 | 223,197 | [plan.jpg](plan.jpg) |
+| overview | 210 | 234,293 | [overview.jpg](overview.jpg) |
+| street-forward | 238 | 237,337 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 291 | 344,979 | [street-back.jpg](street-back.jpg) |
+| street-left | 93 | 217,567 | [street-left.jpg](street-left.jpg) |
+| street-right | 104 | 231,609 | [street-right.jpg](street-right.jpg) |

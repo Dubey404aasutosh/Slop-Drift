@@ -5,7 +5,7 @@
     1280,
     720
   ],
-  "generated": "2026-12-04T16:07:59.057Z",
+  "generated": "2026-12-05T21:35:36.583Z",
   "record": {
     "index": 60,
     "id": "E05",
@@ -63,8 +63,8 @@
     "drift": 0
   },
   "placement": {
-    "registered": 1164,
-    "registeredPhysical": 1164,
+    "registered": 1156,
+    "registeredPhysical": 1156,
     "registeredCollidable": 214,
     "physicalCount": 9036,
     "solidCount": 9036,
@@ -203,27 +203,27 @@
       "triangles": 4986,
       "sharedTiles": 3,
       "materials": {
-        "city:8e2be409:PlaneGeometry": {
+        "city:a270c92a:PlaneGeometry": {
           "meshes": 4,
           "triangles": 1986,
           "instances": 993
         },
-        "city:8e2be409:BoxGeometry": {
+        "city:a270c92a:BoxGeometry": {
           "meshes": 2,
           "triangles": 1428,
           "instances": 119
         },
-        "city:9635b611:BoxGeometry": {
+        "city:5c03bb6b:BoxGeometry": {
           "meshes": 2,
           "triangles": 1464,
           "instances": 122
         },
-        "city:d0fdaa9c:BoxGeometry": {
+        "city:70cd6865:BoxGeometry": {
           "meshes": 2,
           "triangles": 72,
           "instances": 6
         },
-        "city:7df6dd15:BoxGeometry": {
+        "city:aa83e25d:BoxGeometry": {
           "meshes": 2,
           "triangles": 36,
           "instances": 3
@@ -259,25 +259,25 @@
       "name": "top",
       "file": "top.jpg",
       "calls": 95,
-      "triangles": 215724
+      "triangles": 215971
     },
     {
       "name": "clay",
       "file": "clay.jpg",
       "calls": 93,
-      "triangles": 214972
+      "triangles": 215219
     },
     {
       "name": "plan",
       "file": "plan.jpg",
       "calls": 95,
-      "triangles": 215724
+      "triangles": 215971
     },
     {
       "name": "overview",
       "file": "overview.jpg",
       "calls": 60,
-      "triangles": 195048
+      "triangles": 195295
     }
   ]
 }

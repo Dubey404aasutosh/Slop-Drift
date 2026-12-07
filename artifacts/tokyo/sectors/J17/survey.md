@@ -1,6 +1,6 @@
 # J17 — tour / tour — survey
 
-Generated 2026-12-04T23:53:29.780Z · High · 1280×720
+Generated 2026-12-05T22:09:10.430Z · High · 1280×720
 
 ## Content
 
@@ -30,12 +30,12 @@ Generated 2026-12-04T23:53:29.780Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 223 | 237,958 | [top.jpg](top.jpg) |
-| clay | 221 | 237,206 | [clay.jpg](clay.jpg) |
-| plan | 223 | 237,958 | [plan.jpg](plan.jpg) |
-| overview | 517 | 531,750 | [overview.jpg](overview.jpg) |
-| road-6-1618 | 158 | 209,656 | [road-6-1618.jpg](road-6-1618.jpg) |
-| street-forward | 154 | 209,568 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 216 | 265,182 | [street-back.jpg](street-back.jpg) |
-| street-left | 49 | 190,786 | [street-left.jpg](street-left.jpg) |
-| street-right | 382 | 357,076 | [street-right.jpg](street-right.jpg) |
+| top | 223 | 238,205 | [top.jpg](top.jpg) |
+| clay | 221 | 237,453 | [clay.jpg](clay.jpg) |
+| plan | 223 | 238,205 | [plan.jpg](plan.jpg) |
+| overview | 516 | 531,995 | [overview.jpg](overview.jpg) |
+| road-6-1618 | 158 | 209,903 | [road-6-1618.jpg](road-6-1618.jpg) |
+| street-forward | 154 | 209,815 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 216 | 265,429 | [street-back.jpg](street-back.jpg) |
+| street-left | 49 | 191,033 | [street-left.jpg](street-left.jpg) |
+| street-right | 382 | 357,323 | [street-right.jpg](street-right.jpg) |

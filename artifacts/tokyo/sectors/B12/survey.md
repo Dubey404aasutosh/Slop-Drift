@@ -1,6 +1,6 @@
 # B12 — shibuya / core — survey
 
-Generated 2026-12-04T23:17:19.857Z · High · 1280×720
+Generated 2026-12-05T22:01:23.378Z · High · 1280×720
 
 ## Content
 
@@ -36,15 +36,15 @@ Junctions within 45 m: **1**
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 420 | 491,302 | [top.jpg](top.jpg) |
-| clay | 418 | 490,550 | [clay.jpg](clay.jpg) |
-| plan | 420 | 491,302 | [plan.jpg](plan.jpg) |
-| overview | 395 | 438,862 | [overview.jpg](overview.jpg) |
-| road-1-1927 | 358 | 372,864 | [road-1-1927.jpg](road-1-1927.jpg) |
-| road-6-5971 | 616 | 546,384 | [road-6-5971.jpg](road-6-5971.jpg) |
-| landmark-1-1800 | 428 | 450,480 | [landmark-1-1800.jpg](landmark-1-1800.jpg) |
-| street-forward | 342 | 370,050 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 602 | 540,532 | [street-back.jpg](street-back.jpg) |
-| street-left | 521 | 553,620 | [street-left.jpg](street-left.jpg) |
-| street-right | 108 | 273,014 | [street-right.jpg](street-right.jpg) |
-| stop-lantern-alley | 421 | 426,498 | [stop-lantern-alley.jpg](stop-lantern-alley.jpg) |
+| top | 420 | 491,743 | [top.jpg](top.jpg) |
+| clay | 418 | 490,991 | [clay.jpg](clay.jpg) |
+| plan | 420 | 491,743 | [plan.jpg](plan.jpg) |
+| overview | 394 | 439,291 | [overview.jpg](overview.jpg) |
+| road-1-1927 | 358 | 373,111 | [road-1-1927.jpg](road-1-1927.jpg) |
+| road-6-5971 | 617 | 547,113 | [road-6-5971.jpg](road-6-5971.jpg) |
+| landmark-1-1800 | 428 | 450,921 | [landmark-1-1800.jpg](landmark-1-1800.jpg) |
+| street-forward | 342 | 370,297 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 603 | 541,261 | [street-back.jpg](street-back.jpg) |
+| street-left | 521 | 553,867 | [street-left.jpg](street-left.jpg) |
+| street-right | 108 | 273,689 | [street-right.jpg](street-right.jpg) |
+| stop-lantern-alley | 421 | 426,939 | [stop-lantern-alley.jpg](stop-lantern-alley.jpg) |

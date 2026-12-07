@@ -1,6 +1,6 @@
 # L12 — backdrop / backdrop — survey
 
-Generated 2026-12-05T00:43:47.083Z · High · 1280×720
+Generated 2026-12-05T22:04:41.224Z · High · 1280×720
 
 ## Content
 
@@ -25,7 +25,7 @@ Generated 2026-12-05T00:43:47.083Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 80 | 211,913 | [top.jpg](top.jpg) |
-| clay | 78 | 211,161 | [clay.jpg](clay.jpg) |
-| plan | 80 | 211,913 | [plan.jpg](plan.jpg) |
-| overview | 299 | 482,927 | [overview.jpg](overview.jpg) |
+| top | 80 | 212,191 | [top.jpg](top.jpg) |
+| clay | 78 | 211,439 | [clay.jpg](clay.jpg) |
+| plan | 80 | 212,191 | [plan.jpg](plan.jpg) |
+| overview | 299 | 483,205 | [overview.jpg](overview.jpg) |

@@ -1,6 +1,6 @@
 # M03 — expressway / highway — survey
 
-Generated 2026-12-04T19:12:38.793Z · High · 1280×720
+Generated 2026-12-06T12:53:34.660Z · High · 1280×720
 
 ## Content
 
@@ -30,12 +30,12 @@ Generated 2026-12-04T19:12:38.793Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 208 | 238,726 | [top.jpg](top.jpg) |
-| clay | 206 | 237,974 | [clay.jpg](clay.jpg) |
-| plan | 208 | 238,726 | [plan.jpg](plan.jpg) |
-| overview | 221 | 250,792 | [overview.jpg](overview.jpg) |
-| road-2-3905 | 231 | 251,802 | [road-2-3905.jpg](road-2-3905.jpg) |
-| street-forward | 217 | 247,742 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 142 | 204,624 | [street-back.jpg](street-back.jpg) |
-| street-left | 509 | 601,752 | [street-left.jpg](street-left.jpg) |
-| street-right | 45 | 180,834 | [street-right.jpg](street-right.jpg) |
+| top | 208 | 238,973 | [top.jpg](top.jpg) |
+| clay | 206 | 238,221 | [clay.jpg](clay.jpg) |
+| plan | 208 | 238,973 | [plan.jpg](plan.jpg) |
+| overview | 221 | 251,039 | [overview.jpg](overview.jpg) |
+| road-2-3905 | 207 | 233,003 | [road-2-3905.jpg](road-2-3905.jpg) |
+| street-forward | 193 | 228,943 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 142 | 204,871 | [street-back.jpg](street-back.jpg) |
+| street-left | 197 | 277,451 | [street-left.jpg](street-left.jpg) |
+| street-right | 45 | 181,081 | [street-right.jpg](street-right.jpg) |

@@ -1,6 +1,6 @@
 # E02 — expressway / highway — survey
 
-Generated 2026-12-04T15:55:10.799Z · High · 1280×720
+Generated 2026-12-05T21:30:06.061Z · High · 1280×720
 
 ## Content
 
@@ -30,12 +30,12 @@ Generated 2026-12-04T15:55:10.799Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 94 | 216,516 | [top.jpg](top.jpg) |
-| clay | 92 | 215,764 | [clay.jpg](clay.jpg) |
-| plan | 94 | 216,516 | [plan.jpg](plan.jpg) |
-| overview | 50 | 193,598 | [overview.jpg](overview.jpg) |
-| road-2-6625 | 269 | 376,068 | [road-2-6625.jpg](road-2-6625.jpg) |
-| street-forward | 269 | 376,068 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 102 | 214,118 | [street-back.jpg](street-back.jpg) |
-| street-left | 263 | 420,500 | [street-left.jpg](street-left.jpg) |
-| street-right | 31 | 181,762 | [street-right.jpg](street-right.jpg) |
+| top | 94 | 216,763 | [top.jpg](top.jpg) |
+| clay | 92 | 216,011 | [clay.jpg](clay.jpg) |
+| plan | 94 | 216,763 | [plan.jpg](plan.jpg) |
+| overview | 50 | 193,845 | [overview.jpg](overview.jpg) |
+| road-2-6625 | 147 | 253,513 | [road-2-6625.jpg](road-2-6625.jpg) |
+| street-forward | 147 | 253,513 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 101 | 214,735 | [street-back.jpg](street-back.jpg) |
+| street-left | 79 | 223,313 | [street-left.jpg](street-left.jpg) |
+| street-right | 31 | 182,009 | [street-right.jpg](street-right.jpg) |

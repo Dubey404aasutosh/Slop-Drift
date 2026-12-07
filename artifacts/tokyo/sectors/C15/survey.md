@@ -1,6 +1,6 @@
 # C15 — backdrop / backdrop — survey
 
-Generated 2026-12-05T04:59:08.493Z · High · 1280×720
+Generated 2026-12-05T22:22:17.403Z · High · 1280×720
 
 ## Content
 
@@ -25,7 +25,7 @@ Generated 2026-12-05T04:59:08.493Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 189 | 272,405 | [top.jpg](top.jpg) |
-| clay | 187 | 271,653 | [clay.jpg](clay.jpg) |
-| plan | 189 | 272,405 | [plan.jpg](plan.jpg) |
-| overview | 228 | 301,001 | [overview.jpg](overview.jpg) |
+| top | 189 | 272,683 | [top.jpg](top.jpg) |
+| clay | 187 | 271,931 | [clay.jpg](clay.jpg) |
+| plan | 189 | 272,683 | [plan.jpg](plan.jpg) |
+| overview | 228 | 301,279 | [overview.jpg](overview.jpg) |

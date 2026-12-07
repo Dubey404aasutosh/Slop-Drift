@@ -1,6 +1,6 @@
 # D15 — tour / tour — survey
 
-Generated 2026-12-05T05:01:29.140Z · High · 1280×720
+Generated 2026-12-05T22:22:38.725Z · High · 1280×720
 
 ## Content
 
@@ -26,12 +26,12 @@ Generated 2026-12-05T05:01:29.140Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 242 | 297,665 | [top.jpg](top.jpg) |
-| clay | 240 | 296,913 | [clay.jpg](clay.jpg) |
-| plan | 242 | 297,665 | [plan.jpg](plan.jpg) |
-| overview | 286 | 349,659 | [overview.jpg](overview.jpg) |
-| road-6-4448 | 207 | 264,483 | [road-6-4448.jpg](road-6-4448.jpg) |
-| street-forward | 234 | 274,629 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 276 | 345,491 | [street-back.jpg](street-back.jpg) |
-| street-left | 54 | 201,781 | [street-left.jpg](street-left.jpg) |
-| street-right | 295 | 397,787 | [street-right.jpg](street-right.jpg) |
+| top | 242 | 297,943 | [top.jpg](top.jpg) |
+| clay | 240 | 297,191 | [clay.jpg](clay.jpg) |
+| plan | 242 | 297,943 | [plan.jpg](plan.jpg) |
+| overview | 286 | 349,937 | [overview.jpg](overview.jpg) |
+| road-6-4448 | 207 | 264,761 | [road-6-4448.jpg](road-6-4448.jpg) |
+| street-forward | 234 | 274,907 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 276 | 345,769 | [street-back.jpg](street-back.jpg) |
+| street-left | 54 | 202,059 | [street-left.jpg](street-left.jpg) |
+| street-right | 295 | 398,065 | [street-right.jpg](street-right.jpg) |

@@ -1,6 +1,6 @@
 # M07 — expressway / highway — survey
 
-Generated 2026-12-05T00:19:20.617Z · High · 1280×720
+Generated 2026-12-05T22:10:16.289Z · High · 1280×720
 
 ## Content
 
@@ -30,12 +30,12 @@ Generated 2026-12-05T00:19:20.617Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 146 | 223,263 | [top.jpg](top.jpg) |
-| clay | 144 | 222,511 | [clay.jpg](clay.jpg) |
-| plan | 146 | 223,263 | [plan.jpg](plan.jpg) |
-| overview | 292 | 320,699 | [overview.jpg](overview.jpg) |
-| road-2-2460 | 182 | 218,983 | [road-2-2460.jpg](road-2-2460.jpg) |
-| street-forward | 168 | 209,363 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 346 | 335,037 | [street-back.jpg](street-back.jpg) |
-| street-left | 115 | 229,643 | [street-left.jpg](street-left.jpg) |
-| street-right | 60 | 194,143 | [street-right.jpg](street-right.jpg) |
+| top | 146 | 223,541 | [top.jpg](top.jpg) |
+| clay | 144 | 222,789 | [clay.jpg](clay.jpg) |
+| plan | 146 | 223,541 | [plan.jpg](plan.jpg) |
+| overview | 292 | 320,977 | [overview.jpg](overview.jpg) |
+| road-2-2460 | 182 | 219,261 | [road-2-2460.jpg](road-2-2460.jpg) |
+| street-forward | 168 | 209,641 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 346 | 335,315 | [street-back.jpg](street-back.jpg) |
+| street-left | 115 | 229,921 | [street-left.jpg](street-left.jpg) |
+| street-right | 60 | 194,421 | [street-right.jpg](street-right.jpg) |

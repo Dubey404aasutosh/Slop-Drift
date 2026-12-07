@@ -1,6 +1,6 @@
 # H07 — tour / tour — survey
 
-Generated 2026-12-03T17:22:19.201Z · High · 1280×720
+Generated 2026-12-05T21:13:23.380Z · High · 1280×720
 
 ## Content
 
@@ -32,13 +32,13 @@ Generated 2026-12-03T17:22:19.201Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 266 | 272,730 | [top.jpg](top.jpg) |
-| clay | 264 | 271,978 | [clay.jpg](clay.jpg) |
-| plan | 266 | 272,730 | [plan.jpg](plan.jpg) |
-| overview | 283 | 292,470 | [overview.jpg](overview.jpg) |
-| road-8-1142 | 226 | 269,954 | [road-8-1142.jpg](road-8-1142.jpg) |
-| road-6-9695 | 294 | 301,294 | [road-6-9695.jpg](road-6-9695.jpg) |
-| street-forward | 249 | 270,694 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 531 | 496,158 | [street-back.jpg](street-back.jpg) |
-| street-left | 223 | 296,942 | [street-left.jpg](street-left.jpg) |
-| street-right | 284 | 298,252 | [street-right.jpg](street-right.jpg) |
+| top | 266 | 272,977 | [top.jpg](top.jpg) |
+| clay | 264 | 272,225 | [clay.jpg](clay.jpg) |
+| plan | 266 | 272,977 | [plan.jpg](plan.jpg) |
+| overview | 283 | 292,717 | [overview.jpg](overview.jpg) |
+| road-8-1142 | 202 | 253,261 | [road-8-1142.jpg](road-8-1142.jpg) |
+| road-6-9695 | 278 | 290,241 | [road-6-9695.jpg](road-6-9695.jpg) |
+| street-forward | 229 | 257,845 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 402 | 389,183 | [street-back.jpg](street-back.jpg) |
+| street-left | 204 | 276,185 | [street-left.jpg](street-left.jpg) |
+| street-right | 276 | 292,511 | [street-right.jpg](street-right.jpg) |

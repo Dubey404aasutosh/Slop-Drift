@@ -1,6 +1,6 @@
 # E05 — backdrop / backdrop — survey
 
-Generated 2026-12-04T16:07:59.057Z · High · 1280×720
+Generated 2026-12-05T21:35:36.583Z · High · 1280×720
 
 ## Content
 
@@ -25,7 +25,7 @@ Generated 2026-12-04T16:07:59.057Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 95 | 215,724 | [top.jpg](top.jpg) |
-| clay | 93 | 214,972 | [clay.jpg](clay.jpg) |
-| plan | 95 | 215,724 | [plan.jpg](plan.jpg) |
-| overview | 60 | 195,048 | [overview.jpg](overview.jpg) |
+| top | 95 | 215,971 | [top.jpg](top.jpg) |
+| clay | 93 | 215,219 | [clay.jpg](clay.jpg) |
+| plan | 95 | 215,971 | [plan.jpg](plan.jpg) |
+| overview | 60 | 195,295 | [overview.jpg](overview.jpg) |

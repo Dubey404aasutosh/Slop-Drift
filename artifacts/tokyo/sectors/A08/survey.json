@@ -5,7 +5,7 @@
     1280,
     720
   ],
-  "generated": "2026-12-04T23:04:51.577Z",
+  "generated": "2026-12-05T21:56:57.766Z",
   "record": {
     "index": 98,
     "id": "A08",
@@ -81,8 +81,8 @@
     "drift": 0
   },
   "placement": {
-    "registered": 1164,
-    "registeredPhysical": 1164,
+    "registered": 1156,
+    "registeredPhysical": 1156,
     "registeredCollidable": 214,
     "physicalCount": 9036,
     "solidCount": 9036,
@@ -221,27 +221,27 @@
       "triangles": 3584,
       "sharedTiles": 3,
       "materials": {
-        "city:43d8f41e:PlaneGeometry": {
+        "city:cab2a683:PlaneGeometry": {
           "meshes": 3,
           "triangles": 1496,
           "instances": 748
         },
-        "city:43d8f41e:BoxGeometry": {
+        "city:cab2a683:BoxGeometry": {
           "meshes": 2,
           "triangles": 996,
           "instances": 83
         },
-        "city:4aef6c98:BoxGeometry": {
+        "city:839fe760:BoxGeometry": {
           "meshes": 2,
           "triangles": 1020,
           "instances": 85
         },
-        "city:89ac9605:BoxGeometry": {
+        "city:72ce2a93:BoxGeometry": {
           "meshes": 1,
           "triangles": 48,
           "instances": 4
         },
-        "city:e41994d3:BoxGeometry": {
+        "city:5669a30b:BoxGeometry": {
           "meshes": 1,
           "triangles": 24,
           "instances": 2
@@ -306,49 +306,49 @@
       "name": "top",
       "file": "top.jpg",
       "calls": 88,
-      "triangles": 213246
+      "triangles": 213493
     },
     {
       "name": "clay",
       "file": "clay.jpg",
       "calls": 86,
-      "triangles": 212494
+      "triangles": 212741
     },
     {
       "name": "plan",
       "file": "plan.jpg",
       "calls": 88,
-      "triangles": 213246
+      "triangles": 213493
     },
     {
       "name": "overview",
       "file": "overview.jpg",
       "calls": 39,
-      "triangles": 191160
+      "triangles": 191407
     },
     {
       "name": "street-forward",
       "file": "street-forward.jpg",
-      "calls": 96,
-      "triangles": 232576
+      "calls": 98,
+      "triangles": 233219
     },
     {
       "name": "street-back",
       "file": "street-back.jpg",
       "calls": 193,
-      "triangles": 281484
+      "triangles": 281731
     },
     {
       "name": "street-left",
       "file": "street-left.jpg",
       "calls": 39,
-      "triangles": 189408
+      "triangles": 189655
     },
     {
       "name": "street-right",
       "file": "street-right.jpg",
       "calls": 366,
-      "triangles": 404172
+      "triangles": 404479
     }
   ]
 }

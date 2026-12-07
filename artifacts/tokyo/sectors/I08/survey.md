@@ -1,6 +1,6 @@
 # I08 — expressway / highway — survey
 
-Generated 2026-12-03T17:26:42.374Z · High · 1280×720
+Generated 2026-12-05T21:19:22.199Z · High · 1280×720
 
 ## Content
 
@@ -30,12 +30,12 @@ Generated 2026-12-03T17:26:42.374Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 368 | 322,976 | [top.jpg](top.jpg) |
-| clay | 366 | 322,224 | [clay.jpg](clay.jpg) |
-| plan | 368 | 322,976 | [plan.jpg](plan.jpg) |
-| overview | 409 | 381,184 | [overview.jpg](overview.jpg) |
-| road-2-1224 | 292 | 303,396 | [road-2-1224.jpg](road-2-1224.jpg) |
-| street-forward | 308 | 304,408 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 509 | 462,588 | [street-back.jpg](street-back.jpg) |
-| street-left | 331 | 320,310 | [street-left.jpg](street-left.jpg) |
-| street-right | 294 | 345,606 | [street-right.jpg](street-right.jpg) |
+| top | 368 | 323,223 | [top.jpg](top.jpg) |
+| clay | 366 | 322,471 | [clay.jpg](clay.jpg) |
+| plan | 368 | 323,223 | [plan.jpg](plan.jpg) |
+| overview | 409 | 381,431 | [overview.jpg](overview.jpg) |
+| road-2-1224 | 272 | 287,879 | [road-2-1224.jpg](road-2-1224.jpg) |
+| street-forward | 288 | 288,891 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 428 | 384,059 | [street-back.jpg](street-back.jpg) |
+| street-left | 287 | 286,435 | [street-left.jpg](street-left.jpg) |
+| street-right | 234 | 292,473 | [street-right.jpg](street-right.jpg) |

@@ -1,6 +1,6 @@
 # J14 — bay / port — survey
 
-Generated 2026-12-04T23:46:10.168Z · High · 1280×720
+Generated 2026-12-05T22:06:11.773Z · High · 1280×720
 
 ## Content
 
@@ -35,13 +35,13 @@ Junctions within 45 m: **1**
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 279 | 298,288 | [top.jpg](top.jpg) |
-| clay | 277 | 297,536 | [clay.jpg](clay.jpg) |
-| plan | 279 | 298,288 | [plan.jpg](plan.jpg) |
-| overview | 546 | 615,178 | [overview.jpg](overview.jpg) |
-| road-3-2798 | 223 | 298,438 | [road-3-2798.jpg](road-3-2798.jpg) |
-| road-6-532 | 303 | 291,594 | [road-6-532.jpg](road-6-532.jpg) |
-| street-forward | 204 | 292,190 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 178 | 255,674 | [street-back.jpg](street-back.jpg) |
-| street-left | 323 | 291,874 | [street-left.jpg](street-left.jpg) |
-| street-right | 230 | 343,974 | [street-right.jpg](street-right.jpg) |
+| top | 279 | 298,535 | [top.jpg](top.jpg) |
+| clay | 277 | 297,783 | [clay.jpg](clay.jpg) |
+| plan | 279 | 298,535 | [plan.jpg](plan.jpg) |
+| overview | 546 | 615,425 | [overview.jpg](overview.jpg) |
+| road-3-2798 | 223 | 298,685 | [road-3-2798.jpg](road-3-2798.jpg) |
+| road-6-532 | 303 | 291,841 | [road-6-532.jpg](road-6-532.jpg) |
+| street-forward | 204 | 292,437 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 178 | 255,921 | [street-back.jpg](street-back.jpg) |
+| street-left | 323 | 292,121 | [street-left.jpg](street-left.jpg) |
+| street-right | 229 | 344,219 | [street-right.jpg](street-right.jpg) |

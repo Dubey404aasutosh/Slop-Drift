@@ -1,6 +1,6 @@
 # N01 — backdrop / backdrop — survey
 
-Generated 2026-12-04T19:08:59.099Z · High · 1280×720
+Generated 2026-12-05T22:26:59.161Z · High · 1280×720
 
 ## Content
 
@@ -25,7 +25,7 @@ Generated 2026-12-04T19:08:59.099Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 58 | 195,946 | [top.jpg](top.jpg) |
-| clay | 56 | 195,194 | [clay.jpg](clay.jpg) |
-| plan | 58 | 195,946 | [plan.jpg](plan.jpg) |
-| overview | 31 | 186,304 | [overview.jpg](overview.jpg) |
+| top | 58 | 196,193 | [top.jpg](top.jpg) |
+| clay | 56 | 195,441 | [clay.jpg](clay.jpg) |
+| plan | 58 | 196,193 | [plan.jpg](plan.jpg) |
+| overview | 31 | 186,551 | [overview.jpg](overview.jpg) |

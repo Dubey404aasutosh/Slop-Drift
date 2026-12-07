@@ -1,6 +1,6 @@
 # H05 — link / link — survey
 
-Generated 2026-12-04T16:23:40.183Z · High · 1280×720
+Generated 2026-12-05T21:44:48.996Z · High · 1280×720
 
 ## Content
 
@@ -30,12 +30,12 @@ Generated 2026-12-04T16:23:40.183Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 156 | 223,166 | [top.jpg](top.jpg) |
-| clay | 154 | 222,414 | [clay.jpg](clay.jpg) |
-| plan | 156 | 223,166 | [plan.jpg](plan.jpg) |
-| overview | 191 | 237,170 | [overview.jpg](overview.jpg) |
-| road-8-1795 | 207 | 242,264 | [road-8-1795.jpg](road-8-1795.jpg) |
-| street-forward | 206 | 242,228 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 510 | 545,142 | [street-back.jpg](street-back.jpg) |
-| street-left | 97 | 230,964 | [street-left.jpg](street-left.jpg) |
-| street-right | 109 | 242,200 | [street-right.jpg](street-right.jpg) |
+| top | 156 | 223,413 | [top.jpg](top.jpg) |
+| clay | 154 | 222,661 | [clay.jpg](clay.jpg) |
+| plan | 156 | 223,413 | [plan.jpg](plan.jpg) |
+| overview | 191 | 237,417 | [overview.jpg](overview.jpg) |
+| road-8-1795 | 207 | 242,511 | [road-8-1795.jpg](road-8-1795.jpg) |
+| street-forward | 206 | 242,475 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 319 | 353,339 | [street-back.jpg](street-back.jpg) |
+| street-left | 83 | 220,527 | [street-left.jpg](street-left.jpg) |
+| street-right | 109 | 242,447 | [street-right.jpg](street-right.jpg) |

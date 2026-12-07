@@ -1,6 +1,6 @@
 # D04 — expressway / highway — survey
 
-Generated 2026-12-04T16:02:42.424Z · High · 1280×720
+Generated 2026-12-05T21:33:22.620Z · High · 1280×720
 
 ## Content
 
@@ -31,13 +31,13 @@ Generated 2026-12-04T16:02:42.424Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 99 | 219,494 | [top.jpg](top.jpg) |
-| clay | 97 | 218,742 | [clay.jpg](clay.jpg) |
-| plan | 99 | 219,494 | [plan.jpg](plan.jpg) |
-| overview | 65 | 199,616 | [overview.jpg](overview.jpg) |
-| road-2-7298 | 248 | 358,438 | [road-2-7298.jpg](road-2-7298.jpg) |
-| landmark-2-7400 | 352 | 464,020 | [landmark-2-7400.jpg](landmark-2-7400.jpg) |
-| street-forward | 231 | 341,266 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 104 | 227,080 | [street-back.jpg](street-back.jpg) |
-| street-left | 307 | 466,976 | [street-left.jpg](street-left.jpg) |
-| street-right | 32 | 184,548 | [street-right.jpg](street-right.jpg) |
+| top | 99 | 219,741 | [top.jpg](top.jpg) |
+| clay | 97 | 218,989 | [clay.jpg](clay.jpg) |
+| plan | 99 | 219,741 | [plan.jpg](plan.jpg) |
+| overview | 65 | 199,863 | [overview.jpg](overview.jpg) |
+| road-2-7298 | 161 | 270,009 | [road-2-7298.jpg](road-2-7298.jpg) |
+| landmark-2-7400 | 184 | 302,351 | [landmark-2-7400.jpg](landmark-2-7400.jpg) |
+| street-forward | 156 | 264,493 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 91 | 218,045 | [street-back.jpg](street-back.jpg) |
+| street-left | 119 | 273,395 | [street-left.jpg](street-left.jpg) |
+| street-right | 32 | 184,795 | [street-right.jpg](street-right.jpg) |

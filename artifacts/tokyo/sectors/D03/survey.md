@@ -1,6 +1,6 @@
 # D03 — expressway / highway — survey
 
-Generated 2026-12-04T15:58:34.237Z · High · 1280×720
+Generated 2026-12-05T21:31:31.752Z · High · 1280×720
 
 ## Content
 
@@ -30,12 +30,12 @@ Generated 2026-12-04T15:58:34.237Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 100 | 219,708 | [top.jpg](top.jpg) |
-| clay | 98 | 218,956 | [clay.jpg](clay.jpg) |
-| plan | 100 | 219,708 | [plan.jpg](plan.jpg) |
-| overview | 45 | 192,084 | [overview.jpg](overview.jpg) |
-| road-2-7085 | 244 | 348,358 | [road-2-7085.jpg](road-2-7085.jpg) |
-| street-forward | 243 | 347,550 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 101 | 226,354 | [street-back.jpg](street-back.jpg) |
-| street-left | 300 | 459,850 | [street-left.jpg](street-left.jpg) |
-| street-right | 40 | 189,560 | [street-right.jpg](street-right.jpg) |
+| top | 100 | 219,955 | [top.jpg](top.jpg) |
+| clay | 98 | 219,203 | [clay.jpg](clay.jpg) |
+| plan | 100 | 219,955 | [plan.jpg](plan.jpg) |
+| overview | 45 | 192,331 | [overview.jpg](overview.jpg) |
+| road-2-7085 | 158 | 263,937 | [road-2-7085.jpg](road-2-7085.jpg) |
+| street-forward | 157 | 263,129 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 89 | 218,015 | [street-back.jpg](street-back.jpg) |
+| street-left | 108 | 267,215 | [street-left.jpg](street-left.jpg) |
+| street-right | 40 | 189,807 | [street-right.jpg](street-right.jpg) |

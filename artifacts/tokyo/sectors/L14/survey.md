@@ -1,6 +1,6 @@
 # L14 — bay / port — survey
 
-Generated 2026-12-05T00:17:53.406Z · High · 1280×720
+Generated 2026-12-05T22:06:57.898Z · High · 1280×720
 
 ## Content
 
@@ -30,12 +30,12 @@ Generated 2026-12-05T00:17:53.406Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 142 | 237,657 | [top.jpg](top.jpg) |
-| clay | 140 | 236,905 | [clay.jpg](clay.jpg) |
-| plan | 142 | 237,657 | [plan.jpg](plan.jpg) |
-| overview | 415 | 564,815 | [overview.jpg](overview.jpg) |
-| road-3-2009 | 302 | 326,313 | [road-3-2009.jpg](road-3-2009.jpg) |
-| street-forward | 286 | 310,397 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 32 | 189,775 | [street-back.jpg](street-back.jpg) |
-| street-left | 29 | 184,923 | [street-left.jpg](street-left.jpg) |
-| street-right | 110 | 256,621 | [street-right.jpg](street-right.jpg) |
+| top | 142 | 237,935 | [top.jpg](top.jpg) |
+| clay | 140 | 237,183 | [clay.jpg](clay.jpg) |
+| plan | 142 | 237,935 | [plan.jpg](plan.jpg) |
+| overview | 415 | 565,093 | [overview.jpg](overview.jpg) |
+| road-3-2009 | 302 | 326,591 | [road-3-2009.jpg](road-3-2009.jpg) |
+| street-forward | 286 | 310,675 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 32 | 190,053 | [street-back.jpg](street-back.jpg) |
+| street-left | 29 | 185,201 | [street-left.jpg](street-left.jpg) |
+| street-right | 110 | 256,899 | [street-right.jpg](street-right.jpg) |

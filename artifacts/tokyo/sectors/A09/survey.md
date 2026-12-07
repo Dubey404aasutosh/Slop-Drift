@@ -1,6 +1,6 @@
 # A09 — tour / tour — survey
 
-Generated 2026-12-04T23:10:17.382Z · High · 1280×720
+Generated 2026-12-05T21:58:46.544Z · High · 1280×720
 
 ## Content
 
@@ -30,12 +30,12 @@ Generated 2026-12-04T23:10:17.382Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 161 | 270,914 | [top.jpg](top.jpg) |
-| clay | 159 | 270,162 | [clay.jpg](clay.jpg) |
-| plan | 161 | 270,914 | [plan.jpg](plan.jpg) |
-| overview | 70 | 220,554 | [overview.jpg](overview.jpg) |
-| road-6-6971 | 98 | 231,920 | [road-6-6971.jpg](road-6-6971.jpg) |
-| street-forward | 99 | 232,032 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 156 | 270,416 | [street-back.jpg](street-back.jpg) |
-| street-left | 31 | 183,880 | [street-left.jpg](street-left.jpg) |
-| street-right | 403 | 438,914 | [street-right.jpg](street-right.jpg) |
+| top | 161 | 271,161 | [top.jpg](top.jpg) |
+| clay | 159 | 270,409 | [clay.jpg](clay.jpg) |
+| plan | 161 | 271,161 | [plan.jpg](plan.jpg) |
+| overview | 70 | 220,801 | [overview.jpg](overview.jpg) |
+| road-6-6971 | 99 | 232,455 | [road-6-6971.jpg](road-6-6971.jpg) |
+| street-forward | 100 | 232,567 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 159 | 270,975 | [street-back.jpg](street-back.jpg) |
+| street-left | 31 | 184,127 | [street-left.jpg](street-left.jpg) |
+| street-right | 403 | 439,161 | [street-right.jpg](street-right.jpg) |

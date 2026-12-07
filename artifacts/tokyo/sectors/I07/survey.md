@@ -1,6 +1,6 @@
 # I07 — tour / tour — survey
 
-Generated 2026-12-03T17:27:55.117Z · High · 1280×720
+Generated 2026-12-05T21:20:16.045Z · High · 1280×720
 
 ## Content
 
@@ -30,12 +30,12 @@ Generated 2026-12-03T17:27:55.117Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 301 | 289,210 | [top.jpg](top.jpg) |
-| clay | 299 | 288,458 | [clay.jpg](clay.jpg) |
-| plan | 301 | 289,210 | [plan.jpg](plan.jpg) |
-| overview | 298 | 320,466 | [overview.jpg](overview.jpg) |
-| road-6-10015 | 285 | 280,022 | [road-6-10015.jpg](road-6-10015.jpg) |
-| street-forward | 278 | 276,512 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 445 | 428,702 | [street-back.jpg](street-back.jpg) |
-| street-left | 186 | 261,292 | [street-left.jpg](street-left.jpg) |
-| street-right | 459 | 414,978 | [street-right.jpg](street-right.jpg) |
+| top | 301 | 289,457 | [top.jpg](top.jpg) |
+| clay | 299 | 288,705 | [clay.jpg](clay.jpg) |
+| plan | 301 | 289,457 | [plan.jpg](plan.jpg) |
+| overview | 298 | 320,713 | [overview.jpg](overview.jpg) |
+| road-6-10015 | 281 | 277,365 | [road-6-10015.jpg](road-6-10015.jpg) |
+| street-forward | 278 | 276,759 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 390 | 363,087 | [street-back.jpg](street-back.jpg) |
+| street-left | 162 | 246,585 | [street-left.jpg](street-left.jpg) |
+| street-right | 352 | 326,321 | [street-right.jpg](street-right.jpg) |

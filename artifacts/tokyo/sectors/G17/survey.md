@@ -1,6 +1,6 @@
 # G17 — backdrop / backdrop — survey
 
-Generated 2026-12-05T05:48:35.582Z · High · 1280×720
+Generated 2026-12-06T13:01:46.188Z · High · 1280×720
 
 ## Content
 
@@ -25,7 +25,7 @@ Generated 2026-12-05T05:48:35.582Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 80 | 208,515 | [top.jpg](top.jpg) |
-| clay | 78 | 207,763 | [clay.jpg](clay.jpg) |
-| plan | 80 | 208,515 | [plan.jpg](plan.jpg) |
-| overview | 262 | 396,269 | [overview.jpg](overview.jpg) |
+| top | 80 | 208,793 | [top.jpg](top.jpg) |
+| clay | 78 | 208,041 | [clay.jpg](clay.jpg) |
+| plan | 80 | 208,793 | [plan.jpg](plan.jpg) |
+| overview | 262 | 396,547 | [overview.jpg](overview.jpg) |

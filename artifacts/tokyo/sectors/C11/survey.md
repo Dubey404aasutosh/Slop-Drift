@@ -1,6 +1,6 @@
 # C11 — shibuya / core — survey
 
-Generated 2026-12-03T17:08:29.859Z · High · 1280×720
+Generated 2026-12-05T20:48:17.483Z · High · 1280×720
 
 ## Content
 
@@ -50,42 +50,42 @@ The station sweep stops 1 m short of a road end, so each end is probed separatel
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 660 | 557,266 | [top.jpg](top.jpg) |
-| clay | 658 | 556,514 | [clay.jpg](clay.jpg) |
-| plan | 660 | 557,266 | [plan.jpg](plan.jpg) |
-| overview | 585 | 497,118 | [overview.jpg](overview.jpg) |
-| road-1-250 | 562 | 476,444 | [road-1-250.jpg](road-1-250.jpg) |
-| road-7-1167 | 398 | 416,142 | [road-7-1167.jpg](road-7-1167.jpg) |
-| road-0-105 | 605 | 551,098 | [road-0-105.jpg](road-0-105.jpg) |
-| road-4-2134 | 523 | 456,420 | [road-4-2134.jpg](road-4-2134.jpg) |
-| road-4-527 | 456 | 420,746 | [road-4-527.jpg](road-4-527.jpg) |
-| road-4-1063 | 456 | 419,452 | [road-4-1063.jpg](road-4-1063.jpg) |
-| road-4-1598 | 455 | 417,190 | [road-4-1598.jpg](road-4-1598.jpg) |
-| road-4-259 | 106 | 256,056 | [road-4-259.jpg](road-4-259.jpg) |
-| landmark-0-43 | 749 | 572,314 | [landmark-0-43.jpg](landmark-0-43.jpg) |
-| landmark-1-360 | 526 | 474,308 | [landmark-1-360.jpg](landmark-1-360.jpg) |
-| terminal-4-start | 265 | 379,602 | [terminal-4-start.jpg](terminal-4-start.jpg) |
-| crossing-plan | 214 | 285,150 | [crossing-plan.jpg](crossing-plan.jpg) |
-| crossing-se | 700 | 542,822 | [crossing-se.jpg](crossing-se.jpg) |
-| crossing-sw | 758 | 660,070 | [crossing-sw.jpg](crossing-sw.jpg) |
-| crossing-ne | 387 | 386,872 | [crossing-ne.jpg](crossing-ne.jpg) |
-| crossing-nw | 492 | 434,200 | [crossing-nw.jpg](crossing-nw.jpg) |
-| street-forward | 546 | 468,034 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 625 | 566,268 | [street-back.jpg](street-back.jpg) |
-| street-left | 390 | 449,392 | [street-left.jpg](street-left.jpg) |
-| street-right | 639 | 608,162 | [street-right.jpg](street-right.jpg) |
-| shibuya-crossing | 764 | 597,274 | [shibuya-crossing.jpg](shibuya-crossing.jpg) |
-| crossing-approach | 574 | 488,178 | [crossing-approach.jpg](crossing-approach.jpg) |
-| stop-arcade | 732 | 579,290 | [stop-arcade.jpg](stop-arcade.jpg) |
-| parkade-gate | 629 | 562,800 | [parkade-gate.jpg](parkade-gate.jpg) |
-| parkade-0 | 212 | 345,134 | [parkade-0.jpg](parkade-0.jpg) |
-| parkade-1 | 100 | 248,648 | [parkade-1.jpg](parkade-1.jpg) |
-| parkade-2 | 552 | 475,606 | [parkade-2.jpg](parkade-2.jpg) |
-| parkade-3 | 551 | 480,846 | [parkade-3.jpg](parkade-3.jpg) |
-| parkade-4 | 551 | 479,126 | [parkade-4.jpg](parkade-4.jpg) |
-| parkade-5 | 551 | 478,304 | [parkade-5.jpg](parkade-5.jpg) |
-| parkade-6 | 550 | 475,776 | [parkade-6.jpg](parkade-6.jpg) |
-| parkade-7 | 538 | 469,776 | [parkade-7.jpg](parkade-7.jpg) |
-| parkade-8 | 607 | 509,038 | [parkade-8.jpg](parkade-8.jpg) |
-| parkade-2-across | 411 | 417,276 | [parkade-2-across.jpg](parkade-2-across.jpg) |
-| parkade-8-across | 490 | 465,838 | [parkade-8-across.jpg](parkade-8-across.jpg) |
+| top | 660 | 557,513 | [top.jpg](top.jpg) |
+| clay | 658 | 556,761 | [clay.jpg](clay.jpg) |
+| plan | 660 | 557,513 | [plan.jpg](plan.jpg) |
+| overview | 585 | 497,365 | [overview.jpg](overview.jpg) |
+| road-1-250 | 560 | 476,797 | [road-1-250.jpg](road-1-250.jpg) |
+| road-7-1167 | 396 | 416,495 | [road-7-1167.jpg](road-7-1167.jpg) |
+| road-0-105 | 521 | 488,133 | [road-0-105.jpg](road-0-105.jpg) |
+| road-4-2134 | 524 | 456,767 | [road-4-2134.jpg](road-4-2134.jpg) |
+| road-4-527 | 458 | 421,053 | [road-4-527.jpg](road-4-527.jpg) |
+| road-4-1063 | 457 | 419,723 | [road-4-1063.jpg](road-4-1063.jpg) |
+| road-4-1598 | 456 | 417,537 | [road-4-1598.jpg](road-4-1598.jpg) |
+| road-4-259 | 106 | 256,303 | [road-4-259.jpg](road-4-259.jpg) |
+| landmark-0-43 | 717 | 548,119 | [landmark-0-43.jpg](landmark-0-43.jpg) |
+| landmark-1-360 | 524 | 474,589 | [landmark-1-360.jpg](landmark-1-360.jpg) |
+| terminal-4-start | 180 | 295,255 | [terminal-4-start.jpg](terminal-4-start.jpg) |
+| crossing-plan | 214 | 285,397 | [crossing-plan.jpg](crossing-plan.jpg) |
+| crossing-se | 700 | 543,069 | [crossing-se.jpg](crossing-se.jpg) |
+| crossing-sw | 658 | 583,669 | [crossing-sw.jpg](crossing-sw.jpg) |
+| crossing-ne | 387 | 387,119 | [crossing-ne.jpg](crossing-ne.jpg) |
+| crossing-nw | 456 | 403,035 | [crossing-nw.jpg](crossing-nw.jpg) |
+| street-forward | 544 | 468,387 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 530 | 472,803 | [street-back.jpg](street-back.jpg) |
+| street-left | 390 | 449,639 | [street-left.jpg](street-left.jpg) |
+| street-right | 531 | 518,813 | [street-right.jpg](street-right.jpg) |
+| shibuya-crossing | 712 | 557,361 | [shibuya-crossing.jpg](shibuya-crossing.jpg) |
+| crossing-approach | 538 | 457,013 | [crossing-approach.jpg](crossing-approach.jpg) |
+| stop-arcade | 656 | 521,667 | [stop-arcade.jpg](stop-arcade.jpg) |
+| parkade-gate | 525 | 481,181 | [parkade-gate.jpg](parkade-gate.jpg) |
+| parkade-0 | 120 | 274,129 | [parkade-0.jpg](parkade-0.jpg) |
+| parkade-1 | 100 | 248,895 | [parkade-1.jpg](parkade-1.jpg) |
+| parkade-2 | 551 | 475,899 | [parkade-2.jpg](parkade-2.jpg) |
+| parkade-3 | 550 | 481,139 | [parkade-3.jpg](parkade-3.jpg) |
+| parkade-4 | 550 | 479,419 | [parkade-4.jpg](parkade-4.jpg) |
+| parkade-5 | 550 | 478,597 | [parkade-5.jpg](parkade-5.jpg) |
+| parkade-6 | 549 | 476,069 | [parkade-6.jpg](parkade-6.jpg) |
+| parkade-7 | 537 | 470,069 | [parkade-7.jpg](parkade-7.jpg) |
+| parkade-8 | 606 | 509,331 | [parkade-8.jpg](parkade-8.jpg) |
+| parkade-2-across | 375 | 390,489 | [parkade-2-across.jpg](parkade-2-across.jpg) |
+| parkade-8-across | 450 | 435,145 | [parkade-8-across.jpg](parkade-8-across.jpg) |

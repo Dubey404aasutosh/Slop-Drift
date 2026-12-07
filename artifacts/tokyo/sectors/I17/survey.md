@@ -1,6 +1,6 @@
 # I17 — tour / tour — survey
 
-Generated 2026-12-05T05:50:04.528Z · High · 1280×720
+Generated 2026-12-06T13:02:31.601Z · High · 1280×720
 
 ## Content
 
@@ -30,12 +30,12 @@ Generated 2026-12-05T05:50:04.528Z · High · 1280×720
 
 | View | Draw calls | Triangles | File |
 | --- | ---: | ---: | --- |
-| top | 250 | 248,941 | [top.jpg](top.jpg) |
-| clay | 248 | 248,189 | [clay.jpg](clay.jpg) |
-| plan | 250 | 248,941 | [plan.jpg](plan.jpg) |
-| overview | 492 | 501,245 | [overview.jpg](overview.jpg) |
-| road-6-1966 | 290 | 288,779 | [road-6-1966.jpg](road-6-1966.jpg) |
-| street-forward | 258 | 274,977 | [street-forward.jpg](street-forward.jpg) |
-| street-back | 121 | 202,299 | [street-back.jpg](street-back.jpg) |
-| street-left | 51 | 187,447 | [street-left.jpg](street-left.jpg) |
-| street-right | 326 | 315,575 | [street-right.jpg](street-right.jpg) |
+| top | 250 | 249,219 | [top.jpg](top.jpg) |
+| clay | 248 | 248,467 | [clay.jpg](clay.jpg) |
+| plan | 250 | 249,219 | [plan.jpg](plan.jpg) |
+| overview | 492 | 501,523 | [overview.jpg](overview.jpg) |
+| road-6-1966 | 290 | 289,057 | [road-6-1966.jpg](road-6-1966.jpg) |
+| street-forward | 258 | 275,255 | [street-forward.jpg](street-forward.jpg) |
+| street-back | 121 | 202,577 | [street-back.jpg](street-back.jpg) |
+| street-left | 51 | 187,725 | [street-left.jpg](street-left.jpg) |
+| street-right | 326 | 315,853 | [street-right.jpg](street-right.jpg) |

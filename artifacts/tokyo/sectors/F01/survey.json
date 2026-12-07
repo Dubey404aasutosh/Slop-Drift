@@ -5,7 +5,7 @@
     1280,
     720
   ],
-  "generated": "2026-12-04T16:16:41.820Z",
+  "generated": "2026-12-05T21:37:46.329Z",
   "record": {
     "index": 5,
     "id": "F01",
@@ -63,8 +63,8 @@
     "drift": 0
   },
   "placement": {
-    "registered": 1164,
-    "registeredPhysical": 1164,
+    "registered": 1156,
+    "registeredPhysical": 1156,
     "registeredCollidable": 214,
     "physicalCount": 9036,
     "solidCount": 9036,
@@ -199,34 +199,44 @@
     },
     "tiles": {
       "count": 2,
-      "meshes": 10,
-      "triangles": 4978,
+      "meshes": 11,
+      "triangles": 4954,
       "sharedTiles": 2,
       "materials": {
-        "city:18068efe:PlaneGeometry": {
+        "city:cc06dabd:PlaneGeometry": {
           "meshes": 2,
           "triangles": 1450,
           "instances": 725
         },
-        "city:18068efe:BoxGeometry": {
+        "city:cc06dabd:BoxGeometry": {
           "meshes": 2,
-          "triangles": 1524,
-          "instances": 127
+          "triangles": 1812,
+          "instances": 151
         },
-        "city:dfa321d9:BoxGeometry": {
+        "city:43bbf74e:BoxGeometry": {
           "meshes": 2,
-          "triangles": 1488,
-          "instances": 124
+          "triangles": 1548,
+          "instances": 129
         },
-        "city:6185faf8:SphereGeometry": {
+        "city:e1b2b756:BoxGeometry": {
           "meshes": 2,
-          "triangles": 480,
-          "instances": 6
+          "triangles": 96,
+          "instances": 8
         },
-        "city:de0e5b1f:BoxGeometry": {
-          "meshes": 2,
-          "triangles": 36,
-          "instances": 3
+        "city:72844ca6:BoxGeometry": {
+          "meshes": 1,
+          "triangles": 12,
+          "instances": 1
+        },
+        "city:3bfd3b49:BoxGeometry": {
+          "meshes": 1,
+          "triangles": 12,
+          "instances": 1
+        },
+        "city:57b5937f:BoxGeometry": {
+          "meshes": 1,
+          "triangles": 24,
+          "instances": 2
         }
       },
       "skipped": []
@@ -258,26 +268,26 @@
     {
       "name": "top",
       "file": "top.jpg",
-      "calls": 77,
-      "triangles": 211708
+      "calls": 79,
+      "triangles": 214883
     },
     {
       "name": "clay",
       "file": "clay.jpg",
-      "calls": 75,
-      "triangles": 210956
+      "calls": 77,
+      "triangles": 214131
     },
     {
       "name": "plan",
       "file": "plan.jpg",
-      "calls": 77,
-      "triangles": 211708
+      "calls": 79,
+      "triangles": 214883
     },
     {
       "name": "overview",
       "file": "overview.jpg",
-      "calls": 32,
-      "triangles": 184416
+      "calls": 31,
+      "triangles": 183707
     }
   ]
 }
