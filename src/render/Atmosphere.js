@@ -120,6 +120,19 @@ const FUJIMI_OVERRIDES = Object.freeze({
   }),
 });
 
+// Sakura Touge runs at golden hour: the sun low in the west, warm haze in the valleys and long
+// shadows across the hairpins. The preset is forced to sunset for this map (Game.applySettings).
+const SAKURA_OVERRIDES = Object.freeze({
+  sunset: Object.freeze({
+    skyElevation: 8.5, lightElevation: 12, azimuth: 248,
+    turbidity: 7.4, rayleigh: 3.7, mie: 0.0082, mieG: 0.86,
+    exposure: 0.62, sun: 0xffa45c, sunIntensity: 4.6,
+    hemiSky: 0xe2b8c6, hemiGround: 0x3a2b30, hemiIntensity: 0.95, envIntensity: 1.0,
+    fogDensity: 0.00062, fogTint: 0xffd9c4, fogGain: 0.95,
+    clouds: 0.55, cloudDensity: 0.5, stars: 0.08,
+  }),
+});
+
 /** Resolve sky and lighting preset for a time of day and map id (Mussoorie gets Himalayan Winterline lighting). */
 export function resolveAtmospherePreset(name, mapId = null) {
   const key = PRESETS[name] ? name : 'day';
@@ -127,6 +140,7 @@ export function resolveAtmospherePreset(name, mapId = null) {
   const overrides = mapId === 'mussoorie' ? MUSSOORIE_OVERRIDES
     : mapId === 'jungle' ? JUNGLE_OVERRIDES
     : mapId === 'fujimi' ? FUJIMI_OVERRIDES
+    : mapId === 'sakura' ? SAKURA_OVERRIDES
     : null;
   if(mapId==='apex')return {...base,exposure:base.exposure*.83,sunIntensity:base.sunIntensity*.81,envIntensity:base.envIntensity*.51,hemiIntensity:base.hemiIntensity*.83,lightElevation:key==='day'?36:base.lightElevation,skyElevation:key==='day'?36:base.skyElevation};
   if (!overrides) return base;

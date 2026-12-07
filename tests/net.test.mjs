@@ -644,9 +644,9 @@ test('validate: names, ids, cosmetics, origins', () => {
   assert(!validate.originAllowed('https://a..b.game-files.crazygames.com', cgList), 'reject empty label');
 });
 
-test('validate: all 7 maps are playable in primary lobbies, ranked rooms, and party modes', () => {
+test('validate: every map is playable in primary lobbies, ranked rooms, and party modes', () => {
   const mapIds = Object.keys(MAPS);
-  assert(mapIds.length === 7, `expected 7 maps, got ${mapIds.length}`);
+  assert(mapIds.length === 8, `expected 8 maps, got ${mapIds.length}`);
   assert(validate.PRIMARY_ROOMS.length === mapIds.length, `PRIMARY_ROOMS ${validate.PRIMARY_ROOMS.length} vs ${mapIds.length}`);
   for (const mapId of mapIds) {
     assert(validate.PRIMARY_ROOMS.includes(trackKey(mapId, 'mountain')), `missing primary room for ${mapId}`);

@@ -613,7 +613,7 @@ test('PartyRace: DNF/paused results open forced results, host migration updates 
     lobbyState.members['me#1'].car = 'apex';
     net.emit(lobbyState);
     let view = hud.calls.party.at(-1);
-    assert(view.maps.length === Object.keys(MAPS).length, 'all 7 maps in party view');
+    assert(view.maps.length === Object.keys(MAPS).length, 'all maps in party view');
     const meRow = view.members.find((m) => m.isYou);
     assert(meRow.car === 'gt' && meRow.carLabel === 'Track GT3', `equipped car beats preview: ${JSON.stringify(meRow)}`);
 

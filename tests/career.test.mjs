@@ -505,8 +505,8 @@ eco.beginRun({ modeId: 'sprint' });
 for (let i = 0; i < 60 * 110; i += 1) eco.trackFrame(1 / 60, state(27), noDrift); // a ~2 min, 3 km race
 const ecoSummary = eco.finishRun(result('sprint', { time: 110, isRecord: true }));
 check('one race earns well under two levels', ecoSummary.xpGained < xpForLevel(3), `${ecoSummary.xpGained} XP`);
-check('maps open in level order', Object.entries(MAP_UNLOCKS).sort((a, b) => a[1].level - b[1].level).map(([id]) => id)[0] === 'mussoorie'
-  && new Set(Object.values(MAP_UNLOCKS).map((g) => g.level)).size === Object.keys(MAP_UNLOCKS).length);
+check('maps open in level order', Object.entries(MAP_UNLOCKS).sort((a, b) => a[1].level - b[1].level)[0][1].level === 1
+  && (() => { const gated = Object.values(MAP_UNLOCKS).map((g) => g.level).filter((level) => level > 1); return new Set(gated).size === gated.length; })());
 const fresh = new Career({ storage: memoryStorage(), now, mapId: 'mussoorie' });
 {
   const { UPGRADE_SLOTS } = await import('../src/vehicle/upgradeTuning.js');

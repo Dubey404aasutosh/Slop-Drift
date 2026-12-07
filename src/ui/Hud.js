@@ -85,7 +85,7 @@ function awardBadge(groupId, done) {
 
 /** The hour a stage runs at (catalog.trackTimeOfDay); maps with a fixed sky override it, Hollow Creek keeps its own. */
 function stageTimeOfDay(mapId, modeId) {
-  const fixed = { tokyo: 'night', fujimi: 'day', apex: 'day' }[mapId];
+  const fixed = { tokyo: 'night', fujimi: 'day', apex: 'day', sakura: 'sunset' }[mapId];
   return fixed || (mapId === 'hollow' ? null : trackTimeOfDay(modeId));
 }
 const TOD_LABEL = { dawn: 'DAWN', day: 'DAYLIGHT', sunset: 'DUSK', night: 'NIGHT' };

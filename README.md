@@ -33,7 +33,7 @@ Laps only count when every checkpoint is passed in order. Best times, splits and
 
 ## Maps
 
-Seven maps ship with the game. Mussoorie is open from the start; the others open as your driver level rises (`MAP_UNLOCKS` in `src/meta/catalog.js`). Joining a friend's party opens its map for that session. Switching maps saves the choice and reloads into the new world.
+Eight maps ship with the game. Mussoorie is open from the start; the others open as your driver level rises (`MAP_UNLOCKS` in `src/meta/catalog.js`). Joining a friend's party opens its map for that session. Switching maps saves the choice and reloads into the new world.
 
 | Map | Opens at | Events | What is there |
 | --- | --- | --- | --- |
@@ -41,6 +41,7 @@ Seven maps ship with the game. Mussoorie is open from the start; the others open
 | Alpine Peak | Level 2 | 6 | The original procedural mountain with its snow cap and lakeside loop. |
 | Fujimi Rally | Level 3 | 4 | A bayside drift and rally course under Mount Fuji, with glowing clipping zones. |
 | Tokyo: After Hours | Level 4 | 11 | Neon streets, bay tunnels, an expressway and a parkade, plus night jobs in free roam (photography, deliveries, tandems, gymkhana) tracked in a passport. |
+| Sakura Touge | Level 1 | 4 | A 3.8 km blossom-lined mountain circuit at golden hour: torii straight, three banked hairpins under a crimson pagoda, a gravel canopy cut and ridge sweepers, with Mount Fuji on the horizon. |
 | Monsoon Run | Level 6 | 4 | A rainforest rally with a rope bridge and the Flood Cut jump. |
 | Hollow Creek | Level 8 | 6 | A fog-bound night town with dispatch missions over the garage radio, encounters and a photo mode. |
 | APEX Grand Prix | Level 10 | 6 | An international motorsport park: forest, ridge and stadium layouts with pit lane and flags. |

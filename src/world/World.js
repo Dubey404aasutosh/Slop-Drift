@@ -92,6 +92,10 @@ export class World {
     }
     if (config.map === 'hollow') return buildHollowCreek(this, stage);
     if (config.map === 'jungle') return buildJungle(this, stage);
+    if (config.map === 'sakura') {
+      const { buildSakura } = await import('./Sakura.js');
+      return buildSakura(this, stage);
+    }
     if (this.mapData) return this.buildFromMap(stage);
 
     await stage(0.02, 'Surveying the mountain');

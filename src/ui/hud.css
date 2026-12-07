@@ -2539,7 +2539,7 @@ button.sdh-upnext-row:hover, button.sdh-upnext-row:focus-visible { outline: 3px 
   object-fit: cover;
   border: var(--line) solid var(--rim);
 }
-.sdh-forza-region-body { display: flex; flex-direction: column; justify-content: center; gap: 0.2em; min-width: 0; }
+.sdh-forza-region-body { display: flex; flex-direction: column; justify-content: center; gap: 0.2em; min-width: 0; grid-column: 2; }
 .sdh-forza-region-top { display: flex; align-items: center; justify-content: space-between; gap: 0.4em; }
 .sdh-forza-region-top b { font: 400 1.2em/1 var(--font-display); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sdh-forza-region-badge {

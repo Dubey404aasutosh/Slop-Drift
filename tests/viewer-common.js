@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { World } from '../src/world/World.js';
 
-export async function createViewer({ onProgress = () => {} } = {}) {
+export async function createViewer({ onProgress = () => {}, config = null } = {}) {
   const params = new URLSearchParams(location.search);
   const number = (name, fallback) => (params.has(name) ? Number(params.get(name)) : fallback);
 
@@ -23,7 +23,7 @@ export async function createViewer({ onProgress = () => {} } = {}) {
   scene.background = new THREE.Color(0x9cc4e4);
   const camera = new THREE.PerspectiveCamera(62, 1, 0.3, 9000);
 
-  const world = new World();
+  const world = config ? new World(config) : new World();
   await world.build(onProgress);
 
   const pose = { x: number('x', 0), z: number('z', 900), h: number('h', 60), yaw: number('yaw', 0), pitch: number('pitch', -12) };

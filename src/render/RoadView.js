@@ -82,8 +82,8 @@ export class RoadView {
     const mapId = world.config?.map || 'alpine';
     this.isAlpine = !world.config?.map || world.config.map === 'alpine';
     this.isMussoorie = mapId === 'mussoorie';
-    const roadTexUrl = mapId === 'hollow' ? new URL('../assets/maps/hollow-road.webp', import.meta.url).href : this.isMussoorie || mapId === 'fujimi' ? MUSSOORIE_ROAD_URL : (this.isAlpine ? ALPINE_ROAD_URL : null);
-    const shoulderTexUrl = this.isMussoorie ? MUSSOORIE_SHOULDER_URL : (this.isAlpine || mapId === 'fujimi' ? ALPINE_SHOULDER_URL : null);
+    const roadTexUrl = mapId === 'hollow' ? new URL('../assets/maps/hollow-road.webp', import.meta.url).href : this.isMussoorie || mapId === 'fujimi' || mapId === 'sakura' ? MUSSOORIE_ROAD_URL : (this.isAlpine ? ALPINE_ROAD_URL : null);
+    const shoulderTexUrl = this.isMussoorie ? MUSSOORIE_SHOULDER_URL : (this.isAlpine || mapId === 'fujimi' || mapId === 'sakura' ? ALPINE_SHOULDER_URL : null);
     this.hasPhotoRoad = Boolean(roadTexUrl);
     this.hasPhotoShoulder = Boolean(shoulderTexUrl);
     this.disposables = [];
@@ -127,6 +127,14 @@ export class RoadView {
       this.buildRails();
       this.buildReflectors();
       this.buildMarkings();
+    } else if (mapId === 'sakura') {
+      // Mountain touge: asphalt, a gravel cut, white edge lines and timber guardrails.
+      this.buildSurfaces();
+      this.finishSakura();
+      this.buildMarkings();
+      this.buildRails();
+      this.buildReflectors();
+      this.buildChevrons();
     } else if (world.bridge) {
       this.jungle = new JungleRoad(this);
     } else {
@@ -375,6 +383,30 @@ export class RoadView {
     this.asphaltMesh.material = [asphalt, gravel];
   }
 
+  /** Sakura Touge: warm mountain asphalt, blossom gravel in the canopy cut and dark timber rails. */
+  finishSakura() {
+    const asphalt = this.asphaltMesh.material;
+    asphalt.roughness = 0.82;
+    asphalt.metalness = 0.03;
+    this.steelMaterial.color.setHex(0x74512f);
+    this.steelMaterial.roughness = 0.88;
+    this.steelMaterial.metalness = 0.03;
+    const range = this.world.gravel;
+    if (!range) return;
+    const road = this.world.roads[0];
+    const gravel = this.track(new THREE.MeshStandardMaterial({ map: this.textures.grain, bumpMap: this.textures.grain, bumpScale: 0.2,
+      color: 0x6e5a4f, roughness: 0.95 }));
+    const begin = Math.floor(range[0] / road.spacing) * 24;
+    const end = Math.ceil(range[1] / road.spacing) * 24;
+    const total = road.segments * 24;
+    const geo = this.asphaltMesh.geometry;
+    geo.clearGroups();
+    geo.addGroup(0, begin, 0);
+    geo.addGroup(begin, end - begin, 1);
+    geo.addGroup(end, total - end, 0);
+    this.asphaltMesh.material = [asphalt, gravel];
+  }
+
   buildSoftEdges(road, soft) {
     const config = this.config;
     const vergeDrop = config.vergeDrop - VERGE_CLEARANCE;
@@ -510,7 +542,7 @@ export class RoadView {
       for (let i = 0; i < road.segments; i += 1) {
         const j = (i + 1) % count;
         // A closed drift course has edge lines only, no public-road centre line.
-        if (centreClear[i] && centreClear[j] && world.config.map !== 'fujimi') {
+        if (centreClear[i] && centreClear[j] && world.config.map !== 'fujimi' && world.config.map !== 'sakura') {
           if (solid[i] && solid[j]) {
             strip(road, i, j, -0.11, -0.11, 0.1, YELLOW);
             strip(road, i, j, 0.11, 0.11, 0.1, YELLOW);

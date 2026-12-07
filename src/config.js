@@ -106,6 +106,11 @@ export function modesForWorld(world) {
       drift:['Clipping Zone Attack','120 s · drift through the glowing zones'],roam:['Free Practice','Free laps and drift practice']};
     return overrides[mode.id]?{...mode,label:overrides[mode.id][0],tagline:overrides[mode.id][1]}:mode;
   });
+  if(world?.config?.map==='sakura')return modes.map(mode=>{
+    const overrides={sprint:['Touge Sprint','3.8 km · one lap of the blossom circuit'],circuit:['Blossom Endurance','Two laps · hairpins, canopy and gravel'],
+      drift:['Petal Drift Attack','120 s · banked hairpins and the gravel cut'],roam:['Free Run','Explore the mountain at your own pace']};
+    return overrides[mode.id]?{...mode,label:overrides[mode.id][0],tagline:overrides[mode.id][1]}:mode;
+  });
   if(world?.config?.map!=='hollow')return modes;
   return modes.map(mode=>mode.id==='sprint'?{...mode,label:'Hollow Creek Circuit',tagline:'5 km · main circuit'}:
     mode.id==='circuit'?{...mode,label:'Creek Endurance',tagline:'Two laps of the main circuit'}:

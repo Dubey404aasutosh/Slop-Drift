@@ -91,6 +91,22 @@ export const MAPS = Object.freeze({
       road: Object.freeze({ ...WORLD.road, halfWidth: 7, hairpinExtraWidth: 0, maxBank: 0, shoulder: 0.6, railOffset: 0.55,
         verge: 0.5, vergeDrop: 0.05, railHeight: 1.1 }) }),
   }),
+  sakura: Object.freeze({
+    id: 'sakura', label: 'Sakura Touge',
+    tagline: '桜峠 · Blossom Circuit · Golden-hour drift on a Japanese mountain touge',
+    highlights: Object.freeze(['Torii straight', 'Pagoda hairpins', 'Gravel canopy cut']),
+    routes: Object.freeze(['loop']),
+    preview: HAS_URL ? new URL('../assets/maps/previews/sakura.jpg', import.meta.url).href : null,
+    previewAlt: 'Vermilion torii line a mountain road under a canopy of cherry blossom',
+    assets: null,
+    config: Object.freeze({ ...WORLD, map: 'sakura', seed: 73421,
+      grid: Object.freeze({ size: 513, cell: 3 }),
+      mountain: Object.freeze({ ...WORLD.mountain, valleyFloor: 10, waterLevel: -40, snowLine: 10000, treeLine: 10000, lake: null }),
+      road: Object.freeze({ ...WORLD.road, halfWidth: 4.8, hairpinExtraWidth: 2.2, shoulder: 1.2, verge: 1.6,
+        vergeDrop: 0.28, bedMargin: 5, maxBank: 0.14, bankGain: 3, maxGrade: 0.11 }),
+      // A touge on Fuji's lower flank: the HUD reads about 900-1000 m.
+      altitude: Object.freeze({ scale: 1, offset: 860 }) }),
+  }),
   hollow: Object.freeze({
     roadTraffic: true,
     id: 'hollow', label: 'Hollow Creek', tagline: 'Three circuits through a town abandoned to the fog',
