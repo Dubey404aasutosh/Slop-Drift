@@ -2,7 +2,7 @@
 // (server/queries/funnel.sql). A batch goes out when the tab hides, on a finish, and on the first crash, so a
 // session costs a handful of requests against the free-tier budget. Every event name must be listed in
 // EVENT_NAMES (server/src/validate.js) or the server drops it; tests/net.test.mjs checks that.
-import { normalizeHost, storage } from './identity.js';
+import { fallbackStorage, normalizeHost } from './identity.js';
 
 const MAX_EVENTS = 40;
 const URGENT = new Set(['finish', 'boot_failed']);
@@ -46,7 +46,7 @@ function persistedId(getStore, key) {
   }
 }
 /** One per browser profile (localStorage): lets returning players be counted. */
-const client = persistedId(storage, 'slop-drift-client');
+const client = persistedId(fallbackStorage, 'slop-drift-client');
 /** One per tab (sessionStorage): survives a reload, so map switches (which reload) stay one session. */
 const session = persistedId(() => globalThis.sessionStorage, 'slop-drift-session');
 
@@ -94,7 +94,7 @@ export function flush() {
 export function installTelemetry() {
   if (!host || typeof window === 'undefined') return;
   try {
-    const store = storage();
+    const store = fallbackStorage();
     const returning = store?.getItem('slop-drift-seen') === '1';
     store?.setItem('slop-drift-seen', '1');
     track('session', {

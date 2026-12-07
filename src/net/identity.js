@@ -1,5 +1,7 @@
 // Shared by NetClient and Leaderboard: API host normalisation and the per-player token that proves
-// "this browser owns this profile id" to the Worker (POST /api/register, stored in localStorage).
+// "this browser owns this profile id" to the Worker (POST /api/register, kept in the save store).
+
+import { saveStore, savesAreCloudOnly } from '../platform/saveStore.js';
 
 const TOKEN_PREFIX = 'slop-drift-net-token:';
 
@@ -20,35 +22,24 @@ export function socketBase(httpBase) {
   return httpBase.replace(/^http/i, 'ws');
 }
 
+/** The shared save store: the CrazyGames data module on CrazyGames, localStorage on the web build. */
 export function storage() {
-  try {
-    const store = globalThis.localStorage;
-    if (!store) return null;
-    const probe = '__slop_drift_probe__';
-    store.setItem(probe, '1');
-    store.removeItem(probe);
-    return store;
-  } catch {
-    return null;
-  }
+  return saveStore;
 }
 
-export function readJson(key, fallback) {
-  try {
-    const text = storage()?.getItem(key);
-    return text ? JSON.parse(text) : fallback;
-  } catch {
-    return fallback;
-  }
-}
+const sessionMemory = new Map();
+const memoryStore = Object.freeze({
+  getItem: (key) => (sessionMemory.has(key) ? sessionMemory.get(key) : null),
+  setItem: (key, value) => { sessionMemory.set(key, String(value)); },
+  removeItem: (key) => { sessionMemory.delete(key); },
+});
 
-export function writeJson(key, value) {
-  try {
-    storage()?.setItem(key, JSON.stringify(value));
-    return true;
-  } catch {
-    return false;
-  }
+/**
+ * Where offline fallbacks (the local leaderboard and its replays) live: the browser on the web build, this
+ * session only on CrazyGames, where the account save holds progress and nothing else.
+ */
+export function fallbackStorage() {
+  return savesAreCloudOnly() ? memoryStore : saveStore;
 }
 
 export function fetchWithTimeout(url, options = {}, timeoutMs = 6000) {
@@ -62,21 +53,6 @@ export function fetchWithTimeout(url, options = {}, timeoutMs = 6000) {
 const pending = new Map();
 
 /**
- * A second store for tokens that follows the player across devices (the CrazyGames cloud data module,
- * set by Game.useCloudSave). Without it a second device re-registers the same profile id and gets 409.
- */
-let mirror = null;
-export function setTokenMirror(store) {
-  mirror = store || null;
-}
-function mirrorGet(key) {
-  try { return mirror?.getItem(key) || null; } catch { return null; }
-}
-function mirrorSet(key, value) {
-  try { if (value === null) mirror?.removeItem?.(key); else mirror?.setItem(key, value); } catch { /* best effort */ }
-}
-
-/**
  * The token for `playerId` on `host`, registering on first use.
  * Resolves { token, claimed }: token is null when the server is unreachable (try again later) or when
  * the id was already claimed by another browser (claimed: true, 409; retrying will not help).
@@ -87,16 +63,10 @@ export function ensureToken(host, playerId, name) {
   try {
     const stored = storage()?.getItem(key);
     if (stored) {
-      if (mirror && !mirrorGet(key)) mirrorSet(key, stored); // first cloud attach: share this device's token
       return Promise.resolve({ token: stored, claimed: false });
     }
   } catch {
     // fall through to registering
-  }
-  const shared = mirrorGet(key);
-  if (shared) {
-    try { storage()?.setItem(key, shared); } catch { /* use it for this session */ }
-    return Promise.resolve({ token: shared, claimed: false });
   }
   if (pending.has(key)) return pending.get(key);
   const request = fetchWithTimeout(`${host}/api/register`, {
@@ -114,7 +84,6 @@ export function ensureToken(host, playerId, name) {
       } catch {
         // token lives for this session only
       }
-      mirrorSet(key, data.token);
       return { token: data.token, claimed: false };
     })
     .catch(() => ({ token: null, claimed: false }))
@@ -130,7 +99,6 @@ export function forgetToken(host, playerId) {
   } catch {
     // nothing to forget
   }
-  mirrorSet(`${TOKEN_PREFIX}${host}|${playerId}`, null);
 }
 
 /** Level from a profile that may carry `level` directly or only `xp`. */

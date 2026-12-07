@@ -1,8 +1,7 @@
 // The first-drives coach: four steps that tick off as the player does them (build speed, kick the back out,
 // hold the slide and bank it, then fire the nitro the drifting earned). Finished once, it never shows again; after a few runs without finishing it
-// stops too, so it never nags someone who simply drives clean. Progress lives in localStorage.
+// stops too, so it never nags someone who simply drives clean. Progress lives in the save store.
 
-import { mergeLesson, mirroredStorage } from '../platform/progressStorage.js';
 
 export const LESSON_STEPS = Object.freeze([
   Object.freeze({ id: 'speed', keys: 'Hold <kbd>W</kbd> to build speed', touch: 'Hold the gas pedal on the right to build speed' }),
@@ -40,12 +39,8 @@ export class DriftLesson {
     try { this.store?.setItem(KEY, JSON.stringify({ step: this.step, runs: this.runs, done: this.done })); } catch { /* storage blocked */ }
   }
 
-  /** Mirror lesson state into CrazyGames cloud storage so completed tutorials don't replay across devices. */
-  attachStore(cloud) {
-    if (!cloud) return;
-    const local = this.store || globalThis.localStorage || null;
-    this.save();
-    this.store = mirroredStorage(cloud, local, mergeLesson);
+  /** Re-read the lesson from its store (the account save arrived after this was built). */
+  reload() {
     let saved = null;
     try { saved = JSON.parse(this.store?.getItem(KEY) || 'null'); } catch { saved = null; }
     if (saved) {

@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { saveStore } from '../platform/saveStore.js';
 import {ApexService,boxFor} from './apexSport.js';
 import {daylight} from './apexDaylight.js';
 import {getCar} from '../vehicle/cars.js';
@@ -47,7 +48,7 @@ export class ApexMeeting{
     this.layout.onchange=()=>this.drawProfile();
     this.format.onchange=()=>{this.layout.disabled=this.format.value==='school';if(this.layout.disabled)this.layout.value='academy';this.drawProfile();};
     this.cup={round:0,points:0};
-    try{const saved=JSON.parse(localStorage.getItem('slop-apex-cup'));if(saved && [0,1,2].includes(saved.round)&&Number.isFinite(saved.points))this.cup=saved;}catch{}
+    try{const saved=JSON.parse(saveStore.getItem('slop-apex-cup'));if(saved && [0,1,2].includes(saved.round)&&Number.isFinite(saved.points))this.cup=saved;}catch{}
     this.startButton=element('button','apx-button',this.panel);const start=this.startButton;start.type='button';start.textContent='Start session';
     start.onclick=()=>{this.phase=0;this.gridOrder=null;game.beginRun('apex-meeting');};
     this.drawProfile();
@@ -98,7 +99,7 @@ export class ApexMeeting{
   }
   trialRecords(route){
     const key=this.trialKey(route);
-    try {const records=JSON.parse(localStorage.getItem(key+'.timing'));return {'apex-meeting':records||{}};}catch{return {};}
+    try {const records=JSON.parse(saveStore.getItem(key+'.timing'));return {'apex-meeting':records||{}};}catch{return {};}
   }
   announce(text){
     const synth=globalThis.speechSynthesis;
@@ -332,7 +333,7 @@ export class ApexMeeting{
         g.meta.recorder.sample(g.session.result.time,g.vehicle.getState());
         const ghost=g.meta.recorder.finish(g.session.result.time);
         if(ghost)saveLocalGhost(key,ghost);
-        try{localStorage.setItem(key+'.timing',JSON.stringify(record));}catch{}
+        try{saveStore.setItem(key+'.timing',JSON.stringify(record));}catch{}
       }else g.meta.recorder.discard();
     }
     if(!this.custom||this.format.value!=='cup')return;
@@ -343,7 +344,7 @@ export class ApexMeeting{
     this.cup.points=this.cup.scores[-1];this.cup.round++;this.cupTable={...this.cup.scores};
     this.g.hud.toast('APEX Cup · '+this.cup.points+' points'+(this.cup.round===3?' · Championship complete':''),'good');
     if(this.cup.round===3)this.cup={round:0,points:0};
-    try{localStorage.setItem('slop-apex-cup',JSON.stringify(this.cup));}catch{}
+    try{saveStore.setItem('slop-apex-cup',JSON.stringify(this.cup));}catch{}
   }
   reset(){if(this.announcement){globalThis.speechSynthesis?.cancel();this.announcement=null;}this.resetResolution();this.sound.quiet();this.g.scenery.pitCrew?.(null);this.grid.clear();this.school.start(false);this.service=null;this.g.world.apex.wetness=0;this.g.world.apex.tyreGrip=1;
     this.g.roads.setWet(0);this.setLight('day');this.g.atmosphere.sky.material.uniforms.cloudCoverage.value=0;this.g.scenery.marshalSignal('GREEN');this.g.scenery.setEvent(.15);this.g.root.classList.remove('apx-clean');this.rain.visible=false;this.spray.mesh.visible=false;this.serviceBox?.removeFromParent();

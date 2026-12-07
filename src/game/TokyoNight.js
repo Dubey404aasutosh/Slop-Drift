@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { saveStore } from '../platform/saveStore.js';
 import { FLOOR_NAMES, FLOOR_RISE } from '../world/Tokyo.js';
 import { GhostCar } from '../render/GhostCar.js';
 import { TokyoSound, stations } from '../audio/TokyoSound.js';
@@ -29,7 +30,7 @@ export class TokyoNight{
     this.g=game;this.sound=new TokyoSound(game.audio);this.loc={};this.clock=0;
     this.frame={};this.ghostPos=new T.Vector3();this.ghostQuat=new T.Quaternion();
     this.pose={position:new T.Vector3(),quaternion:new T.Quaternion()};
-    let raw={};try{raw=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch{}
+    let raw={};try{raw=JSON.parse(saveStore.getItem(key)||'{}')||{};}catch{}
     this.log={};for(const k of ['found','photos','views','shops','floors','complete','stamps'])this.log[k]=Array.isArray(raw[k])?raw[k]:[];
     this.log.sectorRecords={...raw.sectorRecords};
     this.log.speedBest=Number(raw.speedBest)||0;
@@ -92,7 +93,7 @@ export class TokyoNight{
     };
     this.refresh();this.weather();
   }
-  save(){try{localStorage.setItem(key,JSON.stringify({...this.log,job:this.job}));}catch{}}
+  save(){try{saveStore.setItem(key,JSON.stringify({...this.log,job:this.job}));}catch{}}
   explain(id){this.panel.querySelector('p').textContent=jobs[id][1];}
   refresh(){
     const l=this.log;

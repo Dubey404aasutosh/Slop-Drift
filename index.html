@@ -49,6 +49,10 @@
       .fatal-error { position: absolute; inset: 0; z-index: 50; display: grid; place-content: center; gap: 8px; padding: 24px; background: #0b1418; color: #f4f7f3; font-family: system-ui, sans-serif; text-align: center; }
       .fatal-error h2 { margin: 0; color: #c7ff52; }
       .fatal-error p { margin: 0; max-width: 52ch; color: #b8c8c7; }
+      /* Shown until the game's own loading screen takes over (the CrazyGames SDK can take a few seconds). */
+      .boot-loader { position: fixed; inset: 0; z-index: 40; display: grid; place-content: center; gap: 14px; justify-items: center; background: #0b1418; color: #f4f7f3; font: 600 18px system-ui, sans-serif; letter-spacing: 0.04em; }
+      .boot-loader i { width: 42px; height: 42px; border-radius: 50%; border: 4px solid #22343a; border-top-color: #c7ff52; animation: boot-spin 0.9s linear infinite; }
+      @keyframes boot-spin { to { transform: rotate(360deg); } }
     </style>
     <!-- Lets the game run from any static file server without a build step. Vite ignores this and bundles three itself. -->
     <script type="importmap">
@@ -62,6 +66,7 @@
   </head>
   <body>
     <main id="app"></main>
+    <div class="boot-loader" id="boot-loader" role="status"><i aria-hidden="true"></i>Loading Slop-Drift</div>
     <script type="module" src="./src/main.js"></script>
   </body>
 </html>

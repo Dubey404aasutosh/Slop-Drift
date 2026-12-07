@@ -1,7 +1,7 @@
 // First-session and retention helpers: `node tests/launch.test.mjs` (exit code 1 on failure).
 // Next-event and next-unlock suggestions, the cloud/local progress merge, and the new-player ad delay.
 import { Career } from '../src/meta/Career.js';
-import { mergeLesson, mergeProfiles, mergeRecords, mergeSettings, mirroredStorage, profileXp } from '../src/platform/progressStorage.js';
+import { mergeLesson, mergeProfiles, mergeRecords, mergeSettings, profileXp } from '../src/platform/progressStorage.js';
 import { CrazyGamesPlatform } from '../src/platform/CrazyGames.js';
 import { ClipZones, findApexes } from '../src/render/ClipZones.js';
 import { SpeedTraps, findSpeedTraps } from '../src/render/SpeedTraps.js';
@@ -41,21 +41,7 @@ career.profile.xp = 1e9;
 check('nothing left to unlock by level at max XP', career.nextUnlock() === null);
 
 // ---- cloud + local progress
-const KEY = 'slop-drift-profile-v1';
-const cloud = memory({ [KEY]: JSON.stringify({ xp: 100 }) });
-const local = memory({ [KEY]: JSON.stringify({ xp: 900 }) });
-const store = mirroredStorage(cloud, local);
-check('the copy with more progress wins', profileXp(store.getItem(KEY)) === 900);
-check('and is written back to the cloud', profileXp(cloud.data[KEY]) === 900);
-const fresh = memory();
-const store2 = mirroredStorage(fresh, memory({ [KEY]: JSON.stringify({ xp: 42 }) }));
-check('a local-only save is migrated to the cloud', profileXp(store2.getItem(KEY)) === 42 && profileXp(fresh.data[KEY]) === 42);
-store.setItem(KEY, JSON.stringify({ xp: 1000 }));
-check('saves go to both copies', profileXp(cloud.data[KEY]) === 1000 && profileXp(local.data[KEY]) === 1000);
-const asyncCloud = { getItem: () => Promise.resolve('x'), setItem: () => {} };
-check('an async cloud API falls back to local', profileXp(mirroredStorage(asyncCloud, local).getItem(KEY)) === 1000);
-const broken = { getItem: () => { throw new Error('blocked'); }, setItem: () => { throw new Error('blocked'); } };
-check('a throwing store does not break saving', (() => { mirroredStorage(broken, local).setItem(KEY, JSON.stringify({ xp: 5 })); return profileXp(local.data[KEY]) === 5; })());
+check('profileXp reads XP and flags unreadable saves', profileXp(JSON.stringify({ xp: 42 })) === 42 && profileXp('{broken') === -1);
 
 // ---- ads
 const platform = new CrazyGamesPlatform();
@@ -185,8 +171,6 @@ check('merge: achievements, upgrades, mastery and rival wins combine', merged.ac
   && merged.upgrades.hatch.engine === 2 && merged.upgrades.hatch.tires === 3 && merged.mastery.hatch === 600
   && merged.rivals['mus-bunty'] === 95 && merged.rivals['mus-kavya'] === 60);
 check('merge: an unreadable copy never wipes a good one', mergeProfiles('{broken', deviceA) === deviceA);
-const mergedStore = mirroredStorage(memory({ [KEY]: deviceA }), memory({ [KEY]: deviceB }));
-check('merge: the mirrored store returns and writes back the merged save', JSON.parse(mergedStore.getItem(KEY)).unlockedCars.length === 2);
 
 const recA = JSON.stringify({ sprint: { time: 112.4 }, 'mussoorie.drift': { score: 8500 } });
 const recB = JSON.stringify({ sprint: { time: 109.1 }, 'tokyo.bay': { time: 210.5 }, 'mussoorie.drift': { score: 6200 } });
@@ -221,7 +205,8 @@ check('mergeLesson preserves completed status from either copy', JSON.parse(merg
   check('the ad ending unmutes it', calls.at(-1) === 'unmute');
 
   // Calling useCloudSave / applySettings before buildMapViews (no atmosphere/car built yet) must not throw.
-  const { attachCloudStores } = await import('../src/config.js');
+  const { resetSaveStoreForTests } = await import('../src/platform/saveStore.js');
+  resetSaveStoreForTests({ cloudOnly: true });
   const cloudStore = memory({
     'slop-drift-settings-v2': JSON.stringify({ units: 'mph', timeOfDay: 'sunset', quality: 'Medium' }),
   });
@@ -233,8 +218,9 @@ check('mergeLesson preserves completed status from either copy', JSON.parse(merg
     settings: { map: 'mussoorie', quality: 'Auto', timeOfDay: 'day', units: 'kmh' },
     autoQuality: 'High',
     platform: { dataStorage: cloudStore },
+    lesson: { reload() {} },
     career: {
-      storage: memory(),
+      profile: { xp: 0, stats: {} },
       run: null,
       save() {},
       load() {},
@@ -255,9 +241,124 @@ check('mergeLesson preserves completed status from either copy', JSON.parse(merg
   } catch (err) {
     bootErr = err;
   } finally {
-    attachCloudStores(null);
+    resetSaveStoreForTests();
   }
   check('useCloudSave applies synced settings safely before atmosphere/car are built', !bootErr && bootFake.settings.units === 'mph' && bootFake.settings.timeOfDay === 'sunset', bootErr?.message || '');
+}
+
+
+// ---- CrazyGames save: the SDK data module only, batched writes, old local saves moved in and deleted
+{
+  const { saveStore, attachCloudSave, setRacing, flushSaves, reloadCloudSave, resetSaveStoreForTests, saveFlushCount, RACE_FLUSH_MS } = await import('../src/platform/saveStore.js');
+  const realNow = Date.now;
+  let clock = 1_000_000;
+  Date.now = () => clock;
+  const writes = [];
+  const sdk = { data: {}, getItem(k) { return k in this.data ? this.data[k] : null; }, setItem(k, v) { writes.push(k); this.data[k] = String(v); }, removeItem(k) { writes.push(k); delete this.data[k]; } };
+  const local = {
+    data: { 'slop-drift-profile-v1': JSON.stringify({ xp: 500, unlockedCars: ['gt'] }), 'slop-drift-local-board-v1': '{}', 'other-site': 'x' },
+    get length() { return Object.keys(this.data).length; },
+    key(i) { return Object.keys(this.data)[i] ?? null; },
+    getItem(k) { return this.data[k] ?? null; },
+    setItem(k, v) { this.data[k] = String(v); },
+    removeItem(k) { delete this.data[k]; },
+  };
+  globalThis.localStorage = local;
+  sdk.data['slop-drift-profile-v1'] = JSON.stringify({ xp: 100, unlockedCars: ['rally'] });
+  resetSaveStoreForTests({ cloudOnly: true });
+  saveStore.setItem('slop-drift-settings-v2', '{"units":"mph"}');
+  check('nothing reaches localStorage on CrazyGames', !('slop-drift-settings-v2' in local.data));
+  attachCloudSave(sdk);
+  const migrated = JSON.parse(sdk.data['slop-drift-profile-v1']);
+  check('an old local career is merged into the account save', migrated.xp === 500 && migrated.unlockedCars.includes('rally') && migrated.unlockedCars.includes('gt'));
+  check('and the game’s local save files are deleted', !Object.keys(local.data).some((k) => k.startsWith('slop')) && local.data['other-site'] === 'x');
+  check('the offline leaderboard is not copied into the account', !('slop-drift-local-board-v1' in sdk.data));
+  check('settings written before the SDK was ready are uploaded', sdk.data['slop-drift-settings-v2'] === '{"units":"mph"}');
+  writes.length = 0;
+  setRacing(true);
+  const raceStart = saveFlushCount();
+  for (let t = 0; t < 120; t += 1) { clock += 1000; saveStore.setItem('slop-drift-profile-v1', JSON.stringify({ xp: 500 + t })); }
+  // Timers don't run in this loop; flushes due are what the 30 s throttle would allow: none until the timer fires.
+  check('during a race, writes wait for the 30 s batch', saveFlushCount() === raceStart && writes.length === 0);
+  check('the race batch interval is 30 s', RACE_FLUSH_MS === 30000);
+  setRacing(false);
+  check('the race end writes once', writes.length === 1 && JSON.parse(sdk.data['slop-drift-profile-v1']).xp === 619);
+  saveStore.setItem('slop-drift-records-v1', JSON.stringify({ sprint: { time: 80 } }));
+  sdk.data['slop-drift-records-v1'] = JSON.stringify({ sprint: { time: 70 }, climb: { time: 50 } }); // a login swaps the account
+  reloadCloudSave();
+  const recs = JSON.parse(saveStore.getItem('slop-drift-records-v1'));
+  check('a login merges this session’s records into the account’s', recs.sprint.time === 70 && recs.climb.time === 50);
+  flushSaves();
+  delete globalThis.localStorage;
+  Date.now = realNow;
+  resetSaveStoreForTests();
+}
+
+// ---- CrazyGames names: account username when logged in, a fixed guest name otherwise, never edited
+{
+  const { accountDisplayName } = await import('../src/meta/Career.js');
+  const c = new Career({ storage: memory(), mapId: 'mussoorie' });
+  c.useAccountName(null);
+  const guest = c.profile.name;
+  check('a guest gets a random guest name', /^Guest \d{4}$/.test(guest) && !c.needsName);
+  c.useAccountName('cool.racer_99');
+  check('a logged-in player is shown with their CrazyGames username', c.profile.name === 'cool_racer_99');
+  c.useAccountName(null);
+  check('logging out reverts to the same guest name', c.profile.name === guest);
+  check('long usernames fit the 16-character name', accountDisplayName('averyveryverylongname_1') === 'averyveryverylon');
+}
+
+
+// ---- CrazyGames account name survives a reload even when the plain name filter would reject it
+{
+  const store = memory();
+  const c = new Career({ storage: store, mapId: 'mussoorie' });
+  c.useAccountName('xX_Drifter_Xx');
+  const again = new Career({ storage: store, mapId: 'mussoorie' });
+  check('the CrazyGames username is kept on reload', again.profile.name === c.profile.name && again.profile.accountName === true, again.profile.name);
+}
+
+// ---- 1 MB limit, write order, account switch and safe migration
+{
+  const { saveStore, attachCloudSave, flushSaves, onSaveFull, suspendForAccountChange, resetSaveStoreForTests } = await import('../src/platform/saveStore.js');
+  resetSaveStoreForTests({ cloudOnly: true });
+  let room = 2;
+  const order = [];
+  const sdk = { data: {}, getItem(k) { return this.data[k] ?? null; }, setItem(k, v) {
+    if (k !== 'slop-drift-probe' && !(k in this.data) && room <= 0) throw new Error('dataLimitExcedeed');
+    if (!(k in this.data)) room -= 1;
+    order.push(k); this.data[k] = v;
+  }, removeItem(k) { if (k in this.data) { delete this.data[k]; room += 1; } } };
+  attachCloudSave(sdk);
+  saveStore.setItem('slop-drift-ghost-v1:a', 'g');
+  saveStore.setItem('slop-drift-profile-v1', JSON.stringify({ xp: 5 }));
+  saveStore.setItem('slop-drift-records-v1', '{}');
+  let freed = 0;
+  onSaveFull(() => { freed += 1; room += 1; return true; });
+  flushSaves();
+  check('the career is written first in a batch', order[0] === 'slop-drift-profile-v1', order.join());
+  check('a full save frees room and the pending write lands', freed === 1 && sdk.data['slop-drift-records-v1'] === '{}' && sdk.data['slop-drift-ghost-v1:a'] === 'g');
+  onSaveFull(null);
+  suspendForAccountChange();
+  saveStore.setItem('slop-drift-profile-v1', JSON.stringify({ xp: 999 }));
+  flushSaves();
+  check('after a logout nothing more is written to the old account', JSON.parse(sdk.data['slop-drift-profile-v1']).xp === 5);
+  resetSaveStoreForTests({ cloudOnly: true });
+
+  const local = { data: { 'slop-drift-profile-v1': JSON.stringify({ xp: 70 }), 'slop-drift-local-board': '[]' },
+    get length() { return Object.keys(this.data).length; }, key(i) { return Object.keys(this.data)[i] ?? null; },
+    getItem(k) { return this.data[k] ?? null; }, setItem(k, v) { this.data[k] = v; }, removeItem(k) { delete this.data[k]; } };
+  globalThis.localStorage = local;
+  const disabled = { getItem: () => null, setItem: () => { throw new Error('dataModuleDisabled'); } };
+  attachCloudSave(disabled);
+  check('a disabled data module never costs the old local save', local.data['slop-drift-profile-v1'] != null);
+  resetSaveStoreForTests({ cloudOnly: true });
+  const good = { data: {}, getItem(k) { return this.data[k] ?? null; }, setItem(k, v) { this.data[k] = v; }, removeItem(k) { delete this.data[k]; } };
+  attachCloudSave(good);
+  check('a working data module takes the old save and the local copy is deleted', JSON.parse(good.data['slop-drift-profile-v1']).xp === 70 && !local.length);
+  check('the offline leaderboard is not copied into the account', !('slop-drift-local-board' in good.data));
+  delete globalThis.localStorage;
+  resetSaveStoreForTests();
 }
 
 console.log(`\n${passes} passed, ${failures} failed`);

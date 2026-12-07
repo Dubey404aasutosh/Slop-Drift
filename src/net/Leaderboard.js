@@ -14,10 +14,14 @@
 // 'mussoorie.sprint' the Mussoorie one. Each track key is its own board online and locally.
 
 import { levelForXp, medalTargets } from '../meta/catalog.js';
-import { ensureToken, fetchWithTimeout, normalizeHost, profileLevel, readJson, storage, writeJson } from './identity.js';
+import { ensureToken, fallbackStorage, fetchWithTimeout, normalizeHost, profileLevel } from './identity.js';
 
 const BOARD_KEY = 'slop-drift-local-board-v1';
 const GHOST_PREFIX = 'slop-drift-local-ghost:';
+
+function readBoard() {
+  try { return JSON.parse(fallbackStorage().getItem(BOARD_KEY) || '{}') || {}; } catch { return {}; }
+}
 const TOP_CACHE = 30000;
 const GHOST_CACHE = 60000;
 const LOCAL_MAX_PER_MODE = 50;
@@ -190,7 +194,7 @@ export class Leaderboard {
       }
     }
     try {
-      return storage()?.getItem(`${GHOST_PREFIX}${modeId}:${playerId}`) || null;
+      return fallbackStorage().getItem(`${GHOST_PREFIX}${modeId}:${playerId}`) || null;
     } catch {
       return null;
     }
@@ -203,13 +207,13 @@ export class Leaderboard {
   }
 
   localTop(modeId, limit) {
-    const board = readJson(BOARD_KEY, {});
+    const board = readBoard();
     const rows = Array.isArray(board?.[modeId]) ? board[modeId] : [];
     return rankEntries(rows, kindOf(modeId), this.profile.id).slice(0, limit);
   }
 
   recordLocal(modeId, kind, value, ghost) {
-    const board = readJson(BOARD_KEY, {}) || {};
+    const board = readBoard() || {};
     const rows = Array.isArray(board[modeId]) ? board[modeId] : [];
     const playerId = this.profile.id;
     const previous = rows.find((row) => row.playerId === playerId);
@@ -228,11 +232,9 @@ export class Leaderboard {
         .slice(0, LOCAL_MAX_PER_MODE)
         .map(({ rank, isMe, ...rest }) => rest);
       board[modeId] = next;
-      writeJson(BOARD_KEY, board);
+      fallbackStorage().setItem(BOARD_KEY, JSON.stringify(board));
       if (ghost) {
-        try {
-          storage()?.setItem(`${GHOST_PREFIX}${modeId}:${playerId}`, ghost);
-        } catch {
+        if (!fallbackStorage().setItem(`${GHOST_PREFIX}${modeId}:${playerId}`, ghost)) {
           row.hasGhost = false; // quota: keep the time without the replay
         }
       }

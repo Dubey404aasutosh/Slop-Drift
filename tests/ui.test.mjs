@@ -535,7 +535,9 @@ test('hud.css and apex.css enforce mobile portrait and short landscape overflow 
   const loadingEnd = hudSrc.indexOf('</div>\n      <div class="sdh-ad-veil"');
   assert.ok(loadingEnd !== -1, 'sdh-ad-veil sits outside .sdh-loading wrapper');
   assert.ok(hudCss.includes('minmax(328px, 0.9fr)'), 'Events left panel preserves >=300px inner width for 300x250 banner');
-  assert.ok(hudSrc.includes('IS_CG_ADS') && garageSrc.includes('IS_CG_ADS'), 'all banner slots gate on IS_CG_ADS (__CG_ADS__)');
+  assert.ok(hudSrc.includes('IS_CG_ADS'), 'all banner slots gate on IS_CG_ADS (__CG_ADS__)');
+  // CrazyGames review: no banner on Drive Now (map/stage select), a screen players leave within seconds.
+  assert.ok(!garageSrc.includes('sdh-banner-slot') && !hudSrc.includes('sd-banner-map'), 'Drive Now carries no banner');
   assert.ok(hudSrc.includes("toggle('muted', 'Mute audio'"), 'settings includes clickable mute audio toggle');
   assert.ok(hudSrc.includes('<div class="sdh-nitro"><span class="sdh-k">${ICON.nitro}<span>N₂O</span></span>'), 'HUD nitro bar includes N2O SVG icon');
   assert.match(hudCss, /\.sdh \.sdh-banner-slot\s*\{[\s\S]*?max-width:\s*min\(100%,\s*300px\);[\s\S]*?height:\s*250px;[\s\S]*?flex:\s*none;/);

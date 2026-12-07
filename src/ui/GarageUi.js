@@ -8,7 +8,6 @@ import { ICON } from './icons.js';
 
 // CrazyGames provides fullscreen itself and forbids in-game fullscreen buttons.
 const IS_CRAZY = typeof __CRAZYGAMES_BUILD__ !== 'undefined' && __CRAZYGAMES_BUILD__;
-const IS_CG_ADS = typeof __CG_ADS__ === 'undefined' ? true : Boolean(__CG_ADS__);
 
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export const escHtml = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ESC[c]);
@@ -419,12 +418,15 @@ export function hubHeaderMarkup(uid, chaiGlass) {
             <img class="sdh-driver-avatar" data-p="avatar" alt="" hidden>
             <div class="sdh-hub-driver-meta">
               <div class="sdh-hub-driver-row">
-                <button type="button" class="sdh-pb-name" data-act="rename" title="Rename driver">
+                ${IS_CRAZY
+                  // CrazyGames: the name is the account's username (or a guest name) and can't be edited.
+                  ? '<span class="sdh-pb-name is-fixed" title="Your CrazyGames name"><span data-p="name">Guest</span></span>'
+                  : `<button type="button" class="sdh-pb-name" data-act="rename" title="Rename driver">
                   <span data-p="name">Driver</span>${ICON.pencil}
-                </button>
+                </button>`}
                 <button type="button" class="sdh-guest-save" data-act="cg-login" title="Log in to save progress across devices" hidden>Log in</button>
               </div>
-              <input class="sdh-pb-input" type="text" maxlength="16" autocomplete="off" spellcheck="false" aria-label="Driver name" hidden>
+              ${IS_CRAZY ? '' : '<input class="sdh-pb-input" type="text" maxlength="16" autocomplete="off" spellcheck="false" aria-label="Driver name" hidden>'}
               <span class="sdh-hub-level">LEVEL <b class="sdh-num" data-p="level">1</b></span>
             </div>
             <span class="sdh-lv-badge sdh-num" data-p="level">1</span>
@@ -686,7 +688,6 @@ export function forzaMapHubMarkup() {
               <button type="button" class="sdh-subpill" data-act="hub-tab" data-hub-tab="garage">CHANGE</button>
             </div>
           </div>
-          ${IS_CRAZY && IS_CG_ADS ? '<div class="sdh-banner-slot sdh-banner-slot-wide" id="sd-banner-map" aria-label="Advertisement"></div>' : ''}
           <div class="sdh-forza-launch">
             <button type="button" class="sdh-btn sdh-forza-roam" data-act="forza-roam">
               ${ICON.compass || ICON.map}<span>FREE ROAM</span>

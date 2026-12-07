@@ -1,20 +1,20 @@
 import * as THREE from 'three';
 import {
   CONFIG, MODES, MULTIPLAYER_COMING_SOON, SURFACE_PROPS, detectInitialQuality, getMode, getQualityPreset, modesForWorld, neonLevel, nextAutoQuality,
-  attachCloudStores, loadRecords, loadSettings, normalizeSettings, saveRecords, saveSettings,
+  hasSavedSettings, loadRecords, loadSettings, normalizeSettings, saveRecords, saveSettings,
 } from '../config.js';
 import { clamp } from './math.js';
 import { nextFrame } from './yield.js';
 import { World } from '../world/World.js';
 import { getMap, loadMapData, MAPS } from '../world/maps.js';
 import { RENDER_SCALE, createRenderScale, stepRenderScale } from './renderScale.js';
-import { mirroredStorage } from '../platform/progressStorage.js';
+import { mergeProfiles } from '../platform/progressStorage.js';
+import { attachCloudSave, cloudSaveAttached, saveStore, savesAreCloudOnly, setRacing, suspendForAccountChange } from '../platform/saveStore.js';
 import { endRun, startRun, track } from '../net/telemetry.js';
 import { challengeUrl, challengeParams, compareChallenge, storeChallenge, storedChallenge, takeChallenge } from '../game/challenge.js';
 import { DriftLesson, LESSON_STEPS } from '../game/driftLesson.js';
 import { GhostPlayer } from '../ghost/GhostPlayer.js';
 import { lapWindow, planShots, shotAt, shotCamera } from '../game/replayDirector.js';
-import { setTokenMirror, storage } from '../net/identity.js';
 import { Vehicle } from '../vehicle/Vehicle.js';
 import { DriftScorer } from '../vehicle/DriftScorer.js';
 import { OFF_TRACK_RESET, RaceSession } from '../game/RaceSession.js';
@@ -66,14 +66,14 @@ function gearRank(gear) {
 }
 
 const HOLLOW_TOD_KEY = 'slop-drift-hollow-tod';
+/** Career save key (src/meta/Career.js STORAGE_KEY). */
+const CAREER_KEY = 'slop-drift-profile-v1';
 function readHollowTodOverride() {
-  try { return globalThis.localStorage?.getItem(HOLLOW_TOD_KEY) || null; } catch { return null; }
+  return saveStore.getItem(HOLLOW_TOD_KEY) || null;
 }
 function writeHollowTodOverride(tod) {
-  try {
-    if (tod) globalThis.localStorage?.setItem(HOLLOW_TOD_KEY, tod);
-    else globalThis.localStorage?.removeItem(HOLLOW_TOD_KEY);
-  } catch { /* ignore storage errors */ }
+  if (tod) saveStore.setItem(HOLLOW_TOD_KEY, tod);
+  else saveStore.removeItem(HOLLOW_TOD_KEY);
 }
 
 /** Cache key for a built car: the same car on a different wheel layout (upgrades) is a different build. */
@@ -84,11 +84,14 @@ function carVisualKey(carId, layout) {
 const IS_CRAZY_BUILD = typeof __CRAZYGAMES_BUILD__ !== 'undefined' && __CRAZYGAMES_BUILD__;
 
 export class Game {
-  constructor(root) {
+  /**
+   * @param {HTMLElement} root
+   * @param {{platform?: CrazyGamesPlatform}} [options]  platform: an SDK wrapper main.js already started, so the
+   *   CrazyGames save is attached before anything is read from it.
+   */
+  constructor(root, { platform = null } = {}) {
     this.root = root;
-    const hadSavedSettings = (() => {
-      try { return Boolean(globalThis.localStorage?.getItem('slop-drift-settings-v2')); } catch { return true; }
-    })();
+    const hadSavedSettings = hasSavedSettings();
     this.settings = loadSettings();
     if (!hadSavedSettings && IS_CRAZY_BUILD) {
       this.settings = { ...this.settings, startGate: false };
@@ -107,7 +110,7 @@ export class Game {
       this.settings = { ...this.settings, timeOfDay: override || 'night' };
     }
     this.records = loadRecords(this.settings.map); // this map's records, keyed by mode id
-    this.platform = new CrazyGamesPlatform();
+    this.platform = platform || new CrazyGamesPlatform();
     // Ad-block detection lands late; refresh all views so every rewarded CTA hides as soon as it does.
     this.platform.onAdblock = () => this.meta?.refreshAll?.();
     this.state = 'loading';
@@ -201,15 +204,17 @@ export class Game {
     await Promise.race([platformReady, new Promise((resolve) => setTimeout(resolve, 2500))]);
     this.useCloudSave();
     this.usePlatformName();
-    platformReady.then(() => {
+    platformReady.then(() => this.whenInMenu(() => {
+      // A slow SDK: its save and account arrive now. Never mid-race (career/settings would reload under it).
       if (this.disposed) return;
       if (!this._cloudAttached) this.useCloudSave();
       this.usePlatformName();
       this.meta?.refreshAll?.();
+      if (this.state === 'menu') this.startFreshPlayer();
       if (!MULTIPLAYER_COMING_SOON && this.platform.isInstantMultiplayer && this.state === 'menu' && !this.partyRace?.inParty && !this.linkedChallenge) {
         if (this.partyRace?.net && this.partyRace.createParty?.()) this.hud.openParty?.();
       }
-    });
+    }));
     // CrazyGames delivers challenge links as invite params, which exist only once its SDK is up.
     const invited = takeChallenge(this.platform);
     if (invited && invited.map !== this.map.id && MAPS[invited.map]) {
@@ -226,8 +231,7 @@ export class Game {
       track('challenge_open', { map: this.linkedChallenge.map, mode: this.linkedChallenge.mode, named: Boolean(this.linkedChallenge.by) });
     }
     this.challenge = this.playableChallenge();
-    this.lesson = new DriftLesson(storage(), { experienced: (this.career.profile.stats?.finishes || 0) >= 3 });
-    if (this._cloudAttached && this.platform?.dataStorage) this.lesson.attachStore(this.platform.dataStorage);
+    this.lesson = new DriftLesson(saveStore, { experienced: (this.career.profile.stats?.finishes || 0) >= 3 });
 
     await this.buildMapViews(progress);
     mark('Ready');
@@ -263,8 +267,38 @@ export class Game {
     this.prewarmShaders();
     this.lastTime = performance.now();
     this.frameHandle = requestAnimationFrame(this.onFrame);
+    this.freshStartAllowed = !partyBooted;
+    this.startFreshPlayer();
     return this;
   }
+
+  /**
+   * A player with no finished race skips the main menu: the game opens on the grid of their first event
+   * (or a friend's challenge they followed a link for). Returns whether a run started.
+   */
+  startFreshPlayer() {
+    // Once per session, and never after the player has started something themself (or joined a party).
+    if (!this.freshStartAllowed || this.playerActed || this.state !== 'menu') return false;
+    // CrazyGames: only once the account save is in, or a returning player on a slow SDK looks brand new.
+    // The late attach (init's platformReady task) asks again.
+    if (IS_CRAZY_BUILD && !cloudSaveAttached()) return false;
+    this.freshStartAllowed = false;
+    if ((this.career?.profile.stats?.finishes || 0) > 0) return false;
+    const intent = this.titleIntent();
+    if (intent.id === 'challenge') this.startChallenge();
+    else if (intent.id === 'first') this.startFirstDrive();
+    else if (this.map.id === 'hollow' && this.takeFreeRoam()) this.startFirstDrive();
+    else return false;
+    track('title_roam', { intent: intent.id, auto: true });
+    return true;
+  }
+
+  /** Run now in the menu (or while loading), else the next time the player is back in the menu. */
+  whenInMenu(task) {
+    if (this.state === 'menu' || this.state === 'loading') task();
+    else (this.menuTasks ||= []).push(task);
+  }
+
 
   // ---------------------------------------------------------------- the map (rebuilt in place on a switch)
 
@@ -840,6 +874,8 @@ export class Game {
       track('run_quit', { map: this.map.id, mode: this.mode?.id, from: this.state, elapsed: Math.round(this.session.elapsed ?? 0) });
     }
     endRun();
+    setRacing(false);
+    if (this.accountReloadPending) { this.reloadForAccount(); return; }
     this.lesson?.stopRun();
     this.finishReplay = null;
     this.hud.setDriving?.(false, 'menu');
@@ -872,6 +908,9 @@ export class Game {
     this.damage.reset();
     this.cameraRig.startBlend();
     this.hud.setTitleIntent?.(this.titleIntent()); // the Home card follows progress (unlocks, free roam)
+    const tasks = this.menuTasks || [];
+    this.menuTasks = [];
+    for (const task of tasks) task();
   }
 
   /**
@@ -884,6 +923,8 @@ export class Game {
    *   retry: a restart of the same event, with the short CONFIG.race.retrySeconds countdown.
    */
   beginRun(modeId, options = {}) {
+    if (this.accountReloadPending) { this.reloadForAccount(); return false; }
+    this.playerActed = true;
     const meeting = modeId === 'apex-meeting' ? this.apexMeeting : null;
     if (meeting && !meeting.grid.template) {
       // The weekend's AI grid models are still loading: start as soon as they are in.
@@ -965,6 +1006,8 @@ export class Game {
     this.cameraRig.setMode('chase');
     this.cameraRig.snap();
     this.countdownShown = '';
+    // CrazyGames save: from here until the run ends the data module is written at most every 30 s.
+    setRacing(true);
     if (this.mode.id === 'roam') {
       // Nothing to time, so no countdown: you are driving the moment it loads.
       this.state = 'running';
@@ -1163,20 +1206,24 @@ export class Game {
     return done;
   }
 
-  /** Keep career, settings, records and tutorial state in CrazyGames cloud storage as well as localStorage. */
-  useCloudSave({ forceResync = false } = {}) {
-    if ((this._cloudAttached && !forceResync) || this.disposed) return;
+  /**
+   * CrazyGames: saves live only in the SDK data module (src/platform/saveStore.js). Attach it, then re-read
+   * career, settings, records and the tutorial from it. Progress made before a slow SDK attached is merged
+   * into the account's save rather than lost. (A later change of account reloads the game: switchAccount.)
+   */
+  useCloudSave() {
+    if (this._cloudAttached || this.disposed) return;
+    if (!savesAreCloudOnly()) return; // web build: localStorage, already read at startup
     const cloud = this.platform.dataStorage;
     if (!cloud) return;
-    if (!this._cloudAttached) {
-      this._cloudAttached = true;
-      setTokenMirror(cloud); // leaderboard/online tokens follow the account to other devices too
-      // Flush in-memory progress to the device copy first, then load the cloud+device merge.
-      this.career.save();
-      this.career.storage = mirroredStorage(cloud, this.career.storage);
-    }
+    const playing = JSON.stringify(this.career.profile);
+    if (!attachCloudSave(cloud)) return;
+    this._cloudAttached = true;
+    // Progress from before the attach (slow SDK init) or from the guest session (a login) joins the account's
+    // save; the higher-XP copy leads and unlocks from both are kept (mergeProfiles).
+    const account = saveStore.getItem(CAREER_KEY);
+    if (account !== playing) saveStore.setItem(CAREER_KEY, account ? mergeProfiles(account, playing) : playing);
     this.career.load();
-    attachCloudStores(cloud);
     if (this.map?.id) {
       this.records = loadRecords(this.map.id);
       this.hud?.setRecords?.(this.records);
@@ -1186,7 +1233,7 @@ export class Game {
       this.applySettings({ ...syncedSettings, map: this.map?.id || syncedSettings.map }, { save: false });
       this.hud?.setSettings?.(this.settings);
     }
-    this.lesson?.attachStore?.(cloud);
+    this.lesson?.reload?.();
     this.meta?.refreshProfile?.();
     if (!this.career.run) {
       this.career.knownUnlocks = this.career.progressionUnlockedIds();
@@ -1268,32 +1315,58 @@ export class Game {
   }
 
   /**
-   * Sync the CrazyGames player account (username + avatar), set driver name if still default,
-   * and trigger a cloud-save merge if logging in mid-session.
+   * Sync the CrazyGames player account (username + avatar). The driver name can't be edited on CrazyGames:
+   * logged in it is the account's username, logged out a random guest name. A change of account after
+   * startup (login, logout, another account) reloads the game on that account's save (switchAccount).
    */
   applyPlatformIdentity(user, { fromPrompt = false } = {}) {
-    if (this.disposed) return;
-    const prev = this.platformUser;
+    if (this.disposed || !IS_CRAZY_BUILD) return; // the web build has no CrazyGames account: the player names themself
+    const prevName = this.platformUser?.username || null;
+    const nextName = user?.username || null;
+    const known = this.identityKnown;
     this.platformUser = user || null;
-    if (user && !prev && this.platform?.dataStorage) {
-      this.useCloudSave({ forceResync: true });
+    // The first account seen with the save attached is the one this session runs on; only later changes switch.
+    if (cloudSaveAttached()) this.identityKnown = true;
+    if (known && nextName !== prevName) {
+      this.switchAccount({ login: Boolean(nextName && !prevName) });
+      return;
     }
-    const rawName = user?.username;
-    // CrazyGames allows '.' and up to 20 characters; our names are 2-16 letters, digits, space, - and _.
-    const name = rawName ? rawName.replace(/^[\s._-]+/, '').replace(/\./g, '_').slice(0, 16).trim() : null;
-    if (name && this.career?.needsName && this.career.setName(name)) {
-      track('name_submit', { custom: true, from: fromPrompt ? 'platform_prompt' : 'platform' });
-      if (this.hud?.dialogOpen) this.hud.skipName?.();
+    if (this.career?.useAccountName?.(nextName) && nextName) {
+      track('name_submit', { custom: false, from: fromPrompt ? 'platform_prompt' : 'platform' });
     }
     this.meta?.refreshProfile?.();
+  }
+
+  /**
+   * The CrazyGames account changed. A guest who logs in brings this session's career and records into the
+   * account's save (merged, nothing lost); after a logout or a switch to another account nothing carries over.
+   * Saving then stops and the game reloads, so every system reads the new account's save; during a run the
+   * reload waits for the next menu or restart.
+   */
+  switchAccount({ login }) {
+    if (this.accountReloadPending) return;
+    if (login) {
+      saveStore.setItem(CAREER_KEY, JSON.stringify(this.career.profile));
+      saveRecords(this.records, this.map.id);
+    }
+    suspendForAccountChange({ merge: login });
+    this.accountReloadPending = true;
+    if (this.state === 'menu') this.reloadForAccount();
+    else this.hud?.toast?.('CrazyGames account changed. The game reloads with its save after this run.', 'info');
+  }
+
+  reloadForAccount() {
+    this.hud?.showLoading?.(0, 'Loading your save');
+    globalThis.location?.reload();
   }
 
   async usePlatformName() {
     if (this.namingFromPlatform) return;
     this.namingFromPlatform = true;
     try {
-      const user = await (this.platform?.getUserDetails?.() ?? this.platform?.username?.().then((username) => (username ? { username, profilePictureUrl: null } : null)));
-      if (user) this.applyPlatformIdentity(user);
+      const user = await this.platform?.getUserDetails?.();
+      // undefined: the lookup failed. Keep the current name rather than treating it as a logout.
+      if (user !== undefined) this.applyPlatformIdentity(user);
     } finally {
       this.namingFromPlatform = false;
     }
@@ -1581,6 +1654,7 @@ export class Game {
     this.partyRace?.onFinish(result);
     this.cameraRig.startBlend();
     this.startFinishReplay(this.meta.lastRunGhost, result?.laps);
+    setRacing(false); // the race's records, rewards and ghost reach the CrazyGames save now, in one write
   }
 
   /**

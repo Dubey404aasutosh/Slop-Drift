@@ -1371,11 +1371,12 @@ export class Hud {
     this.form.addEventListener('change', () => this.changeSettings(this.readSettings()));
     this.form.addEventListener('submit', (event) => event.preventDefault());
 
+    // CrazyGames builds have no rename field: the driver name is the account's (GarageUi).
     const renameInput = this.q('.sdh-pb-input');
-    renameInput.addEventListener('keydown', (event) => {
+    renameInput?.addEventListener('keydown', (event) => {
       if (event.key === 'Enter') { event.preventDefault(); this.endRename(true); }
     });
-    renameInput.addEventListener('blur', () => this.endRename(true));
+    renameInput?.addEventListener('blur', () => this.endRename(true));
     this.q('.sdh-dialog-card').addEventListener('submit', (event) => {
       event.preventDefault();
       this.confirmName();
@@ -1905,12 +1906,12 @@ export class Hud {
       if (this.sub === 'leaderboard') return 'sd-banner-leaderboard';
       if (this.sub === 'achievements') return 'sd-banner-awards';
       if (!this.sub && this.hubTab === 'events') return 'sd-menu-banner';
-      if (!this.sub && this.hubTab === 'map') return 'sd-banner-map';
+      // No banner on Drive Now (map/stage select): players pass through it in seconds, before a banner can render.
     }
     return null;
   }
 
-  /** The CrazyGames banner sits in menus (Events, Map & Drive, Leaderboard, Awards): never during Garage, driving, finish, or ads. */
+  /** The CrazyGames banner sits in menus players stay on (Events, Leaderboard, Awards): never on Drive Now, Garage, driving, finish, or ads. */
   syncBanner() {
     const nextId = this.activeBannerId();
     if (nextId === this.bannerId) return;
@@ -2210,7 +2211,7 @@ export class Hud {
         ${parts.tiles}
         ${parts.level}
         ${parts.banner}
-        ${options?.askName ? `<button type="button" class="sdh-name-cta" data-act="finish-name">${ICON.pencil}<span><b>Pick a name for the leaderboard</b><small>You’re racing as ${esc(this.profile?.name || 'Driver')}</small></span></button>` : ''}
+        ${options?.askName && !IS_CRAZY_BUILD ? `<button type="button" class="sdh-name-cta" data-act="finish-name">${ICON.pencil}<span><b>Pick a name for the leaderboard</b><small>You’re racing as ${esc(this.profile?.name || 'Driver')}</small></span></button>` : ''}
         ${detailsHtml ? `<details class="sdh-fin-details"><summary><span>RUN DETAILS</span><em class="sdh-num">${detailCount}</em></summary><div class="sdh-fin-details-body">${detailsHtml}</div></details>` : ''}
         <div class="sdh-ticket-foot">Valid for one descent only · Keep left · Use horn on blind bends</div>
       </div>
@@ -4585,7 +4586,7 @@ export class Hud {
   }
 
   startRename() {
-    if (this.renaming) return;
+    if (this.renaming || IS_CRAZY_BUILD || !this.q('.sdh-pb-input')) return;
     const btn = this.q('.sdh-pb-name');
     const input = this.q('.sdh-pb-input');
     this.renaming = true;
@@ -4615,6 +4616,7 @@ export class Hud {
 
   /** First-run dialog. Confirm or Skip both end in onRename(name). */
   promptName(currentName = '') {
+    if (IS_CRAZY_BUILD) return; // CrazyGames names come from the account and can't be changed
     const dialog = this.q('.sdh-dialog');
     const input = this.q('.sdh-name-input');
     this.dialogSuggested = String(currentName || '');

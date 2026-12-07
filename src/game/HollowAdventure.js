@@ -2,13 +2,13 @@ import { hollowMissions,HollowJournal } from './hollowMissions.js';
 import { HollowEncounters } from './HollowEncounters.js';
 import { HollowSound } from '../audio/HollowSound.js';
 import { HollowRadio } from '../ui/HollowRadio.js';
+import { saveStore } from '../platform/saveStore.js';
 
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 export class HollowAdventure {
   constructor(game){
     this.game=game;this.sites=Object.values(game.world.sites);
-    let storage;try{storage=globalThis.localStorage;}catch{}
-    this.journal=new HollowJournal(storage);this.missions=hollowMissions(game.world);
+    this.journal=new HollowJournal(saveStore);this.missions=hollowMissions(game.world);
     this.sound=new HollowSound(game.audio,this.journal.settings);
     this.events=new HollowEncounters(game,this.sound,this.journal);
     if(game.scenery){

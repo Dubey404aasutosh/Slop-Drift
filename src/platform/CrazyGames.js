@@ -49,7 +49,13 @@ export class CrazyGamesPlatform {
   /**
    * Initializes the CrazyGames SDK if present on window.
    */
-  async init() {
+  init() {
+    // main.js starts the SDK before the game is built (saves come from it); Game.init awaits the same start.
+    this._initPromise ||= this._init();
+    return this._initPromise;
+  }
+
+  async _init() {
     if (typeof window === 'undefined' || !window.CrazyGames?.SDK) {
       console.info('[CrazyGames] SDK script not detected; running in standalone mode.');
       return;
@@ -269,13 +275,14 @@ export class CrazyGamesPlatform {
   }
 
   /** Fetch logged-in CrazyGames account details (`username`, `profilePictureUrl`), or null if guest. */
+  /** The account, null for a guest, or undefined when the lookup failed (don't treat that as a logout). */
   async getUserDetails() {
     if (!this.userAvailable) return null;
     try {
       const user = await this.sdk.user.getUser();
       return this._normalizeUser(user);
     } catch {
-      return null;
+      return undefined;
     }
   }
 

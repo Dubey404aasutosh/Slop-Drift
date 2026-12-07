@@ -14,6 +14,7 @@ import {
 import { LEGACY_MAP, parseTrackKey, trackKey } from './trackKey.js';
 import { MAPS } from '../world/maps.js';
 import { track } from '../net/telemetry.js';
+import { saveStore } from '../platform/saveStore.js';
 import { isNameAllowed, NAME_PATTERN } from './nameFilter.js';
 
 const STORAGE_KEY = 'slop-drift-profile-v1';
@@ -21,17 +22,14 @@ const STORAGE_KEY = 'slop-drift-profile-v1';
 // 3: cars unlock with Chai Credits only; earlier saves keep every car their level had already opened.
 // 4: steeper XP curve and maps require both level and Chai Credits; earlier saves keep maps their level had opened.
 const PROFILE_VERSION = 4;
-const AUTOSAVE_SECONDS = 15;
+// In-race autosave. The save store batches SDK writes to one per 30 s during a race regardless.
+const AUTOSAVE_SECONDS = 30;
 
 /** @typedef {import('../core/contracts.js').Profile} Profile */
 /** @typedef {import('../core/contracts.js').RewardSummary} RewardSummary */
 
 function defaultStorage() {
-  try {
-    return globalThis.localStorage || null;
-  } catch {
-    return null;
-  }
+  return saveStore;
 }
 
 function randomId() {
@@ -82,6 +80,22 @@ export function achievementGroup(def) {
 
 function tierIndex(tier) {
   return tier ? MEDAL_TIERS.indexOf(tier) : -1;
+}
+
+/** A random default name. CrazyGames guests are 'Guest 1234' (names can't be edited there); elsewhere 'Driver 1234'. */
+export function randomGuestName(prefix = 'Driver') {
+  return `${prefix} ${Math.floor(1000 + Math.random() * 9000)}`;
+}
+
+/**
+ * A CrazyGames username as a display name. CrazyGames names are 6-20 letters, digits, '.' and '_'; ours are
+ * 2-16 letters, digits, space, - and _. The name filter is skipped as a last resort: the account name is
+ * CrazyGames-moderated and must be shown as is.
+ */
+export function accountDisplayName(username) {
+  const shaped = String(username ?? '').replace(/^[\s._-]+/, '').replace(/\./g, '_').replace(/[^A-Za-z0-9 _-]/g, '').slice(0, 16).trim();
+  if (shaped.length < 2) return null;
+  return sanitizeName(shaped) || shaped;
 }
 
 function newProfile(now) {
@@ -230,7 +244,8 @@ function normalizeProfile(raw, now) {
     }
   }
 
-  profile.name = sanitizeName(raw.name) || base.name;
+  // A CrazyGames username (already shaped by accountDisplayName) is the player's real name there: keep it.
+  profile.name = (raw.accountName && typeof raw.name === 'string' && /^[A-Za-z0-9_ -]{1,16}$/.test(raw.name) ? raw.name : sanitizeName(raw.name)) || base.name;
   if (typeof profile.id !== 'string' || profile.id.length < 8) profile.id = base.id;
   profile.version = PROFILE_VERSION;
   return profile;
@@ -317,6 +332,23 @@ export class Career {
   keepName() {
     this.profile.named = true;
     this.save();
+  }
+
+  /**
+   * CrazyGames identity: the account's username while logged in, a random guest name while logged out (the
+   * same guest name every time on this save). Players can't edit either. Returns whether the name changed.
+   * @param {string|null} username  The CrazyGames username, or null for a guest.
+   */
+  useAccountName(username) {
+    const p = this.profile;
+    if (!/^Guest \d{4}$/.test(p.guestName || '')) p.guestName = randomGuestName('Guest');
+    const name = (username && accountDisplayName(username)) || p.guestName;
+    const changed = p.name !== name || !p.named || p.accountName !== Boolean(username);
+    p.name = name;
+    p.named = true;
+    p.accountName = Boolean(username); // a CrazyGames username is kept as-is on load (normalizeProfile)
+    if (changed) this.save();
+    return changed;
   }
 
   rollPlayerId() {

@@ -3,28 +3,18 @@
 
 import { MAPS, DEFAULT_MAP } from './world/maps.js';
 import { LEGACY_MAP, trackKey } from './meta/trackKey.js';
-import { mergeRecords, mergeSettings, mirroredStorage } from './platform/progressStorage.js';
+import { saveStore } from './platform/saveStore.js';
 
 const STORAGE_KEY = 'slop-drift-settings-v2';
 const RECORDS_KEY = 'slop-drift-records-v1';
 
-let customSettingsStore = null;
-let customRecordsStore = null;
-const settingsStore = () => customSettingsStore || globalThis.localStorage || null;
-const recordsStore = () => customRecordsStore || globalThis.localStorage || null;
+// Settings and records go through the shared save store (CrazyGames data module, or localStorage on the web).
+const settingsStore = () => saveStore;
+const recordsStore = () => saveStore;
 
-/** Mirror settings and per-map records through CrazyGames SDK.data without changing normal load/save callers. */
-export function attachCloudStores(cloud) {
-  if (!cloud) {
-    customSettingsStore = null;
-    customRecordsStore = null;
-    return;
-  }
-  const local = globalThis.localStorage || null;
-  customSettingsStore = mirroredStorage(cloud, local, mergeSettings);
-  customRecordsStore = mirroredStorage(cloud, local, mergeRecords);
-  customSettingsStore.getItem(STORAGE_KEY);
-  customRecordsStore.getItem(RECORDS_KEY);
+/** Whether this player has saved settings yet (a first launch has none). */
+export function hasSavedSettings() {
+  return saveStore.getItem(STORAGE_KEY) != null;
 }
 
 /** Surface ids returned by World.sampleGround(). Index into SURFACE_PROPS. */

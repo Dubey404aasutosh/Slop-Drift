@@ -1,24 +1,7 @@
-// Progress storage that writes to both the CrazyGames data module (cloud) and localStorage. When the two
+// Merging two copies of saved progress (used by src/platform/saveStore.js and Game.useCloudSave when an old
+// local save or a guest session meets the CrazyGames account save). When the two
 // copies differ, the one with more XP is the base and the other's unlocks are merged in, so a player keeps
 // their career across devices and cleared browser storage, and nothing earned on either copy is lost.
-
-function read(store, key) {
-  try {
-    const value = store?.getItem(key);
-    // An async (promise) API is not something this synchronous storage can use: treat it as empty.
-    return typeof value === 'string' ? value : null;
-  } catch {
-    return null;
-  }
-}
-
-function write(store, key, value) {
-  try {
-    store?.setItem(key, value);
-  } catch {
-    // A full or blocked store must not stop the game; the other copy still saves.
-  }
-}
 
 /** XP in a saved profile, or -1 when it cannot be read. */
 export function profileXp(text) {
@@ -126,26 +109,4 @@ export function mergeLesson(aText, bText) {
   const runs = Math.max(Number(a.runs) || 0, Number(b.runs) || 0);
   const done = Boolean(a.done || b.done);
   return JSON.stringify({ step, runs, done });
-}
-
-/**
- * @param {{getItem:Function,setItem:Function}} cloud
- * @param {{getItem:Function,setItem:Function}|null} local
- * @param {(a:string,b:string)=>string} [merge] combine two differing copies (default: mergeProfiles)
- */
-export function mirroredStorage(cloud, local, merge = mergeProfiles) {
-  return {
-    getItem(key) {
-      const a = read(cloud, key);
-      const b = read(local, key);
-      const best = a == null ? b : b == null || a === b ? a : merge(a, b);
-      if (best != null && best !== a) write(cloud, key, best);
-      if (best != null && best !== b) write(local, key, best);
-      return best;
-    },
-    setItem(key, value) {
-      write(local, key, value);
-      write(cloud, key, value);
-    },
-  };
 }

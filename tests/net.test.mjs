@@ -820,26 +820,6 @@ test('anti-cheat: timed runs must drive through every gate of the course, in ord
   assert(timed.length > 0 && timed.every((key) => ROUTE_GATES[key]), `gates for every timed event: missing ${timed.filter((key) => !ROUTE_GATES[key]).join(', ')}`);
 });
 
-test('identity: a token mirrored to the cloud is reused on a second device instead of re-registering (409)', async () => {
-  const { ensureToken, setTokenMirror, forgetToken } = await import('../src/net/identity.js');
-  const host = 'https://api.mirror.test';
-  const key = `slop-drift-net-token:${host}|player-mirror1`;
-  const cloud = new Map([[key, 'tok-from-device-a']]);
-  setTokenMirror({ getItem: (k) => cloud.get(k) ?? null, setItem: (k, v) => cloud.set(k, v), removeItem: (k) => cloud.delete(k) });
-  const realFetch = globalThis.fetch;
-  let registered = false;
-  globalThis.fetch = async () => { registered = true; return { status: 409, ok: false }; };
-  try {
-    const result = await ensureToken(host, 'player-mirror1', 'Mirror');
-    assert(result.token === 'tok-from-device-a' && !result.claimed && !registered, `mirrored token used: ${JSON.stringify(result)}`);
-    forgetToken(host, 'player-mirror1');
-    assert(!cloud.has(key), 'a rejected token is forgotten in the cloud too');
-  } finally {
-    globalThis.fetch = realFetch;
-    setTokenMirror(null);
-  }
-});
-
 test('names: slurs and impersonation are kept off the boards, real names are not', async () => {
   const { isNameAllowed } = await import('../src/meta/nameFilter.js');
   for (const bad of ['fuck', 'FuCk3r', 'f u c k', 'fuuuuck', 'Sh1t', 'nazi boy', 'Chutiya', 'bh3nch0d', 'BC madarchod', 'Admin', 'Official Mod', 'slop drift', 'CrazyGames', 'n1gg3r', 'big ass']) {
