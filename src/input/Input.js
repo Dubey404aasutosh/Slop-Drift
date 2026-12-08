@@ -136,6 +136,11 @@ export class Input {
     // Gamepad
     this.prevPadButtons = [];
     this.padConnected = false;
+    this.padActive = false;
+    this.activePad = null;
+    this.activePadIndex = -1;
+    this.onGamepadDisconnect = null;
+    this.onInputDeviceChange = null;
 
     // Touch
     this.ownsTouchRoot = !touchRoot;
@@ -153,6 +158,7 @@ export class Input {
     this.installKeyboard();
     this.installPointer();
     this.installTouch();
+    this.installGamepad();
     this.refreshTouchVisibility();
   }
 
@@ -185,10 +191,16 @@ export class Input {
       if (!event.repeat) {
         for (const action of actions) if (EDGE_ACTIONS.includes(action)) this.pending.add(action);
       }
-      if (this.touchSeen && actions.some((a) => DRIVING_KEYS.has(a))) {
-        // A keyboard is in use: hand the screen back to the scene.
-        this.touchSeen = false;
-        this.refreshTouchVisibility();
+      if (actions.some((a) => DRIVING_KEYS.has(a) || a === 'shiftUp' || a === 'shiftDown')) {
+        if (this.padActive) {
+          this.padActive = false;
+          this.onInputDeviceChange?.('keyboard');
+        }
+        if (this.touchSeen) {
+          // A keyboard is in use: hand the screen back to the scene.
+          this.touchSeen = false;
+          this.refreshTouchVisibility();
+        }
       }
     };
     this.onKeyUp = (event) => {
@@ -297,6 +309,10 @@ export class Input {
     };
     this.onPointerDown = (event) => {
       if (event.pointerType === 'touch') {
+        if (this.padActive) {
+          this.padActive = false;
+          this.onInputDeviceChange?.('touch');
+        }
         if (!this.touchSeen) {
           this.touchSeen = true;
           this.refreshTouchVisibility();
@@ -496,6 +512,25 @@ export class Input {
     this.refreshTouchVisibility();
   }
 
+  installGamepad() {
+    this.onPadDisconnected = (event) => {
+      const idx = event?.gamepad?.index;
+      if (this.activePad && (idx === undefined || this.activePad.index === idx)) {
+        this.onGamepadDisconnect?.(this.activePad);
+        this.activePad = null;
+        this.activePadIndex = -1;
+        this.padConnected = false;
+        this.padActive = false;
+        this.prevPadButtons.length = 0;
+      }
+    };
+    window.addEventListener('gamepaddisconnected', this.onPadDisconnected);
+  }
+
+  getActiveGamepad() {
+    return this.activePad;
+  }
+
   readGamepad() {
     let pad = null;
     try {
@@ -508,8 +543,15 @@ export class Input {
     } catch {
       pad = null;
     }
+    if (this.activePad && (!pad || pad.index !== this.activePad.index)) {
+      this.onGamepadDisconnect?.(this.activePad);
+    }
+    this.activePad = pad;
+    this.activePadIndex = pad ? pad.index : -1;
+    this.padConnected = Boolean(pad);
     if (!pad) {
       this.prevPadButtons.length = 0;
+      this.padActive = false;
       return null;
     }
     const b = pad.buttons || [];
@@ -521,6 +563,8 @@ export class Input {
       return applyDeadzone(v, 0.06);
     };
     const axes = pad.axes || [];
+    const steer = applyDeadzone(axes[0] || 0, this.deadzone);
+    const leftY = applyDeadzone(axes[1] || 0, this.deadzone);
     // Radial deadzone on the camera stick: per-axis deadzones make diagonals feel boxy.
     const rawX = axes[2] || 0;
     const rawY = axes[3] || 0;
@@ -528,8 +572,27 @@ export class Input {
     const radial = mag > 0 ? Math.min(1, applyDeadzone(mag, this.deadzone)) / mag : 0;
     const rx = rawX * radial;
     const ry = rawY * radial;
+    let padUsed = steer !== 0 || leftY !== 0 || rx !== 0 || ry !== 0;
+    if (!padUsed) {
+      for (let i = 0; i < b.length; i += 1) {
+        if (down(i) || (b[i]?.value ?? 0) > 0.12) {
+          padUsed = true;
+          break;
+        }
+      }
+    }
+    if (padUsed) {
+      if (!this.padActive) {
+        this.padActive = true;
+        this.onInputDeviceChange?.('gamepad');
+      }
+      if (this.touchSeen && !this.coarseQuery?.matches) {
+        this.touchSeen = false;
+        this.refreshTouchVisibility();
+      }
+    }
     const result = {
-      steer: applyDeadzone(axes[0] || 0, this.deadzone),
+      steer,
       throttle: value(PAD_BUTTONS.throttle),
       brake: value(PAD_BUTTONS.brake),
       handbrake: down(PAD_BUTTONS.handbrake),
@@ -617,6 +680,7 @@ export class Input {
       lookBack: driving && Boolean(lookBack),
       freeLook: { x: lookX, y: lookY, active: lookActive },
       gamepad: Boolean(pad),
+      gamepadActive: Boolean(pad && this.padActive),
     };
     edges.clear();
     return state;
@@ -634,6 +698,7 @@ export class Input {
     window.removeEventListener('pointerdown', this.onPointerDown, true);
     window.removeEventListener('pointermove', this.onPointerMove);
     window.removeEventListener('pointerup', this.onPointerUp);
+    window.removeEventListener('gamepaddisconnected', this.onPadDisconnected);
     this.coarseQuery?.removeEventListener?.('change', this.onCoarseChange);
     for (const [el, type, fn] of this.touchListeners) el.removeEventListener(type, fn, { passive: false });
     this.touchListeners = [];

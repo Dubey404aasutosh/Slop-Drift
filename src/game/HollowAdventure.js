@@ -12,7 +12,7 @@ export class HollowAdventure {
     this.sound=new HollowSound(game.audio,this.journal.settings);
     this.events=new HollowEncounters(game,this.sound,this.journal);
     if(game.scenery){
-      game.scenery.onThunder=(delay,gain,muffle)=>this.sound.thunder(delay,gain,muffle);
+      game.scenery.onThunder=(delay,gain,muffle)=>{this.sound.thunder(delay,gain,muffle);game.haptics?.thunder?.(delay,gain,muffle);};
       game.scenery.onCaveEnter=()=>{this.sound.play('bats',.95);this.sound.play('cave',.65);};
     }
     this.radio=new HollowRadio(game.root,this.missions,this.journal,id=>this.accept(id),()=>this.takePhoto());

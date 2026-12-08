@@ -507,6 +507,7 @@ export class Hud {
     this.onCloseSettings = noop;
     this.onApplySettings = noop;
     this.onSettingsChange = noop;
+    this.onHapticsPreview = noop;
     this.onFullscreen = noop;
     this.onCamera = noop;
     this.onRespawn = noop;
@@ -1127,6 +1128,8 @@ export class Hud {
             </section>
             <section class="book-page" id="${name('Controls')}" data-sheet="Controls" hidden>
               <h3>Controls</h3>
+          ${toggle('vibration', 'Controller vibration', 'Rumble on road texture, drift, ABS, shifts and impacts')}
+          ${slider('vibrationStrength', 'Vibration intensity', 'Strength of controller rumble and trigger feedback')}
         <div class="sdh-legend sdh-legend-settings">
           <div class="sdh-legend-keys">
             <span><kbd>W</kbd><kbd>S</kbd> Throttle / brake</span>
@@ -1363,12 +1366,22 @@ export class Hud {
     this.onFormInput = (event) => {
       if (event.target.type === 'range') {
         this.renderSliderOutputs();
-        this.onAudioPreview?.(this.readSettings());
+        if (event.target.name === `${this.uid}-vibrationStrength`) {
+          this.onHapticsPreview?.(this.readSettings(), true);
+        } else {
+          this.onAudioPreview?.(this.readSettings());
+        }
       }
     };
     this.form.addEventListener('input', this.onFormInput);
     // Every change applies at once (sliders on release), so there is no Apply step to forget.
-    this.form.addEventListener('change', () => this.changeSettings(this.readSettings()));
+    this.form.addEventListener('change', (event) => {
+      const next = this.readSettings();
+      this.changeSettings(next);
+      if (event.target?.name === `${this.uid}-vibration` && event.target.checked) {
+        this.onHapticsPreview?.(next, true);
+      }
+    });
     this.form.addEventListener('submit', (event) => event.preventDefault());
 
     // CrazyGames builds have no rename field: the driver name is the account's (GarageUi).
@@ -2675,6 +2688,14 @@ export class Hud {
     n('abs').checked = s.abs;
     n('motionBlur').checked = s.motionBlur;
     n('cameraShake').checked = s.cameraShake;
+    const vibEl = n('vibration');
+    if (vibEl) vibEl.checked = s.vibration;
+    const vibStrEl = n('vibrationStrength');
+    if (vibStrEl) {
+      vibStrEl.value = String(Math.round(s.vibrationStrength * 100));
+      vibStrEl.disabled = !s.vibration;
+      vibStrEl.closest('.sdh-slider')?.classList.toggle('is-disabled', !s.vibration);
+    }
     n('traffic').checked = s.traffic;
     const gateEl = n('startGate');
     if (gateEl) gateEl.checked = s.startGate;
@@ -2708,6 +2729,10 @@ export class Hud {
     out.abs = n('abs').checked;
     out.motionBlur = n('motionBlur').checked;
     out.cameraShake = n('cameraShake').checked;
+    const vibEl = n('vibration');
+    if (vibEl) out.vibration = vibEl.checked;
+    const vibStrEl = n('vibrationStrength');
+    if (vibStrEl) out.vibrationStrength = Number(vibStrEl.value) / 100;
     out.traffic = n('traffic').checked;
     const gateEl = n('startGate');
     if (gateEl) out.startGate = gateEl.checked;

@@ -123,6 +123,7 @@ export class Vehicle {
         steer: 0, spinAngle: 0, spinSpeed: 0, slip: 0,
         state: {
           contact: false, compression: 0, steerAngle: 0, spinAngle: 0, spinSpeed: 0, slip: 0, load: 0,
+          absActive: false, tcActive: false, locked: false,
           surface: SURFACE.ASPHALT, contactPoint: { x: 0, y: 0, z: 0 }, contactNormal: { x: 0, y: 1, z: 0 },
         },
       });
@@ -418,7 +419,7 @@ export class Vehicle {
     this.driveSpin = 0;
     for (let wi = 0; wi < 4; wi++) {
       const w = this.wheels[wi];
-      w.accX = 0; w.accY = 0; w.spinAngle = 0; w.spinSpeed = 0; w.slip = 0; w.slipAngle = 0; w.tcActive = false; w.latForce = 0;
+      w.accX = 0; w.accY = 0; w.spinAngle = 0; w.spinSpeed = 0; w.slip = 0; w.slipAngle = 0; w.tcActive = false; w.absActive = false; w.locked = false; w.latForce = 0;
     }
     // Settle on the springs (hill hold keeps it in place), then drop all motion again.
     const neutral = { throttle: 0, brake: 0, steer: 0, handbrake: false, boost: false, shift: 0 };
@@ -1248,6 +1249,9 @@ export class Vehicle {
       ws.spinSpeed = w.spinSpeed;
       ws.slip = w.slip;
       ws.load = w.load;
+      ws.absActive = Boolean(w.absActive);
+      ws.tcActive = Boolean(w.tcActive);
+      ws.locked = Boolean(w.locked);
       ws.surface = w.sample.surface;
       ws.contactPoint.x = w.point.x; ws.contactPoint.y = w.point.y; ws.contactPoint.z = w.point.z;
       ws.contactNormal.x = w.normal.x; ws.contactNormal.y = w.normal.y; ws.contactNormal.z = w.normal.z;

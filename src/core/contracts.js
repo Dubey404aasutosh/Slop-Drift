@@ -82,6 +82,9 @@
  * @property {number} spinSpeed     Rolling speed in rad/s.
  * @property {number} slip          0 = full grip, 1 = at the friction limit, >1 = sliding.
  * @property {number} load          Normal force in newtons.
+ * @property {boolean} [absActive]  True when ABS is modulating brake force on this wheel.
+ * @property {boolean} [tcActive]   True when traction control is limiting drive force on this wheel.
+ * @property {boolean} [locked]     True when the wheel is locked under braking or handbrake.
  * @property {number} surface       SURFACE id under the wheel.
  * @property {{x:number,y:number,z:number}} contactPoint  World-space contact patch position.
  * @property {{x:number,y:number,z:number}} contactNormal World-space ground normal.

@@ -225,7 +225,8 @@ export class ApexMeeting{
     this.previousFlag=this.flag;
     this.school.update(dt,g.session,state);
     this.position=this.grid.update(dt,playerD,this.flag);
-    this.grid.contact(dt,state);
+    const gridImpact=this.grid.contact(dt,state);
+    if(gridImpact>1.5)g.haptics?.impact?.(gridImpact);
     this.sampleClock+=dt;this.replay.record(this.sampleClock,state,this.grid.field);
     this.rubberTick+=dt;
     if(this.rubberTick>=.25){

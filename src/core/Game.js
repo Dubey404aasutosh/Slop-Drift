@@ -20,6 +20,7 @@ import { DriftScorer } from '../vehicle/DriftScorer.js';
 import { OFF_TRACK_RESET, RaceSession } from '../game/RaceSession.js';
 import { AudioEngine } from '../audio/AudioEngine.js';
 import { Input } from '../input/Input.js';
+import { ControllerHaptics } from '../input/ControllerHaptics.js';
 import { Hud, formatDelta, formatTime } from '../ui/Hud.js';
 import { TerrainView } from '../render/TerrainView.js';
 import { WASHOUT, inWashout } from '../world/jungleStage.js';
@@ -149,10 +150,12 @@ export class Game {
     // Frames stop in a background tab or iframe focus loss in solo runs; never auto-pause an active shared party race.
     // CrazyGames: focus loss is the platform's to report, so these pauses send no gameplayStop (pause({ focusLoss })).
     this.onVisibility = () => {
+      if (document.hidden) this.haptics?.silence?.();
       if (!document.hidden || this.partyRace?.runActive) return;
       this.pause({ focusLoss: true });
     };
     this.onWindowBlur = () => {
+      this.haptics?.silence?.();
       if (this.partyRace?.runActive) return;
       this.pause({ focusLoss: true });
     };
@@ -170,6 +173,14 @@ export class Game {
     this.hud.showLoading(0, 'Starting up');
     this.input = new Input({ root: this.root, touchRoot: this.hud.touchRoot });
     this.input.onMouseLookUnavailable = () => this.hud.toast('Mouse capture unavailable. Hold the right mouse button to look around.', 'info');
+    this.haptics = new ControllerHaptics({
+      enabled: this.settings.vibration,
+      intensity: this.settings.vibrationStrength,
+    });
+    this.input.onGamepadDisconnect = (pad) => this.haptics?.onPadDisconnected?.(pad);
+    this.input.onInputDeviceChange = (device) => {
+      if (device !== 'gamepad') this.haptics?.silence?.();
+    };
     this.audio = new AudioEngine(this.settings);
     this.platform.addMuteListener((muted) => this.audio.setPlatformMuted(muted));
     this.platform.addAuthListener?.((user) => this.applyPlatformIdentity(user));
@@ -475,6 +486,7 @@ export class Game {
       if (this.session) this.enterMenu();
       this.state = 'loading';
       this.input.setDrivingEnabled(false);
+      this.haptics?.silence?.();
       this.audio.silence();
       this.hud.showLoading(0, `Driving to ${map.label}`);
       await nextFrame();
@@ -544,6 +556,7 @@ export class Game {
       this.contextLost = true;
       track('context_lost', { state: this.state });
       cancelAnimationFrame(this.frameHandle);
+      this.haptics?.silence?.();
       this.audio?.silence();
       this.hud?.toast('Graphics context paused — restoring…', 'info');
     };
@@ -718,6 +731,13 @@ export class Game {
       this.audio.setMusicVolume(this.drivingMusic ? settings.drivingMusicVolume : settings.musicVolume);
       this.audio.setMix(settings);
     };
+    hud.onHapticsPreview = (settings, pulse = false) => {
+      this.haptics?.setEnabled?.(settings.vibration);
+      this.haptics?.setIntensity?.(settings.vibrationStrength);
+      if (pulse && settings.vibration && settings.vibrationStrength > 0) {
+        this.haptics?.preview?.(this.input?.getActiveGamepad?.());
+      }
+    };
     hud.onApplySettings = (settings) => {
       const source = this.state === 'paused' ? 'pause' : 'menu';
       const changed = Object.fromEntries(Object.entries(settings).filter(([key, value]) => this.settings[key] !== value && typeof value !== 'object'));
@@ -799,6 +819,8 @@ export class Game {
     this.audio?.setMusicVolume?.(this.drivingMusic ? this.settings.drivingMusicVolume : this.settings.musicVolume);
     this.audio?.setMix?.(this.settings);
     this.audio?.setMuted?.(this.settings.muted);
+    this.haptics?.setEnabled?.(this.settings.vibration);
+    this.haptics?.setIntensity?.(this.settings.vibrationStrength);
     if (this.cameraRig) this.cameraRig.shakeEnabled = this.settings.cameraShake;
     this.hud?.setSettings?.(this.settings);
     this.onResize();
@@ -895,6 +917,7 @@ export class Game {
     this.apexPractice?.reset();
     if (this.apexMeeting?.service) this.apexMeeting.reset();
     this.audio.silence();
+    this.haptics?.silence?.();
     this.input.setTouchStaged?.(false);
     this.input.setDrivingEnabled(false);
     this.roads.setRoute(null);
@@ -1280,6 +1303,7 @@ export class Game {
     const label = res?.clearedNow ? `${hit.speedKmh} KM/H ★ TARGET` : `${hit.speedKmh} KM/H`;
     this.hud.flashStyleCallout?.({ kind: 'speedTrap', label, bonus: res?.credits || 0 });
     this.audio.stylePing?.('transition');
+    this.haptics?.cue?.('clip');
     if (res?.clearedNow) this.hud.toast(`${hit.name} cleared · ${hit.speedKmh} km/h (target ${hit.targetKmh}) · +${res.credits} CR`, 'good', { race: 'keep' });
     else if (res?.isPb) this.hud.toast(`${hit.name} PB · ${hit.speedKmh} km/h (target ${hit.targetKmh})`, 'good', { race: 'keep' });
     else this.hud.toast(`${hit.name} · ${hit.speedKmh} km/h (target ${hit.targetKmh})`, 'info');
@@ -1414,6 +1438,7 @@ export class Game {
     this.replay = r;
     this.state = 'replay';
     this.input.setDrivingEnabled(false);
+    this.haptics?.silence?.();
     this.audio.silence();
     this.meta?.hideGhost?.();
     this.hud.showReplay?.({ label, duration: r.end - r.start });
@@ -1564,6 +1589,7 @@ export class Game {
     this.state = 'paused';
     this.input.setTouchStaged?.(false);
     this.input.setDrivingEnabled(false);
+    this.haptics?.silence?.();
     this.audio.silence();
     this.hud.showPause(this.mode.id === 'drift' ? 'The clock and your combo are frozen.' : '');
   }
@@ -1575,6 +1601,7 @@ export class Game {
     this.state = 'paused';
     this.input.setTouchStaged?.(false);
     this.input.setDrivingEnabled(false);
+    this.haptics?.silence?.();
     this.audio.silence();
     const key = trackKey(this.map.id, this.mode.id);
     const extraSeconds = extraTimeSecondsFor(key);
@@ -1614,6 +1641,7 @@ export class Game {
     this.sessionFinishes += 1;
     this.platform?.gameplayStop();
     this.input.setDrivingEnabled(false);
+    this.haptics?.cue?.('finish');
     this.audio.finish();
     saveRecords(this.records, this.map.id);
     this.hud.setRecords(this.records);
@@ -1668,6 +1696,7 @@ export class Game {
     this.hud?.setAdBlocking?.(flag);
     this.input?.setDrivingEnabled?.(!flag && this.state === 'running');
     if (flag) {
+      this.haptics?.silence?.();
       this.platform?.clearAllBanners?.();
       if (this.state === 'running') this.platform?.gameplayStop?.();
     } else {
@@ -1747,6 +1776,7 @@ export class Game {
     this.drift.reset({ preserveBank: true });
     this.damage.repair();
     this.cameraRig.snap();
+    this.haptics?.silence?.();
     this.audio.respawn();
     this.stuckTimer = 0;
     if (!this.slogan()) this.hud.toast('Back on the road', 'warn');
@@ -1827,6 +1857,7 @@ export class Game {
       this.countdownShown = shown;
       this.hud.setCountdown(shown);
       this.audio.countdown(shown === 'GO' ? 'GO' : Number(shown));
+      this.haptics?.cue?.(shown === 'GO' ? 'go' : 'countdown');
     }
     if (this.countdown <= 0) {
       this.state = 'running';
@@ -1872,7 +1903,10 @@ export class Game {
       const wasLoaded = bridge.loaded;
       bridge.step(dt, this.vehicle.getState(), controls);
       if (bridge.loaded && !wasLoaded) this.hud.toast('Loose planks · ease off and steer straight', 'warn');
-      if (bridge.broken && !bridge.dropTime) this.hud.toast('The ropes gave way!', 'warn');
+      if (bridge.broken && !bridge.dropTime) {
+        this.hud.toast('The ropes gave way!', 'warn');
+        this.haptics?.cue?.('bridgeSnap');
+      }
     }
     const state = this.vehicle.step(dt, controls);
     if (this.world.adventure) {
@@ -1889,6 +1923,7 @@ export class Game {
       }
     }
     const drift = this.drift.update(dt, state, controls);
+    this._lastDrift = drift;
     // Drift clipping zones across mountain, Fujimi, city, jungle, hollow & GP courses.
     const clip = this.scenery.clipZone?.(state, drift) || this.checkCourseClips(state, drift);
     if (clip) {
@@ -1896,6 +1931,7 @@ export class Game {
       this.hud.flashStyleCallout?.({ kind: 'clip', label: clip.name.toUpperCase(), bonus: clip.bonus });
       this.career?.onClip?.();
       this.audio.stylePing?.('transition');
+      this.haptics?.cue?.('clip');
       if (this.fujimiClipsHit && this.scenery.zones) {
         this.fujimiClipsHit.add(clip.name);
         if (this.fujimiClipsHit.size >= this.scenery.zones.length) this.meta?.career?.onFujimiAllClips?.();
@@ -1912,6 +1948,7 @@ export class Game {
       this.nitro = Math.min(nitroStats.capacity, this.nitro + 15);
       this.hud.flashStyleCallout?.({ kind: 'nearMiss', label: 'NEAR MISS', bonus: NEAR_MISS_BONUS });
       this.audio.stylePing?.('transition');
+      this.haptics?.cue?.('nearMiss');
       this.career?.onNearMiss?.();
     } else if (pass === 'crash') {
       const speed = state.speed;
@@ -1933,10 +1970,14 @@ export class Game {
         });
       }
       if (drift.active) this.drift.endDrift('wipeout');
+      this.haptics?.impact?.(Math.max(8, speed * 0.6));
       this.effects.sparkShower(state, 24, 1.4);
       this.hud.toast('Crashed into traffic · combo lost', 'warn');
     }
 
+    if (drift.event || drift.styleEvent) {
+      this.haptics?.driftEvent?.(drift.event, drift.styleEvent);
+    }
     if (drift.styleEvent) {
       this.hud.flashStyleCallout?.(drift.styleEvent);
       this.audio.stylePing?.(drift.styleEvent.kind);
@@ -1969,6 +2010,11 @@ export class Game {
       this.audio.shift();
       // Upshift at the redline: camera tilt.
       if (gearRank(state.gear) > gearRank(this.lastGear) && this.lastRpmN > 0.9) this.cameraRig.shiftKick?.(1);
+      if (this.state === 'running') this.haptics?.shift?.(gearRank(state.gear) - gearRank(this.lastGear), this.lastRpmN > 0.88);
+    }
+    if (this.state === 'running') {
+      if (state.impact > 1.5) this.haptics?.impact?.(state.impact);
+      if (state.landing > 2) this.haptics?.landing?.(state.landing);
     }
     this.lastGear = state.gear;
     this.lastRpmN = state.rpmMax > 0 ? state.rpm / state.rpmMax : 0;
@@ -1983,6 +2029,7 @@ export class Game {
     this.meta.sessionEvent(event);
     if (event.type === 'checkpoint') {
       this.audio.checkpoint();
+      this.haptics?.cue?.('checkpoint');
       const split = Number.isFinite(event.split) ? event.split : null;
       if (this.hud.showCheckpoint) {
         this.hud.showCheckpoint({ index: event.index, total: event.total, split, label: this.world.apex && (event.index===3 || event.index===7) ? 'SECTOR '+(event.index===3?1:2) : 'CHECKPOINT', km: this.distanceToNextGate(event) });
@@ -1991,6 +2038,7 @@ export class Game {
       }
     } else if (event.type === 'lap') {
       this.audio.checkpoint();
+      this.haptics?.cue?.('lap');
       this.hud.toast(`Lap ${event.lap}  ${formatTime(event.time)}${event.isBest ? '  best lap' : ''}`, 'good');
     } else if (event.type === 'timeOut') {
       this.onTimeExpired(event);
@@ -2121,6 +2169,15 @@ export class Game {
     if (this.goTimer > 0) {
       this.goTimer -= dt;
       if (this.goTimer <= 0) this.hud.setCountdown('');
+    }
+    if (this.state !== 'paused' && !this.adBlocking && !this.contextLost) {
+      this.haptics?.update?.(
+        dt,
+        this.input?.getActiveGamepad?.(),
+        Boolean(this.input?.padActive),
+        this.state === 'running' ? state : null,
+        this.state === 'running' ? { drift: this._lastDrift, boosting: this.boosting } : null,
+      );
     }
     // The loading screen is opaque: drawing the world under it only costs frames. The live title is the exception.
     if (this.hud.loadingActive && !this.hud.titleLive) return;
@@ -2377,6 +2434,7 @@ export class Game {
     if (this.onContextLost) this.canvas?.removeEventListener('webglcontextlost', this.onContextLost);
     if (this.onContextRestored) this.canvas?.removeEventListener('webglcontextrestored', this.onContextRestored);
     this.platform?.dispose();
+    this.haptics?.dispose?.();
     this.input?.destroy();
     this.meta?.dispose();
     this.partyRace?.dispose();
