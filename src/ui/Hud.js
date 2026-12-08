@@ -2648,8 +2648,7 @@ export class Hud {
 
   // ---------------------------------------------------------------- settings form
 
-  setSettings(settings, drivingMusic = this.drivingMusic) {
-    this.drivingMusic = drivingMusic;
+  setSettings(settings) {
     this.settings = normalizeSettings(settings);
     this.syncPauseSteer();
     const s = this.settings;
@@ -2667,6 +2666,7 @@ export class Hud {
     instrument.querySelector('[data-assist-reading]').textContent = s.handling;
     n('volume').value = String(Math.round(s.volume * 100));
     const music = n('musicVolume');
+    const drivingMusic = this.settingsSource === 'pause';
     const musicLabel = drivingMusic ? 'Driving music' : 'Menu music';
     music.closest('label').querySelector('span').textContent = musicLabel;
     music.setAttribute('aria-label', musicLabel);
@@ -2703,7 +2703,7 @@ export class Hud {
     if (mutedEl) out.muted = mutedEl.checked;
     out.driftAssist = n('driftAssist').checked;
     out.volume = Number(n('volume').value) / 100;
-    out[this.drivingMusic ? 'drivingMusicVolume' : 'musicVolume'] = Number(n('musicVolume').value) / 100;
+    out[this.settingsSource === 'pause' ? 'drivingMusicVolume' : 'musicVolume'] = Number(n('musicVolume').value) / 100;
     for (const key of ['engineVolume', 'tyreVolume', 'ambientVolume']) out[key] = Number(n(key).value) / 100;
     out.abs = n('abs').checked;
     out.motionBlur = n('motionBlur').checked;
