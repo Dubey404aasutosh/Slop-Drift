@@ -65,11 +65,11 @@ export const CARS = Object.freeze([
         // ~1.8 deg/g of roll and 57 % front lateral load transfer (stable but rotates on the brakes).
         rollCentreFront: 0.09, rollCentreRear: 0.12, antiRollFront: 9700, antiRollRear: 1600,
         damperKnee: 0.16 },
-      tire: { peakSlipDeg: 9.5, slideRatio: 0.89, falloff: 0.95, gravelPeakDeg: 14, gravelSlideRatio: 0.94 },
+      tire: { relaxationLength: 0.25, peakSlipDeg: 9.5, slideRatio: 0.89, falloff: 0.95, gravelPeakDeg: 14, gravelSlideRatio: 0.94 },
       // A fast, high-angle rack for short hairpins. Gentle initial response keeps
       // small corrections useful on the straight; full input still reaches full lock.
-      steering: { maxLockDeg: 53, mechanicalLockDeg: 57, rate: 4.8, returnRate: 8.6,
-        lockSpeedRef: 15, countersteerRange: 1.3, inputExponent: 1.22 },
+      steering: { maxLockDeg: 53, mechanicalLockDeg: 57, rate: 5.1, returnRate: 9.2,
+        lockSpeedRef: 15, countersteerRange: 1.45, inputExponent: 1.22 },
       assist: { carryAngleDeg: 27, holdThrottle: 0.17, releaseRate: 2.5,
         slipStartDeg: 4, slipFullDeg: 18, steerBlend: 0.92, yawDamping: 2.6 },
       brakes: { frontBias: 0.61 },
@@ -382,12 +382,13 @@ export const CARS = Object.freeze([
         antiRollRear: 2200,
         damperKnee: 0.14,
       },
-      steering: { maxLockDeg: 51, mechanicalLockDeg: 59, rate: 4.0, returnRate: 6.8,
-        lockSpeedRef: 16, countersteerRange: 1.2, inputExponent: 1.15 },
+      steering: { maxLockDeg: 51, mechanicalLockDeg: 61, rate: 4.4, returnRate: 7.6,
+        lockSpeedRef: 16, countersteerRange: 1.4, inputExponent: 1.15 },
       assist: { carryAngleDeg: 41, holdThrottle: 0.26, releaseRate: 1.5,
         slipStartDeg: 7, slipFullDeg: 27, steerBlend: 0.80, yawDamping: 1.7 },
       tire: {
         mu: 1.24,
+        relaxationLength: 0.34,
         peakSlipDeg: 11.2,
         slideRatio: 0.92,
         falloff: 1.15,
