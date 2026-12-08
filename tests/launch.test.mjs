@@ -184,11 +184,11 @@ check('mergeLesson preserves completed status from either copy', JSON.parse(merg
   const { Game } = await import('../src/core/Game.js');
   const calls = [];
   const fake = {
-    state: 'running', mode: { id: 'sprint' },
+    state: 'running', mode: { id: 'sprint' }, settings: { musicVolume: 0.59, drivingMusicVolume: 0 },
     platform: { gameplayStop: () => calls.push('stop'), gameplayStart: () => calls.push('start'), clearAllBanners() {} },
     input: { setTouchStaged() {}, setDrivingEnabled() {} },
-    audio: { silence() {}, setAdMuted: (m) => calls.push(m ? 'mute' : 'unmute') },
-    hud: { showPause() {}, setAdBlocking() {} },
+    audio: { silence() {}, unlock() {}, setMusicVolume(value) { this.music = value; }, setAdMuted: (m) => calls.push(m ? 'mute' : 'unmute') },
+    hud: { showPause() {}, showRace() {}, setAdBlocking() {} },
   };
   fake.setAdBlocking = Game.prototype.setAdBlocking;
   Game.prototype.pause.call(fake, { focusLoss: true });
@@ -196,6 +196,13 @@ check('mergeLesson preserves completed status from either copy', JSON.parse(merg
   fake.state = 'running';
   Game.prototype.pause.call(fake);
   check('a real pause (P, pause button) still sends gameplayStop', calls.includes('stop'));
+  check('pause uses the saved menu music level even when driving music is off', fake.audio.music === 0.59);
+  Game.prototype.resume.call(fake);
+  check('resuming driving honors a saved zero', fake.audio.music === 0);
+  fake.state = 'countdown';
+  Game.prototype.pause.call(fake);
+  Game.prototype.resume.call(fake);
+  check('resuming the countdown keeps the menu music level until GO', fake.state === 'countdown' && fake.audio.music === 0.59);
   calls.length = 0; fake.state = 'menu'; fake.adBlocking = false;
   Game.prototype.setAdBlocking.call(fake, true);
   check('requesting an ad blocks the UI but does not mute yet', fake.adBlocking && !calls.includes('mute'));

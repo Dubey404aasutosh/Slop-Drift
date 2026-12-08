@@ -84,6 +84,10 @@ function carVisualKey(carId, layout) {
 
 const IS_CRAZY_BUILD = typeof __CRAZYGAMES_BUILD__ !== 'undefined' && __CRAZYGAMES_BUILD__;
 
+function syncMusicVolume(game, settings = game.settings) {
+  game.audio?.setMusicVolume?.(game.state === 'running' ? settings.drivingMusicVolume : settings.musicVolume);
+}
+
 export class Game {
   /**
    * @param {HTMLElement} root
@@ -728,7 +732,7 @@ export class Game {
     hud.onSettingsChange = (settings) => this.applySettings(settings);
     hud.onAudioPreview = (settings) => {
       this.audio.setVolume(settings.volume);
-      this.audio.setMusicVolume(this.drivingMusic ? settings.drivingMusicVolume : settings.musicVolume);
+      syncMusicVolume(this, settings);
       this.audio.setMix(settings);
     };
     hud.onHapticsPreview = (settings, pulse = false) => {
@@ -816,7 +820,7 @@ export class Game {
     this.input?.setManualShift?.(this.settings.transmission === 'manual');
     this.input?.setTouchSteer?.(this.settings.touchSteer);
     this.audio?.setVolume?.(this.settings.volume);
-    this.audio?.setMusicVolume?.(this.drivingMusic ? this.settings.drivingMusicVolume : this.settings.musicVolume);
+    syncMusicVolume(this);
     this.audio?.setMix?.(this.settings);
     this.audio?.setMuted?.(this.settings.muted);
     this.haptics?.setEnabled?.(this.settings.vibration);
@@ -885,12 +889,6 @@ export class Game {
 
   // ---------------------------------------------------------------- state changes
 
-  setDrivingMusic(active) {
-    this.drivingMusic = active;
-    this.audio.setMusicVolume(active ? this.settings.drivingMusicVolume : this.settings.musicVolume);
-    this.hud.setSettings(this.settings, active);
-  }
-
   enterMenu() {
     if (this.session && ['running', 'countdown', 'paused'].includes(this.state)) {
       track('run_quit', { map: this.map.id, mode: this.mode?.id, from: this.state, elapsed: Math.round(this.session.elapsed ?? 0) });
@@ -912,7 +910,7 @@ export class Game {
     this.meta?.leaveRoom();
     this.traffic?.clear();
     this.state = 'menu';
-    this.setDrivingMusic(false);
+    syncMusicVolume(this);
     this.session = null;
     this.apexPractice?.reset();
     if (this.apexMeeting?.service) this.apexMeeting.reset();
@@ -1034,7 +1032,7 @@ export class Game {
     if (this.mode.id === 'roam') {
       // Nothing to time, so no countdown: you are driving the moment it loads.
       this.state = 'running';
-      this.setDrivingMusic(true);
+      syncMusicVolume(this);
       this.platform?.gameplayStart();
       this.countdown = 0;
       this.input.setDrivingEnabled(true);
@@ -1043,7 +1041,7 @@ export class Game {
     this.input.setDrivingEnabled(false);
     this.input.setTouchStaged?.(true);
     this.state = 'countdown';
-    this.setDrivingMusic(false);
+    syncMusicVolume(this);
     this.countdownStartAt = Number.isFinite(options?.startAt) ? options.startAt : null;
     this.countdown = this.countdownStartAt === null
       ? (options.retry ? CONFIG.race.retrySeconds : CONFIG.race.countdownSeconds)
@@ -1587,6 +1585,7 @@ export class Game {
     if (!focusLoss) this.platform?.gameplayStop();
     this.pausedFrom = this.state;
     this.state = 'paused';
+    syncMusicVolume(this);
     this.input.setTouchStaged?.(false);
     this.input.setDrivingEnabled(false);
     this.haptics?.silence?.();
@@ -1599,6 +1598,7 @@ export class Game {
     this.platform?.gameplayStop();
     this.pausedFrom = 'running';
     this.state = 'paused';
+    syncMusicVolume(this);
     this.input.setTouchStaged?.(false);
     this.input.setDrivingEnabled(false);
     this.haptics?.silence?.();
@@ -1628,6 +1628,7 @@ export class Game {
     // An ad or an iOS interruption can leave the AudioContext suspended; this click is a fresh gesture.
     this.audio.unlock();
     this.state = this.pausedFrom || 'running';
+    syncMusicVolume(this);
     if (this.state === 'running') this.platform?.gameplayStart();
     if (this.session && !this.meta.room) this.meta.joinRoom(this.mode.id);
     this.hud.showRace();
@@ -1638,6 +1639,7 @@ export class Game {
 
   finish(result) {
     this.state = 'finished';
+    syncMusicVolume(this);
     this.sessionFinishes += 1;
     this.platform?.gameplayStop();
     this.input.setDrivingEnabled(false);
@@ -1861,7 +1863,7 @@ export class Game {
     }
     if (this.countdown <= 0) {
       this.state = 'running';
-      this.setDrivingMusic(true);
+      syncMusicVolume(this);
       this.platform?.gameplayStart(); // CrazyGames: gameplay starts at GO, not during the countdown
       this.goTimer = 0.9;
       this.input.setDrivingEnabled(true);
