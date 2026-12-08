@@ -7,10 +7,12 @@ export class SpeedBlur {
   constructor() {
     this.size = new THREE.Vector2();
     this.direction = new THREE.Vector3();
+    this.boostEnvelope = 0;
     this.uniforms = {
       frame: { value: null },
       flow: { value: new THREE.Vector3() },
       strength: { value: 0 },
+      boostStrength: { value: 0 },
       cockpit: { value: false },
       economical: { value: false },
     };
@@ -27,16 +29,19 @@ export class SpeedBlur {
       fragmentShader: `
         uniform sampler2D frame;
         uniform vec3 flow;
-        uniform float strength;
+        uniform float strength, boostStrength;
         uniform bool cockpit, economical;
         varying vec2 screenUV;
         void main() {
           vec2 p = screenUV - 0.5;
           // Leave the apex and the chase car sharp. In the cockpit, protect the dash too.
           float edge = smoothstep(0.19, 0.52, length(vec2(p.x, p.y * 0.54)));
-          if (cockpit) edge *= smoothstep(0.24, 0.56, screenUV.y);
-          if (edge <= 0.0) discard;
-          vec2 ray = (p * flow.z - flow.xy) * strength * edge;
+          // Guardrails and lights stretch progressively in the outer fifth on either side.
+          float side = smoothstep(.30, .49, abs(p.x));
+          float spread = strength * edge + boostStrength * side;
+          if (cockpit) spread *= smoothstep(0.24, 0.56, screenUV.y);
+          if (spread <= 0.0) discard;
+          vec2 ray = (p * flow.z - flow.xy) * spread;
           vec4 color = texture2D(frame, screenUV);
           if (economical) {
             color = 0.4 * color + 0.3 * (texture2D(frame, screenUV - ray * 0.65)
@@ -55,9 +60,13 @@ export class SpeedBlur {
     this.camera = new THREE.OrthographicCamera();
   }
 
-  render(renderer, camera, state, cockpit) {
+  render(renderer, camera, state, cockpit, dt) {
     const amount = smoothstep(55, 175, state.speedKmh);
-    if (amount === 0) return;
+    const target = state.boosting ? 1 : 0;
+    this.boostEnvelope += (target - this.boostEnvelope) * -Math.expm1(-dt * (target ? 18 : 10));
+    if (this.boostEnvelope < .001 && !target) this.boostEnvelope = 0;
+    const boost = this.boostEnvelope * smoothstep(5, 95, state.speedKmh);
+    if (amount === 0 && boost === 0) return;
     renderer.getDrawingBufferSize(this.size);
     const { x: width, y: height } = this.size;
     if (!width || !height) return;
@@ -73,7 +82,8 @@ export class SpeedBlur {
     const dir = this.direction.copy(state.velocity).transformDirection(camera.matrixWorldInverse);
     const projection = camera.projectionMatrix.elements;
     this.uniforms.flow.value.set(dir.x * projection[0] * 0.5, dir.y * projection[5] * 0.5, -dir.z);
-    this.uniforms.strength.value = amount * (state.boosting ? 0.039 : 0.033);
+    this.uniforms.strength.value = amount * .033;
+    this.uniforms.boostStrength.value = boost * .052;
     this.uniforms.cockpit.value = cockpit;
     renderer.copyFramebufferToTexture(frame);
     const clear = renderer.autoClear;

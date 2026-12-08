@@ -2255,8 +2255,8 @@ export class Game {
     const blurAffordable = !this.usesDynamicResolution() || this.renderScale.scale >= 1;
     if (blurAffordable) this.liveBloom?.apply();
     if (this.state === 'running' && this.settings.motionBlur && blurAffordable && !photoCamera) {
-      this.speedBlur.render(this.renderer, camera, state, this.cameraRig.mode === 'cockpit');
-    }
+      this.speedBlur.render(this.renderer, camera, state, this.cameraRig.mode === 'cockpit', dt);
+    } else this.speedBlur.boostEnvelope = 0;
     if (this.frameCaptures?.length) this.flushFrameCaptures();
   }
 
