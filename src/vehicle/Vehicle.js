@@ -82,6 +82,7 @@ export class Vehicle {
     // Driver-facing dynamic state.
     this.steerInput = 0;
     this.slideIntent = 0;
+    this.handbrakeRelease = 0;
     this.steerAngle = 0;
     this.throttle = 0;
     this.brake = 0;
@@ -160,6 +161,7 @@ export class Vehicle {
     const t = resolveTuning(overrides);
     this.tuning = t;
     this.slideIntent = 0;
+    this.handbrakeRelease = 0;
     this.driveSpin = 0; // driven-wheel spin over rolling speed, rad/s along the gear (burnouts, air)
     this.roadTemperature = 28;
     const g = t.geometry;
@@ -410,6 +412,7 @@ export class Vehicle {
     this.throttle = 0;
     this.steerInput = 0;
     this.slideIntent = 0;
+    this.handbrakeRelease = 0;
     this.steerAngle = 0;
     this.reverseTimer = 0;
     this.brakeLatch = false;
@@ -558,14 +561,23 @@ export class Vehicle {
     // then progressively restore normal traction when they lift or straighten the car.
     const as = t.assist;
     const driftBuild = as.carryAngleDeg > 0 && this.assists.driftAssist;
-    if (driftBuild && handbrake && fwdSpeed > 5) this.slideIntent = 1;
+    const powerSlide = drive > .72 && Math.abs(bodySlip) > as.slipFullDeg * DEG2RAD
+      && this.steerInput * Math.sign(bodySlip) < -.35;
+    if (driftBuild && (handbrake || powerSlide) && fwdSpeed > 5) this.slideIntent = 1;
     else if (!driftBuild) this.slideIntent = 0;
     else {
       const carrying = drive > as.holdThrottle && fwdSpeed > 5
         && (Math.abs(this.steerInput) > 0.25 || Math.abs(bodySlip) > 10 * DEG2RAD);
       this.slideIntent = Math.max(0, this.slideIntent - dt * (carrying ? 0 : as.releaseRate));
     }
-    const driftWindow = handbrake && fwdSpeed > 5 ? 1 : this.slideIntent;
+    // Give the player room to catch an established slide even with the drift aid off.
+    // Ordinary high-speed turns retain the full steering and traction intervention.
+    const catching = this.steerInput * bodySlip > 0 && fwdSpeed > 5
+      ? smoothstep(8 * DEG2RAD, 24 * DEG2RAD, Math.abs(bodySlip)) * Math.abs(this.steerInput) : 0;
+    // Rear wheels take a moment to hook up after unlocking. Bring traction and
+    // stability assistance back progressively so a short tap can start a manual slide.
+    this.handbrakeRelease = handbrake && fwdSpeed > 5 ? 1 : Math.max(0, this.handbrakeRelease - 2.8 * dt);
+    const driftWindow = Math.max(this.handbrakeRelease, this.slideIntent, catching);
     // At speed, pushing the front tyres well beyond peak slip gives *less* turning force.
     // Ease excess steering lock while leaving fine inputs and deliberate countersteer intact.
     const steerHelp = handling * smoothstep(12, 30, fwdSpeed) * (1 - driftWindow);
@@ -581,7 +593,8 @@ export class Vehicle {
       const assisted = frontTravel + this.steerInput * Math.min(lock, st.maxLockDeg * DEG2RAD) * as.driverAuthority;
       // A committed steering command takes priority when catching or releasing a slide.
       const driverOverride = smoothstep(0.25, 0.95, Math.abs(this.steerInput));
-      steer = lerp(steer, assisted, assistAmount * as.steerBlend * (1 - 0.65 * driverOverride));
+      const catchAuthority = lerp(.8, 1, handling);
+      steer = lerp(steer, assisted, assistAmount * catchAuthority * as.steerBlend * (1 - 0.65 * driverOverride));
     }
     this.steerAngle = clamp(steer, -mech, mech);
 
@@ -956,13 +969,16 @@ export class Vehicle {
     if (contacts > 0 && (driftControl > 0 || stability > 0)) {
       const yawRate = this.angularVelocity.dot(this.up);
       const carry = handbrake ? 0 : this.slideIntent * drive;
-      let targetSlip = -this.steerInput * as.carryAngleDeg * DEG2RAD;
+      // The accelerator sets how far the tail hangs out. A partial lift tightens
+      // the line before grip returns, while full power opens the drift angle.
+      const angleScale = lerp(.60, 1.1, smoothstep(as.holdThrottle, 1, drive));
+      let targetSlip = -this.steerInput * as.carryAngleDeg * DEG2RAD * angleScale;
       // Steering against the current slide means "straighten up": assist toward zero slip, never
       // swing the car through to an opposite-lock slide.
       if (targetSlip * bodySlip < 0) targetSlip = 0;
       const pathYaw = -(this.force.dot(this.right) * Math.cos(bodySlip)
         - this.force.dot(this.forward) * Math.sin(bodySlip)) * this.invMass / Math.max(speed, 5);
-      const targetYaw = pathYaw + 3 * (targetSlip - bodySlip);
+      const targetYaw = pathYaw + lerp(2.6, 3.4, handling) * (targetSlip - bodySlip);
       const driftCorrection = lerp(-as.yawDamping * yawRate, 5 * (targetYaw - yawRate), carry);
       // In a normal bend, damp excess rotation around the path the tyres are actually
       // following. Small slip angles are useful for cornering and need no correction.
