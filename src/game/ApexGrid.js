@@ -122,6 +122,7 @@ export class ApexGrid{
   }
   contact(dt,state){
     const body=this.game.vehicle;
+    let peakImpact=0;
     for(const bot of this.field){
       if(bot.done || bot.inPit || Math.abs(state.position.y-bot.car.position.y)>1.8)continue;
       const dx=state.position.x-bot.car.position.x,dz=state.position.z-bot.car.position.z;
@@ -137,7 +138,9 @@ export class ApexGrid{
       body.velocity.x+=nx*impulse;body.velocity.z+=nz*impulse;
       bot.speed=clamp(bot.speed-(nx*f.tx+nz*f.tz)*impulse,0,65);
       if(side)bot.lane=clamp(bot.lane-sign*dt*1.8,-f.halfWidth+1.2,f.halfWidth-1.2);
+      if(-approach>0.8)peakImpact=Math.max(peakImpact,-approach);
     }
+    return peakImpact;
   }
   dispose(){this.clear();this.plateGeometry.dispose();for(const m of this.plates){m.map.dispose();m.dispose();}const owned=new Set();this.template?.traverse(n=>{if(n.isMesh){owned.add(n.material);owned.add(n.geometry);}});for(const a of owned)a.dispose();}
   clear(){for(const {car} of this.field){car.removeFromParent();car.traverse(n=>{if(n.userData.teamPaint)n.material.dispose();});}this.field.length=0;}

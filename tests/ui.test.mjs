@@ -153,10 +153,18 @@ test('paintColor only passes safe colours', () => {
   assert.equal(paintColor(undefined), null);
 });
 
-test('startGate setting defaults true and normalizes booleans', () => {
+test('startGate and controller vibration settings normalize cleanly', () => {
   assert.equal(DEFAULT_SETTINGS.startGate, true);
   assert.equal(normalizeSettings({}).startGate, true);
   assert.equal(normalizeSettings({ startGate: false }).startGate, false);
+  assert.equal(DEFAULT_SETTINGS.vibration, true);
+  assert.equal(DEFAULT_SETTINGS.vibrationStrength, 1);
+  assert.equal(normalizeSettings({}).vibration, true);
+  assert.equal(normalizeSettings({}).vibrationStrength, 1);
+  assert.equal(normalizeSettings({ vibration: false, vibrationStrength: 0.45 }).vibration, false);
+  assert.equal(normalizeSettings({ vibrationStrength: 0.45 }).vibrationStrength, 0.45);
+  assert.equal(normalizeSettings({ vibrationStrength: -2 }).vibrationStrength, 0);
+  assert.equal(normalizeSettings({ vibrationStrength: 3 }).vibrationStrength, 1);
 });
 
 test('Auto quality is the default, resolves to a preset and only steps down when slow', () => {
@@ -539,6 +547,8 @@ test('hud.css and apex.css enforce mobile portrait and short landscape overflow 
   // CrazyGames review: no banner on Drive Now (map/stage select), a screen players leave within seconds.
   assert.ok(!garageSrc.includes('sdh-banner-slot') && !hudSrc.includes('sd-banner-map'), 'Drive Now carries no banner');
   assert.ok(hudSrc.includes("toggle('muted', 'Mute audio'"), 'settings includes clickable mute audio toggle');
+  assert.ok(hudSrc.includes("toggle('vibration', 'Controller vibration'"), 'settings includes controller vibration toggle');
+  assert.ok(hudSrc.includes("slider('vibrationStrength', 'Vibration intensity'"), 'settings includes vibration intensity slider');
   assert.ok(hudSrc.includes('<div class="sdh-nitro"><span class="sdh-k">${ICON.nitro}<span>N₂O</span></span>'), 'HUD nitro bar includes N2O SVG icon');
   assert.match(hudCss, /\.sdh \.sdh-banner-slot\s*\{[\s\S]*?max-width:\s*min\(100%,\s*300px\);[\s\S]*?height:\s*250px;[\s\S]*?flex:\s*none;/);
   assert.match(hudCss, /@media \(max-width: 760px\), \(max-height: 560px\)\s*\{[\s\S]*?\.sdh \.sdh-banner-slot,[\s\S]*?height:\s*50px;/);
