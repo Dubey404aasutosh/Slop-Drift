@@ -73,7 +73,7 @@ export class SpeedBlur {
     const dir = this.direction.copy(state.velocity).transformDirection(camera.matrixWorldInverse);
     const projection = camera.projectionMatrix.elements;
     this.uniforms.flow.value.set(dir.x * projection[0] * 0.5, dir.y * projection[5] * 0.5, -dir.z);
-    this.uniforms.strength.value = amount * 0.033;
+    this.uniforms.strength.value = amount * (state.boosting ? 0.039 : 0.033);
     this.uniforms.cockpit.value = cockpit;
     renderer.copyFramebufferToTexture(frame);
     const clear = renderer.autoClear;

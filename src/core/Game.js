@@ -2128,7 +2128,7 @@ export class Game {
     if (this.state === 'menu' && this.hud.coversWorld?.()) return;
 
     this.car.setInteriorView(this.cameraRig.mode === 'cockpit' && (this.state === 'running' || this.state === 'countdown' || paused));
-    this.car.sync(state, paused ? 0 : dt);
+    this.car.sync(state, paused ? 0 : dt, this.nitro / Math.max(1, this.nitroCapacity || 1));
     if (this.state === 'menu') {
       if (this.hud.isHomeActive?.()) {
         // Home: camera fixed straight up the road (always clear of roadside buildings), car framed right of

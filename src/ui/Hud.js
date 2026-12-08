@@ -623,6 +623,7 @@ export class Hud {
     el.style.visibility = 'hidden';
     el.innerHTML = `
       <div class="sdh-race" aria-hidden="true">
+        <div class="sdh-nitro-grade" aria-hidden="true"></div>
         <div class="sdh-speedfx" aria-hidden="true"></div>
         <section class="sdh-tl">
           <div class="sdh-mode"><span class="sdh-mode-label"></span><span class="sdh-lap"></span></div>
@@ -877,6 +878,7 @@ export class Hud {
       nitroOff: new Flag(this.q('.sdh-nitro'), 'is-off'),
       nitroCharge: new Flag(this.q('.sdh-nitro'), 'is-charging'),
       boosting: new Flag(this.q('.sdh-speedo'), 'is-boost'),
+      nitroGrade: new Flag(this.q('.sdh-nitro-grade'), 'is-lit'),
       loadingBar: new Style(this.q('.sdh-loading-bar i'), 'transform'),
       loadingLabel: new Text(this.q('.sdh-loading-label')),
       loadingPct: new Text(this.q('.sdh-loading-pct')),
@@ -5024,6 +5026,7 @@ export class Hud {
     v.nitroCharge.set(boost > (this.lastBoost ?? boost) + 0.001);
     this.lastBoost = boost;
     v.boosting.set(Boolean(f.boosting));
+    v.nitroGrade.set(Boolean(f.boosting));
     // The touch N2O button shows its own tank, since the meter is hidden on phones.
     const tank = Math.round(boost / 5);
     if (tank !== this.touchTank) {
