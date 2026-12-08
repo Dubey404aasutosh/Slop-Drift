@@ -759,6 +759,28 @@ for (const car of CARS) {
   skid.setTuning(car.tuning);
   check(car.id + ' tuning preserves the disabled drift assist', skid.assists.driftAssist === false);
 
+  if (car.tuning.assist?.carryAngleDeg) {
+    for (const handling of ['none', 'balanced', 'full']) {
+      for (const driftAssist of [false, true]) {
+        const v = new Vehicle({ world: flatWorld(), tuning: car.tuning, assists: { handling, driftAssist } });
+        v.velocity.copy(v.forward).multiplyScalar(24);
+        let peakSlip = 0;
+        let intentAfterTap = 0;
+        const exit = run(v, 4, (t, state) => {
+          const inTurn = t < 1.6;
+          peakSlip = Math.max(peakSlip, Math.abs(state.slipAngle) / DEG);
+          if (t > .3 && t < .5) intentAfterTap = v.slideIntent;
+          const catchSteer = Math.max(-1, Math.min(1, state.slipAngle * 2.5));
+          return { handbrake: t < .3, throttle: inTurn ? .85 : .12,
+            steer: inTurn && (driftAssist || t < .4) ? 1 : catchSteer };
+        });
+        check(`${car.id} ${handling}, drift assist ${driftAssist}: enters and recovers`,
+          peakSlip > 6 && exit.up.y > .9 && Math.abs(exit.slipAngle) < 6 * DEG
+          && (intentAfterTap > 0) === driftAssist, `peak ${peakSlip.toFixed(1)} deg`);
+      }
+    }
+  }
+
   if (car.id === 'hatch') {
     for (const steer of [-1, 1]) {
       for (const driftAssist of [true, false]) {
