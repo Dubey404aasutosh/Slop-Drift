@@ -73,18 +73,17 @@ run({ ...idle, night: true });
 check('at night the tails stay lit with the headlights off', tail.emissiveIntensity > 0.8);
 lights.dispose();
 
-// Hold the kit on for half a second. A paired discharge has a visible dark gap
-// before its second flash. Sampling at different frame rates must give the same count.
+// At reserve, a held kit produces isolated backfires and occasional pairs.
 for (const fps of [20, 60, 120]) {
   for (const [randomValue, expected] of [[.25, 2], [.75, 1]]) {
     const jets = new NitroJets([[0, .35, 2]], () => randomValue);
     let pulses = 0;
     for (let frame = 0; frame < fps / 2; frame++) {
       const visible = jets.visible;
-      jets.update(1 / fps, true);
+      jets.update(1 / fps, true, .12);
       if (!visible && jets.visible) pulses++;
     }
-    check(`held boost gives ${expected} distinct flash(es) at ${fps} FPS`, pulses === expected);
+    check(`reserve gives ${expected} distinct flash(es) at ${fps} FPS`, pulses === expected);
     for (let frame = 0; frame < fps; frame++) {
       jets.update(1 / fps, false);
       if (frame > fps * .12 && jets.visible) throw Error('A released kit fired again');
@@ -96,6 +95,23 @@ for (const fps of [20, 60, 120]) {
     check('paused exhaust holds its phase', jets.material.uniforms.age.value === age);
     jets.dispose();
   }
+}
+
+for (const fps of [20, 60, 120]) {
+  const jets = new NitroJets([[0, .35, 2]], () => .5);
+  const countPulses = (charge, seconds) => {
+    let pulses = 0;
+    for (let i = 0; i < fps * seconds; i++) {
+      const age = jets.material.uniforms.age.value;
+      jets.update(1 / fps, true, charge);
+      if (jets.material.uniforms.age.value < age) pulses++;
+    }
+    return pulses;
+  };
+  const full = countPulses(1, 2);
+  const reserve = countPulses(.15, 2);
+  check(`sustained boost flutters at speed, then drops to reserve pops at ${fps} FPS`, full === 15 && reserve >= 2 && reserve <= 4);
+  jets.dispose();
 }
 
 console.log(`\n${passes} passed, ${failures} failed`);

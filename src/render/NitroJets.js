@@ -20,7 +20,7 @@ const fragmentShader = /* glsl */ `
   varying float seed;
   void main() {
     // Separate pipes catch a few milliseconds apart, as the exhaust gases arrive.
-    float t = (age - seed * .027) / duration;
+    float t = (age - seed * min(.018, duration * .12)) / duration;
     if (t <= 0. || t >= 1.) discard;
     float power = smoothstep(0., .18, t) * (1. - smoothstep(.47, 1., t)) * strength;
     float wave = age * 57. + phase + seed * 6.;
@@ -49,8 +49,11 @@ const fragmentShader = /* glsl */ `
       float radial = length(xy) / radius + ripple * (.07 + .24 * z);
       float density = (1. - smoothstep(.40, 1.25, radial)) * (1. - smoothstep(.65, 1., z));
       float hot = (1. - smoothstep(.2, .9, radial)) * (1. - smoothstep(.22, .82, z));
+      float bands = pow(.5 + .5 * cos(z * 39. - .4 * sin(wave)), 3.)
+                  * hot * (1. - smoothstep(.08, .60, z));
       vec3 gas = mix(vec3(1.65, .19, .018), vec3(3.6, 2.45, .92), hot);
-      gas = mix(gas, vec3(.34, .48, 1.5), (1. - smoothstep(.015, .18, z)) * (.45 + .40 * radial));
+      gas = mix(gas, vec3(.40, .43, 2.2), (1. - smoothstep(.015, .24, z)) * (.54 + .34 * clamp(radial, 0., 1.)));
+      gas += bands * vec3(.85, .95, 1.35);
       float alpha = 1. - exp(-density * power * stepSize * 28.);
       radiance += (1. - opacity) * alpha * gas;
       opacity += (1. - opacity) * alpha;
@@ -94,34 +97,39 @@ export class NitroJets extends THREE.Mesh {
     this.echoPending = false;
   }
 
-  ignite(echo) {
+  ignite(lowCharge, echo) {
     const u = this.material.uniforms;
     u.age.value = 0;
-    u.duration.value = echo ? .10 + this.random() * .06 : .20 + this.random() * .12;
-    u.strength.value = echo ? .58 + this.random() * .18 : .85 + this.random() * .15;
     u.phase.value = this.random() * Math.PI * 2;
-    this.echoPending = !echo && this.random() < .48;
-    const gap = this.echoPending ? .09 + .055 * this.random() : .44 + .48 * this.random();
-    this.nextPulse = u.duration.value + gap;
+    if (lowCharge) {
+      u.duration.value = echo ? .09 + this.random() * .05 : .16 + this.random() * .07;
+      u.strength.value = echo ? .48 + this.random() * .15 : .68 + this.random() * .17;
+      this.echoPending = !echo && this.random() < .48;
+      const gap = this.echoPending ? .09 + this.random() * .05 : .38 + this.random() * .29;
+      this.nextPulse = u.duration.value + gap;
+    } else {
+      u.duration.value = .095 + this.random() * .035;
+      u.strength.value = .84 + this.random() * .16;
+      this.echoPending = false;
+      this.nextPulse = u.duration.value + .012 + this.random() * .016;
+    }
   }
 
-  update(dt, boosting) {
+  update(dt, boosting, chargeFraction = 1) {
     if (dt <= 0) return;
     const u = this.material.uniforms;
-    if (boosting && !this.held) this.ignite(false);
+    const lowCharge = chargeFraction <= .18;
+    if (boosting && !this.held) this.ignite(lowCharge, false);
     this.held = Boolean(boosting);
     if (!this.held && !this.visible) return;
     // Carry overshoot to the next pulse so its onset is independent of the frame rate.
-    const elapsed = u.age.value + dt;
-    if (this.held && elapsed >= this.nextPulse) {
-      const remainder = elapsed - this.nextPulse;
-      this.ignite(this.echoPending);
-      u.age.value = remainder;
-    } else {
-      u.age.value = elapsed;
-      if (!this.held) u.age.value = Math.max(u.age.value, u.duration.value * .76);
+    let elapsed = u.age.value + dt;
+    while (this.held && elapsed >= this.nextPulse) {
+      elapsed -= this.nextPulse;
+      this.ignite(lowCharge, this.echoPending);
     }
-    this.visible = u.age.value < u.duration.value + .027;
+    u.age.value = this.held ? elapsed : Math.max(elapsed, u.duration.value * .76);
+    this.visible = u.age.value < u.duration.value + Math.min(.018, u.duration.value * .12);
   }
 
   dispose() {

@@ -161,7 +161,7 @@ export class CarVisual {
    * @param {import('../core/contracts.js').VehicleState} state
    * @param {number} [dt]  Frame time, for the interior animation.
    */
-  sync(state, dt = 1 / 60) {
+  sync(state, dt = 1 / 60, chargeFraction = 1) {
     this.model.position.copy(state.position);
     this.model.quaternion.copy(state.quaternion);
     this.model.setSteering(state.steerAngle);
@@ -178,7 +178,7 @@ export class CarVisual {
     else bodyPoseTarget(state.wheels, this.poseGeometry, this.bodyPoseTarget);
     smoothBodyPose(this.bodyPose, this.bodyPoseTarget, dt);
     this.model.setBodyDynamics?.(this.bodyPose);
-    this.nitroJets.update(dt, state.boosting);
+    this.nitroJets.update(dt, state.boosting, chargeFraction);
     if (this.interior) this.cockpit.update(state, dt);
 
     let grounded = 0;
