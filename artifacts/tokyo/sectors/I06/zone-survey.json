@@ -1,0 +1,3056 @@
+{
+  "id": "I06",
+  "role": "backdrop",
+  "active": false,
+  "district": "backdrop",
+  "bounds": {
+    "minX": 1600,
+    "minZ": -1920,
+    "maxX": 1920,
+    "maxZ": -1600
+  },
+  "roads": [],
+  "audit": {
+    "sector": "I06",
+    "instances": 1,
+    "solids": 0,
+    "crossingSolids": 0,
+    "glows": 0,
+    "slots": 0,
+    "stops": 0,
+    "drift": 0
+  },
+  "placement": {
+    "registered": 1164,
+    "registeredPhysical": 1164,
+    "registeredCollidable": 214,
+    "physicalCount": 9036,
+    "solidCount": 9036,
+    "roadIntrusions": 0,
+    "sectorIntrusions": 0
+  },
+  "probes": [],
+  "slots": [],
+  "barriers": [],
+  "terminals": [],
+  "void": {
+    "sector": "I06",
+    "bounds": {
+      "minX": 1600,
+      "minZ": -1920,
+      "maxX": 1920,
+      "maxZ": -1600
+    },
+    "inset": 19,
+    "grid": 17,
+    "probes": 289,
+    "hits": 289,
+    "voids": [],
+    "sinks": [],
+    "minY": -0.38,
+    "maxY": -0.35,
+    "materials": {
+      "MeshStandardMaterial": 289
+    },
+    "cells": [
+      {
+        "x": 1619,
+        "z": -1901,
+        "hit": true,
+        "y": -0.35,
+        "name": "Mesh",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 300.3
+      },
+      {
+        "x": 1636.6,
+        "z": -1901,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1654.3,
+        "z": -1901,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1671.9,
+        "z": -1901,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1689.5,
+        "z": -1901,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1707.1,
+        "z": -1901,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1724.8,
+        "z": -1901,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1742.4,
+        "z": -1901,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1760,
+        "z": -1901,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1777.6,
+        "z": -1901,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1795.3,
+        "z": -1901,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1812.9,
+        "z": -1901,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1830.5,
+        "z": -1901,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1848.1,
+        "z": -1901,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1865.8,
+        "z": -1901,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1883.4,
+        "z": -1901,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1901,
+        "z": -1901,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1619,
+        "z": -1883.4,
+        "hit": true,
+        "y": -0.35,
+        "name": "Mesh",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 300.3
+      },
+      {
+        "x": 1636.6,
+        "z": -1883.4,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1654.3,
+        "z": -1883.4,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1671.9,
+        "z": -1883.4,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1689.5,
+        "z": -1883.4,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1707.1,
+        "z": -1883.4,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1724.8,
+        "z": -1883.4,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1742.4,
+        "z": -1883.4,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1760,
+        "z": -1883.4,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1777.6,
+        "z": -1883.4,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1795.3,
+        "z": -1883.4,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1812.9,
+        "z": -1883.4,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1830.5,
+        "z": -1883.4,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1848.1,
+        "z": -1883.4,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1865.8,
+        "z": -1883.4,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1883.4,
+        "z": -1883.4,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1901,
+        "z": -1883.4,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1619,
+        "z": -1865.8,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1636.6,
+        "z": -1865.8,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1654.3,
+        "z": -1865.8,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1671.9,
+        "z": -1865.8,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1689.5,
+        "z": -1865.8,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1707.1,
+        "z": -1865.8,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1724.8,
+        "z": -1865.8,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1742.4,
+        "z": -1865.8,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1760,
+        "z": -1865.8,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1777.6,
+        "z": -1865.8,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1795.3,
+        "z": -1865.8,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1812.9,
+        "z": -1865.8,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1830.5,
+        "z": -1865.8,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1848.1,
+        "z": -1865.8,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1865.8,
+        "z": -1865.8,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1883.4,
+        "z": -1865.8,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1901,
+        "z": -1865.8,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1619,
+        "z": -1848.1,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1636.6,
+        "z": -1848.1,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1654.3,
+        "z": -1848.1,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1671.9,
+        "z": -1848.1,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1689.5,
+        "z": -1848.1,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1707.1,
+        "z": -1848.1,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1724.8,
+        "z": -1848.1,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1742.4,
+        "z": -1848.1,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1760,
+        "z": -1848.1,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1777.6,
+        "z": -1848.1,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1795.3,
+        "z": -1848.1,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1812.9,
+        "z": -1848.1,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1830.5,
+        "z": -1848.1,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1848.1,
+        "z": -1848.1,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1865.8,
+        "z": -1848.1,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1883.4,
+        "z": -1848.1,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1901,
+        "z": -1848.1,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1619,
+        "z": -1830.5,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1636.6,
+        "z": -1830.5,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1654.3,
+        "z": -1830.5,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1671.9,
+        "z": -1830.5,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1689.5,
+        "z": -1830.5,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1707.1,
+        "z": -1830.5,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1724.8,
+        "z": -1830.5,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1742.4,
+        "z": -1830.5,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1760,
+        "z": -1830.5,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1777.6,
+        "z": -1830.5,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1795.3,
+        "z": -1830.5,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1812.9,
+        "z": -1830.5,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1830.5,
+        "z": -1830.5,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1848.1,
+        "z": -1830.5,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1865.8,
+        "z": -1830.5,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1883.4,
+        "z": -1830.5,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1901,
+        "z": -1830.5,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1619,
+        "z": -1812.9,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1636.6,
+        "z": -1812.9,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1654.3,
+        "z": -1812.9,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1671.9,
+        "z": -1812.9,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1689.5,
+        "z": -1812.9,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1707.1,
+        "z": -1812.9,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1724.8,
+        "z": -1812.9,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1742.4,
+        "z": -1812.9,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1760,
+        "z": -1812.9,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1777.6,
+        "z": -1812.9,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1795.3,
+        "z": -1812.9,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1812.9,
+        "z": -1812.9,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1830.5,
+        "z": -1812.9,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1848.1,
+        "z": -1812.9,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1865.8,
+        "z": -1812.9,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1883.4,
+        "z": -1812.9,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1901,
+        "z": -1812.9,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1619,
+        "z": -1795.3,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1636.6,
+        "z": -1795.3,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1654.3,
+        "z": -1795.3,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1671.9,
+        "z": -1795.3,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1689.5,
+        "z": -1795.3,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1707.1,
+        "z": -1795.3,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1724.8,
+        "z": -1795.3,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1742.4,
+        "z": -1795.3,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1760,
+        "z": -1795.3,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1777.6,
+        "z": -1795.3,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1795.3,
+        "z": -1795.3,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1812.9,
+        "z": -1795.3,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1830.5,
+        "z": -1795.3,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1848.1,
+        "z": -1795.3,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1865.8,
+        "z": -1795.3,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1883.4,
+        "z": -1795.3,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1901,
+        "z": -1795.3,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1619,
+        "z": -1777.6,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1636.6,
+        "z": -1777.6,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1654.3,
+        "z": -1777.6,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1671.9,
+        "z": -1777.6,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1689.5,
+        "z": -1777.6,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1707.1,
+        "z": -1777.6,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1724.8,
+        "z": -1777.6,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1742.4,
+        "z": -1777.6,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1760,
+        "z": -1777.6,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1777.6,
+        "z": -1777.6,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1795.3,
+        "z": -1777.6,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1812.9,
+        "z": -1777.6,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1830.5,
+        "z": -1777.6,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1848.1,
+        "z": -1777.6,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1865.8,
+        "z": -1777.6,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1883.4,
+        "z": -1777.6,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1901,
+        "z": -1777.6,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1619,
+        "z": -1760,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1636.6,
+        "z": -1760,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1654.3,
+        "z": -1760,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1671.9,
+        "z": -1760,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1689.5,
+        "z": -1760,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1707.1,
+        "z": -1760,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1724.8,
+        "z": -1760,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1742.4,
+        "z": -1760,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1760,
+        "z": -1760,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1777.6,
+        "z": -1760,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1795.3,
+        "z": -1760,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1812.9,
+        "z": -1760,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1830.5,
+        "z": -1760,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1848.1,
+        "z": -1760,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1865.8,
+        "z": -1760,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1883.4,
+        "z": -1760,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1901,
+        "z": -1760,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1619,
+        "z": -1742.4,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1636.6,
+        "z": -1742.4,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1654.3,
+        "z": -1742.4,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1671.9,
+        "z": -1742.4,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1689.5,
+        "z": -1742.4,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1707.1,
+        "z": -1742.4,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1724.8,
+        "z": -1742.4,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1742.4,
+        "z": -1742.4,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1760,
+        "z": -1742.4,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1777.6,
+        "z": -1742.4,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1795.3,
+        "z": -1742.4,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1812.9,
+        "z": -1742.4,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1830.5,
+        "z": -1742.4,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1848.1,
+        "z": -1742.4,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1865.8,
+        "z": -1742.4,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1883.4,
+        "z": -1742.4,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1901,
+        "z": -1742.4,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1619,
+        "z": -1724.8,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1636.6,
+        "z": -1724.8,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1654.3,
+        "z": -1724.8,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1671.9,
+        "z": -1724.8,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1689.5,
+        "z": -1724.8,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1707.1,
+        "z": -1724.8,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1724.8,
+        "z": -1724.8,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1742.4,
+        "z": -1724.8,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1760,
+        "z": -1724.8,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1777.6,
+        "z": -1724.8,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1795.3,
+        "z": -1724.8,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1812.9,
+        "z": -1724.8,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1830.5,
+        "z": -1724.8,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1848.1,
+        "z": -1724.8,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1865.8,
+        "z": -1724.8,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1883.4,
+        "z": -1724.8,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1901,
+        "z": -1724.8,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1619,
+        "z": -1707.1,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1636.6,
+        "z": -1707.1,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1654.3,
+        "z": -1707.1,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1671.9,
+        "z": -1707.1,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1689.5,
+        "z": -1707.1,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1707.1,
+        "z": -1707.1,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1724.8,
+        "z": -1707.1,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1742.4,
+        "z": -1707.1,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1760,
+        "z": -1707.1,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1777.6,
+        "z": -1707.1,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1795.3,
+        "z": -1707.1,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1812.9,
+        "z": -1707.1,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1830.5,
+        "z": -1707.1,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1848.1,
+        "z": -1707.1,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1865.8,
+        "z": -1707.1,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1883.4,
+        "z": -1707.1,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1901,
+        "z": -1707.1,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1619,
+        "z": -1689.5,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1636.6,
+        "z": -1689.5,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1654.3,
+        "z": -1689.5,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1671.9,
+        "z": -1689.5,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1689.5,
+        "z": -1689.5,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1707.1,
+        "z": -1689.5,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1724.8,
+        "z": -1689.5,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1742.4,
+        "z": -1689.5,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1760,
+        "z": -1689.5,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1777.6,
+        "z": -1689.5,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1795.3,
+        "z": -1689.5,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1812.9,
+        "z": -1689.5,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1830.5,
+        "z": -1689.5,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1848.1,
+        "z": -1689.5,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1865.8,
+        "z": -1689.5,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1883.4,
+        "z": -1689.5,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1901,
+        "z": -1689.5,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1619,
+        "z": -1671.9,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1636.6,
+        "z": -1671.9,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1654.3,
+        "z": -1671.9,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1671.9,
+        "z": -1671.9,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1689.5,
+        "z": -1671.9,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1707.1,
+        "z": -1671.9,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1724.8,
+        "z": -1671.9,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1742.4,
+        "z": -1671.9,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1760,
+        "z": -1671.9,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1777.6,
+        "z": -1671.9,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1795.3,
+        "z": -1671.9,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1812.9,
+        "z": -1671.9,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1830.5,
+        "z": -1671.9,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1848.1,
+        "z": -1671.9,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1865.8,
+        "z": -1671.9,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1883.4,
+        "z": -1671.9,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1901,
+        "z": -1671.9,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1619,
+        "z": -1654.3,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1636.6,
+        "z": -1654.3,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1654.3,
+        "z": -1654.3,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1671.9,
+        "z": -1654.3,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1689.5,
+        "z": -1654.3,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1707.1,
+        "z": -1654.3,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1724.8,
+        "z": -1654.3,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1742.4,
+        "z": -1654.3,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1760,
+        "z": -1654.3,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1777.6,
+        "z": -1654.3,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1795.3,
+        "z": -1654.3,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1812.9,
+        "z": -1654.3,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1830.5,
+        "z": -1654.3,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1848.1,
+        "z": -1654.3,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1865.8,
+        "z": -1654.3,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1883.4,
+        "z": -1654.3,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1901,
+        "z": -1654.3,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1619,
+        "z": -1636.6,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1636.6,
+        "z": -1636.6,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1654.3,
+        "z": -1636.6,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1671.9,
+        "z": -1636.6,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1689.5,
+        "z": -1636.6,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1707.1,
+        "z": -1636.6,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1724.8,
+        "z": -1636.6,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1742.4,
+        "z": -1636.6,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1760,
+        "z": -1636.6,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1777.6,
+        "z": -1636.6,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1795.3,
+        "z": -1636.6,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1812.9,
+        "z": -1636.6,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1830.5,
+        "z": -1636.6,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1848.1,
+        "z": -1636.6,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1865.8,
+        "z": -1636.6,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1883.4,
+        "z": -1636.6,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1901,
+        "z": -1636.6,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1619,
+        "z": -1619,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1636.6,
+        "z": -1619,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1654.3,
+        "z": -1619,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1671.9,
+        "z": -1619,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1689.5,
+        "z": -1619,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1707.1,
+        "z": -1619,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1724.8,
+        "z": -1619,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1742.4,
+        "z": -1619,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1760,
+        "z": -1619,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1777.6,
+        "z": -1619,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1795.3,
+        "z": -1619,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1812.9,
+        "z": -1619,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1830.5,
+        "z": -1619,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1848.1,
+        "z": -1619,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1865.8,
+        "z": -1619,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1883.4,
+        "z": -1619,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1901,
+        "z": -1619,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      }
+    ]
+  },
+  "fr003": {
+    "probed": 0,
+    "self": 0,
+    "masked": 0,
+    "missed": 0,
+    "notIndexed": 0,
+    "details": []
+  },
+  "streetFrom": {
+    "mode": "nearest-road",
+    "road": 8,
+    "s": 1536,
+    "d": 311.8,
+    "y": 6.2
+  },
+  "views": [
+    {
+      "name": "plan-clay",
+      "calls": 126,
+      "triangles": 215682
+    },
+    {
+      "name": "overview",
+      "calls": 186,
+      "triangles": 252466
+    },
+    {
+      "name": "street",
+      "calls": 156,
+      "triangles": 256338
+    }
+  ],
+  "gates": {
+    "structure": {
+      "samples": 0,
+      "obstacles": [],
+      "barrierHits": [],
+      "edgeGaps": [],
+      "heightMismatches": [],
+      "offRoad": 0,
+      "surfaceMismatches": 0,
+      "terminalGaps": [],
+      "barrierMisses": [],
+      "slotFailures": [],
+      "slotReviews": [],
+      "pass": true
+    },
+    "void": {
+      "pass": true,
+      "probes": 289,
+      "hits": 289,
+      "voids": 0,
+      "sinks": 0,
+      "minY": -0.38,
+      "maxY": -0.35
+    },
+    "placement": {
+      "pass": true,
+      "physicalCount": 9036,
+      "solidCount": 9036,
+      "registered": 1164,
+      "registeredPhysical": 1164,
+      "registeredCollidable": 214,
+      "sectorIntrusions": 0,
+      "roadIntrusions": 0
+    },
+    "fr003": {
+      "pass": true,
+      "probed": 0,
+      "self": 0,
+      "masked": 0,
+      "missed": 0,
+      "notIndexed": 0,
+      "details": []
+    },
+    "perf": {
+      "pass": true,
+      "review": [],
+      "ceiling": {
+        "calls": 900,
+        "triangles": 750000
+      },
+      "views": [
+        {
+          "name": "plan-clay",
+          "calls": 126,
+          "triangles": 215682,
+          "over": false
+        },
+        {
+          "name": "overview",
+          "calls": 186,
+          "triangles": 252466,
+          "over": false
+        },
+        {
+          "name": "street",
+          "calls": 156,
+          "triangles": 256338,
+          "over": false
+        }
+      ]
+    }
+  },
+  "status": "candidate",
+  "blocked": [],
+  "review": false,
+  "elapsedMs": 2455
+}

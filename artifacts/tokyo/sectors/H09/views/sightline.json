@@ -1,0 +1,126 @@
+{
+ "sector": "H09",
+ "stations": 347,
+ "targets": 36,
+ "visiblePoints": 7,
+ "clearPoints": 7,
+ "stationRange": [
+  0,
+  299.4
+ ],
+ "hits": [
+  {
+   "target": {
+    "x": 1304,
+    "z": -827.2
+   },
+   "from": {
+    "road": 8,
+    "s": 336,
+    "x": 1216.84,
+    "y": 1.36,
+    "z": -649,
+    "d": 63.2
+   },
+   "solidBlocked": false
+  },
+  {
+   "target": {
+    "x": 1304,
+    "z": -772.8
+   },
+   "from": {
+    "road": 8,
+    "s": 352,
+    "x": 1220.02,
+    "y": 1.43,
+    "z": -664.68,
+    "d": 60
+   },
+   "solidBlocked": false
+  },
+  {
+   "target": {
+    "x": 1304,
+    "z": -718.4
+   },
+   "from": {
+    "road": 8,
+    "s": 384,
+    "x": 1226.37,
+    "y": 1.56,
+    "z": -696.04,
+    "d": 53.6
+   },
+   "solidBlocked": false
+  },
+  {
+   "target": {
+    "x": 1358.4,
+    "z": -881.6
+   },
+   "from": {
+    "road": 8,
+    "s": 352,
+    "x": 1220.02,
+    "y": 1.43,
+    "z": -664.68,
+    "d": 60
+   },
+   "solidBlocked": false
+  },
+  {
+   "target": {
+    "x": 1358.4,
+    "z": -827.2
+   },
+   "from": {
+    "road": 8,
+    "s": 368,
+    "x": 1223.2,
+    "y": 1.49,
+    "z": -680.36,
+    "d": 56.8
+   },
+   "solidBlocked": false
+  },
+  {
+   "target": {
+    "x": 1412.8,
+    "z": -881.6
+   },
+   "from": {
+    "road": 8,
+    "s": 368,
+    "x": 1223.2,
+    "y": 1.49,
+    "z": -680.36,
+    "d": 56.8
+   },
+   "solidBlocked": false
+  },
+  {
+   "target": {
+    "x": 1467.2,
+    "z": -936
+   },
+   "from": {
+    "road": 8,
+    "s": 376,
+    "x": 1224.79,
+    "y": 1.53,
+    "z": -688.2,
+    "d": 55.2
+   },
+   "solidBlocked": false
+  }
+ ],
+ "blockerKinds": {
+  "RoadAsphalt sector": 1699,
+  "instanced": 10014,
+  "Guardrails sector": 62,
+  "RoadShouldersAndVerges sector": 166,
+  "RoadMarkings sector": 17
+ },
+ "blockers": 7421
+}

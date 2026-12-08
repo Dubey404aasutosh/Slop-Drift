@@ -1,0 +1,35 @@
+{
+ "sector": "N06",
+ "stations": 93,
+ "targets": 36,
+ "visiblePoints": 1,
+ "clearPoints": 1,
+ "stationRange": [
+  28.9,
+  293.2
+ ],
+ "hits": [
+  {
+   "target": {
+    "x": 3224,
+    "z": -1678.4
+   },
+   "from": {
+    "road": 2,
+    "s": 2648,
+    "x": 3053.97,
+    "y": 19,
+    "z": -1693.22,
+    "d": 146
+   },
+   "solidBlocked": false
+  }
+ ],
+ "blockerKinds": {
+  "instanced": 2384,
+  "RoadShouldersAndVerges sector": 79,
+  "RoadAsphalt sector": 803,
+  "RoadMarkings sector": 11
+ },
+ "blockers": 7416
+}

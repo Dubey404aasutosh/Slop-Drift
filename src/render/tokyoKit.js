@@ -1,5 +1,6 @@
 import * as T from 'three';
 import { FLOOR_RISE } from '../world/Tokyo.js';
+import { sectorIdFromIndex, sectorIndexAt } from '../world/tokyoSectors.js';
 
 export const cityColors=[0xff504e,0x44bfff,0xffc256,0xff75ab,0xbde8ff,0xff9d48];
 const labels=[
@@ -14,7 +15,7 @@ const labels=[
 // pulls in a neighbour. Horizontal signs fill a 7x12 grid; vertical blades a
 // 2x5 strip on the right. three.js downsizes the canvas on a 2048-max GPU.
 const ATLAS_W=4096,ATLAS_H=2048,PAD=8;
-const SIGN={h:{w:512,h:144,cols:7,rows:12,x0:0},v:{w:128,h:384,cols:2,rows:5,x0:7*(512+2*PAD)}};
+const SIGN={h:{w:512,h:144,cols:6,rows:12,x0:0},v:{w:128,h:384,cols:6,rows:5,x0:6*(512+2*PAD)}};
 export function signAtlas(){
   const canvas=document.createElement('canvas');canvas.width=ATLAS_W;canvas.height=ATLAS_H;
   const tex=new T.CanvasTexture(canvas);tex.colorSpace=T.SRGBColorSpace;
@@ -89,16 +90,31 @@ export class CityBatch {
     g.coupe=coachwork([[-.5,.04,.49],[-.23,.92,.47],[.16,1,.46],[.5,.04,.49]]);
     g.hatch=coachwork([[-.5,.14,.48],[-.41,.93,.46],[.13,1,.46],[.5,.06,.49]]);
     this.tiles=[];this.clones=[];
+    // Phase 0 audit: aggregate placements by plan sector without changing the
+    // existing 180 m cell / material batching or any draw. This is measurement
+    // only; sector-aware grouping arrives in Phase 1.
+    this.instances=0;this.sectorInstances=new Map();this.outsideInstances=0;
+    this.outsideSamples=[];this.flushBins=0;
   }
   put(shape,mat,x,y,z,w,h,d,yaw=0,tint=0xffffff,orientation=null){
     // Atlas signs arrive as {atlas,rect}: batch on the shared material, keep the cell per instance.
     const rect=mat.rect;if(rect)mat=mat.atlas;
     const level=this.layered?Math.round(y/FLOOR_RISE):null;
     const cell=Math.floor(x/180)+','+Math.floor(z/180)+(level===null?'':','+level),key=cell+'|'+shape+'|'+mat.id;
-    if(!this.bins.has(key))this.bins.set(key,{shape,mat,cell,items:[]});
+    if(!this.bins.has(key))this.bins.set(key,{shape,mat,cell,items:[],sectorTally:new Map()});
+    const bin=this.bins.get(key);
+    const sectorIndex=sectorIndexAt(x,z);
+    this.instances+=1;
+    if(sectorIndex<0){
+      this.outsideInstances+=1;
+      if(this.outsideSamples.length<8)this.outsideSamples.push({x:+x.toFixed(1),y:+y.toFixed(1),z:+z.toFixed(1)});
+    }else{
+      this.sectorInstances.set(sectorIndex,(this.sectorInstances.get(sectorIndex)||0)+1);
+    }
+    bin.sectorTally.set(sectorIndex,(bin.sectorTally.get(sectorIndex)||0)+1);
     const obj=this.obj;obj.position.set(x,y,z);obj.scale.set(w,h,d);
     if(orientation)obj.quaternion.copy(orientation);else obj.rotation.set(0,yaw,0);
-    obj.updateMatrix();this.bins.get(key).items.push([obj.matrix.clone(),tint,rect]);
+    obj.updateMatrix();bin.items.push([obj.matrix.clone(),tint,rect]);
   }
   beam(mat,a,b,w,tint){
     const v=new T.Vector3().subVectors(b,a),length=v.length();
@@ -107,15 +123,18 @@ export class CityBatch {
   }
   flush(){
     const cells=new Map(),color=new T.Color();
-    for(const {shape,mat,cell,items} of this.bins.values()){
+    for(const {shape,mat,cell,items,sectorTally} of this.bins.values()){
       if(!cells.has(cell)){
         const [ix,iz,level]=cell.split(',').map(Number);
         const g=new T.Group();
         // Cell and mesh transforms stay at identity. All placements are in the instance matrices.
         g.matrixAutoUpdate=false;
         g.userData.cx=(ix+.5)*180;g.userData.cz=(iz+.5)*180;g.userData.level=level;
+        g.userData.sectorTally=new Map();
         cells.set(cell,g);this.group.add(g);this.tiles.push(g);
       }
+      const group=cells.get(cell);
+      for(const [sectorIndex,count] of sectorTally)group.userData.sectorTally.set(sectorIndex,(group.userData.sectorTally.get(sectorIndex)||0)+count);
       let geometry=this.geometries[shape];
       if(items[0][2]){
         // Per-instance attributes live on the geometry, so atlas batches get their own copy.
@@ -125,9 +144,38 @@ export class CityBatch {
       const mesh=new T.InstancedMesh(geometry,mat,items.length);
       mesh.matrixAutoUpdate=false;
       items.forEach(([m,tint],i)=>{mesh.setMatrixAt(i,m);mesh.setColorAt(i,color.setHex(tint))});
-      mesh.computeBoundingSphere();cells.get(cell).add(mesh);
+      mesh.computeBoundingSphere();group.add(mesh);
     }
+    for(const group of cells.values()){
+      const ids=[];let dominant=-1,most=0;
+      for(const [sectorIndex,count] of group.userData.sectorTally){
+        if(sectorIndex<0)continue;
+        ids.push(sectorIdFromIndex(sectorIndex));
+        if(count>most){most=count;dominant=sectorIndex;}
+      }
+      group.userData.sectors=ids.sort();
+      group.userData.sector=dominant<0?null:sectorIdFromIndex(dominant);
+      delete group.userData.sectorTally;
+    }
+    this.flushBins+=this.bins.size;
     this.bins.clear();
+  }
+  /** Aggregated placement audit. Pure measurement: safe to call any time. */
+  stats(){
+    const sectors=[];
+    for(const [sectorIndex,instances] of this.sectorInstances){
+      const sector=sectorIdFromIndex(sectorIndex);
+      if(sector)sectors.push({sector,instances});
+    }
+    sectors.sort((a,b)=>a.sector.localeCompare(b.sector));
+    return {
+      instances:this.instances,
+      bins:this.flushBins,
+      tiles:this.tiles.length,
+      sectors,
+      outside:this.outsideInstances,
+      outsideSamples:this.outsideSamples.slice(),
+    };
   }
   update(p,radius,inGarage=false){
     const level=p.y/FLOOR_RISE;

@@ -1,0 +1,3259 @@
+{
+  "id": "J13",
+  "role": "port",
+  "active": true,
+  "district": "bay",
+  "bounds": {
+    "minX": 1920,
+    "minZ": 320,
+    "maxX": 2240,
+    "maxZ": 640
+  },
+  "roads": [
+    {
+      "id": 6,
+      "name": "Grand Tokyo Tour",
+      "metres": 326.35,
+      "spans": [
+        [
+          42.5,
+          365.3
+        ]
+      ],
+      "yMin": 0,
+      "yMax": 0
+    },
+    {
+      "id": 9,
+      "name": "District link",
+      "metres": 292.29,
+      "spans": [
+        [
+          878.6,
+          1167.5
+        ]
+      ],
+      "yMin": 0,
+      "yMax": 0
+    },
+    {
+      "id": 3,
+      "name": "Tokyo Bay Run",
+      "metres": 88.37,
+      "spans": [
+        [
+          872.1,
+          957.1
+        ]
+      ],
+      "yMin": 0,
+      "yMax": 0
+    },
+    {
+      "id": 11,
+      "name": "Shibaura Dock Arena",
+      "metres": 65.98,
+      "spans": [
+        [
+          45.1,
+          108.5
+        ]
+      ],
+      "yMin": 0,
+      "yMax": 0
+    }
+  ],
+  "audit": {
+    "sector": "J13",
+    "instances": 1522,
+    "solids": 103,
+    "crossingSolids": 7,
+    "glows": 10,
+    "slots": 2,
+    "stops": 0,
+    "drift": 0
+  },
+  "placement": {
+    "registered": 1164,
+    "registeredPhysical": 1164,
+    "registeredCollidable": 214,
+    "physicalCount": 9036,
+    "solidCount": 9036,
+    "roadIntrusions": 0,
+    "sectorIntrusions": 0
+  },
+  "probes": [
+    {
+      "roadId": 6,
+      "name": "Grand Tokyo Tour",
+      "samples": 162,
+      "inSector": 162,
+      "clearance": [],
+      "height": [],
+      "owner": 1,
+      "ownerSamples": [
+        {
+          "s": 43,
+          "road": 3
+        }
+      ],
+      "surface": [],
+      "offRoad": 0,
+      "sinkMax": 0,
+      "barrier": [],
+      "edgeGap": [],
+      "surfaceMismatches": 0
+    },
+    {
+      "roadId": 9,
+      "name": "District link",
+      "samples": 145,
+      "inSector": 145,
+      "clearance": [],
+      "height": [],
+      "owner": 11,
+      "ownerSamples": [
+        {
+          "s": 1143,
+          "road": 6
+        },
+        {
+          "s": 1145,
+          "road": 6
+        },
+        {
+          "s": 1147,
+          "road": 6
+        },
+        {
+          "s": 1149,
+          "road": 6
+        },
+        {
+          "s": 1151,
+          "road": 6
+        },
+        {
+          "s": 1153,
+          "road": 6
+        },
+        {
+          "s": 1155,
+          "road": 6
+        },
+        {
+          "s": 1157,
+          "road": 6
+        }
+      ],
+      "surface": [],
+      "offRoad": 0,
+      "sinkMax": 0,
+      "barrier": [],
+      "edgeGap": [],
+      "surfaceMismatches": 0
+    },
+    {
+      "roadId": 3,
+      "name": "Tokyo Bay Run",
+      "samples": 43,
+      "inSector": 43,
+      "clearance": [],
+      "height": [],
+      "owner": 0,
+      "ownerSamples": [],
+      "surface": [],
+      "offRoad": 0,
+      "sinkMax": 0,
+      "barrier": [],
+      "edgeGap": [],
+      "surfaceMismatches": 0
+    },
+    {
+      "roadId": 11,
+      "name": "Shibaura Dock Arena",
+      "samples": 32,
+      "inSector": 32,
+      "clearance": [],
+      "height": [],
+      "owner": 0,
+      "ownerSamples": [],
+      "surface": [],
+      "offRoad": 0,
+      "sinkMax": 0,
+      "barrier": [],
+      "edgeGap": [],
+      "surfaceMismatches": 0
+    }
+  ],
+  "slots": [
+    {
+      "floor": null,
+      "road": 3,
+      "s": 919,
+      "side": -6.45,
+      "x": 2217.1,
+      "z": 364.3,
+      "y": 0,
+      "maxGap": 0,
+      "span": 0,
+      "roadAtGround": 3,
+      "heights": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "floor": null,
+      "road": 3,
+      "s": 951,
+      "side": 6.45,
+      "x": 2234.3,
+      "z": 391.1,
+      "y": 0,
+      "maxGap": 0,
+      "span": 0,
+      "roadAtGround": 3,
+      "heights": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "barriers": [],
+  "terminals": [],
+  "void": {
+    "sector": "J13",
+    "bounds": {
+      "minX": 1920,
+      "minZ": 320,
+      "maxX": 2240,
+      "maxZ": 640
+    },
+    "inset": 19,
+    "grid": 17,
+    "probes": 289,
+    "hits": 289,
+    "voids": [],
+    "sinks": [],
+    "minY": -1.37,
+    "maxY": 0.77,
+    "materials": {
+      "MeshBasicMaterial": 242,
+      "MeshStandardMaterial": 47
+    },
+    "cells": [
+      {
+        "x": 1939,
+        "z": 339,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1956.6,
+        "z": 339,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1974.3,
+        "z": 339,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1991.9,
+        "z": 339,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2009.5,
+        "z": 339,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2027.1,
+        "z": 339,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2044.8,
+        "z": 339,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2062.4,
+        "z": 339,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2080,
+        "z": 339,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2097.6,
+        "z": 339,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2115.3,
+        "z": 339,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2132.9,
+        "z": 339,
+        "hit": true,
+        "y": 0.06,
+        "name": "Mesh",
+        "material": "MeshStandardMaterial",
+        "colour": "#5a6067",
+        "distance": 299.9
+      },
+      {
+        "x": 2150.5,
+        "z": 339,
+        "hit": true,
+        "y": 0.06,
+        "name": "Mesh",
+        "material": "MeshStandardMaterial",
+        "colour": "#5a6067",
+        "distance": 299.9
+      },
+      {
+        "x": 2168.1,
+        "z": 339,
+        "hit": true,
+        "y": 0.06,
+        "name": "Mesh",
+        "material": "MeshStandardMaterial",
+        "colour": "#5a6067",
+        "distance": 299.9
+      },
+      {
+        "x": 2185.8,
+        "z": 339,
+        "hit": true,
+        "y": 0,
+        "name": "RoadAsphalt sector",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 300
+      },
+      {
+        "x": 2203.4,
+        "z": 339,
+        "hit": true,
+        "y": 0,
+        "name": "RoadAsphalt sector",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 300
+      },
+      {
+        "x": 2221,
+        "z": 339,
+        "hit": true,
+        "y": -0.38,
+        "name": "Tokyo city floor",
+        "material": "MeshStandardMaterial",
+        "colour": "#232830",
+        "distance": 300.4
+      },
+      {
+        "x": 1939,
+        "z": 356.6,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1956.6,
+        "z": 356.6,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1974.3,
+        "z": 356.6,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1991.9,
+        "z": 356.6,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2009.5,
+        "z": 356.6,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2027.1,
+        "z": 356.6,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2044.8,
+        "z": 356.6,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2062.4,
+        "z": 356.6,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2080,
+        "z": 356.6,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2097.6,
+        "z": 356.6,
+        "hit": true,
+        "y": 0.16,
+        "name": "Mesh",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 299.8
+      },
+      {
+        "x": 2115.3,
+        "z": 356.6,
+        "hit": true,
+        "y": 0,
+        "name": "RoadAsphalt sector",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 300
+      },
+      {
+        "x": 2132.9,
+        "z": 356.6,
+        "hit": true,
+        "y": 0,
+        "name": "RoadAsphalt sector",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 300
+      },
+      {
+        "x": 2150.5,
+        "z": 356.6,
+        "hit": true,
+        "y": 0,
+        "name": "RoadAsphalt sector",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 300
+      },
+      {
+        "x": 2168.1,
+        "z": 356.6,
+        "hit": true,
+        "y": 0,
+        "name": "RoadAsphalt sector",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 300
+      },
+      {
+        "x": 2185.8,
+        "z": 356.6,
+        "hit": true,
+        "y": 0,
+        "name": "RoadAsphalt sector",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 300
+      },
+      {
+        "x": 2203.4,
+        "z": 356.6,
+        "hit": true,
+        "y": 0.05,
+        "name": "Mesh",
+        "material": "MeshBasicMaterial",
+        "colour": "#ffffff",
+        "distance": 300
+      },
+      {
+        "x": 2221,
+        "z": 356.6,
+        "hit": true,
+        "y": 0,
+        "name": "RoadAsphalt sector",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 300
+      },
+      {
+        "x": 1939,
+        "z": 374.3,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1956.6,
+        "z": 374.3,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1974.3,
+        "z": 374.3,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1991.9,
+        "z": 374.3,
+        "hit": true,
+        "y": 0.16,
+        "name": "Mesh",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 299.8
+      },
+      {
+        "x": 2009.5,
+        "z": 374.3,
+        "hit": true,
+        "y": 0,
+        "name": "RoadAsphalt sector",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 300
+      },
+      {
+        "x": 2027.1,
+        "z": 374.3,
+        "hit": true,
+        "y": 0,
+        "name": "RoadAsphalt sector",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 300
+      },
+      {
+        "x": 2044.8,
+        "z": 374.3,
+        "hit": true,
+        "y": 0,
+        "name": "RoadAsphalt sector",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 300
+      },
+      {
+        "x": 2062.4,
+        "z": 374.3,
+        "hit": true,
+        "y": 0,
+        "name": "RoadAsphalt sector",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 300
+      },
+      {
+        "x": 2080,
+        "z": 374.3,
+        "hit": true,
+        "y": 0,
+        "name": "RoadAsphalt sector",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 300
+      },
+      {
+        "x": 2097.6,
+        "z": 374.3,
+        "hit": true,
+        "y": 0.16,
+        "name": "Mesh",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 299.8
+      },
+      {
+        "x": 2115.3,
+        "z": 374.3,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2132.9,
+        "z": 374.3,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2150.5,
+        "z": 374.3,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2168.1,
+        "z": 374.3,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2185.8,
+        "z": 374.3,
+        "hit": true,
+        "y": 0,
+        "name": "RoadAsphalt sector",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 300
+      },
+      {
+        "x": 2203.4,
+        "z": 374.3,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2221,
+        "z": 374.3,
+        "hit": true,
+        "y": 0,
+        "name": "RoadAsphalt sector",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 300
+      },
+      {
+        "x": 1939,
+        "z": 391.9,
+        "hit": true,
+        "y": 0,
+        "name": "RoadAsphalt sector",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 300
+      },
+      {
+        "x": 1956.6,
+        "z": 391.9,
+        "hit": true,
+        "y": 0,
+        "name": "RoadAsphalt sector",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 300
+      },
+      {
+        "x": 1974.3,
+        "z": 391.9,
+        "hit": true,
+        "y": 0.01,
+        "name": "RoadMarkings sector",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 300
+      },
+      {
+        "x": 1991.9,
+        "z": 391.9,
+        "hit": true,
+        "y": 0.16,
+        "name": "Mesh",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 299.8
+      },
+      {
+        "x": 2009.5,
+        "z": 391.9,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2027.1,
+        "z": 391.9,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2044.8,
+        "z": 391.9,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2062.4,
+        "z": 391.9,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2080,
+        "z": 391.9,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2097.6,
+        "z": 391.9,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2115.3,
+        "z": 391.9,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2132.9,
+        "z": 391.9,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2150.5,
+        "z": 391.9,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2168.1,
+        "z": 391.9,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2185.8,
+        "z": 391.9,
+        "hit": true,
+        "y": 0,
+        "name": "RoadAsphalt sector",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 300
+      },
+      {
+        "x": 2203.4,
+        "z": 391.9,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2221,
+        "z": 391.9,
+        "hit": true,
+        "y": 0.12,
+        "name": "Mesh",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 299.9
+      },
+      {
+        "x": 1939,
+        "z": 409.5,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1956.6,
+        "z": 409.5,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1974.3,
+        "z": 409.5,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1991.9,
+        "z": 409.5,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2009.5,
+        "z": 409.5,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2027.1,
+        "z": 409.5,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2044.8,
+        "z": 409.5,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2062.4,
+        "z": 409.5,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2080,
+        "z": 409.5,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2097.6,
+        "z": 409.5,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2115.3,
+        "z": 409.5,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2132.9,
+        "z": 409.5,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2150.5,
+        "z": 409.5,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2168.1,
+        "z": 409.5,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2185.8,
+        "z": 409.5,
+        "hit": true,
+        "y": 0,
+        "name": "RoadAsphalt sector",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 300
+      },
+      {
+        "x": 2203.4,
+        "z": 409.5,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2221,
+        "z": 409.5,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1939,
+        "z": 427.1,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1956.6,
+        "z": 427.1,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1974.3,
+        "z": 427.1,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1991.9,
+        "z": 427.1,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2009.5,
+        "z": 427.1,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2027.1,
+        "z": 427.1,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2044.8,
+        "z": 427.1,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2062.4,
+        "z": 427.1,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2080,
+        "z": 427.1,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2097.6,
+        "z": 427.1,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2115.3,
+        "z": 427.1,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2132.9,
+        "z": 427.1,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2150.5,
+        "z": 427.1,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2168.1,
+        "z": 427.1,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2185.8,
+        "z": 427.1,
+        "hit": true,
+        "y": 0,
+        "name": "RoadAsphalt sector",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 300
+      },
+      {
+        "x": 2203.4,
+        "z": 427.1,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2221,
+        "z": 427.1,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1939,
+        "z": 444.8,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1956.6,
+        "z": 444.8,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1974.3,
+        "z": 444.8,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1991.9,
+        "z": 444.8,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2009.5,
+        "z": 444.8,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2027.1,
+        "z": 444.8,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2044.8,
+        "z": 444.8,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2062.4,
+        "z": 444.8,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2080,
+        "z": 444.8,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2097.6,
+        "z": 444.8,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2115.3,
+        "z": 444.8,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2132.9,
+        "z": 444.8,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2150.5,
+        "z": 444.8,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2168.1,
+        "z": 444.8,
+        "hit": true,
+        "y": 0.16,
+        "name": "Mesh",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 299.8
+      },
+      {
+        "x": 2185.8,
+        "z": 444.8,
+        "hit": true,
+        "y": 0,
+        "name": "RoadAsphalt sector",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 300
+      },
+      {
+        "x": 2203.4,
+        "z": 444.8,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2221,
+        "z": 444.8,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1939,
+        "z": 462.4,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1956.6,
+        "z": 462.4,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1974.3,
+        "z": 462.4,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1991.9,
+        "z": 462.4,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2009.5,
+        "z": 462.4,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2027.1,
+        "z": 462.4,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2044.8,
+        "z": 462.4,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2062.4,
+        "z": 462.4,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2080,
+        "z": 462.4,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2097.6,
+        "z": 462.4,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2115.3,
+        "z": 462.4,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2132.9,
+        "z": 462.4,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2150.5,
+        "z": 462.4,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2168.1,
+        "z": 462.4,
+        "hit": true,
+        "y": 0.77,
+        "name": "Mesh",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 299.2
+      },
+      {
+        "x": 2185.8,
+        "z": 462.4,
+        "hit": true,
+        "y": 0.77,
+        "name": "Mesh",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 299.2
+      },
+      {
+        "x": 2203.4,
+        "z": 462.4,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2221,
+        "z": 462.4,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1939,
+        "z": 480,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1956.6,
+        "z": 480,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1974.3,
+        "z": 480,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1991.9,
+        "z": 480,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2009.5,
+        "z": 480,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2027.1,
+        "z": 480,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2044.8,
+        "z": 480,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2062.4,
+        "z": 480,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2080,
+        "z": 480,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2097.6,
+        "z": 480,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2115.3,
+        "z": 480,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2132.9,
+        "z": 480,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2150.5,
+        "z": 480,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2168.1,
+        "z": 480,
+        "hit": true,
+        "y": 0,
+        "name": "RoadAsphalt sector",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 300
+      },
+      {
+        "x": 2185.8,
+        "z": 480,
+        "hit": true,
+        "y": 0.16,
+        "name": "Mesh",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 299.8
+      },
+      {
+        "x": 2203.4,
+        "z": 480,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2221,
+        "z": 480,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1939,
+        "z": 497.6,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1956.6,
+        "z": 497.6,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1974.3,
+        "z": 497.6,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1991.9,
+        "z": 497.6,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2009.5,
+        "z": 497.6,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2027.1,
+        "z": 497.6,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2044.8,
+        "z": 497.6,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2062.4,
+        "z": 497.6,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2080,
+        "z": 497.6,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2097.6,
+        "z": 497.6,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2115.3,
+        "z": 497.6,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2132.9,
+        "z": 497.6,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2150.5,
+        "z": 497.6,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2168.1,
+        "z": 497.6,
+        "hit": true,
+        "y": 0,
+        "name": "RoadAsphalt sector",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 300
+      },
+      {
+        "x": 2185.8,
+        "z": 497.6,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2203.4,
+        "z": 497.6,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2221,
+        "z": 497.6,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1939,
+        "z": 515.3,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1956.6,
+        "z": 515.3,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1974.3,
+        "z": 515.3,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1991.9,
+        "z": 515.3,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2009.5,
+        "z": 515.3,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2027.1,
+        "z": 515.3,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2044.8,
+        "z": 515.3,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2062.4,
+        "z": 515.3,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2080,
+        "z": 515.3,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2097.6,
+        "z": 515.3,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2115.3,
+        "z": 515.3,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2132.9,
+        "z": 515.3,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2150.5,
+        "z": 515.3,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2168.1,
+        "z": 515.3,
+        "hit": true,
+        "y": 0,
+        "name": "RoadAsphalt sector",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 300
+      },
+      {
+        "x": 2185.8,
+        "z": 515.3,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2203.4,
+        "z": 515.3,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2221,
+        "z": 515.3,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1939,
+        "z": 532.9,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1956.6,
+        "z": 532.9,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1974.3,
+        "z": 532.9,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1991.9,
+        "z": 532.9,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2009.5,
+        "z": 532.9,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2027.1,
+        "z": 532.9,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2044.8,
+        "z": 532.9,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2062.4,
+        "z": 532.9,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2080,
+        "z": 532.9,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2097.6,
+        "z": 532.9,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2115.3,
+        "z": 532.9,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2132.9,
+        "z": 532.9,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2150.5,
+        "z": 532.9,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2168.1,
+        "z": 532.9,
+        "hit": true,
+        "y": 0,
+        "name": "RoadAsphalt sector",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 300
+      },
+      {
+        "x": 2185.8,
+        "z": 532.9,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2203.4,
+        "z": 532.9,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2221,
+        "z": 532.9,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1939,
+        "z": 550.5,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1956.6,
+        "z": 550.5,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1974.3,
+        "z": 550.5,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1991.9,
+        "z": 550.5,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2009.5,
+        "z": 550.5,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2027.1,
+        "z": 550.5,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2044.8,
+        "z": 550.5,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2062.4,
+        "z": 550.5,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2080,
+        "z": 550.5,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2097.6,
+        "z": 550.5,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2115.3,
+        "z": 550.5,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2132.9,
+        "z": 550.5,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2150.5,
+        "z": 550.5,
+        "hit": true,
+        "y": 0.16,
+        "name": "Mesh",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 299.8
+      },
+      {
+        "x": 2168.1,
+        "z": 550.5,
+        "hit": true,
+        "y": 0,
+        "name": "RoadAsphalt sector",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 300
+      },
+      {
+        "x": 2185.8,
+        "z": 550.5,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2203.4,
+        "z": 550.5,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2221,
+        "z": 550.5,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1939,
+        "z": 568.1,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1956.6,
+        "z": 568.1,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1974.3,
+        "z": 568.1,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1991.9,
+        "z": 568.1,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2009.5,
+        "z": 568.1,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2027.1,
+        "z": 568.1,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2044.8,
+        "z": 568.1,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2062.4,
+        "z": 568.1,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2080,
+        "z": 568.1,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2097.6,
+        "z": 568.1,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2115.3,
+        "z": 568.1,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2132.9,
+        "z": 568.1,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2150.5,
+        "z": 568.1,
+        "hit": true,
+        "y": 0,
+        "name": "RoadAsphalt sector",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 300
+      },
+      {
+        "x": 2168.1,
+        "z": 568.1,
+        "hit": true,
+        "y": 0.16,
+        "name": "Mesh",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 299.8
+      },
+      {
+        "x": 2185.8,
+        "z": 568.1,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2203.4,
+        "z": 568.1,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2221,
+        "z": 568.1,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1939,
+        "z": 585.8,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1956.6,
+        "z": 585.8,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1974.3,
+        "z": 585.8,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1991.9,
+        "z": 585.8,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2009.5,
+        "z": 585.8,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2027.1,
+        "z": 585.8,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2044.8,
+        "z": 585.8,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2062.4,
+        "z": 585.8,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2080,
+        "z": 585.8,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2097.6,
+        "z": 585.8,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2115.3,
+        "z": 585.8,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2132.9,
+        "z": 585.8,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2150.5,
+        "z": 585.8,
+        "hit": true,
+        "y": 0,
+        "name": "RoadAsphalt sector",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 300
+      },
+      {
+        "x": 2168.1,
+        "z": 585.8,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2185.8,
+        "z": 585.8,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2203.4,
+        "z": 585.8,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2221,
+        "z": 585.8,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1939,
+        "z": 603.4,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1956.6,
+        "z": 603.4,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1974.3,
+        "z": 603.4,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1991.9,
+        "z": 603.4,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2009.5,
+        "z": 603.4,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2027.1,
+        "z": 603.4,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2044.8,
+        "z": 603.4,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2062.4,
+        "z": 603.4,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2080,
+        "z": 603.4,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2097.6,
+        "z": 603.4,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2115.3,
+        "z": 603.4,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2132.9,
+        "z": 603.4,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2150.5,
+        "z": 603.4,
+        "hit": true,
+        "y": 0,
+        "name": "RoadAsphalt sector",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 300
+      },
+      {
+        "x": 2168.1,
+        "z": 603.4,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2185.8,
+        "z": 603.4,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2203.4,
+        "z": 603.4,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2221,
+        "z": 603.4,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1939,
+        "z": 621,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1956.6,
+        "z": 621,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1974.3,
+        "z": 621,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 1991.9,
+        "z": 621,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2009.5,
+        "z": 621,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2027.1,
+        "z": 621,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2044.8,
+        "z": 621,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2062.4,
+        "z": 621,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2080,
+        "z": 621,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2097.6,
+        "z": 621,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2115.3,
+        "z": 621,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2132.9,
+        "z": 621,
+        "hit": true,
+        "y": 0.16,
+        "name": "Mesh",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 299.8
+      },
+      {
+        "x": 2150.5,
+        "z": 621,
+        "hit": true,
+        "y": 0,
+        "name": "RoadAsphalt sector",
+        "material": "MeshStandardMaterial",
+        "colour": "#ffffff",
+        "distance": 300
+      },
+      {
+        "x": 2168.1,
+        "z": 621,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2185.8,
+        "z": 621,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2203.4,
+        "z": 621,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      },
+      {
+        "x": 2221,
+        "z": 621,
+        "hit": true,
+        "y": -1.37,
+        "name": "Tokyo Bay sheen",
+        "material": "MeshBasicMaterial",
+        "colour": "#5d7f96",
+        "distance": 301.4
+      }
+    ]
+  },
+  "fr003": {
+    "probed": 97,
+    "self": 97,
+    "masked": 0,
+    "missed": 0,
+    "notIndexed": 0,
+    "details": []
+  },
+  "streetFrom": {
+    "mode": "in-sector",
+    "road": 6,
+    "s": 204,
+    "d": 94.1
+  },
+  "views": [
+    {
+      "name": "plan-clay",
+      "calls": 144,
+      "triangles": 257872
+    },
+    {
+      "name": "overview",
+      "calls": 465,
+      "triangles": 559714
+    },
+    {
+      "name": "street",
+      "calls": 292,
+      "triangles": 309670
+    }
+  ],
+  "gates": {
+    "structure": {
+      "samples": 382,
+      "obstacles": [],
+      "barrierHits": [],
+      "edgeGaps": [],
+      "heightMismatches": [],
+      "offRoad": 0,
+      "surfaceMismatches": 0,
+      "terminalGaps": [],
+      "barrierMisses": [],
+      "slotFailures": [],
+      "slotReviews": [],
+      "pass": true
+    },
+    "void": {
+      "pass": true,
+      "probes": 289,
+      "hits": 289,
+      "voids": 0,
+      "sinks": 0,
+      "minY": -1.37,
+      "maxY": 0.77
+    },
+    "placement": {
+      "pass": true,
+      "physicalCount": 9036,
+      "solidCount": 9036,
+      "registered": 1164,
+      "registeredPhysical": 1164,
+      "registeredCollidable": 214,
+      "sectorIntrusions": 0,
+      "roadIntrusions": 0
+    },
+    "fr003": {
+      "pass": true,
+      "probed": 97,
+      "self": 97,
+      "masked": 0,
+      "missed": 0,
+      "notIndexed": 0,
+      "details": []
+    },
+    "perf": {
+      "pass": true,
+      "review": [],
+      "ceiling": {
+        "calls": 900,
+        "triangles": 750000
+      },
+      "views": [
+        {
+          "name": "plan-clay",
+          "calls": 144,
+          "triangles": 257872,
+          "over": false
+        },
+        {
+          "name": "overview",
+          "calls": 465,
+          "triangles": 559714,
+          "over": false
+        },
+        {
+          "name": "street",
+          "calls": 292,
+          "triangles": 309670,
+          "over": false
+        }
+      ]
+    }
+  },
+  "status": "candidate",
+  "blocked": [],
+  "review": false,
+  "elapsedMs": 735
+}

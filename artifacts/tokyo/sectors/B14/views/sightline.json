@@ -1,0 +1,47 @@
+{
+ "sector": "B14",
+ "stations": 192,
+ "targets": 36,
+ "visiblePoints": 2,
+ "clearPoints": 1,
+ "stationRange": [
+  0,
+  299.7
+ ],
+ "hits": [
+  {
+   "target": {
+    "x": -561.6,
+    "z": 664
+   },
+   "from": {
+    "road": 1,
+    "s": 2200,
+    "x": -515.36,
+    "y": 0,
+    "z": 392.42,
+    "d": 247.6
+   },
+   "solidBlocked": true
+  },
+  {
+   "target": {
+    "x": -344,
+    "z": 827.2
+   },
+   "from": {
+    "road": 6,
+    "s": 4640,
+    "x": -25.08,
+    "y": 0,
+    "z": 953.02,
+    "d": 294.9
+   },
+   "solidBlocked": false
+  }
+ ],
+ "blockerKinds": {
+  "instanced": 6593
+ },
+ "blockers": 7120
+}

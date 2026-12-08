@@ -1,0 +1,50 @@
+{
+ "sector": "J07",
+ "stations": 299,
+ "targets": 36,
+ "visiblePoints": 2,
+ "clearPoints": 2,
+ "stationRange": [
+  0,
+  299.6
+ ],
+ "hits": [
+  {
+   "target": {
+    "x": 1944,
+    "z": -1467.2
+   },
+   "from": {
+    "road": 6,
+    "s": 10856,
+    "x": 2147.96,
+    "y": 23.79,
+    "z": -1454.79,
+    "d": 0
+   },
+   "solidBlocked": false
+  },
+  {
+   "target": {
+    "x": 1998.4,
+    "z": -1521.6
+   },
+   "from": {
+    "road": 6,
+    "s": 10872,
+    "x": 2141.69,
+    "y": 24,
+    "z": -1442.08,
+    "d": 0
+   },
+   "solidBlocked": false
+  }
+ ],
+ "blockerKinds": {
+  "instanced": 6590,
+  "RoadAsphalt sector": 3838,
+  "RoadMarkings sector": 35,
+  "RoadShouldersAndVerges sector": 174
+ },
+ "blockers": 7425
+}

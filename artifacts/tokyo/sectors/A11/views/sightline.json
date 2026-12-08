@@ -1,0 +1,155 @@
+{
+ "sector": "A11",
+ "stations": 313,
+ "targets": 36,
+ "visiblePoints": 9,
+ "clearPoints": 7,
+ "stationRange": [
+  0,
+  299.4
+ ],
+ "hits": [
+  {
+   "target": {
+    "x": -936,
+    "z": -187.2
+   },
+   "from": {
+    "road": 1,
+    "s": 1472,
+    "x": -803.33,
+    "y": 0,
+    "z": -216.13,
+    "d": 0
+   },
+   "solidBlocked": true
+  },
+  {
+   "target": {
+    "x": -772.8,
+    "z": -241.6
+   },
+   "from": {
+    "road": 6,
+    "s": 6192,
+    "x": -640.68,
+    "y": -1.27,
+    "z": -103.99,
+    "d": 0
+   },
+   "solidBlocked": false
+  },
+  {
+   "target": {
+    "x": -718.4,
+    "z": -296
+   },
+   "from": {
+    "road": 7,
+    "s": 1600,
+    "x": -577.14,
+    "y": 0,
+    "z": -76.86,
+    "d": 62.9
+   },
+   "solidBlocked": false
+  },
+  {
+   "target": {
+    "x": -718.4,
+    "z": -241.6
+   },
+   "from": {
+    "road": 6,
+    "s": 6080,
+    "x": -599.41,
+    "y": -0.11,
+    "z": 0.02,
+    "d": 40.6
+   },
+   "solidBlocked": false
+  },
+  {
+   "target": {
+    "x": -718.4,
+    "z": -187.2
+   },
+   "from": {
+    "road": 6,
+    "s": 6184,
+    "x": -637.25,
+    "y": -1.16,
+    "z": -96.76,
+    "d": 2.8
+   },
+   "solidBlocked": true
+  },
+  {
+   "target": {
+    "x": -664,
+    "z": -296
+   },
+   "from": {
+    "road": 1,
+    "s": 1728,
+    "x": -637.53,
+    "y": 0,
+    "z": -25.1,
+    "d": 2.5
+   },
+   "solidBlocked": false
+  },
+  {
+   "target": {
+    "x": -664,
+    "z": -241.6
+   },
+   "from": {
+    "road": 1,
+    "s": 1736,
+    "x": -631.87,
+    "y": 0,
+    "z": -19.44,
+    "d": 8.1
+   },
+   "solidBlocked": false
+  },
+  {
+   "target": {
+    "x": -664,
+    "z": -187.2
+   },
+   "from": {
+    "road": 1,
+    "s": 1800,
+    "x": -593.22,
+    "y": 0,
+    "z": 31.09,
+    "d": 56.2
+   },
+   "solidBlocked": false
+  },
+  {
+   "target": {
+    "x": -664,
+    "z": -132.8
+   },
+   "from": {
+    "road": 1,
+    "s": 1792,
+    "x": -596.85,
+    "y": 0,
+    "z": 23.97,
+    "d": 49.4
+   },
+   "solidBlocked": false
+  }
+ ],
+ "blockerKinds": {
+  "instanced": 9821,
+  "Guardrails sector": 9,
+  "RoadAsphalt sector": 10,
+  "RoadShouldersAndVerges sector": 3
+ },
+ "blockers": 7115
+}

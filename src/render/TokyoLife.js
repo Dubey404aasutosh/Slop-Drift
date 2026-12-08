@@ -23,13 +23,16 @@ export class TokyoLife {
     city.part(f,0,0,13.7,5,1.6,650,city.concrete,0x646b75);
     for(let j=-300;j<=300;j+=36){
       if(Math.abs(j)<15)continue;
+      if(!city.clearsRoads(f,j,2.1,2.5,13.2,null,null,0))continue;
       city.part(f,0,j,6.6,2.1,13.2,2.5,city.concrete,0x767d85);
+      city.block(f,0,j,0,2.1,13.2,2.5);
     }
     // Repeating route-access lamps cycle safely above the footpath.
     this.signals=[];
     const green=city.material({color:0x5cffa8},true);
     for(const s of [35,460,1610]){
       const f=city.world.roads[0].frameAt(s,{});
+      if(!city.clearsRoads(f,-11,.2,.2,6.4,city.world.roads[0],null,0))continue;
       city.part(f,0,-11,3.2,.2,6.4,.2,city.steel);
       city.part(f,0,-8.4,6.3,.18,.18,5.4,city.steel);
       city.part(f,0,-6.1,6.1,.36,.68,1.7,city.concrete,0x343b43);

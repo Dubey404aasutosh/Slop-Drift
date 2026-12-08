@@ -1,0 +1,35 @@
+{
+ "sector": "K01",
+ "stations": 115,
+ "targets": 36,
+ "visiblePoints": 1,
+ "clearPoints": 1,
+ "stationRange": [
+  0,
+  295.1
+ ],
+ "hits": [
+  {
+   "target": {
+    "x": 2372.8,
+    "z": -3387.2
+   },
+   "from": {
+    "road": 2,
+    "s": 4824,
+    "x": 2314.06,
+    "y": 19,
+    "z": -3269.03,
+    "d": 0
+   },
+   "solidBlocked": false
+  }
+ ],
+ "blockerKinds": {
+  "instanced": 1706,
+  "RoadAsphalt sector": 2328,
+  "RoadShouldersAndVerges sector": 35,
+  "RoadMarkings sector": 17
+ },
+ "blockers": 7425
+}

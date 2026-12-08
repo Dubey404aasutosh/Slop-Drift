@@ -43,6 +43,174 @@ export function makeRoad(world,name,xyz,width,closed=false,clearances=[]) {
   return r;
 }
 
+// The tour doubles back at the port. Its cubic centreline pinches to a 3.5 m
+// radius there, far below the 8 m half width, so the inner ribbon folds across
+// the carriageway. Rebuild the tightest cusp with a circular cap and tangent
+// joins. Every sample outside the window stays exactly where it was; the height
+// profile is remapped by arc length so the crest and the joins keep their shape.
+function relaxHairpin(points,capRadius=14,back=130){
+  const n=points.length;
+  if(n<16)return false;
+  const gap=(i,j)=>Math.hypot(points[j][0]-points[i][0],points[j][2]-points[i][2]);
+  let apex=-1,tightest=Infinity;
+  for(let i=0;i<n;i++){
+    const a=(i-1+n)%n,c=(i+1)%n;
+    const ab=gap(a,i),bc=gap(i,c),ac=gap(a,c);
+    const area=Math.abs((points[i][0]-points[a][0])*(points[c][2]-points[a][2])-
+      (points[i][2]-points[a][2])*(points[c][0]-points[a][0]))*.5;
+    const r=area>1e-9?(ab*bc*ac)/(4*area):Infinity;
+    if(r<tightest){tightest=r;apex=i;}
+  }
+  if(tightest>10)return false;
+  const step=(from,dir,metres)=>{
+    let j=from,left=metres;
+    while(left>0){
+      const k=(j+dir+n)%n,d=gap(j,k);
+      if(d>=left)return k;
+      left-=d;j=k;
+      if(j===from)return from;
+    }
+    return j;
+  };
+  const iA=step(apex,-1,back),iB=step(apex,1,back);
+  if(iB<=iA)return false;
+  const A=[points[iA][0],points[iA][2]],B=[points[iB][0],points[iB][2]];
+  const tangent=(i)=>{
+    const a=(i-1+n)%n,c=(i+1)%n;
+    const dx=points[c][0]-points[a][0],dz=points[c][2]-points[a][2],l=Math.hypot(dx,dz)||1;
+    return [dx/l,dz/l];
+  };
+  const TA=tangent(iA),TB=tangent(iB);
+  const apex2=[points[apex][0],points[apex][2]];
+  let dx=(A[0]+B[0])*.5-apex2[0],dz=(A[1]+B[1])*.5-apex2[1];
+  const dl=Math.hypot(dx,dz);
+  if(dl<1e-6)return false;
+  dx/=dl;dz/=dl;
+  const nx=dz,nz=-dx;
+  let pw=[apex2[0]+capRadius*dx-capRadius*nx,apex2[1]+capRadius*dz-capRadius*nz];
+  let pe=[apex2[0]+capRadius*dx+capRadius*nx,apex2[1]+capRadius*dz+capRadius*nz];
+  let flipped=false;
+  if(Math.hypot(pw[0]-A[0],pw[1]-A[1])>Math.hypot(pe[0]-A[0],pe[1]-A[1])){
+    [pw,pe]=[pe,pw];flipped=true;
+  }
+  const hermite=(P0,T0,P1,T1,steps,tension)=>{
+    const L=Math.hypot(P1[0]-P0[0],P1[1]-P0[1]);
+    const m0=[T0[0]*L*tension,T0[1]*L*tension],m1=[T1[0]*L*tension,T1[1]*L*tension];
+    const out=[];
+    for(let i=0;i<=steps;i++){
+      const t=i/steps,t2=t*t,t3=t2*t;
+      const h00=2*t3-3*t2+1,h10=t3-2*t2+t,h01=-2*t3+3*t2,h11=t3-t2;
+      out.push([h00*P0[0]+h10*m0[0]+h01*P1[0]+h11*m1[0],
+        h00*P0[1]+h10*m0[1]+h01*P1[1]+h11*m1[1]]);
+    }
+    return out;
+  };
+  const capPoint=(phi,offset)=>[apex2[0]+(capRadius+offset)*dx-capRadius*nx*Math.cos(phi)-capRadius*dx*Math.sin(phi),
+    apex2[1]+(capRadius+offset)*dz-capRadius*nz*Math.cos(phi)-capRadius*dz*Math.sin(phi)];
+  const buildPath=(offset)=>{
+    const cap=[];
+    const steps=180;
+    for(let i=0;i<=steps;i++){
+      const phi=i/steps*Math.PI;
+      cap.push(capPoint(phi,offset));
+    }
+    if(flipped)cap.reverse();
+    const w0=cap[0],w1=cap[1],e0=cap[cap.length-1],e1=cap[cap.length-2];
+    const wn=Math.hypot(w1[0]-w0[0],w1[1]-w0[1])||1;
+    const en=Math.hypot(e0[0]-e1[0],e0[1]-e1[1])||1;
+    const west=hermite(A,TA,w0,[(w1[0]-w0[0])/wn,(w1[1]-w0[1])/wn],120,.75);
+    const east=hermite(e0,[(e0[0]-e1[0])/en,(e0[1]-e1[1])/en],B,TB,120,.75);
+    return west.concat(cap.slice(1,-1),east);
+  };
+  const pathLength=(p)=>{
+    let len=0;
+    for(let i=1;i<p.length;i++)len+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);
+    return len;
+  };
+  // Preserve the old window's arc length. The road resampler places stations at
+  // total / spacing, so a longer window shifts every station on the tour and
+  // reshuffles the shared placement stream in already-accepted sectors. A full
+  // 14 m semicircle through the old cusp tip is ~7 m longer than the cusp
+  // window, so slide the 14 m cap along the bisector: each metre forward cuts
+  // about two metres of join, the radius stays 14 m, and the apex simply moves
+  // that far inside the old pinch point.
+  let oldLen=0;
+  const oldSeg=[];
+  for(let i=iA;i<iB;i++){const d=gap(i,i+1);oldSeg.push(d);oldLen+=d;}
+  let offset=0;
+  let path=buildPath(offset);
+  let newLen=pathLength(path);
+  if(newLen>oldLen+1e-6){
+    let lo=0,hi=12;
+    const shortest=pathLength(buildPath(hi));
+    if(shortest>oldLen)return false;
+    for(let iter=0;iter<48;iter++){
+      const mid=(lo+hi)*.5;
+      if(pathLength(buildPath(mid))>oldLen)lo=mid;else hi=mid;
+    }
+    offset=(lo+hi)*.5;
+    path=buildPath(offset);
+    newLen=pathLength(path);
+  }
+  if(Math.abs(newLen-oldLen)>1e-3)return false;
+  // Numeric guards: a valid cap, and two legs that stay a deck apart.
+  let minR=Infinity;
+  for(let i=1;i<path.length-1;i++){
+    const a=path[i-1],b=path[i],c=path[i+1];
+    const ab=Math.hypot(b[0]-a[0],b[1]-a[1]),bc=Math.hypot(c[0]-b[0],c[1]-b[1]),ac=Math.hypot(c[0]-a[0],c[1]-a[1]);
+    const area=Math.abs((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]))*.5;
+    const r=area>1e-12?(ab*bc*ac)/(4*area):Infinity;
+    if(r<minR)minR=r;
+  }
+  const arc=[0];
+  for(let i=1;i<path.length;i++)arc.push(arc[i-1]+Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]));
+  let selfMin=Infinity;
+  for(let i=0;i<path.length;i+=4){
+    for(let j=i+4;j<path.length;j+=4){
+      if(arc[j]-arc[i]<40)continue;
+      const d=Math.hypot(path[i][0]-path[j][0],path[i][1]-path[j][1]);
+      if(d<selfMin)selfMin=d;
+    }
+  }
+  if(minR<capRadius*.9||selfMin<20)return false;
+  // Remap the old height profile across the rebuilt window: joins and crest keep
+  // their heights, and the grade is stretched rather than kinked.
+  const oldFrac=[],oldY=[];
+  let run=0;
+  for(let i=iA;i<=iB;i++){
+    oldFrac.push(run/oldLen);oldY.push(points[i][1]);
+    if(i<iB)run+=oldSeg[i-iA];
+  }
+  let apexRun=0;
+  for(let i=iA;i<apex;i++)apexRun+=gap(i,i+1);
+  const oldApexFrac=apexRun/oldLen;
+  const newFrac=[];
+  newLen=0;
+  for(let i=0;i<path.length;i++){
+    if(i>0)newLen+=Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]);
+    newFrac.push(newLen);
+  }
+  // The apex is the path point coincident with the old apex; find it instead of
+  // assuming the hermite/cap point counts.
+  let apexIndex=0,apexBest=Infinity;
+  for(let i=0;i<path.length;i++){
+    const d=Math.hypot(path[i][0]-apex2[0],path[i][1]-apex2[1]);
+    if(d<apexBest){apexBest=d;apexIndex=i;}
+  }
+  const newApexFrac=newFrac[apexIndex]/newLen;
+  const heightAt=(f)=>{
+    const g=f<=newApexFrac?f/newApexFrac*oldApexFrac:
+      oldApexFrac+(f-newApexFrac)/(1-newApexFrac)*(1-oldApexFrac);
+    let k=0;
+    while(k<oldFrac.length-2&&oldFrac[k+1]<g)k++;
+    const span=oldFrac[k+1]-oldFrac[k]||1;
+    return oldY[k]+(oldY[k+1]-oldY[k])*(g-oldFrac[k])/span;
+  };
+  const rebuilt=path.map((p,i)=>[p[0],heightAt(newFrac[i]/newLen),p[1]]);
+  points.splice(iA,iB-iA+1,...rebuilt);
+  return true;
+}
+
 export function race(world,id,road,dir=1, start, finish) {
   const l=road.length;
   const a=start??(road.closed?40:dir===1?22:l-22), b=finish??(road.closed?a:dir===1?l-14:14);
@@ -81,6 +249,10 @@ export async function buildTokyo(world,stage){
     deck.push([cx+u*(-gate.rx)+v*gate.tx,(level-2)*FLOOR_RISE,cz+u*(-gate.rz)+v*gate.tz]);
   }
   const garage=makeRoad(world,'Midnight Parkade',deck,8.1);
+  // The parkade has a real concrete parapet on its deck edge. Put the barrier
+  // collider on the parapet face instead of the usual gravel-shoulder offset,
+  // otherwise the car crosses the visible wall and hits a rail past the slab.
+  garage.railInset=1.185;
   makeRoad(world,'Parkade entrance',[[gate.x,0,gate.z],deck[256]],6.3);
   // Pin the long tour to real district junctions. Stretch only the port and
   // expressway outskirts to calibrate distance without moving those junctions.
@@ -110,7 +282,9 @@ export async function buildTokyo(world,stage){
     const length=points.reduce((sum,p,i)=>{const q=points[(i+1)%points.length];return sum+Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2]);},0);
     if(length<15000)lo=m;else hi=m;
   }
-  const tour=makeRoad(world,'Grand Tokyo Tour',tourSurvey((lo+hi)/2),8,true,[
+  const tourLine=tourSurvey((lo+hi)/2);
+  relaxHairpin(tourLine);
+  const tour=makeRoad(world,'Grand Tokyo Tour',tourLine,8,true,[
     {x:-773,z:-355,rise:-4.1},{x:2286,z:-1331,rise:5.3},{x:1225,z:-709,rise:4.2}
   ]);
   // Through streets give each district multiple approaches.
