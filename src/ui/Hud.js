@@ -624,7 +624,6 @@ export class Hud {
     el.style.visibility = 'hidden';
     el.innerHTML = `
       <div class="sdh-race" aria-hidden="true">
-        <div class="sdh-nitro-grade" aria-hidden="true"></div>
         <div class="sdh-speedfx" aria-hidden="true"></div>
         <section class="sdh-tl">
           <div class="sdh-mode"><span class="sdh-mode-label"></span><span class="sdh-lap"></span></div>
@@ -879,7 +878,6 @@ export class Hud {
       nitroOff: new Flag(this.q('.sdh-nitro'), 'is-off'),
       nitroCharge: new Flag(this.q('.sdh-nitro'), 'is-charging'),
       boosting: new Flag(this.q('.sdh-speedo'), 'is-boost'),
-      nitroGrade: new Flag(this.q('.sdh-nitro-grade'), 'is-lit'),
       loadingBar: new Style(this.q('.sdh-loading-bar i'), 'transform'),
       loadingLabel: new Text(this.q('.sdh-loading-label')),
       loadingPct: new Text(this.q('.sdh-loading-pct')),
@@ -5011,9 +5009,9 @@ export class Hud {
     const speed = Math.round(Math.abs(f.speedKmh || 0) * (mph ? KMH_TO_MPH : 1));
     v.speed.setKey(speed, String);
     v.speedFast.set(speed >= (mph ? 102 : 165) || Boolean(f.boosting));
-    // Wind streaks: in from 160 km/h, full by 240, strong whenever the nitrous is lit.
+    // Wind streaks: in from 160 km/h, full by 240.
     const kmh = Math.abs(f.speedKmh || 0);
-    const fx = Math.round(Math.max(f.boosting ? 0.75 : 0, Math.min(1, (kmh - 160) / 80)) * 10) / 10;
+    const fx = Math.round(Math.max(0, Math.min(1, (kmh - 160) / 80)) * 10) / 10;
     if (fx !== this.speedFx) {
       this.speedFx = fx;
       this.speedFxEl ??= this.q('.sdh-speedfx');
@@ -5051,7 +5049,6 @@ export class Hud {
     v.nitroCharge.set(boost > (this.lastBoost ?? boost) + 0.001);
     this.lastBoost = boost;
     v.boosting.set(Boolean(f.boosting));
-    v.nitroGrade.set(Boolean(f.boosting));
     // The touch N2O button shows its own tank, since the meter is hidden on phones.
     const tank = Math.round(boost / 5);
     if (tank !== this.touchTank) {
