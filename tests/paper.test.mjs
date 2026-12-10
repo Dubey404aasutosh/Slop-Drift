@@ -1,0 +1,311 @@
+// Paper Vale: `node tests/paper.test.mjs` (exit code 1 on failure).
+// The code-authored 2.5 km countryside lap closes on itself at PAPER_START, keeps gentle grades and a drivable
+// windmill hairpin, never crosses itself, sits on a meadow that matches the road, keeps its landmarks off the
+// tarmac, registers its events, gates, medals, unlock and rivals, and builds the same way every time. A scripted
+// centreline driver (a Node port of tests/autopilot.js) laps it with the real Vehicle and checks the medal times.
+import { World } from '../src/world/World.js';
+import { MAPS } from '../src/world/maps.js';
+import { PAPER_START, PAPER_PROGRAM } from '../src/world/Paper.js';
+import { Vehicle } from '../src/vehicle/Vehicle.js';
+import { CONFIG, SURFACE, PAINT_OPTIONS, modesForWorld } from '../src/config.js';
+import { RaceSession } from '../src/game/RaceSession.js';
+import { TRACK_MEDAL_TARGETS, MEDAL_TARGETS, MEDAL_TIERS, MAP_UNLOCKS, RIVALS, RIVAL_TIERS } from '../src/meta/catalog.js';
+import { trackKey } from '../src/meta/trackKey.js';
+import { ROUTE_GATES } from '../server/src/routeGates.js';
+
+let failures = 0;
+let passes = 0;
+function check(name, ok, detail = '') {
+  if (ok) passes++;
+  else failures++;
+  console.log(`${ok ? '  ok  ' : ' FAIL '} ${name}${detail ? `  (${detail})` : ''}`);
+}
+
+async function buildPaperWorld() {
+  const world = new World(MAPS.paper.config);
+  await world.build();
+  return world;
+}
+
+// ------------------------------------------------------------------ registration and build
+const map = MAPS.paper;
+check('paper is registered as a playable map', Boolean(map) && map.id === 'paper' && map.routes.includes('loop') && map.assets === null);
+const world = await buildPaperWorld();
+const road = world.roads[0];
+check('the world builds with one road, a loop route and world.paper', world.built === true && world.roads.length === 1
+  && Boolean(world.routes.loop) && Boolean(world.paper), `${world.roads.length} road(s)`);
+
+// ------------------------------------------------------------------ the lap
+check('one closed lap of about 2.5 km (2.4-2.6 km)', road.closed && road.length > 2400 && road.length < 2600, `${Math.round(road.length)} m`);
+const closure = Math.hypot(road.px[0] - road.px[road.count - 1], road.pz[0] - road.pz[road.count - 1]);
+check('the lap closes on itself', closure < 2.5, `${closure.toFixed(2)} m gap`);
+check('loop route with checkpoints', world.routes.loop.checkpoints.length >= 6 && world.routes.loop.closed, `${world.routes.loop.checkpoints.length}`);
+
+let low = Infinity;
+let high = -Infinity;
+let maxGrade = 0;
+let tightest = Infinity;
+let tightestS = 0;
+for (let i = 0; i < road.count; i++) {
+  low = Math.min(low, road.py[i]);
+  high = Math.max(high, road.py[i]);
+  maxGrade = Math.max(maxGrade, Math.abs(road.grade[i]));
+  const radius = 1 / Math.max(1e-6, Math.abs(road.curvature[i]));
+  if (radius < tightest) { tightest = radius; tightestS = i * road.spacing; }
+}
+check('max grade under 9 %', maxGrade < 0.09, `${(maxGrade * 100).toFixed(1)} %`);
+check('tightest corner radius at least 24 m', tightest >= 24, `${tightest.toFixed(1)} m at ${Math.round(tightestS)} m`);
+check('rolling, not mountainous: 20-50 m of relief', high - low > 20 && high - low < 50, `${(high - low).toFixed(1)} m, ${low.toFixed(0)}-${high.toFixed(0)} m`);
+const authored = PAPER_PROGRAM.reduce((sum, seg) => sum + (seg.line || Math.abs(seg.sweep) * Math.PI / 180 * seg.arc), 0);
+check('the authored program accounts for most of the lap (closing S-bend is short)', authored < road.length && road.length - authored < 250,
+  `${Math.round(authored)} m authored, ${Math.round(road.length - authored)} m closing`);
+
+// No self-crossing: parts of the lap more than 120 m apart along the road stay more than 40 m apart on the ground.
+let closest = Infinity;
+let closestAt = null;
+const stride = 2;
+for (let i = 0; i < road.count; i += stride) {
+  for (let j = i + stride; j < road.count; j += stride) {
+    const gap = Math.min(j - i, road.count - (j - i)) * road.spacing;
+    if (gap < 120) continue;
+    const d = Math.hypot(road.px[i] - road.px[j], road.pz[i] - road.pz[j]);
+    if (d < closest) { closest = d; closestAt = [i, j]; }
+  }
+}
+check('no two separate parts of the road come within 40 m (no self-crossing)', closest > 40,
+  `closest ${closest.toFixed(1)} m between ${Math.round(closestAt[0] * road.spacing)} m and ${Math.round(closestAt[1] * road.spacing)} m`);
+
+// ------------------------------------------------------------------ start / finish
+const startGap = Math.hypot(road.px[0] - PAPER_START.x, road.pz[0] - PAPER_START.z);
+const f0 = road.frameAt(0, {});
+const headingDeg = ((Math.atan2(f0.tz, f0.tx) * 180) / Math.PI + 360) % 360;
+const headingErr = Math.abs(((headingDeg - PAPER_START.heading + 540) % 360) - 180);
+check('start/finish sits on PAPER_START', startGap < 1 && Math.abs(road.py[0] - PAPER_START.height) < 1.5,
+  `${startGap.toFixed(2)} m off, height ${road.py[0].toFixed(1)} vs ${PAPER_START.height}`);
+check('start/finish faces PAPER_START.heading (north, -Z)', headingErr < 3 && world.routes.loop.direction === 1, `${headingDeg.toFixed(1)} deg`);
+
+// ------------------------------------------------------------------ terrain
+const grid = world.grid;
+let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+for (let i = 0; i < road.count; i++) {
+  minX = Math.min(minX, road.px[i]); maxX = Math.max(maxX, road.px[i]);
+  minZ = Math.min(minZ, road.pz[i]); maxZ = Math.max(maxZ, road.pz[i]);
+}
+check('the lap sits inside the terrain grid with margin', minX > -grid.half + 60 && maxX < grid.half - 60 && minZ > -grid.half + 60 && maxZ < grid.half - 60,
+  `x ${minX.toFixed(0)}..${maxX.toFixed(0)}, z ${minZ.toFixed(0)}..${maxZ.toFixed(0)} of +/-${grid.half}`);
+let finite = true;
+let gMin = Infinity;
+let gMax = -Infinity;
+for (let i = 0; i < grid.heights.length; i++) {
+  const h = grid.heights[i];
+  if (!Number.isFinite(h)) finite = false;
+  gMin = Math.min(gMin, h); gMax = Math.max(gMax, h);
+}
+check('terrain heights are finite and gentle (0-80 m)', finite && gMin > 0 && gMax < 80 && Math.abs(gMin - grid.minHeight) < 1e-3 && Math.abs(gMax - grid.maxHeight) < 1e-3,
+  `${gMin.toFixed(1)}..${gMax.toFixed(1)} m`);
+check('the road stays inside the terrain height range', low >= gMin - 0.5 && high <= gMax + 0.5, `road ${low.toFixed(1)}..${high.toFixed(1)}`);
+
+const ground = {};
+let offAsphalt = 0;
+let maxGap = 0;
+let poke = 0;
+for (let i = 0; i < road.count; i += 2) {
+  world.sampleGround(road.px[i], road.pz[i], ground);
+  if (ground.surface !== SURFACE.ASPHALT) offAsphalt++;
+  maxGap = Math.max(maxGap, Math.abs(ground.y - road.py[i]));
+  for (const lateral of [-0.8, 0, 0.8]) {
+    const x = road.px[i] + road.rx[i] * road.halfWidth[i] * lateral;
+    const z = road.pz[i] + road.rz[i] * road.halfWidth[i] * lateral;
+    world.sampleGround(x, z, ground);
+    if (grid.heightAt(x, z) > ground.y + 0.25) poke++;
+  }
+}
+check('the centreline is asphalt all the way round', offAsphalt === 0, `${offAsphalt} samples off`);
+check('ground under the centreline matches the road profile', maxGap < 0.35, `max gap ${maxGap.toFixed(2)} m`);
+check('terrain stays below the asphalt across the lane', poke === 0, `${poke} points`);
+
+// Beside the road the meadow blends into the road profile: no cliffs at the verge.
+let vergeStep = 0;
+for (let i = 0; i < road.count; i += 4) {
+  for (const side of [-1, 1]) {
+    const off = road.halfWidth[i] + 8;
+    const h = grid.heightAt(road.px[i] + road.rx[i] * off * side, road.pz[i] + road.rz[i] * off * side);
+    vergeStep = Math.max(vergeStep, Math.abs(h - road.py[i]));
+  }
+}
+check('the meadow 8 m past the edge stays within 4 m of the road', vergeStep < 4, `max ${vergeStep.toFixed(2)} m`);
+
+// ------------------------------------------------------------------ landmarks
+function clearance(p) {
+  let d = Infinity;
+  for (let i = 0; i < road.count; i++) d = Math.min(d, Math.hypot(road.px[i] - p.x, road.pz[i] - p.z));
+  return d;
+}
+const { windmill, pond } = world.paper;
+const windmillClear = clearance(windmill);
+const pondClear = clearance(pond);
+check('the windmill stands at least 20 m off the road', windmillClear >= 20, `${windmillClear.toFixed(1)} m`);
+check('the pond lies at least 20 m off the road', pondClear >= 20, `${pondClear.toFixed(1)} m`);
+check('landmarks sit inside the grid', [windmill, pond].every((p) => Math.abs(p.x) < grid.half - 30 && Math.abs(p.z) < grid.half - 30));
+const marks = world.paper.marks;
+check('segment marks cover the lap in order', Math.abs(marks.length - road.length) < 1e-6
+  && PAPER_PROGRAM.every((seg, k) => marks[seg.id] > marks[`${seg.id}.from`] && (k === 0 || marks[`${seg.id}.from`] >= marks[PAPER_PROGRAM[k - 1].id] - 1e-6))
+  && marks[PAPER_PROGRAM[PAPER_PROGRAM.length - 1].id] < road.length);
+check('sector labels exported', world.labels.length === 6 && world.getMapData().labels.length === 6, `${world.labels.length}`);
+check('no obstacles on a paper road', world.staticObstacles.length === 0);
+
+// ------------------------------------------------------------------ modes
+const modes = modesForWorld(world);
+const labelOf = (id) => modes.find((m) => m.id === id)?.label;
+check('sprint, circuit, drift and roam are offered', ['sprint', 'circuit', 'drift', 'roam'].every((id) => modes.some((m) => m.id === id)),
+  modes.map((m) => m.id).join(','));
+check('the modes carry the Paper Vale labels', labelOf('sprint') === 'Storybook Sprint' && labelOf('circuit') === 'Two-Page Circuit'
+  && labelOf('drift') === 'Pop-up Drift Attack' && labelOf('roam') === 'Free Unfold');
+check('every offered mode runs on a route the world has', modes.every((m) => Boolean(world.routes[m.route])));
+
+// ------------------------------------------------------------------ race sessions and server gates
+const pose = () => ({ position: { x: 0, y: 0, z: 0 }, quaternion: { x: 0, y: 0, z: 0, w: 1 } });
+for (const [modeId, laps] of [['sprint', 1], ['circuit', 2]]) {
+  const mode = modes.find((m) => m.id === modeId);
+  let session = null;
+  let error = '';
+  try { session = new RaceSession({ world, mode }); } catch (e) { error = e.message; }
+  check(`${modeId}: a race session builds with ${laps} lap(s)`, Boolean(session) && session.kind === 'laps' && session.totalLaps === laps && session.cpCount >= 6,
+    error || `${session.cpCount} checkpoints`);
+  if (!session) continue;
+  // Same computation as server/scripts/route-gates.mjs.
+  const gates = [];
+  for (let i = 0; i <= session.cpCount; i += 1) {
+    let s = session.route.startS + session.dir * session._gateD(i);
+    if (session.closed) s = ((s % session.L) + session.L) % session.L;
+    const f = road.frameAt(s, {});
+    gates.push([f.x, f.y, f.z]);
+  }
+  const stored = ROUTE_GATES[trackKey('paper', modeId)];
+  let worst = Infinity;
+  if (stored && stored.gates.length === gates.length) {
+    worst = 0;
+    for (let i = 0; i < gates.length; i++) for (let k = 0; k < 3; k++) worst = Math.max(worst, Math.abs(gates[i][k] - stored.gates[i][k]));
+  }
+  check(`${modeId}: gates match server/src/routeGates.js within 0.2 m`, Boolean(stored) && stored.laps === laps && worst <= 0.2,
+    stored ? `${gates.length} vs ${stored.gates.length} gates, worst ${worst.toFixed(3)} m` : 'missing');
+  const start = session.getStartPose(pose());
+  check(`${modeId}: the start pose is on the road behind the line`, Math.hypot(start.position.x - road.px[0], start.position.z - road.pz[0]) < 60);
+}
+
+// ------------------------------------------------------------------ career data
+check('MAP_UNLOCKS.paper is open at level 1', MAP_UNLOCKS.paper?.level === 1, JSON.stringify(MAP_UNLOCKS.paper));
+for (const modeId of ['sprint', 'circuit']) {
+  const t = TRACK_MEDAL_TARGETS[trackKey('paper', modeId)];
+  check(`${modeId}: time medals ordered bronze > silver > gold > author`, t?.kind === 'time'
+    && MEDAL_TIERS.every((tier, k) => Number.isFinite(t[tier]) && (k === 0 || t[tier] < t[MEDAL_TIERS[k - 1]])),
+    t ? MEDAL_TIERS.map((tier) => t[tier]).join(' > ') : 'missing');
+}
+const drift = TRACK_MEDAL_TARGETS[trackKey('paper', 'drift')];
+check('drift: score medals ordered and shared with the other maps', drift === MEDAL_TARGETS.drift
+  && MEDAL_TIERS.every((tier, k) => k === 0 || drift[tier] > drift[MEDAL_TIERS[k - 1]]));
+check('only offered events carry medals', Object.keys(TRACK_MEDAL_TARGETS).filter((key) => key.startsWith('paper.'))
+  .every((key) => modes.some((m) => trackKey('paper', m.id) === key)));
+
+const rivals = RIVALS.filter((r) => r.mapId === 'paper');
+check('three paper rivals, all pap-*', rivals.length === 3 && rivals.every((r) => r.id.startsWith('pap-'))
+  && RIVALS.filter((r) => r.id.startsWith('pap-')).length === 3, rivals.map((r) => r.id).join(','));
+check('one rookie, one challenger and one boss', ['rookie', 'challenger', 'boss'].every((tier) => rivals.filter((r) => r.tier === tier).length === 1)
+  && rivals.every((r) => Boolean(RIVAL_TIERS[r.tier])));
+check('every paper rival races a timed event with medals', rivals.every((r) => {
+  const mode = modes.find((m) => m.id === r.modeId);
+  return mode && mode.laps > 0 && TRACK_MEDAL_TARGETS[trackKey('paper', r.modeId)]?.kind === 'time';
+}), rivals.map((r) => r.modeId).join(','));
+check('every paper rival has a name, bio and a real paint', rivals.every((r) => r.name && r.bio && PAINT_OPTIONS.some((p) => p.id === r.paint)));
+
+// ------------------------------------------------------------------ determinism
+const again = await buildPaperWorld();
+const twin = again.roads[0];
+let roadSame = twin.count === road.count && twin.length === road.length;
+for (let i = 0; roadSame && i < road.count; i++) {
+  roadSame = twin.px[i] === road.px[i] && twin.py[i] === road.py[i] && twin.pz[i] === road.pz[i];
+}
+let gridSame = again.grid.heights.length === grid.heights.length;
+for (let i = 0; gridSame && i < grid.heights.length; i++) gridSame = again.grid.heights[i] === grid.heights[i];
+check('two builds give identical road samples', roadSame);
+check('two builds give identical terrain', gridSame);
+check('two builds place the landmarks identically', again.paper.windmill.x === windmill.x && again.paper.windmill.z === windmill.z
+  && again.paper.pond.x === pond.x && again.paper.pond.z === pond.z);
+
+// ------------------------------------------------------------------ a car on the road
+const DT = CONFIG.physics.fixedDt;
+const HOLD = { throttle: 0, brake: 0, steer: 0, handbrake: false, boost: false, shift: 0 };
+const settle = new Vehicle({ world });
+const spawn = world.getSpawn('loop', world.routes.loop.startS);
+settle.teleport(spawn);
+let rest;
+for (let i = 0; i < Math.round(2 / DT); i++) rest = settle.step(DT, HOLD);
+check('a car at the start settles on four wheels', rest.wheelsOnGround === 4 && Math.abs(settle.position.y - spawn.position.y) < 0.6,
+  `y ${settle.position.y.toFixed(2)} vs road ${spawn.position.y.toFixed(2)}`);
+
+/**
+ * Scripted centreline driver (tests/autopilot.js in Node): pure pursuit on the centreline with a speed limit from the
+ * sharpest curvature ahead. `lateralAccel` sets how hard it corners, `targetSpeed` caps the straights.
+ * Times the lap with a real RaceSession from the start pose, at 60 Hz with game-default assists.
+ */
+function driveLap(modeId, { lateralAccel, targetSpeed = 45 }) {
+  const mode = modes.find((m) => m.id === modeId);
+  const session = new RaceSession({ world, mode });
+  const car = new Vehicle({ world });
+  car.setAssists({ driftAssist: true, abs: true, transmission: 'auto' });
+  let state = car.teleport(session.getStartPose(pose()));
+  const route = world.routes[mode.route];
+  const loc = {};
+  const ahead = {};
+  const probe = {};
+  const input = { ...HOLD };
+  let offEdge = 0;
+  let minUp = 1;
+  let airborne = 0;
+  let maxAir = 0;
+  for (let frame = 0; frame < 60 * 600; frame++) {
+    world.locate(state.position.x, state.position.z, loc, route.roadId, state.position.y);
+    const f = road.frameAt(loc.s + route.direction * (7 + state.speed * 0.45), ahead);
+    const dx = f.x - state.position.x;
+    const dz = f.z - state.position.z;
+    const lx = dx * state.right.x + dz * state.right.z;
+    const lz = dx * state.forward.x + dz * state.forward.z;
+    let curvature = 0;
+    for (let k = 5; k <= 25 + state.speed * 1.6; k += 5) {
+      curvature = Math.max(curvature, Math.abs(road.frameAt(loc.s + route.direction * k, probe).curvature));
+    }
+    const vmax = Math.min(targetSpeed, Math.sqrt(lateralAccel / Math.max(curvature, 1e-4)));
+    input.steer = Math.max(-1, Math.min(1, (2.4 * lx) / Math.max(2, lz)));
+    input.throttle = state.speed < vmax ? 1 : 0;
+    input.brake = state.speed > vmax + 1.5 ? Math.min(1, (state.speed - vmax) / 5) : 0;
+    state = car.step(1 / 60, input);
+    if (loc.roadId < 0 || Math.abs(loc.lateral) > loc.halfWidth) offEdge++;
+    minUp = Math.min(minUp, state.up.y);
+    airborne = state.wheelsOnGround === 0 ? airborne + 1 / 60 : 0;
+    maxAir = Math.max(maxAir, airborne);
+    for (const event of session.update(1 / 60, state)) {
+      if (event.type === 'finish') return { time: event.result.time, offEdge, minUp, maxAir };
+    }
+  }
+  return { time: NaN, offEdge, minUp, maxAir };
+}
+
+const fmt = (r) => `${r.time.toFixed(1)} s, ${r.offEdge} frames past the edge, min up ${r.minUp.toFixed(2)}, air ${r.maxAir.toFixed(2)} s`;
+const sprintMedals = TRACK_MEDAL_TARGETS[trackKey('paper', 'sprint')];
+const circuitMedals = TRACK_MEDAL_TARGETS[trackKey('paper', 'circuit')];
+const clean = driveLap('sprint', { lateralAccel: 9 });
+check('the centreline driver laps the sprint cleanly (on the road, upright, grounded)', Number.isFinite(clean.time) && clean.offEdge === 0
+  && clean.minUp > 0.95 && clean.maxAir < 0.4, fmt(clean));
+check('sprint Gold sits within 10 % of the driver\'s fast clean lap', Math.abs(sprintMedals.gold / clean.time - 1) < 0.1,
+  `gold ${sprintMedals.gold} s vs ${clean.time.toFixed(1)} s`);
+const limit = driveLap('sprint', { lateralAccel: 10 });
+check('sprint Author is quicker than the driver at the limit', Number.isFinite(limit.time) && sprintMedals.author < limit.time && limit.time < sprintMedals.gold,
+  `author ${sprintMedals.author} s < ${limit.time.toFixed(1)} s < gold ${sprintMedals.gold} s`);
+check('the server\'s plausibility floor (author x 0.85) stays well under the driver at the limit', sprintMedals.author * 0.85 < limit.time * 0.9,
+  `${(sprintMedals.author * 0.85).toFixed(1)} s floor`);
+const circuit = driveLap('circuit', { lateralAccel: 9 });
+check('circuit Gold sits within 10 % of the driver\'s fast clean two laps', Number.isFinite(circuit.time) && circuit.offEdge === 0
+  && Math.abs(circuitMedals.gold / circuit.time - 1) < 0.1, `gold ${circuitMedals.gold} s vs ${fmt(circuit)}`);
+
+console.log(`\n${passes} passed, ${failures} failed`);
+if (failures > 0) process.exit(1);

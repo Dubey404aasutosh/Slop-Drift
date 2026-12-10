@@ -67,10 +67,13 @@ export const TRACK_MEDAL_TARGETS = Object.freeze({
     circuit: { kind: 'time', bronze: 580, silver: 490, gold: 420, author: 384 },
     drift: MEDAL_TARGETS.drift,
   }),
-  // Paper Vale: provisional, scaled from Sakura by lap length; recalibrate against the scripted driver.
+  // Paper Vale: measured with the scripted centreline driver (tests/paper.test.mjs, a Node port of
+  // tests/autopilot.js with a 45 m/s cap; the same driver gives Alpine 176 / 173 s against its 158 s gold).
+  // Sprint: fast clean run 86.6 s (9 m/s^2 lateral), at-the-limit 85.6 s (10 m/s^2, clips the hairpin edge).
+  // Circuit: 169.0 / 167.2 s. Gold ~ clean run, Author under the at-the-limit run, Silver 1.15x, Bronze 1.35x Gold.
   ...keyedByTrack('paper', {
-    sprint: { kind: 'time', bronze: 175, silver: 148, gold: 128, author: 116 },
-    circuit: { kind: 'time', bronze: 350, silver: 296, gold: 256, author: 232 },
+    sprint: { kind: 'time', bronze: 119, silver: 101, gold: 88, author: 82 },
+    circuit: { kind: 'time', bronze: 232, silver: 198, gold: 172, author: 164 },
     drift: MEDAL_TARGETS.drift,
   }),
   ...keyedByTrack('hollow', {
