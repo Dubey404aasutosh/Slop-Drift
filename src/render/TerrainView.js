@@ -14,8 +14,8 @@ const PAPER_SHADE_STEP = 2; // Paper Vale: grid cells per sun-shade sample (6 m)
 // Paper Vale print grading per time of day (dawn reads as dusk): saturation, print contrast, night, and a tint.
 const PAPER_GRADES = {
   day: { saturation: 1, contrast: 1, night: 0, tint: [1, 1, 1] },
-  sunset: { saturation: 1.08, contrast: 1, night: 0, tint: [1.03, 0.99, 0.94] },
-  night: { saturation: 0.62, contrast: 0.8, night: 1, tint: [0.74, 0.8, 0.88] },
+  sunset: { saturation: 1.08, contrast: 1, night: 0, tint: [1.02, 0.99, 0.97] },
+  night: { saturation: 0.7, contrast: 0.8, night: 1, tint: [0.6, 0.66, 0.8] },
 };
 const srgbToLinear = (hex) => {
   const color = new THREE.Color(hex);

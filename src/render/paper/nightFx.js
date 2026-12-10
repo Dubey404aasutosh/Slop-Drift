@@ -60,7 +60,7 @@ export class GlowDecals {
             mv.xy += position.xy * s;
             mv.z += s * 0.6; // nudged toward the camera: the halo sits in front of its lantern card
           }
-          vFade = flick * uLevel * (aMode < 0.5 ? 1.0 : uHalo) * (1.0 - smoothstep(260.0, 460.0, -mv.z));
+          vFade = flick * uLevel * (aMode < 0.5 ? 1.0 : uHalo) * (1.0 - smoothstep(150.0, 200.0, -mv.z)); // only within ~200 m
           gl_Position = projectionMatrix * mv;
           if (vFade <= 0.0) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
         }`,
@@ -128,11 +128,20 @@ export class GlowDecals {
 }
 
 export class Fireflies {
-  /** spots: flat [x, y, z, ...] world positions (ground level). */
-  constructor(spots) {
-    const n = spots.length / 3;
+  /** spots: flat [x, y, z, ...] world positions (ground level); at most `max` of them are kept, evenly spread. */
+  constructor(spots, max = Infinity) {
+    const all = spots.length / 3, n = Math.min(all, max), K = 5;
+    // ordered in K interleaved passes so any first share of them (setCount on lower quality) is still spread out
+    const pos = new Float32Array(n * 3);
+    let o = 0;
+    for (let r = 0; r < K; r++) {
+      for (let j = r; j < n; j += K) {
+        const a = Math.floor((j * all) / n) * 3;
+        pos[o++] = spots[a]; pos[o++] = spots[a + 1]; pos[o++] = spots[a + 2];
+      }
+    }
     const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.Float32BufferAttribute(spots, 3));
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     const seed = new Float32Array(n);
     for (let i = 0; i < n; i++) seed[i] = ((i * 0.7548776662) % 1) * 7.3 + ((i * 0.56984) % 1);
     geo.setAttribute('aSeed', new THREE.BufferAttribute(seed, 1));
@@ -181,7 +190,15 @@ export class Fireflies {
     this.points.renderOrder = 3;
     this.points.visible = false;
     this.geometry = geo;
+    this.max = n;
     this.count = n;
+  }
+
+  /** Draw only the first n (lower quality). */
+  setCount(n) {
+    this.count = Math.max(0, Math.min(this.max, Math.round(n)));
+    this.geometry.setDrawRange(0, this.count);
+    this.points.visible = this.uniforms.uLevel.value > 0 && this.count > 0;
   }
 
   setLevel(level) {

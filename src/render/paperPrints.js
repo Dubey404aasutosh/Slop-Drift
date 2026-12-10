@@ -26,7 +26,7 @@ export const PAL = Object.freeze({
   brick: '#b4483a',
   cream: '#f1e4c4',
   sky: '#6f9cb8',
-  ink: '#3a291c',
+  ink: '#2e2016',
   leak: '#8a6a3a',
   haze: '#f3e2c2',
   // derived

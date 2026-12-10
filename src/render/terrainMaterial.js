@@ -460,8 +460,8 @@ const FRAGMENT_COLOR = /* glsl */ `
     float vergeMetres = (control.a - vergeLevel) / 0.18; // > 0 on the verge
     if (vergeMetres > -3.0) {
       float vergeCover = smoothstep(-0.5 * px, 0.5 * px, vergeMetres);
-      // (pale grass reads as frost under the moon: it sinks a little at night)
-      vec3 mown = paperInk(198.0, 206.0, 150.0) * mix(1.0, 0.8, uPaperGrade.z);
+      // (at night the mown strip stays a touch lighter than the darkened fields, framing the dark road card)
+      vec3 mown = paperInk(198.0, 206.0, 150.0) * mix(1.0, 1.12, uPaperGrade.z);
       mown = mix(mown, paperInk(176.0, 188.0, 128.0), paperDots(p / 0.95 + 0.7, 0.12, 0.55, px / 0.95, 43.0) * 0.55 * detail * inkTooth);
       paper *= mix(vec3(1.0), vec3(0.8, 0.73, 0.62), (1.0 - smoothstep(0.0, 1.8, -vergeMetres)) * (1.0 - vergeCover) * 0.7);
       paper = mix(paper, mown, vergeCover);
