@@ -968,11 +968,14 @@ export class PaperScene {
     if (carPosition) {
       this.triggerNear(carPosition.x, carPosition.z);
       const last = this.lastCar;
-      if (last && step > 0) {
-        const k = LOOKAHEAD_SECONDS / step;
-        const ax = carPosition.x + (carPosition.x - last.x) * k, az = carPosition.z + (carPosition.z - last.z) * k;
-        // ignore teleports (respawn, map reset): a real car does not cover 120 m in one frame
-        if (Math.hypot(ax - carPosition.x, az - carPosition.z) < 160) this.triggerNear(ax, az);
+      const frameDt = Number(dt) || 0;
+      if (last && frameDt > 0) {
+        const dx = carPosition.x - last.x, dz = carPosition.z - last.z;
+        // ignore teleports (respawn, map reset): a real car does not cover 25 m in one frame
+        if (Math.hypot(dx, dz) < 25) {
+          const k = Math.min(LOOKAHEAD_SECONDS / frameDt, 600);
+          this.triggerNear(carPosition.x + dx * k, carPosition.z + dz * k);
+        }
       }
       this.lastCar = { x: carPosition.x, z: carPosition.z };
     }
