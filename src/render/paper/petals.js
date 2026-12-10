@@ -1,21 +1,22 @@
 // PaperRazzi speed feel: paper leaves and petals tumbling on the breeze round the camera (one Points draw). Each one is
 // anchored in the world and wraps round a box that follows the camera, so at speed they stream past; near the car
 // they are lifted and swirled by its wake. Everything moves in the vertex shader; per frame the CPU sets a handful of
-// uniforms. More of them show the faster the car goes.
+// uniforms. A light accent: none when slow or at night, more of them the faster the car goes.
 import * as THREE from 'three';
 
 /** Per look: three paper colours, brightness, level (share shown at speed) and the share still shown when parked. */
 export const PETAL_LOOKS = Object.freeze({
-  day: Object.freeze({ colors: ['#93ad5e', '#dca23c', '#f4ead0'], shade: 1, level: 1, idle: 0.22 }),
-  sunset: Object.freeze({ colors: ['#f29a62', '#e0645a', '#ffd08a'], shade: 0.9, level: 1, idle: 0.22 }),
-  night: Object.freeze({ colors: ['#8d9bd0', '#b9c4ea', '#6f7fae'], shade: 0.34, level: 0.4, idle: 0 }),
+  day: Object.freeze({ colors: ['#93ad5e', '#dca23c', '#f4ead0'], shade: 1, level: 1, idle: 0 }),
+  sunset: Object.freeze({ colors: ['#f29a62', '#e0645a', '#ffd08a'], shade: 0.9, level: 0.7, idle: 0 }),
+  // night: none (the fireflies are the night's accent)
+  night: Object.freeze({ colors: ['#8d9bd0', '#b9c4ea', '#6f7fae'], shade: 0.34, level: 0, idle: 0 }),
 });
 
 export const PETAL_BOX = Object.freeze({ x: 48, y: 10, z: 48 });
 
-/** Share of the petals shown for a car at `speed` m/s under a look ({ level, idle }): 0..level, rising with speed. */
+/** Share of the petals shown for a car at `speed` m/s under a look ({ level, idle }): 0..level, from ~15 m/s, full by ~35. */
 export function petalLevel(look, speed) {
-  const t = Math.min(1, Math.max(0, (speed - 4) / 20));
+  const t = Math.min(1, Math.max(0, (speed - 15) / 20));
   const s = t * t * (3 - 2 * t);
   return look.level * (look.idle + (1 - look.idle) * s);
 }
@@ -66,16 +67,16 @@ export class Petals {
           // the car's wake lifts and swirls the ones close to it
           vec2 dc = p.xz - uCar.xz;
           float dl = length(dc);
-          float kick = (1.0 - smoothstep(1.5, 9.0, dl)) * clamp(uCar.w / 30.0, 0.0, 1.3);
-          p.y += kick * (1.0 + 1.2 * (0.5 + 0.5 * sin(t * 4.0 + ph)));
-          p.xz += vec2(-dc.y, dc.x) / max(dl, 0.5) * kick * 1.4 * sign(fract(aSeed.w * 11.0) - 0.5);
+          float kick = (1.0 - smoothstep(1.0, 6.0, dl)) * clamp(uCar.w / 30.0, 0.0, 0.8);
+          p.y += kick * (0.5 + 0.6 * (0.5 + 0.5 * sin(t * 4.0 + ph)));
+          p.xz += vec2(-dc.y, dc.x) / max(dl, 0.5) * kick * 0.7 * sign(fract(aSeed.w * 11.0) - 0.5);
           vec4 mv = modelViewMatrix * vec4(p, 1.0);
           float d = -mv.z;
           vec3 q = (p - lo) / box;
           float edge = smoothstep(0.0, 0.08, q.y) * (1.0 - smoothstep(0.85, 1.0, q.y));
-          float show = step(fract(aSeed.w * 13.0), uLevel) * edge * smoothstep(1.2, 2.5, d) * (1.0 - smoothstep(15.0, 23.0, d));
+          float show = step(fract(aSeed.w * 13.0), uLevel) * edge * smoothstep(3.0, 7.0, d) * (1.0 - smoothstep(15.0, 23.0, d)); // none in the last metres before the lens
           float size = (0.14 + 0.12 * fract(aSeed.w * 17.0)) * show;
-          gl_PointSize = size > 0.004 ? clamp(uScale * size * 2.0 / max(d, 0.5), 0.0, 56.0) : 0.0;
+          gl_PointSize = size > 0.004 ? clamp(uScale * size * 1.3 / max(d, 0.5), 0.0, 24.0) : 0.0; // small: 1.3 (was 2.0), at most 24 px
           gl_Position = projectionMatrix * mv;
           if (size <= 0.004) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
           vSpin = vec3(t * (1.2 + 2.5 * aSeed.y) + ph, cos(t * (1.6 + 2.0 * aSeed.z) + ph), fract(aSeed.w * 5.0));

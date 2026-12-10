@@ -9,15 +9,15 @@
 
 /** Crop kinds. base / row are sRGB hex; rows = furrow spacing in metres (0: no rows). */
 export const CROPS = Object.freeze({
-  wheat: Object.freeze({ id: 0, base: '#d9b25a', row: '#b98d3c', rows: 3.2, weight: 3 }),
-  barley: Object.freeze({ id: 1, base: '#cdbf7a', row: '#a89a55', rows: 2.6, weight: 2 }),
-  rapeseed: Object.freeze({ id: 2, base: '#e3c64a', row: '#c4a531', rows: 0, weight: 1.4 }),
-  pasture: Object.freeze({ id: 3, base: '#9fb56a', row: '#8aa258', rows: 0, weight: 3.2 }),
-  meadow: Object.freeze({ id: 4, base: '#b4c27d', row: '#97a865', rows: 0, weight: 2.2 }),
-  ploughed: Object.freeze({ id: 5, base: '#a9805a', row: '#86603f', rows: 2.2, weight: 1.6 }),
-  lavender: Object.freeze({ id: 6, base: '#9d8fb4', row: '#7c6e98', rows: 2.4, weight: 0.8 }),
-  cabbage: Object.freeze({ id: 7, base: '#8fae6e', row: '#6f8f55', rows: 1.8, weight: 1.1 }),
-  copse: Object.freeze({ id: 8, base: '#7f955a', row: '#6c8249', rows: 0, weight: 1.3 }),
+  wheat: Object.freeze({ id: 0, base: '#dcae48', row: '#b98832', rows: 3.2, weight: 3 }),
+  barley: Object.freeze({ id: 1, base: '#d0c070', row: '#a8984a', rows: 2.6, weight: 2 }),
+  rapeseed: Object.freeze({ id: 2, base: '#e8c83a', row: '#c8a424', rows: 0, weight: 1.4 }),
+  pasture: Object.freeze({ id: 3, base: '#92b45a', row: '#7d9e4a', rows: 0, weight: 3.2 }),
+  meadow: Object.freeze({ id: 4, base: '#b8c672', row: '#98aa5c', rows: 0, weight: 2.2 }),
+  ploughed: Object.freeze({ id: 5, base: '#a87650', row: '#82583a', rows: 2.2, weight: 1.6 }),
+  lavender: Object.freeze({ id: 6, base: '#9a88bc', row: '#7a68a0', rows: 2.4, weight: 0.8 }),
+  cabbage: Object.freeze({ id: 7, base: '#7eaa72', row: '#5f8c58', rows: 1.8, weight: 1.1 }),
+  copse: Object.freeze({ id: 8, base: '#6f8c4c', row: '#5c7640', rows: 0, weight: 1.3 }),
 });
 export const CROP_LIST = Object.freeze(Object.keys(CROPS).map((k) => ({ key: k, ...CROPS[k] })));
 

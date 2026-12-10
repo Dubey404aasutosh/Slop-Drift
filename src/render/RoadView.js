@@ -36,7 +36,7 @@ const SKIRT = [0.16, 0.14, 0.11];
 const YELLOW = [0.93, 0.68, 0.08];
 const WHITE = [0.9, 0.9, 0.87];
 // Paper Vale (linear): cream #f1e4c4 print on the card strip.
-const CREAM = [0.88, 0.78, 0.56];
+const CREAM = [0.92, 0.84, 0.64];
 // Paper Vale soft edges carry a lateral parameter in the red channel instead of a colour:
 // 0 at the asphalt edge, 0.5 at the card's cut edge (end of the shoulder), 1 at the verge edge and on the skirt.
 // Green marks the skirt, which is shaded as if it lay flat so its slivers never show as dark ticks.
@@ -56,8 +56,8 @@ reflectedLight.indirectDiffuse *= vec3( 1.06, 0.97, 0.86 );
 // and a tint. Matches TerrainView's PAPER_GRADES so the card and the sheet move together.
 const PAPER_ROAD_GRADES = {
   day: { saturation: 1, paintGlow: 0, night: 0, tint: [1, 1, 1] },
-  sunset: { saturation: 1.04, paintGlow: 0, night: 0, tint: [1.03, 0.99, 0.94] },
-  night: { saturation: 0.6, paintGlow: 0.2, night: 1, tint: [0.82, 0.87, 0.94] },
+  sunset: { saturation: 1.04, paintGlow: 0.06, night: 0, tint: [1.02, 0.99, 0.97] },
+  night: { saturation: 0.7, paintGlow: 0.3, night: 1, tint: [0.6, 0.66, 0.8] },
 };
 
 const PAPER_ROAD_PARS = /* glsl */ `
@@ -114,7 +114,7 @@ float lateralAa = max( fwidth( lateral ), 1e-4 );
 float cutAt = 0.5 + ( texture2D( map, cardXz / 9.0 ).g - 0.5 ) * 0.035 + ( cardFine.a - 0.5 ) * 0.008;
 float onCard = 1.0 - smoothstep( cutAt - lateralAa * 0.5, cutAt + lateralAa * 0.5, lateral );
 // the mown verge (TerrainView's mown band carries on from here), with a faint printed line at its outer edge
-vec3 sheet = cardInk( 198.0, 206.0, 150.0 ) * mix( 1.0, 0.8, uPaperGrade.z );
+vec3 sheet = cardInk( 198.0, 206.0, 150.0 ) * mix( 1.0, 1.12, uPaperGrade.z );
 sheet *= 1.0 + ( cardFibre.r - 0.5 ) * 0.07 + ( cardFibre.b - 0.5 ) * 0.1 + ( cardCloud.a - 0.5 ) * 0.07;
 float bandLine = 1.0 - smoothstep( lateralAa * 0.8, lateralAa * 2.0, abs( lateral - 0.985 + lateralAa ) );
 sheet = mix( sheet, cardInk( 150.0, 160.0, 104.0 ), bandLine * 0.5 );
@@ -819,9 +819,9 @@ export class RoadView {
           vec4 cardFibre = texture2D( map, cardUv );
           vec4 cardFine = texture2D( map, cardUv * 3.73 + vec2( 0.37, 0.61 ) );
           vec4 cardCloud = texture2D( map, cardUv * 0.11 + vec2( 0.13, 0.71 ) );
-          // Warm kraft-grey in linear light (authored a little greyer than it shows: the warm key warms it), with
+          // Cool kraft-grey in linear light, a step darker than the pale verge so the strip reads (the warm key warms it), with
           // raised strands, tooth and a slow cloud.
-          vec3 kraft = pow( vec3( 146.0, 138.0, 124.0 ) / 255.0, vec3( 2.2 ) );
+          vec3 kraft = pow( vec3( 122.0, 120.0, 116.0 ) / 255.0, vec3( 2.2 ) ) * mix( 1.0, 0.68, uPaperGrade.z ); // darker card at night: the paint and verge frame it
           float cardTooth = ( cardFibre.r - 0.5 ) * 0.14 + ( cardFine.r - 0.5 ) * 0.1
             + ( cardFibre.b - 0.5 ) * 0.8 + ( cardFine.b - 0.5 ) * 0.34
             + ( cardFibre.g - 0.5 ) * 0.08 + ( cardCloud.a - 0.5 ) * 0.16;

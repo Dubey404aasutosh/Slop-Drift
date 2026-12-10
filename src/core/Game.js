@@ -2450,7 +2450,7 @@ export class Game {
 
   usesDynamicResolution() {
     return this.settings.quality === 'Auto' ||
-      (this.map?.id === 'apex' && ['Low','Medium'].includes(this.settings.quality));
+      (['apex', 'paper'].includes(this.map?.id) && ['Low','Medium'].includes(this.settings.quality));
   }
 
   /** Preserve the native interface while reducing the 3D buffer under sustained load. */

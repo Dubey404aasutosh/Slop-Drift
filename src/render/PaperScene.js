@@ -106,7 +106,7 @@ const TALL = new Set(['treeSage', 'treeMoss', 'treeOchre', 'treePoplar', 'orchar
 const BLOCKS_VIEW = new Set([...TALL, 'church', 'barn', 'silo', 'cottageBrick', 'cottageSlate', 'windmill', 'haystack', 'hedgerow']);
 const GLOW_COLOR = { window: '#ffc45a', lantern: '#ffae55', burner: '#ff9a40' };
 // Every grounded kind keeps all its instances in master buffers and draws a compacted copy of the ones in range,
-// re-picked every LOCAL_STEP metres the camera moves (relocal). The ones within SHADOW_NEAR come first and only they
+// re-picked every LOCAL_STEP metres the camera moves (relocal). The ones within shadowNear come first and only they
 // cast (the shadow camera covers ~70 m round the car), so far pieces cost no shadow draws or shadow triangles. Small
 // decor also has a draw distance (metres at full quality, scaled down on lower quality, never under ~150 m at High so
 // the view from the road is unchanged): past it a piece is a few pixels and the patchwork ground already reads as
@@ -117,9 +117,16 @@ const LOCAL_DIST = {
   cabbages: 230, lavender: 230, fence: 250, bale: 280, washing: 240, hedgerow: 330, wall: 330, haystack: 380, scarecrow: 300,
 };
 const LOCAL_STEP = 16;
-const SHADOW_NEAR = 125;
-// a piece still folded flat (not yet popped up) further than this is a hairline on the ground: not drawn
-const FOLD_NEAR = 260;
+// Per quality tier (Low, Medium, High+; from the preset's trees share): small-decor draw distance scale (LOCAL_DIST
+// is the High value) and FOLD_NEAR: a piece still folded flat (not yet popped up) further than this is a hairline on
+// the ground, not drawn. Shadows: only pieces within shadowNear cast (90 m High+, 60 m Medium, none on Low).
+const DRAW_SCALE = [0.55, 0.75, 1];
+const FOLD_NEAR = [120, 160, 200];
+const SHADOW_NEAR = [0, 60, 90];
+function qualityTier(quality) { const t = quality?.trees ?? 1; return t >= 0.9 ? 2 : t >= 0.5 ? 1 : 0; }
+// petals and fireflies per tier: no petals on Low, a light accent above
+const PETALS = [0, 50, 90];
+const FIREFLIES = [80, 200, 400];
 // shadow pass draws only the near (front) part of a local kind's compacted instances
 function shadowNearOnly() { this.countAll = this.count; this.count = this.countNear; }
 function shadowRestore() { this.count = this.countAll; }
@@ -332,10 +339,12 @@ export class PaperScene {
     this.density = 1;
     this.decorKeep = clamp(quality?.trees ?? 1, 0.2, 1);
     this.shadows = !quality || (quality.shadowMapSize ?? 0) > 0;
+    this.setDistances(quality);
     this.anisotropy = Math.max(1, Math.min(8, quality?.anisotropy ?? 4));
-    // wind and wake (vertex shader) and the petals: Low does less (no card flutter, a short wake trail, fewer petals)
+    // wind and wake (vertex shader) and the petals: Medium and Low do less (sway only: no card flutter, no car wake;
+    // fewer petals, none on Low)
     this.effects = clamp(quality?.effects ?? 1, 0.3, 1);
-    this.windLow = this.effects < 0.6;
+    this.windLow = this.effects < 0.9;
     this.trail = new WakeTrail(this.windLow ? 3 : 8);
     this.wind = windUniforms(this.trail);
     this.windAt = { x: 1, z: 0 };
@@ -480,7 +489,7 @@ export class PaperScene {
     // distance, the rest (trees, buildings, props) draw everywhere
     kind.local = !spec.always && !spec.drift && n > 0;
     if (kind.local) {
-      kind.drawDist = (LOCAL_DIST[kind.id] ?? Infinity) * (0.6 + 0.4 * this.decorKeep);
+      kind.drawDist = (LOCAL_DIST[kind.id] ?? Infinity) * this.drawScale;
       kind.slot = new Int32Array(n).fill(-1);
       kind.grp = new Int8Array(n).fill(-1);
       kind.maxScale = list.reduce((m, pl) => Math.max(m, pl.scale), 0);
@@ -551,10 +560,10 @@ export class PaperScene {
   }
 
   /** Re-pick which instances of the grounded kinds are drawn: those within their draw distance of (cx, cz), the ones
-   *  within SHADOW_NEAR first in each set (only they cast shadows). Copies matrices from the master buffers. */
+   *  within shadowNear first in each set (only they cast shadows). Copies matrices from the master buffers. */
   relocal(cx, cz) {
     this.localAt.x = cx; this.localAt.z = cz; this.localAt.set = true;
-    const N2 = SHADOW_NEAR * SHADOW_NEAR, F2 = FOLD_NEAR * FOLD_NEAR;
+    const N2 = this.shadowNear * this.shadowNear, F2 = this.foldNear * this.foldNear;
     for (const kind of this.localKinds) {
       const R2 = kind.drawDist * kind.drawDist, slot = kind.slot, grp = kind.grp, X = kind.x, Z = kind.z, Y = kind.y;
       for (const set of kind.sets) if (set) { set.count = 0; set.countNear = 0; }
@@ -635,11 +644,11 @@ export class PaperScene {
     set.count--;
   }
 
-  /** Put instance i into a set: among the near ones if it is within SHADOW_NEAR of where the sets were picked. */
+  /** Put instance i into a set: among the near ones if it is within shadowNear of where the sets were picked. */
   addToSet(kind, set, i) {
     let j = set.count++;
     const at = this.localAt;
-    if ((kind.x[i] - at.x) ** 2 + (kind.z[i] - at.z) ** 2 < SHADOW_NEAR * SHADOW_NEAR) {
+    if ((kind.x[i] - at.x) ** 2 + (kind.z[i] - at.z) ** 2 < this.shadowNear * this.shadowNear) {
       if (j !== set.countNear) this.moveSlot(kind, set, set.countNear, j);
       j = set.countNear++;
     }
@@ -1248,19 +1257,31 @@ export class PaperScene {
       this.group.add(this.decals.mesh);
     }
     if (this.fireflySpots.length) {
-      this.fireflies = new Fireflies(this.fireflySpots);
+      this.fireflies = new Fireflies(this.fireflySpots, FIREFLIES[2]);
+      this.fireflies.setCount(FIREFLIES[this.tier]);
       this.group.add(this.fireflies.points);
     }
     if (this.flocks?.length) {
       this.birds = new Birds(this.flocks);
       this.group.add(this.birds.mesh);
     }
-    this.petals = new Petals(400, this.wind);
-    this.petals.setCount(this.petalCount());
-    this.group.add(this.petals.points);
+    // shortcut: a scene built on Low has no petals even if quality rises later (no shaders after load); reload the map to get them
+    if (this.petalCount() > 0) {
+      this.petals = new Petals(PETALS[2], this.wind);
+      this.petals.setCount(this.petalCount());
+      this.group.add(this.petals.points);
+    }
   }
 
-  petalCount() { return this.effects < 0.6 ? 150 : Math.round(400 * this.effects); }
+  petalCount() { return PETALS[this.tier]; }
+
+  /** Quality-dependent draw distances (decor, folded pieces, shadow casters) and the petal tier. */
+  setDistances(quality) {
+    this.tier = qualityTier(quality);
+    this.drawScale = DRAW_SCALE[this.tier];
+    this.foldNear = FOLD_NEAR[this.tier];
+    this.shadowNear = SHADOW_NEAR[this.tier];
+  }
 
   // ------------------------------------------------------------------------------------------------ motion
 
@@ -1564,11 +1585,15 @@ export class PaperScene {
   setQuality(quality) {
     const effects = clamp(quality?.effects ?? 1, 0.3, 1);
     if (effects !== this.effects) {
-      // the shader variant (flutter, trail length) stays as built: no new programs at runtime; feed fewer trail points
+      // the shader variant (flutter, wake, trail length) stays as built: no new programs at runtime; feed fewer trail points
       this.effects = effects;
-      this.trail.setActive(effects < 0.6 ? 3 : this.trail.n);
-      this.petals?.setCount(this.petalCount());
+      this.trail.setActive(effects < 0.9 ? 3 : this.trail.n);
     }
+    this.setDistances(quality);
+    this.petals?.setCount(this.petalCount());
+    this.fireflies?.setCount(FIREFLIES[this.tier]);
+    for (const kind of this.localKinds) kind.drawDist = (LOCAL_DIST[kind.id] ?? Infinity) * this.drawScale;
+    this.localAt.set = false; // re-pick the drawn pieces with the new distances on the next update
     const shadows = !quality || (quality.shadowMapSize ?? 0) > 0;
     if (shadows === this.shadows) return;
     this.shadows = shadows;

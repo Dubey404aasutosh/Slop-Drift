@@ -142,35 +142,37 @@ const SAKURA_OVERRIDES = Object.freeze({
 // sits lower than the light itself so it shows in the chase view. `fill` is the map's one extra light, a soft frontal
 // fill from the camera side so camera-facing cards never go grey. No Preetham clouds: the clouds are cards.
 const PAPER_OVERRIDES = Object.freeze({
-  // Warm late morning: a high warm key from the west-south-west and a cream haze.
+  // Warm late morning: a high warm key from the west-south-west and a thin, light haze (distant fields keep colour).
   day: Object.freeze({
     skyElevation: 27, lightElevation: 35, azimuth: 247,
     turbidity: 12, rayleigh: 3, mie: 0.007, mieG: 0.84,
     exposure: 0.54, sun: 0xffd9a8, sunIntensity: 5,
-    hemiSky: 0xffe6c4, hemiGround: 0x9c7444, hemiIntensity: 1.0, envIntensity: 0.1,
-    fogDensity: 0.00055, fogTint: 0xf3e2c2, fogColor: 0xf3e2c2, fogGain: 1,
-    fill: 0xf2dcc2, fillIntensity: 1.1, sunDisc: false,
+    hemiSky: 0xfbe8cc, hemiGround: 0x9c7444, hemiIntensity: 1.0, envIntensity: 0.1,
+    fogDensity: 0.0004, fogTint: 0xeee4cf, fogColor: 0xeee4cf, fogGain: 1,
+    fill: 0xf2e0ca, fillIntensity: 1.1, sunDisc: false,
     clouds: 0, cloudDensity: 0.2, stars: 0, moon: false,
   }),
-  // Dusk: a low amber-rose sun in the west raking long shadows across the page, a rose-lilac sky fill, peach haze.
+  // Dusk: a low amber-rose sun in the west raking long shadows across the page; cool lilac sky fill and shadows so
+  // the page is not one orange tone, a rose haze.
   sunset: Object.freeze({
     skyElevation: 13, lightElevation: 10, azimuth: 258,
     turbidity: 12, rayleigh: 3, mie: 0.007, mieG: 0.84,
     exposure: 0.62, sun: 0xffa066, sunIntensity: 4.8,
-    hemiSky: 0xf0b8b4, hemiGround: 0x9a5c3e, hemiIntensity: 1.05, envIntensity: 0.16,
-    fogDensity: 0.0006, fogTint: 0xffb486, fogColor: 0xffb486, fogGain: 1,
-    fill: 0xf2b0b8, fillIntensity: 1.25, sunDisc: false,
+    hemiSky: 0xb8acd8, hemiGround: 0x5e4a66, hemiIntensity: 1.1, envIntensity: 0.16,
+    fogDensity: 0.0005, fogTint: 0xe8a898, fogColor: 0xe8a898, fogGain: 1,
+    fill: 0xc8b4e0, fillIntensity: 1.25, sunDisc: false,
     clouds: 0, cloudDensity: 0.2, stars: 0, moon: false,
   }),
   // Night: a cool blue moon key from high in the south-south-west so the cards still cast shadows, an indigo sky
-  // fill strong enough that the road and the pieces stay readable, indigo haze.
+  // fill strong enough that the road and the pieces stay readable, a cool frontal fill and lifted ground bounce that
+  // rim the card silhouettes against the indigo sky, indigo haze.
   night: Object.freeze({
     skyElevation: 24, lightElevation: 42, azimuth: 205,
     turbidity: 2, rayleigh: 0.9, mie: 0.003, mieG: 0.8,
     exposure: 0.66, sun: 0x9eaaee, sunIntensity: 1.6,
-    hemiSky: 0x5462a0, hemiGround: 0x2c2448, hemiIntensity: 0.95, envIntensity: 0.25,
+    hemiSky: 0x4a5898, hemiGround: 0x34345e, hemiIntensity: 0.9, envIntensity: 0.25,
     fogDensity: 0.00052, fogTint: 0x1e2350, fogColor: 0x1e2350, fogGain: 1, fogFloor: 0x000000,
-    fill: 0x7480c8, fillIntensity: 0.5, sunDisc: false,
+    fill: 0x8090d8, fillIntensity: 0.6, sunDisc: false,
     clouds: 0, cloudDensity: 0.2, stars: 0, moon: true,
   }),
 });

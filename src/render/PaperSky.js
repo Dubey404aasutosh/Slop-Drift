@@ -19,7 +19,7 @@ const LOOKS = Object.freeze({
   // Dusk: slate overhead, lilac through the middle, peach at the horizon, a low amber-rose sun among the strata.
   sunset: Object.freeze({
     zenith: 0x4c5680, mid: 0xdc9c9c, high: 0x9a86ac, glow: 0xffb070, glowAmount: 0.8,
-    strata: 0xf6ae8c, strataAmount: 0.5, shadow: 0.12, grain: 0.14,
+    strata: 0xeaa8a2, strataAmount: 0.5, shadow: 0.12, grain: 0.14,
     sun: 0xffd29a, sunRim: 0xf07a4e, sunAmount: 1, sunSize: 0.06, sunHalo: 0.55,
     moonAmount: 0, starAmount: 0.22, wisp: 0xffd6ae, wispAmount: 0.45, bands: 1,
   }),

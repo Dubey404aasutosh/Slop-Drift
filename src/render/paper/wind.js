@@ -156,12 +156,12 @@ vec3 paperWindOffset(vec3 local) {
   off.xz += vec2(-dir.y, dir.x) * (uWKind.x * hw * 0.25 * uWind.z * sin(uWTime * 2.3 + ph * 2.0));
   // a card hung between posts (bunting, washing) is pinned at them: the posts stand still
   float pin = uWHalfW > 0.0 ? 1.0 - smoothstep(0.72, 1.0, abs(local.x) / uWHalfW) : 1.0;
+  // Medium and Low (WIND_LOW): sway only, no card flutter and no car wake (the trail loop is the costly part)
 #ifndef WIND_LOW
   if (uWKind.y > 0.0) {
     float rip = sin(uWTime * 6.5 + local.x * 1.7 + ph) * (0.5 + 0.5 * gust) * (0.4 + 0.6 * uWind.z);
     off += (M[2].xyz / sqrt(max(dot(M[2].xyz, M[2].xyz), 1e-6))) * (uWKind.y * rip * pin);
   }
-#endif
   if (uWKind.z > 0.0) {
     float wk = uWKind.z * pin;
     for (int i = 0; i < WIND_TRAIL; i++) {
@@ -175,6 +175,7 @@ vec3 paperWindOffset(vec3 local) {
       off.y += wk * near * clamp(tr.w / 30.0, 0.0, 1.5) * abs(wob) * 0.12 * k;
     }
   }
+#endif
   off *= upright;
   // world offset -> the instance's object space (orthogonal columns, maybe scaled apart: a rising piece stretches y)
   return vec3(dot(M[0].xyz, off) / max(dot(M[0].xyz, M[0].xyz), 1e-6), dot(M[1].xyz, off) / s2, dot(M[2].xyz, off) / max(dot(M[2].xyz, M[2].xyz), 1e-6));

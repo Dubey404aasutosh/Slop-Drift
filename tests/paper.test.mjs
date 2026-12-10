@@ -176,12 +176,17 @@ check('the world builds with one road, a loop route and world.paper', world.buil
   check('soft pieces bend in the wind and wake; buildings, walls, rocks and sheep do not', !unknown.length && !rigid.length && !soft.length,
     [...unknown, ...rigid, ...soft].join(', '));
   const low = new PaperScene({ world, quality: { trees: 0.35, effects: 0.45, shadowMapSize: 0 }, build: false });
-  check('Low quality moves for less (no card flutter, a 3-point wake, fewer petals)', low.windLow && !scene.windLow && low.trail.n === 3
-    && scene.trail.n === 8 && low.petalCount() < scene.petalCount() && scene.petalCount() <= 400, `${low.petalCount()} vs ${scene.petalCount()} petals`);
+  const medium = new PaperScene({ world, quality: { trees: 0.65, effects: 0.75, shadowMapSize: 1024 }, build: false });
+  check('Medium and Low move for less (sway only: no card flutter or wake), fewer petals (none on Low)', low.windLow && medium.windLow
+    && !scene.windLow && low.trail.n === 3 && scene.trail.n === 8 && low.petalCount() === 0
+    && medium.petalCount() < scene.petalCount() && scene.petalCount() <= 90, `${low.petalCount()} / ${medium.petalCount()} / ${scene.petalCount()} petals`);
+  check('lower quality draws decor, folded pieces and shadow casters less far', low.drawScale < medium.drawScale && medium.drawScale < scene.drawScale
+    && low.foldNear < medium.foldNear && medium.foldNear < scene.foldNear && medium.shadowNear < scene.shadowNear);
 
-  check('more petals show the faster the car goes; few when parked, none of the idle ones at night',
-    petalLevel(PETAL_LOOKS.day, 0) < 0.3 && petalLevel(PETAL_LOOKS.day, 30) === 1 && petalLevel(PETAL_LOOKS.day, 12) > petalLevel(PETAL_LOOKS.day, 6)
-    && petalLevel(PETAL_LOOKS.night, 0) === 0 && petalLevel(PETAL_LOOKS.night, 30) < petalLevel(PETAL_LOOKS.day, 30));
+  check('petals are a light accent: none when slow or at night, rising with speed, fewer at dusk',
+    petalLevel(PETAL_LOOKS.day, 0) === 0 && petalLevel(PETAL_LOOKS.day, 12) === 0 && petalLevel(PETAL_LOOKS.day, 35) === 1
+    && petalLevel(PETAL_LOOKS.day, 28) > petalLevel(PETAL_LOOKS.day, 20)
+    && petalLevel(PETAL_LOOKS.night, 40) === 0 && petalLevel(PETAL_LOOKS.sunset, 40) < petalLevel(PETAL_LOOKS.day, 40));
 }
 
 // ------------------------------------------------------------------ the paper sky and light looks
