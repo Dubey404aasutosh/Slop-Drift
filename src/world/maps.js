@@ -107,6 +107,22 @@ export const MAPS = Object.freeze({
       // A touge on Fuji's lower flank: the HUD reads about 900-1000 m.
       altitude: Object.freeze({ scale: 1, offset: 860 }) }),
   }),
+  paper: Object.freeze({
+    id: 'paper', label: 'Paper Vale',
+    tagline: 'A pop-up storybook countryside folded from printed card',
+    highlights: Object.freeze(['Village green', 'Windmill hairpin', 'Sheep pasture']),
+    routes: Object.freeze(['loop']),
+    preview: HAS_URL ? new URL('../assets/maps/previews/paper.jpg', import.meta.url).href : null,
+    previewAlt: 'A paper-cut country road winds between pop-up cottages, crossed-card trees and a windmill',
+    assets: null,
+    // Authored in code (src/world/Paper.js); the scenery is src/render/PaperScene.js.
+    config: Object.freeze({ ...WORLD, map: 'paper', seed: 50417,
+      grid: Object.freeze({ size: 513, cell: 3 }),
+      mountain: Object.freeze({ ...WORLD.mountain, valleyFloor: 0, waterLevel: -40, snowLine: 10000, treeLine: 10000, lake: null }),
+      road: Object.freeze({ ...WORLD.road, halfWidth: 5, hairpinExtraWidth: 2, shoulder: 1.2, verge: 1.6,
+        vergeDrop: 0.12, bedMargin: 5, maxBank: 0.08, bankGain: 3, maxGrade: 0.09 }),
+      altitude: Object.freeze({ scale: 1, offset: 180 }) }),
+  }),
   hollow: Object.freeze({
     roadTraffic: true,
     id: 'hollow', label: 'Hollow Creek', tagline: 'Three circuits through a town abandoned to the fog',

@@ -67,6 +67,12 @@ export const TRACK_MEDAL_TARGETS = Object.freeze({
     circuit: { kind: 'time', bronze: 580, silver: 490, gold: 420, author: 384 },
     drift: MEDAL_TARGETS.drift,
   }),
+  // Paper Vale: provisional, scaled from Sakura by lap length; recalibrate against the scripted driver.
+  ...keyedByTrack('paper', {
+    sprint: { kind: 'time', bronze: 175, silver: 148, gold: 128, author: 116 },
+    circuit: { kind: 'time', bronze: 350, silver: 296, gold: 256, author: 232 },
+    drift: MEDAL_TARGETS.drift,
+  }),
   ...keyedByTrack('hollow', {
     sprint: { kind: 'time', bronze: 254, silver: 218, gold: 193, author: 176 },
     circuit: { kind: 'time', bronze: 508, silver: 436, gold: 386, author: 352 },
@@ -167,6 +173,7 @@ export const MAP_UNLOCKS = Object.freeze({
   fujimi: Object.freeze({ level: 5, cost: 1800 }),
   tokyo: Object.freeze({ level: 7, cost: 3500 }),
   sakura: Object.freeze({ level: 1, cost: 0 }),
+  paper: Object.freeze({ level: 1, cost: 0 }),
   jungle: Object.freeze({ level: 10, cost: 6000 }),
   hollow: Object.freeze({ level: 12, cost: 9000 }),
   apex: Object.freeze({ level: 15, cost: 13500 }),
@@ -367,6 +374,9 @@ export const RIVALS = Object.freeze([
   { id: 'sak-naoko', mapId: 'sakura', modeId: 'sprint', tier: 'rookie', name: 'Naoko "Petal Line" Ito', paint: 'violet', bio: 'Learned to drift on the torii straight before she could legally drive it.' },
   { id: 'sak-yuki', mapId: 'sakura', modeId: 'circuit', tier: 'challenger', name: 'Yuki "Gravel Ghost" Sano', paint: 'bayside', bio: 'Takes the canopy cut sideways in the loose stuff and never lifts.' },
   { id: 'sak-genjiro', mapId: 'sakura', modeId: 'sprint', tier: 'boss', name: 'Genjiro Kurogane, "The Pagoda"', paint: 'ronin-crimson', bio: 'Older than the pagoda he parks under. Knows every hairpin by its camber.' },
+  { id: 'pap-wren', mapId: 'paper', modeId: 'sprint', tier: 'rookie', name: 'Wren "Paper Plane" Holloway', paint: 'summit', bio: 'Delivers the parish newsletter by car, flat out, folded in thirds.' },
+  { id: 'pap-tobias', mapId: 'paper', modeId: 'circuit', tier: 'challenger', name: 'Tobias "Crease" Marlow', paint: 'bayside', bio: 'Takes the orchard esses so neatly you could fold along his tyre marks.' },
+  { id: 'pap-millicent', mapId: 'paper', modeId: 'sprint', tier: 'boss', name: 'Millicent Thatch, "The Miller"', paint: 'gold-rush', bio: 'Has lived under the windmill for sixty years. The hairpin was her idea.' },
   { id: 'hol-pete', mapId: 'hollow', modeId: 'quarter', tier: 'rookie', name: 'Pete Calloway', paint: 'saltline', bio: 'Last man still pumping gas in Hollow Creek. Drives like he has nowhere to be.' },
   { id: 'hol-june', mapId: 'hollow', modeId: 'sprint', tier: 'challenger', name: 'June "Lantern" Ash', paint: 'sunset-fade', bio: 'Drives the fog with one headlight and perfect memory.' },
   { id: 'hol-drifter', mapId: 'hollow', modeId: 'vanishing', tier: 'boss', name: 'The Drifter', paint: 'stealth-gunmetal', bio: 'Nobody has seen the driver. Everyone has seen the tail lights disappear.' },

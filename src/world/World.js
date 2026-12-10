@@ -96,6 +96,10 @@ export class World {
       const { buildSakura } = await import('./Sakura.js');
       return buildSakura(this, stage);
     }
+    if (config.map === 'paper') {
+      const { buildPaper } = await import('./Paper.js');
+      return buildPaper(this, stage);
+    }
     if (this.mapData) return this.buildFromMap(stage);
 
     await stage(0.02, 'Surveying the mountain');

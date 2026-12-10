@@ -368,10 +368,11 @@ export class Game {
         else if (this.map.id === 'fujimi') ({ FujimiScene: Forest } = await import('../render/FujimiScene.js'));
         else if (this.map.id === 'hollow') ({ HollowCreekTown: Forest } = await import('../render/HollowCreekTown.js'));
         else if (this.map.id === 'sakura') ({ SakuraScene: Forest } = await import('../render/SakuraScene.js'));
+        else if (this.map.id === 'paper') ({ PaperScene: Forest } = await import('../render/PaperScene.js'));
         else if (this.world.bridge) ({ JungleCanopy: Forest } = await import('../render/JungleCanopy.js'));
         else if (this.world.apex) ({ApexPark:Forest}=await import('../render/ApexPark.js'));
         else Forest = Scenery;
-        this.scenery = new Forest({ world: this.world, quality: activeQuality, cutRock:this.terrain?.cutRock, roads:this.roads });
+        this.scenery = new Forest({ world: this.world, quality: activeQuality, cutRock:this.terrain?.cutRock, roads:this.roads, renderer: this.renderer });
         this.scene.add(this.scenery.group);
         if (this.scenery.ready) await this.scenery.ready;
         if (this.scenery.towerReady) await this.scenery.towerReady;
@@ -785,7 +786,7 @@ export class Game {
     }
     this.applyQuality();
     if (this.atmosphere) {
-      this.atmosphere.setTimeOfDay(this.map?.id === 'tokyo' ? 'night' : this.map?.id === 'sakura' ? 'sunset' : (this.map?.id === 'fujimi' || this.world?.apex) ? 'day' : this.settings.timeOfDay);
+      this.atmosphere.setTimeOfDay(this.map?.id === 'tokyo' ? 'night' : this.map?.id === 'sakura' ? 'sunset' : (this.map?.id === 'fujimi' || this.map?.id === 'paper' || this.world?.apex) ? 'day' : this.settings.timeOfDay);
       if (this.world?.apex && this.atmosphere.sky?.material?.uniforms?.cloudCoverage) {
         this.atmosphere.sky.material.uniforms.cloudCoverage.value = 0;
       }
@@ -863,7 +864,7 @@ export class Game {
     const finishSwitch = () => {
       if (map.id === 'hollow') writeHollowTodOverride(null);
       track('map_select', { from: this.map?.id, map: map.id });
-      this.applySettings({ ...this.settings, map: map.id, ...(map.id === 'hollow' ? { timeOfDay: 'night' } : map.id === 'sakura' ? { timeOfDay: 'sunset' } : {}) });
+      this.applySettings({ ...this.settings, map: map.id, ...(map.id === 'hollow' ? { timeOfDay: 'night' } : map.id === 'sakura' ? { timeOfDay: 'sunset' } : map.id === 'paper' ? { timeOfDay: 'day' } : {}) });
     };
     if (skipAd) finishSwitch();
     else this.maybeShowMidgameAd(finishSwitch, { allowFromMenu: true });
@@ -880,7 +881,7 @@ export class Game {
    * The player's choice is remembered in ownTimeRestore and comes back in the menu (enterMenu).
    */
   applyRunTimeOfDay(name) {
-    if (this.world.apex || ['tokyo', 'fujimi', 'hollow', 'sakura'].includes(this.map.id)) return;
+    if (this.world.apex || ['tokyo', 'fujimi', 'hollow', 'sakura', 'paper'].includes(this.map.id)) return;
     const own = this.ownTimeRestore ?? this.settings.timeOfDay;
     const want = name || own;
     this.ownTimeRestore = want === own ? null : own;
