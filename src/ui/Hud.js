@@ -83,9 +83,13 @@ function awardBadge(groupId, done) {
   </svg>`;
 }
 
-/** The hour a stage runs at (catalog.trackTimeOfDay); maps with a fixed sky override it, Hollow Creek keeps its own. */
-function stageTimeOfDay(mapId, modeId) {
-  const fixed = { tokyo: 'night', fujimi: 'day', apex: 'day', sakura: 'sunset', paper: 'day' }[mapId];
+/**
+ * The hour a stage runs at (catalog.trackTimeOfDay); maps with a fixed sky override it, Hollow Creek keeps its own,
+ * and Paper Vale runs every stage in the look the player picked (`own`, the Time of day setting; dawn shows as dusk).
+ */
+function stageTimeOfDay(mapId, modeId, own = 'day') {
+  if (mapId === 'paper') return own === 'night' ? 'night' : own === 'sunset' || own === 'dawn' ? 'sunset' : 'day';
+  const fixed = { tokyo: 'night', fujimi: 'day', apex: 'day', sakura: 'sunset' }[mapId];
   return fixed || (mapId === 'hollow' ? null : trackTimeOfDay(modeId));
 }
 const TOD_LABEL = { dawn: 'DAWN', day: 'DAYLIGHT', sunset: 'DUSK', night: 'NIGHT' };
@@ -2662,6 +2666,7 @@ export class Hud {
   // ---------------------------------------------------------------- settings form
 
   setSettings(settings) {
+    const previousTimeOfDay = this.settings?.timeOfDay;
     this.settings = normalizeSettings(settings);
     this.syncPauseSteer();
     const s = this.settings;
@@ -2702,6 +2707,8 @@ export class Hud {
     this.el?.style.setProperty('--marigold', UI_ACCENTS[s.uiAccent]);
     this.syncStartGateUi();
     this.syncLightingPills();
+    // Paper Vale's stage card shows the player's own look: redraw it when that changes.
+    if (previousTimeOfDay !== undefined && previousTimeOfDay !== s.timeOfDay && (this.previewMapId || this.mapId) === 'paper') this.renderMapStage();
     this.renderSliderOutputs();
     // Units change the HUD readouts: force them to re-render on the next update.
     if (this.v) {
@@ -3814,7 +3821,7 @@ export class Hud {
         const best = pickKind === 'time' && Number.isFinite(rec?.time) ? formatTime(rec.time)
           : pickKind === 'score' && Number.isFinite(rec?.score) ? `${formatInt(rec.score)} pts` : '—';
         rows.push(`<div class="sdh-sr-type"><dt>${ICON.flag}</dt><dd><span class="sdh-fe-cat ${cat.cls}">${esc(cat.tag)}</span>${esc(pickKind === 'score' ? 'DRIFT EVENT' : 'RACE EVENT')}</dd></div>`);
-        const tod = stageTimeOfDay(map.id, pick.id);
+        const tod = stageTimeOfDay(map.id, pick.id, this.settings?.timeOfDay);
         if (tod) rows.push(`<div class="sdh-sr-tod"><dt>TIME OF DAY</dt><dd>${todIcon(tod)}${TOD_LABEL[tod]}</dd></div>`);
         if (km) rows.push(`<div><dt>LENGTH</dt><dd class="sdh-num">${km.toFixed(1)} km${pick.laps > 1 ? ` <small>× ${pick.laps} LAPS</small>` : ''}</dd></div>`);
         if (targets?.gold != null) rows.push(`<div><dt>TARGET</dt><dd class="sdh-num">${esc(formatTarget(targets.kind, targets.gold))}</dd></div>`);
@@ -4202,10 +4209,13 @@ export class Hud {
   }
 
   syncLightingPills() {
-    const tod = this.mapId === 'apex' ? 'day' : this.settings?.timeOfDay || 'day';
+    // Paper Vale has three looks: its dawn is the dusk look, so the DAWN pill steps aside and DUSK lights up.
+    const paper = this.mapId === 'paper';
+    const own = this.settings?.timeOfDay || 'day';
+    const tod = this.mapId === 'apex' ? 'day' : paper && own === 'dawn' ? 'sunset' : own;
     for (const btn of this.el.querySelectorAll('[data-act="garage-time"]')) {
       btn.disabled = this.mapId === 'apex';
-      btn.hidden = this.mapId === 'apex' && btn.dataset.time !== 'day';
+      btn.hidden = (this.mapId === 'apex' && btn.dataset.time !== 'day') || (paper && btn.dataset.time === 'dawn');
       btn.classList.toggle('is-on', btn.dataset.time === tod);
       btn.setAttribute('aria-pressed', String(btn.dataset.time === tod));
     }
