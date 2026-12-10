@@ -89,3 +89,16 @@ LENS       normal chase cameras unchanged; an extra Diorama Cam looks down from 
   strata breathe very slightly, the stars wheel slowly and twinkle, the sun and moon halos shimmer, and at dusk soft
   warm light bands slide along the horizon. Everything runs on one time uniform.
 
+
+### Motion
+
+- **Wind** (src/render/paper/wind.js): a vertex-shader breeze on the paper cards. Pieces lean downwind, more at the
+  top, with gust waves rolling across the vale and the wind direction slowly veering. Trees, bushes, flowers,
+  grass, reeds, crop rows, hedgerows, bunting, washing and lanterns move; buildings, walls, rocks and sheep do
+  not. Folded pieces stay still, and shadows follow the sway. Calmer at dusk, calmest at night.
+- **Car wake:** the car's last 1.2 s of path is one uniform array; cards within a few metres of it bend away and
+  spring back, scaled by speed.
+- **Petals** (src/render/paper/petals.js): one Points draw of up to 400 paper leaves and petals around the camera,
+  thickening with speed and tinted per look.
+- **Cost:** one extra draw (the petals) and a few uniform writes per frame; no per-instance CPU work. Low quality
+  drops the card flutter, shortens the wake trail and shows 150 petals.

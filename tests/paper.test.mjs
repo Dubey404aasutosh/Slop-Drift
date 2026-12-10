@@ -16,6 +16,8 @@ import { createPaperFields } from '../src/world/paperFields.js';
 import { PaperScene } from '../src/render/PaperScene.js';
 import { fieldBorders } from '../src/render/paper/fieldBorders.js';
 import { lookFor, LOOKS } from '../src/render/paper/looks.js';
+import * as WIND from '../src/render/paper/wind.js';
+import { petalLevel, PETAL_LOOKS } from '../src/render/paper/petals.js';
 import { resolveAtmospherePreset } from '../src/render/Atmosphere.js';
 import { paperLookKey, displayFogColor } from '../src/render/PaperSky.js';
 
@@ -122,6 +124,64 @@ check('the world builds with one road, a loop route and world.paper', world.buil
     && lookFor('night') === 'night' && ['day', 'sunset', 'night'].every((k) => LOOKS[k]));
   const again = new PaperScene({ world, quality: { trees: 1, shadowMapSize: 0 }, build: false });
   check('the scenery layout is deterministic', again.obstacles.length === full.obstacles.length && again.obstacles.every((v, i) => v === full.obstacles[i]));
+}
+
+// ------------------------------------------------------------------ wind, wake and petals (the shader's JS mirror)
+{
+  const { gustAt, GUST_SPEED, wakeWobble, wakeReach, heightWeight, uprightWeight, WakeTrail, WIND_LOOKS, WIND_KINDS, windDir,
+    TRAIL_SPACING, WAKE_INNER, WAKE_RADIUS } = WIND;
+  let lo = Infinity, hi = -Infinity, travels = true;
+  const dx = 0.8, dz = 0.6;
+  for (let x = -400; x <= 400; x += 37) for (let z = -400; z <= 400; z += 41) for (const t of [0, 3.3, 17]) {
+    const g = gustAt(x, z, t, dx, dz);
+    lo = Math.min(lo, g); hi = Math.max(hi, g);
+    // the same gust is found GUST_SPEED * 2 s further downwind 2 s later
+    if (Math.abs(gustAt(x + dx * GUST_SPEED * 2, z + dz * GUST_SPEED * 2, t + 2, dx, dz) - g) > 1e-6) travels = false;
+  }
+  check('gusts stay bounded (0.1..1) and vary across the vale', lo >= 0.1 && hi <= 1 && hi - lo > 0.5, `${lo.toFixed(2)}..${hi.toFixed(2)}`);
+  check('gust waves travel downwind', travels && GUST_SPEED > 10 && GUST_SPEED < 80, `${GUST_SPEED.toFixed(1)} m/s`);
+
+  let decays = Math.abs(wakeWobble(0) - 1) < 1e-9, crosses = false;
+  for (let a = 0.02; a < 3; a += 0.02) { if (wakeWobble(a) < 0) crosses = true; if (a > 1.5 && Math.abs(wakeWobble(a)) > 0.04) decays = false; }
+  check('the wake is a damped spring: full at once, springs back past rest, settles within ~1.5 s', decays && crosses);
+  check('the wake reaches only nearby pieces and scales with speed', wakeReach(WAKE_INNER - 1, 30) === 1 && wakeReach(WAKE_RADIUS + 0.1, 60) === 0
+    && wakeReach(8, 30) < wakeReach(6, 30) && wakeReach(6, 0) === 0 && wakeReach(6, 10) < wakeReach(6, 30) && wakeReach(1, 300) === 1.5);
+  check('sway grows toward the top of a piece and folded (flat) pieces stay still', heightWeight(0, 5) === 0 && heightWeight(5, 5) === 1
+    && heightWeight(2.5, 5) === 0.25 && uprightWeight(1) === 1 && uprightWeight(0) === 0 && uprightWeight(0.5) === 0);
+
+  const trail = new WakeTrail(8), pts0 = trail.points.slice();
+  for (let f = 0; f < 120; f++) trail.update(1 / 60, f * 0.5, 0, 30);
+  const P = trail.points;
+  let ordered = true;
+  for (let k = 1; k < 8; k++) if (!(P[k].z > P[k - 1].z && Math.abs(P[k].z - P[k - 1].z - TRAIL_SPACING) < 0.02 && P[k].x < P[k - 1].x)) ordered = false;
+  check('the wake trail keeps the car\'s last points newest first, TRAIL_SPACING apart, in fixed storage',
+    ordered && P.length === 8 && P.every((p) => pts0.includes(p)) && P[0].w === 30, P.map((p) => p.z.toFixed(2)).join(' '));
+  trail.setActive(3);
+  for (let f = 0; f < 30; f++) trail.update(1 / 60, 100, 0, 20);
+  check('a shorter trail (Low quality) parks the unused points far away', P.slice(3).every((p) => p.x > 1e5 && p.z >= 99) && P[0].x === 100);
+  trail.clear();
+  check('clearing the trail (teleport) forgets the car', P.every((p) => p.x > 1e5));
+
+  check('the breeze is calmer at night than at dusk, and at dusk than by day', WIND_LOOKS.night.strength < WIND_LOOKS.sunset.strength
+    && WIND_LOOKS.sunset.strength < WIND_LOOKS.day.strength && WIND_LOOKS.night.gust < WIND_LOOKS.day.gust);
+  let maxTurn = 0;
+  const d0 = windDir(0);
+  for (let t = 0; t < 2000; t += 7) { const d = windDir(t); maxTurn = Math.max(maxTurn, Math.acos(Math.min(1, d.x * d0.x + d.z * d0.z))); if (Math.abs(Math.hypot(d.x, d.z) - 1) > 1e-9) maxTurn = 99; }
+  check('the wind veers slowly, within ~40 degrees of its heading', maxTurn > 0.2 && maxTurn < 1.25, `${(maxTurn * 180 / Math.PI).toFixed(0)} deg`);
+
+  const scene = new PaperScene({ world, quality: { trees: 1, effects: 1, shadowMapSize: 0 }, build: false });
+  const unknown = Object.keys(WIND_KINDS).filter((id) => !scene.kinds.has(id));
+  const rigid = ['cottageBrick', 'church', 'barn', 'silo', 'wall', 'rockA', 'rockB', 'sheep', 'haystack', 'fence', 'castle', 'well', 'bale'].filter((id) => WIND_KINDS[id]);
+  const soft = ['bushSage', 'flowers', 'tuft', 'hedgerow', 'bunting', 'lamp', 'treeSage', 'pineOlive', 'reeds', 'lavender'].filter((id) => !(WIND_KINDS[id]?.wake > 0 || WIND_KINDS[id]?.sway > 0));
+  check('soft pieces bend in the wind and wake; buildings, walls, rocks and sheep do not', !unknown.length && !rigid.length && !soft.length,
+    [...unknown, ...rigid, ...soft].join(', '));
+  const low = new PaperScene({ world, quality: { trees: 0.35, effects: 0.45, shadowMapSize: 0 }, build: false });
+  check('Low quality moves for less (no card flutter, a 3-point wake, fewer petals)', low.windLow && !scene.windLow && low.trail.n === 3
+    && scene.trail.n === 8 && low.petalCount() < scene.petalCount() && scene.petalCount() <= 400, `${low.petalCount()} vs ${scene.petalCount()} petals`);
+
+  check('more petals show the faster the car goes; few when parked, none of the idle ones at night',
+    petalLevel(PETAL_LOOKS.day, 0) < 0.3 && petalLevel(PETAL_LOOKS.day, 30) === 1 && petalLevel(PETAL_LOOKS.day, 12) > petalLevel(PETAL_LOOKS.day, 6)
+    && petalLevel(PETAL_LOOKS.night, 0) === 0 && petalLevel(PETAL_LOOKS.night, 30) < petalLevel(PETAL_LOOKS.day, 30));
 }
 
 // ------------------------------------------------------------------ the paper sky and light looks
