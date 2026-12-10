@@ -3,6 +3,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { smoothstep } from '../core/math.js';
 import { JungleRoad } from './JungleRoad.js';
 import { MeshBuffer } from './road/MeshBuffer.js';
+import { createPaperFibreTexture, paperLeakLights } from './terrainMaterial.js';
 import { createAsphaltReliefTexture, createAsphaltTexture, createGrainTexture, createChevronTexture, createLabelTexture, createCheckerTexture } from './road/textures.js';
 
 // Everything you see of the road network: asphalt, shoulders and verges, painted lines, guardrails,
@@ -34,6 +35,22 @@ const VERGE = [0.17, 0.2, 0.1];
 const SKIRT = [0.16, 0.14, 0.11];
 const YELLOW = [0.93, 0.68, 0.08];
 const WHITE = [0.9, 0.9, 0.87];
+// Paper Vale (linear): cream #f1e4c4 print on the card strip.
+const CREAM = [0.88, 0.78, 0.56];
+// Paper Vale soft edges carry a lateral parameter in the red channel instead of a colour:
+// 0 at the asphalt edge, 0.5 at the card's cut edge (end of the shoulder), 1 at the verge edge and on the skirt.
+// Green marks the skirt, which is shaded as if it lay flat so its slivers never show as dark ticks.
+const PAPER_EDGE = [[0, 0, 0], [0.5, 0, 0], [1, 0, 0]];
+const PAPER_SKIRT = [1, 1, 0];
+
+// Dead matte paper: no specular or reflections, and a slightly warm ambient (the key's amber leak into the shadows
+// is patched in by paperLeakLights).
+const PAPER_MATTE_LIGHTS = /* glsl */ `
+#include <lights_fragment_end>
+reflectedLight.directSpecular = vec3( 0.0 );
+reflectedLight.indirectSpecular = vec3( 0.0 );
+reflectedLight.indirectDiffuse *= vec3( 1.06, 0.97, 0.86 );
+`;
 
 const location = {};
 const frame = {};
@@ -82,6 +99,7 @@ export class RoadView {
     const mapId = world.config?.map || 'alpine';
     this.isAlpine = !world.config?.map || world.config.map === 'alpine';
     this.isMussoorie = mapId === 'mussoorie';
+    this.paper = mapId === 'paper';
     const roadTexUrl = mapId === 'hollow' ? new URL('../assets/maps/hollow-road.webp', import.meta.url).href : this.isMussoorie || mapId === 'fujimi' || mapId === 'sakura' ? MUSSOORIE_ROAD_URL : (this.isAlpine ? ALPINE_ROAD_URL : null);
     const shoulderTexUrl = this.isMussoorie ? MUSSOORIE_SHOULDER_URL : (this.isAlpine || mapId === 'fujimi' || mapId === 'sakura' ? ALPINE_SHOULDER_URL : null);
     this.hasPhotoRoad = Boolean(roadTexUrl);
@@ -127,6 +145,12 @@ export class RoadView {
       this.buildRails();
       this.buildReflectors();
       this.buildMarkings();
+    } else if (mapId === 'paper') {
+      // Paper Vale: a printed grey-kraft card strip with cream lines, matte. No guardrails, reflectors,
+      // delineators or chevrons: the paper pieces dress the roadside (PaperScene).
+      this.buildSurfaces();
+      this.buildMarkings();
+      this.finishPaper();
     } else if (mapId === 'sakura') {
       // Mountain touge: asphalt, a gravel cut, white edge lines and timber guardrails.
       this.buildSurfaces();
@@ -242,7 +266,7 @@ export class RoadView {
           const z = road.pz[i] + road.rz[i] * lateral;
           let y = this.planeY(road, i, lateral);
           if (this.coverClass(x, z, road.id, true,y) === 0) y -= OVERLAP_SINK;
-          const tone = laneTone[k] - (k === 1 || k === 3 ? wear : 0);
+          const tone = this.paper ? 1 : laneTone[k] - (k === 1 || k === 3 ? wear : 0);
           asphalt.vertex(x, y, z, x / ASPHALT_TILE, z / ASPHALT_TILE, tone, tone, tone, -gradX * inverse, inverse, -gradZ * inverse);
         }
       }
@@ -255,6 +279,11 @@ export class RoadView {
       this.buildSoftEdges(road, soft);
     }
     this.buildPlazaSurfaces(asphalt, soft);
+    if (this.paper) {
+      this.asphaltMesh = this.addMesh(this.track(asphalt.build()), this.paperCardMaterial(false), 'RoadAsphalt');
+      this.softMesh = this.addMesh(this.track(soft.build()), this.paperCardMaterial(true), 'RoadShouldersAndVerges');
+      return;
+    }
 
     const isPhotoRoad = this.hasPhotoRoad;
     const isPhotoShoulder = this.hasPhotoShoulder;
@@ -416,7 +445,7 @@ export class RoadView {
         const inner = road.halfWidth[i];
         const offsets = [inner, inner + config.shoulder, inner + config.shoulder + config.verge];
         const drops = [SURFACE_SINK, SURFACE_SINK, vergeDrop];
-        const colors = [GRAVEL, GRAVEL, VERGE];
+        const colors = this.paper ? PAPER_EDGE : [GRAVEL, GRAVEL, VERGE];
         for (let k = 0; k < 3; k += 1) {
           const lateral = side * offsets[k];
           const x = road.px[i] + road.rx[i] * lateral;
@@ -428,7 +457,8 @@ export class RoadView {
           const lateral = side * (offsets[2] + k * 0.4);
           const x = road.px[i] + road.rx[i] * lateral;
           const z = road.pz[i] + road.rz[i] * lateral;
-          soft.vertex(x, this.planeY(road, i, side * offsets[2]) - vergeDrop - k * 1.4, z, x / GRAIN_TILE, z / GRAIN_TILE, SKIRT[0], SKIRT[1], SKIRT[2]);
+          const skirt = this.paper ? PAPER_SKIRT : SKIRT;
+          soft.vertex(x, this.planeY(road, i, side * offsets[2]) - vergeDrop - k * 1.4, z, x / GRAIN_TILE, z / GRAIN_TILE, skirt[0], skirt[1], skirt[2]);
         }
       }
       for (let i = 0; i < road.segments; i += 1) {
@@ -471,7 +501,7 @@ export class RoadView {
     const softBase = soft.vertexCount;
     const radii = [plaza.radius, plaza.radius + config.verge, plaza.radius + config.verge, plaza.radius + config.verge + 0.4];
     const drops = [SURFACE_SINK, config.vergeDrop - VERGE_CLEARANCE, config.vergeDrop - VERGE_CLEARANCE, config.vergeDrop - VERGE_CLEARANCE + 1.4];
-    const colors = [GRAVEL, VERGE, SKIRT, SKIRT];
+    const colors = this.paper ? [PAPER_EDGE[1], PAPER_EDGE[2], PAPER_SKIRT, PAPER_SKIRT] : [GRAVEL, VERGE, SKIRT, SKIRT];
     for (let k = 0; k < steps; k += 1) {
       const angle = (k / steps) * Math.PI * 2;
       const cos = Math.cos(angle);
@@ -542,7 +572,10 @@ export class RoadView {
       for (let i = 0; i < road.segments; i += 1) {
         const j = (i + 1) % count;
         // A closed drift course has edge lines only, no public-road centre line.
-        if (centreClear[i] && centreClear[j] && world.config.map !== 'fujimi' && world.config.map !== 'sakura') {
+        if (this.paper) {
+          // Printed card: one cream dashed centre line all the way round, chunky enough to read as print.
+          if (centreClear[i] && centreClear[j] && (i * road.spacing) % 7 < 3.5) strip(road, i, j, 0, 0, 0.24, CREAM);
+        } else if (centreClear[i] && centreClear[j] && world.config.map !== 'fujimi' && world.config.map !== 'sakura') {
           if (solid[i] && solid[j]) {
             strip(road, i, j, -0.11, -0.11, 0.1, YELLOW);
             strip(road, i, j, 0.11, 0.11, 0.1, YELLOW);
@@ -554,7 +587,8 @@ export class RoadView {
         for (let s = 0; s < 2; s += 1) {
           if (loose || !edgeClear[s][i] || !edgeClear[s][j]) continue;
           const sign = s === 0 ? -1 : 1;
-          strip(road, i, j, sign * (road.halfWidth[i] - 0.24), sign * (road.halfWidth[j] - 0.24), 0.12, WHITE);
+          if (this.paper) strip(road, i, j, sign * (road.halfWidth[i] - 0.42), sign * (road.halfWidth[j] - 0.42), 0.22, CREAM);
+          else strip(road, i, j, sign * (road.halfWidth[i] - 0.24), sign * (road.halfWidth[j] - 0.24), 0.12, WHITE);
         }
       }
     }
@@ -592,7 +626,109 @@ export class RoadView {
         `);
     };
     material.customProgramCacheKey = () => 'road-marking-wear-v1';
-    this.markingMesh = this.addMesh(this.track(paint.build()), material, 'RoadMarkings');
+    this.markingMesh = this.addMesh(this.track(paint.build()), this.paper ? this.paperPrintMaterial() : material, 'RoadMarkings');
+  }
+
+  // ------------------------------------------------------------------ Paper Vale
+
+  /** One tileable paper stock for every Paper Vale road surface (shared with the ground's fibre generator). */
+  get paperFibre() {
+    return (this.madeTextures.paperFibre ??= this.track(createPaperFibreTexture(this.world.config.seed + 3)));
+  }
+
+  /**
+   * The card strip (papercraft laws 2 and 4): warm grey-kraft card with a visible two-scale fibre, dead matte.
+   * With `edges`, the shoulder/verge mesh: the card runs on to its cut edge (a thin dark ink line with a short
+   * warm shadow on the sheet just outside), then the ground's darker printed border band.
+   */
+  paperCardMaterial(edges) {
+    const material = this.track(new THREE.MeshStandardMaterial({ map: this.paperFibre, roughness: 1, metalness: 0, vertexColors: edges }));
+    const metresPerUv = edges ? GRAIN_TILE : ASPHALT_TILE;
+    material.onBeforeCompile = (shader) => {
+      shader.fragmentShader = shader.fragmentShader
+        .replace('#include <color_fragment>', '')
+        .replace('#include <map_fragment>', /* glsl */ `
+          vec2 cardUv = vMapUv * ${(metresPerUv / 14).toFixed(4)};
+          vec4 cardFibre = texture2D( map, cardUv );
+          vec4 cardFine = texture2D( map, cardUv * 3.73 + vec2( 0.37, 0.61 ) );
+          vec4 cardCloud = texture2D( map, cardUv * 0.11 + vec2( 0.13, 0.71 ) );
+          // Grey-kraft in linear light (authored greyer than it shows: the warm key warms it), with strands,
+          // tooth and a slow cloud.
+          vec3 kraft = pow( vec3( 140.0, 136.0, 127.0 ) / 255.0, vec3( 2.2 ) );
+          float cardTooth = ( cardFibre.r - 0.5 ) * 0.12 + ( cardFine.r - 0.5 ) * 0.08
+            + ( cardFibre.b - 0.5 ) * 0.62 + ( cardFine.b - 0.5 ) * 0.24
+            + ( cardFibre.g - 0.5 ) * 0.07 + ( cardCloud.a - 0.5 ) * 0.12;
+          kraft *= 1.0 + cardTooth;
+          // Recycled grey board: sparse dark flecks.
+          kraft *= 1.0 - 0.22 * smoothstep( 0.34, 0.24, cardFine.b ) * smoothstep( 0.4, 0.6, cardFibre.r );
+          kraft *= mix( vec3( 1.0 ), vec3( 1.03, 1.0, 0.95 ), clamp( ( cardFibre.b - 0.5 ) * 3.0, 0.0, 1.0 ) );
+          ${edges ? /* glsl */ `
+          float lateral = vColor.r;
+          float lateralAa = max( fwidth( lateral ), 1e-4 );
+          float onCard = 1.0 - smoothstep( 0.5 - lateralAa * 0.5, 0.5 + lateralAa * 0.5, lateral );
+          // The ground's darker printed border band (verge), with a thin sage print line along its outer edge.
+          vec3 sheet = pow( vec3( 190.0, 198.0, 150.0 ) / 255.0, vec3( 2.2 ) );
+          float bandLine = 1.0 - smoothstep( lateralAa * 0.8, lateralAa * 2.0, abs( lateral - 0.985 + lateralAa ) );
+          sheet = mix( sheet, pow( vec3( 150.0, 156.0, 104.0 ) / 255.0, vec3( 2.2 ) ), bandLine * 0.8 );
+          sheet *= 1.0 + ( cardFibre.r - 0.5 ) * 0.07 + ( cardFibre.b - 0.5 ) * 0.09 + ( cardCloud.a - 0.5 ) * 0.07;
+          // The card lies on the sheet: a short soft warm shadow just outside its cut edge.
+          float cardShadow = ( 1.0 - onCard ) * ( 1.0 - smoothstep( 0.5, 0.56, lateral ) );
+          sheet *= mix( vec3( 1.0 ), vec3( 0.78, 0.7, 0.58 ), cardShadow );
+          vec3 card = mix( sheet, kraft, onCard );
+          // The cut edge: a thin dark-brown line right at the card's silhouette (ink #3a291c).
+          float cut = 1.0 - smoothstep( lateralAa * 0.7, lateralAa * 1.7, abs( lateral - 0.5 + lateralAa ) );
+          card = mix( card, pow( vec3( 58.0, 41.0, 28.0 ) / 255.0, vec3( 2.2 ) ), cut * 0.9 );
+          diffuseColor.rgb *= card;` : `
+          diffuseColor.rgb *= kraft;`}
+        `)
+        .replace('#include <lights_fragment_end>', PAPER_MATTE_LIGHTS);
+      if (edges) {
+        shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_maps>', /* glsl */ `
+          #include <normal_fragment_maps>
+          normal = normalize( mix( normal, ( viewMatrix * vec4( 0.0, 1.0, 0.0, 0.0 ) ).xyz, step( 0.5, vColor.g ) ) );
+        `);
+      }
+      shader.fragmentShader = paperLeakLights(shader.fragmentShader);
+    };
+    material.customProgramCacheKey = () => (edges ? 'road-paper-edge-v1' : 'road-paper-card-v1');
+    return material;
+  }
+
+  /** Cream print on the card: matte, with the same paper fibre showing through and no wear chips. */
+  paperPrintMaterial() {
+    const material = this.track(new THREE.MeshStandardMaterial({
+      vertexColors: true, roughness: 1, metalness: 0, side: THREE.DoubleSide,
+      polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -6,
+    }));
+    const fibre = this.paperFibre;
+    material.onBeforeCompile = (shader) => {
+      shader.uniforms.uPaperFibre = { value: fibre };
+      shader.vertexShader = shader.vertexShader
+        .replace('#include <common>', '#include <common>\nvarying vec2 vMarkXz;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvMarkXz = position.xz;');
+      shader.fragmentShader = shader.fragmentShader
+        .replace('#include <common>', '#include <common>\nvarying vec2 vMarkXz;\nuniform sampler2D uPaperFibre;')
+        .replace('#include <map_fragment>', /* glsl */ `
+          #include <map_fragment>
+          vec4 printFibre = texture2D( uPaperFibre, vMarkXz / 14.0 );
+          diffuseColor.rgb *= 0.97 + ( printFibre.r - 0.5 ) * 0.08 + ( printFibre.b - 0.5 ) * 0.16;
+        `)
+        .replace('#include <lights_fragment_end>', PAPER_MATTE_LIGHTS);
+      shader.fragmentShader = paperLeakLights(shader.fragmentShader);
+    };
+    material.customProgramCacheKey = () => 'road-paper-print-v1';
+    return material;
+  }
+
+  /** Gates on paper: the gantry and pylons go matte dark ink, the lit caps a warm ochre card. */
+  finishPaper() {
+    this.darkMaterial.color.setHex(0x3a291c);
+    this.darkMaterial.roughness = 1;
+    this.darkMaterial.metalness = 0;
+    this.lightMaterial.color.setHex(0xd99a3e);
+    this.lightMaterial.emissive.setHex(0xd99a3e);
+    this.lightMaterial.roughness = 1;
+    this.lightMaterial.metalness = 0;
   }
 
   // ------------------------------------------------------------------ guardrails

@@ -42,6 +42,21 @@ uniform sampler2D uCutRock;
 #ifdef HOLLOW_YARDS
 uniform sampler2D uYardGravel;
 #endif
+#ifdef PAPER_GROUND
+uniform sampler2D uPaperFibre; // r: fine tooth, g: soft cloud, b: strands, a: mid mottle (createPaperFibreTexture)
+float paperHash(vec2 p) {
+  p = fract(p * vec2(0.1031, 0.1030));
+  p += dot(p, p.yx + 33.33);
+  return fract((p.x + p.y) * p.x);
+}
+float paperSegment(vec2 p, vec2 a, vec2 b) {
+  vec2 pa = p - a;
+  vec2 ba = b - a;
+  return length(pa - ba * clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0));
+}
+// The palette is authored as sRGB hexes (docs/paper-vale.md); shading happens in linear light.
+vec3 paperInk(float r, float g, float b) { return pow(vec3(r, g, b) / 255.0, vec3(2.2)); }
+#endif
 #ifdef HOLLOW_PORTALS
 uniform vec4 uCavePortalA;
 uniform vec4 uCaveDirA;
@@ -209,6 +224,91 @@ const FRAGMENT_COLOR = /* glsl */ `
     albedo = mix(yardAlbedo, rock * .78, steep * .92);
     terrainRoughness = mix(mix(.56,.94,weeds), rockSheen, steep);
   #endif
+  #ifdef PAPER_GROUND
+  {
+    // Paper Vale: the ground is one printed sheet (papercraft laws 2 and 7). The noise is quantised into four flat
+    // ink steps (printed field patches with a short warm layer shadow and a pale cut lip at each step), over a
+    // two-scale paper fibre fixed to the surface, with a few printed grass ticks and seed dots near the car and a
+    // darker printed band beside the road bed. No snow, rock, strata, specular or bump.
+    vec4 nField = texture2D(uNoise, wp.xz / 230.0 + vec2(0.31, 0.77));
+    float field = nField.g * 0.42 + nMid.r * 0.46 + nBroad.b * 0.12 + (nFine.b - 0.5) * 0.07 * midFade;
+    float fieldX = clamp((field - 0.5) * 2.6 + 0.5, 0.0, 1.0) * 3.999;
+    float fieldStep = floor(fieldX);
+    float fieldFrac = fract(fieldX);
+    float fieldAa = max(fwidth(fieldX), 1e-4);
+    float fieldLevel = (fieldStep + smoothstep(1.0 - fieldAa, 1.0, fieldFrac)) / 3.0;
+    // Four inks from ground light #d9d3a4 to ground dark #b9b682, the middle two leaning straw and sage. They are
+    // authored a step greener and greyer than the brief's hexes: the warm key and the tone curve warm them back.
+    vec3 inkA = paperInk(228.0, 230.0, 194.0);
+    vec3 inkB = paperInk(222.0, 218.0, 170.0);
+    vec3 inkC = paperInk(200.0, 210.0, 162.0);
+    vec3 inkD = paperInk(182.0, 193.0, 145.0);
+    vec3 paper = mix(inkA, inkB, clamp(fieldLevel * 3.0, 0.0, 1.0));
+    paper = mix(paper, inkC, clamp(fieldLevel * 3.0 - 1.0, 0.0, 1.0));
+    paper = mix(paper, inkD, clamp(fieldLevel * 3.0 - 2.0, 0.0, 1.0));
+    // Each darker patch is a cut layer lying on the lighter one: a short soft warm shadow on the lower side of
+    // every step and a one-pixel pale lip on the upper side. Both are a few pixels wide and fade with distance.
+    float edgeFade = 1.0 - smoothstep(70.0, 260.0, viewDistance);
+    float layerShadow = smoothstep(1.0 - min(0.45, fieldAa * 3.5), 1.0, fieldFrac) * step(fieldX, 3.0);
+    float layerLip = 1.0 - smoothstep(0.0, min(0.3, fieldAa * 1.4), fieldFrac);
+    layerLip *= step(1.0, fieldStep);
+    paper *= mix(vec3(1.0), vec3(0.86, 0.8, 0.7), layerShadow * edgeFade);
+    paper = mix(paper, paper * vec3(1.07, 1.06, 1.03), layerLip * edgeFade * 0.8);
+
+    // Beside the road bed the sheet is printed a little darker. The crisp border band itself is the road's verge
+    // (RoadView, exact geometry); the coarse 3 m proximity mask (control.a) would step if cut sharply, so here it
+    // only shades softly.
+    float roadBand = smoothstep(0.35, 0.95, control.a);
+    paper = mix(paper, paperInk(202.0, 208.0, 160.0), roadBand * 0.6);
+
+    // Printed motifs: small grass ticks and seed-dot triplets in a darker sage ink, only near the car.
+    float motifFade = 1.0 - smoothstep(45.0, 110.0, viewDistance);
+    if (motifFade > 0.0) {
+      float pxMetres = max(length(fwidth(wp.xz)), 1e-4);
+      vec2 cellP = wp.xz / 3.4;
+      vec2 cellId = floor(cellP);
+      float pick = paperHash(cellId);
+      vec2 jitter = vec2(paperHash(cellId + 17.3), paperHash(cellId + 41.9)) - 0.5;
+      vec2 local = (fract(cellP) - 0.5 - jitter * 0.45) * 3.4;
+      float angle = paperHash(cellId + 5.7) * 6.2832;
+      local = mat2(cos(angle), -sin(angle), sin(angle), cos(angle)) * local;
+      float motif = 1e3;
+      if (pick < 0.34) {
+        motif = min(motif, paperSegment(local, vec2(-0.08, -0.22), vec2(-0.3, 0.26)));
+        motif = min(motif, paperSegment(local, vec2(0.0, -0.22), vec2(0.02, 0.34)));
+        motif = min(motif, paperSegment(local, vec2(0.08, -0.22), vec2(0.32, 0.22)));
+        motif -= 0.055;
+      } else if (pick < 0.5) {
+        motif = min(motif, length(local - vec2(-0.2, -0.08)) - 0.1);
+        motif = min(motif, length(local - vec2(0.16, -0.14)) - 0.09);
+        motif = min(motif, length(local - vec2(0.0, 0.18)) - 0.11);
+      }
+      float motifInk = 1.0 - smoothstep(-pxMetres * 0.75, pxMetres * 0.75, motif);
+      // Below about a pixel and a half wide they would only shimmer: let them go.
+      motifInk *= motifFade * smoothstep(0.11, 0.05, pxMetres) * (1.0 - roadBand * 0.6);
+      vec3 motifColor = pick < 0.34 ? paperInk(146.0, 152.0, 96.0) : paperInk(170.0, 150.0, 98.0);
+      paper = mix(paper, motifColor, motifInk * 0.85);
+    }
+
+    // Two-scale paper fibre fixed to the surface (x1 and x3.73 with an offset so the repeat never lines up),
+    // a soft cloud, and a slow per-sheet mottle. Quiet: a few percent each.
+    vec4 fibreA = texture2D(uPaperFibre, wp.xz / 16.0);
+    vec4 fibreB = texture2D(uPaperFibre, wp.xz / (16.0 / 3.73) + vec2(0.37, 0.61));
+    vec4 fibreCloud = texture2D(uPaperFibre, wp.xz / 47.0 + vec2(0.13, 0.71));
+    float fibreNear = 1.0 - smoothstep(30.0, 140.0, viewDistance);
+    float tooth = (fibreA.r - 0.5) * 0.06 + (fibreB.r - 0.5) * 0.05 * fibreNear + (fibreA.b - 0.5) * 0.12 + (fibreB.b - 0.5) * 0.06 * fibreNear;
+    float cloud = (fibreA.g - 0.5) * 0.05 + (fibreCloud.a - 0.5) * 0.07;
+    paper *= 1.0 + tooth + cloud;
+    // Light falls a touch warmer on the fibre's raised strands.
+    paper *= mix(vec3(1.0), vec3(1.02, 1.0, 0.97), clamp((fibreA.b - 0.5) * 3.0, 0.0, 1.0));
+
+    albedo = paper;
+    terrainRoughness = 1.0;
+    // Bump near zero: only a broad, very low crease in the normal, nothing that sparkles.
+    terrainWorldNormal = normalize(nW + vec3(nMid.x - 0.5, 0.0, nMid.y - 0.5) * 0.035 + vec3(fibreA.g - 0.5, 0.0, fibreA.a - 0.5) * 0.02 * fibreNear);
+    terrainOcclusion = mix(1.0, terrainOcclusion, 0.6);
+  }
+  #endif
   diffuseColor.rgb = albedo * mix(0.72, 1.0, min(1.0, terrainOcclusion));
 }
 `;
@@ -219,8 +319,17 @@ normal = normalize((viewMatrix * vec4(terrainWorldNormal, 0.0)).xyz);
 
 const FRAGMENT_LIGHTS_END = /* glsl */ `
 reflectedLight.indirectDiffuse *= terrainOcclusion;
+#ifdef PAPER_GROUND
+// Dead matte card: no specular, no reflections. Where the hill shades itself the key leaks the world's warm amber
+// (the shadow map's leak is patched into lights_fragment_begin, see paperLeakLights).
+reflectedLight.directDiffuse *= mix(PAPER_LEAK, vec3(1.0), terrainSunShade);
+reflectedLight.directSpecular = vec3(0.0);
+reflectedLight.indirectSpecular = vec3(0.0);
+reflectedLight.indirectDiffuse *= vec3(1.06, 0.97, 0.86);
+#else
 reflectedLight.directDiffuse *= terrainSunShade;
 reflectedLight.directSpecular *= terrainSunShade;
+#endif
 `;
 
 /**
@@ -250,11 +359,29 @@ export function createTerrainUniforms({ control, noise, sunShade, grid, mountain
   };
 }
 
+/**
+ * Paper shadows leak the world's colour (papercraft law 3, look.md section 2): in shadow the key is not cut to zero
+ * but multiplied by a warm amber leak, irradiance = key * mix(leak, 1, lit). Patches the shadow-casting directional
+ * lights of a MeshStandardMaterial fragment shader (call from onBeforeCompile, after any other replacements) and
+ * defines PAPER_LEAK. Leak: the brief's shadow tint #8a6a3a (linear), a third stronger. Left unpatched if three's chunk ever changes shape.
+ */
+export function paperLeakLights(fragmentShader, leak = '0.34, 0.19, 0.056') {
+  const chunk = THREE.ShaderChunk.lights_fragment_begin;
+  const shadowed = /directLight\.color \*= \( directLight\.visible && receiveShadow \) \? (getShadow\( directionalShadowMap\[ i \][^;]*\)) : 1\.0;/;
+  const leaky = shadowed.test(chunk)
+    ? chunk.replace(shadowed, 'directLight.color *= ( directLight.visible && receiveShadow ) ? mix( PAPER_LEAK, vec3( 1.0 ), $1 ) : vec3( 1.0 );')
+    : chunk;
+  return fragmentShader
+    .replace('#include <common>', `#include <common>\nconst vec3 PAPER_LEAK = vec3( ${leak} );`)
+    .replace('#include <lights_fragment_begin>', leaky);
+}
+
 /** One material per level of detail: they share a program and differ only in three uniforms. */
 export function createTerrainMaterial(shared, { heightMap, lodStep, skirtDepth }) {
   const material = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, metalness: 0 });
   if(shared.uCutRock)material.defines={APEX_CUTS:1};
   if(shared.uYardGravel)material.defines={HOLLOW_YARDS:1,...(shared.uCavePortalA?{HOLLOW_PORTALS:1}:{})};
+  if (shared.uPaperFibre) material.defines = { PAPER_GROUND: 1 };
   const own = {
     uHeightMap: { value: heightMap },
     uLodStep: { value: lodStep },
@@ -272,6 +399,7 @@ export function createTerrainMaterial(shared, { heightMap, lodStep, skirtDepth }
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = terrainRoughness;')
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${FRAGMENT_NORMAL}`)
       .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>\n${FRAGMENT_LIGHTS_END}`);
+    if (shared.uPaperFibre) shader.fragmentShader = paperLeakLights(shader.fragmentShader);
   };
   material.customProgramCacheKey = () => 'slop-terrain-v8';
   material.userData.terrainUniforms = own;
@@ -318,6 +446,105 @@ export function createNoiseTexture(seed = 7) {
         data[(y * size + x) * 4 + channel] = Math.round(stretched * 255);
       }
     }
+  }
+  const texture = new THREE.DataTexture(data, size, size, THREE.RGBAFormat, THREE.UnsignedByteType);
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.RepeatWrapping;
+  texture.magFilter = THREE.LinearFilter;
+  texture.minFilter = THREE.LinearMipmapLinearFilter;
+  texture.generateMipmaps = true;
+  texture.anisotropy = 4;
+  texture.needsUpdate = true;
+  return texture;
+}
+
+/**
+ * 512x512 tileable paper stock for Paper Vale (one quiet fibre, papercraft look.md section 2), as a DataTexture so
+ * it builds without a canvas. r: fine tooth, g: soft cloud, b: short straight-ish strands around 0.5 (lighter and
+ * darker), a: mid-scale mottle. All channels centre on 0.5; the shaders use them as small +- multipliers.
+ */
+export function createPaperFibreTexture(seed = 11) {
+  const size = 512;
+  const data = new Uint8Array(size * size * 4);
+  let state = (seed * 2654435761) >>> 0 || 1;
+  const random = () => {
+    state ^= state << 13;
+    state ^= state >>> 17;
+    state ^= state << 5;
+    return (state >>> 0) / 4294967296;
+  };
+  const periodicNoise = (periods) => {
+    const field = new Float32Array(size * size);
+    let total = 0;
+    periods.forEach((period, octave) => {
+      const lattice = new Float32Array(period * period);
+      for (let i = 0; i < lattice.length; i += 1) lattice[i] = random();
+      const amplitude = 1 / (octave + 1);
+      total += amplitude;
+      for (let y = 0; y < size; y += 1) {
+        const gy = (y / size) * period;
+        const y0 = Math.floor(gy);
+        const ty = gy - y0;
+        const v = ty * ty * (3 - 2 * ty);
+        const rowA = (y0 % period) * period;
+        const rowB = ((y0 + 1) % period) * period;
+        for (let x = 0; x < size; x += 1) {
+          const gx = (x / size) * period;
+          const x0 = Math.floor(gx);
+          const tx = gx - x0;
+          const u = tx * tx * (3 - 2 * tx);
+          const a = lattice[rowA + (x0 % period)];
+          const b = lattice[rowA + ((x0 + 1) % period)];
+          const c = lattice[rowB + (x0 % period)];
+          const d = lattice[rowB + ((x0 + 1) % period)];
+          field[y * size + x] += (a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v) * amplitude;
+        }
+      }
+    });
+    for (let i = 0; i < field.length; i += 1) field[i] /= total;
+    return field;
+  };
+  const tooth = periodicNoise([128, 256]);
+  const cloud = periodicNoise([4, 8, 16]);
+  const mottle = periodicNoise([12, 24, 48]);
+
+  // Strands: short, nearly straight, 1-1.5 px wide, mostly a little lighter than the stock, some darker.
+  const strands = new Float32Array(size * size);
+  for (let n = 0; n < 2600; n += 1) {
+    const x0 = random() * size;
+    const y0 = random() * size;
+    const angle = random() * Math.PI * 2;
+    const bend = (random() - 0.5) * 0.08;
+    const length = 5 + random() * random() * 22;
+    const strength = (random() < 0.72 ? 1 : -0.8) * (0.18 + random() * 0.22);
+    let x = x0;
+    let y = y0;
+    let heading = angle;
+    for (let t = 0; t < length; t += 0.5) {
+      heading += bend * 0.5;
+      x += Math.cos(heading) * 0.5;
+      y += Math.sin(heading) * 0.5;
+      const fade = Math.sin((t / length) * Math.PI);
+      const ix = Math.floor(x);
+      const iy = Math.floor(y);
+      const fx = x - ix;
+      const fy = y - iy;
+      const splat = (px, py, w) => {
+        const i = (((py % size) + size) % size) * size + (((px % size) + size) % size);
+        strands[i] += strength * fade * w * 0.5;
+      };
+      splat(ix, iy, (1 - fx) * (1 - fy));
+      splat(ix + 1, iy, fx * (1 - fy));
+      splat(ix, iy + 1, (1 - fx) * fy);
+      splat(ix + 1, iy + 1, fx * fy);
+    }
+  }
+  const byte = (value) => Math.max(0, Math.min(255, Math.round(value * 255)));
+  for (let i = 0; i < size * size; i += 1) {
+    data[i * 4] = byte((tooth[i] - 0.5) * 2.2 + 0.5);
+    data[i * 4 + 1] = byte((cloud[i] - 0.5) * 2.0 + 0.5);
+    data[i * 4 + 2] = byte(0.5 + Math.max(-0.5, Math.min(0.5, strands[i])));
+    data[i * 4 + 3] = byte((mottle[i] - 0.5) * 2.0 + 0.5);
   }
   const texture = new THREE.DataTexture(data, size, size, THREE.RGBAFormat, THREE.UnsignedByteType);
   texture.wrapS = THREE.RepeatWrapping;

@@ -133,6 +133,23 @@ const SAKURA_OVERRIDES = Object.freeze({
   }),
 });
 
+// Paper Vale is a pop-up book lit by one low warm late-afternoon key from the west-south-west (papercraft law 3):
+// a soft warm sky fill, an amber ground bounce so shadows leak the world's colour instead of going grey, little
+// blue sky in the reflections, a warm far haze (#f3e2c2) that softens the paper hills at ~900-1400 m without
+// eating the foreground, and almost no sky clouds (the paper clouds are cards in the scene). The preset is forced
+// to day for this map (Game.applySettings).
+const PAPER_OVERRIDES = Object.freeze({
+  day: Object.freeze({
+    skyElevation: 35, lightElevation: 35, azimuth: 247,
+    turbidity: 12, rayleigh: 3, mie: 0.007, mieG: 0.84,
+    exposure: 0.54, sun: 0xffd9a8, sunIntensity: 5,
+    hemiSky: 0xffe6c4, hemiGround: 0x9c7444, hemiIntensity: 1.0, envIntensity: 0.1,
+    fogDensity: 0.00055, fogTint: 0xf3e2c2, fogColor: 0xf3e2c2, fogGain: 1,
+    fill: 0xf2dcc2, fillIntensity: 1.1, sunDisc: false,
+    clouds: 0, cloudDensity: 0.2,
+  }),
+});
+
 /** Resolve sky and lighting preset for a time of day and map id (Mussoorie gets Himalayan Winterline lighting). */
 export function resolveAtmospherePreset(name, mapId = null) {
   const key = PRESETS[name] ? name : 'day';
@@ -141,6 +158,7 @@ export function resolveAtmospherePreset(name, mapId = null) {
     : mapId === 'jungle' ? JUNGLE_OVERRIDES
     : mapId === 'fujimi' ? FUJIMI_OVERRIDES
     : mapId === 'sakura' ? SAKURA_OVERRIDES
+    : mapId === 'paper' ? PAPER_OVERRIDES
     : null;
   // Tokyo's masked facade emissive leaves the unlit walls darker than the old
   // whole-albedo glow, so night exposure is lifted a touch to keep the street
@@ -227,6 +245,15 @@ export class Atmosphere {
     this.hemisphere = new THREE.HemisphereLight(0xffffff, 0x444444, 1);
     this.hemisphere.name = 'AtmosphereHemisphere';
     scene.add(this.hemisphere);
+
+    // Paper Vale only: a soft frontal fill from the camera side keeps camera-facing cards from going grey.
+    this.fill = null;
+    if (world?.config?.map === 'paper') {
+      this.fill = new THREE.DirectionalLight(0xffffff, 0);
+      this.fill.name = 'AtmosphereFill';
+      this.fill.castShadow = false;
+      scene.add(this.fill, this.fill.target);
+    }
 
     this.fog = new THREE.FogExp2(0xffffff, 0.0003);
     scene.fog = this.fog;
@@ -368,7 +395,7 @@ export class Atmosphere {
       // The sky's own sun can sit below the horizon (night) while the light comes from the moon.
       directionFrom(preset.moon ? preset.azimuth + 180 : preset.azimuth, preset.skyElevation, uniforms.sunPosition.value);
     }
-    this.sky.material.uniforms.showSunDisc.value = preset.moon ? 0 : 1;
+    this.sky.material.uniforms.showSunDisc.value = preset.moon || preset.sunDisc === false ? 0 : 1;
     this.probeSky.material.uniforms.showSunDisc.value = 0;
     this.probeSky.material.uniforms.cloudCoverage.value = 0;
     this.applyClouds();
@@ -387,8 +414,13 @@ export class Atmosphere {
     this.moon.visible = preset.moon;
 
     this.measureHorizon();
+    if (preset.fogColor !== undefined) this.fogColor.setHex(preset.fogColor); // an art-directed haze, not the sky's
     this.fog.color.copy(this.fogColor);
     this.fog.density = preset.fogDensity;
+    if (this.fill) {
+      this.fill.color.setHex(preset.fill ?? preset.sun);
+      this.fill.intensity = preset.fillIntensity ?? 0;
+    }
     if (this.world?.config.map === 'tokyo') {
       this.sky.visible=false;
       this.scene.background=new THREE.Color(0x030816);
@@ -550,11 +582,22 @@ export class Atmosphere {
     this.sun.target.position.copy(focus);
     this.sun.position.copy(focus).addScaledVector(this.sunDirection, SHADOW_DISTANCE);
     this.sun.target.updateMatrixWorld();
+    if (this.fill) {
+      // From just above and behind the camera, toward the focus.
+      const target = focusPosition || camera.position;
+      this.fill.target.position.copy(target);
+      this.fill.position.copy(camera.position).sub(target).setY(0);
+      if (this.fill.position.lengthSq() < 1e-6) this.fill.position.set(0, 0, 1);
+      this.fill.position.normalize().multiplyScalar(40).add(target);
+      this.fill.position.y += 22;
+      this.fill.target.updateMatrixWorld();
+    }
   }
 
   dispose() {
     const scene = this.scene;
     scene.remove(this.sky, this.sun, this.sun.target, this.hemisphere, this.stars, this.moon);
+    if (this.fill) scene.remove(this.fill, this.fill.target);
     if (scene.fog === this.fog) scene.fog = null;
     if (this.environmentTarget && scene.environment === this.environmentTarget.texture) scene.environment = null;
     scene.background = this.previousBackground;

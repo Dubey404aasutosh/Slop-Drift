@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { clamp, smoothstep } from '../core/math.js';
-import { createNoiseTexture, createTerrainMaterial, createTerrainUniforms } from './terrainMaterial.js';
+import { createNoiseTexture, createPaperFibreTexture, createTerrainMaterial, createTerrainUniforms } from './terrainMaterial.js';
 
 const CHUNK_CELLS = 64; // grid cells per chunk side (128 m at 2 m cells)
 const LOD_STEPS = [1, 2, 4, 8]; // grid cells between vertices at each level
@@ -81,6 +81,11 @@ export class TerrainView {
         this.uniforms.uCavePortalB={value:new THREE.Vector4(en.x,en.y,en.z,c.shellHalf*.92)};
         this.uniforms.uCaveDirB={value:new THREE.Vector4(-en.tx,-(en.grade||0),-en.tz,c.shellHeight*.94)};
       }
+    }
+    if (world.config.map === 'paper') {
+      // Paper Vale: the ground is one printed paper sheet (PAPER_GROUND in terrainMaterial.js).
+      this.paperFibre = createPaperFibreTexture(world.config.seed);
+      this.uniforms.uPaperFibre = { value: this.paperFibre };
     }
     if (pause) await pause();
     this.levels = LOD_STEPS.map((lod, index) => this.createLevel(lod, index));
@@ -554,6 +559,7 @@ export class TerrainView {
     this.noiseTexture.dispose();
     this.cutRock?.dispose();
     this.yardGravel?.dispose();
+    this.paperFibre?.dispose();
     this.group.parent?.remove(this.group);
   }
 }
