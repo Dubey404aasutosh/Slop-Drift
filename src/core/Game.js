@@ -29,7 +29,7 @@ import { RoadView } from '../render/RoadView.js';
 import { Scenery } from '../render/Scenery.js';
 import { ClipZones } from '../render/ClipZones.js';
 import { SpeedTraps } from '../render/SpeedTraps.js';
-import { Atmosphere } from '../render/Atmosphere.js';
+import { Atmosphere, paperSunDirection } from '../render/Atmosphere.js';
 import { CarVisual } from '../render/CarVisual.js';
 import { CameraRig, cameraModesFor } from '../render/CameraRig.js';
 import { Effects } from '../render/Effects.js';
@@ -67,6 +67,9 @@ function gearRank(gear) {
 }
 
 const HOLLOW_TOD_KEY = 'slop-drift-hollow-tod';
+// PaperRazzi's in-map look switch (Game.cyclePaperTimeOfDay): Atmosphere's look → the next one, and its toast.
+const PAPER_LOOK_NEXT = Object.freeze({ day: 'sunset', sunset: 'night', night: 'day' });
+const PAPER_LOOK_LABEL = Object.freeze({ day: 'Day', sunset: 'Dusk', night: 'Night' });
 // Paper Vale's bloom per look (Game.tuneBloomForMap); LiveBloom's shared looks are 0.16/0.35/0.97 and 0.4/0.45/0.8.
 const PAPER_BLOOM = Object.freeze({
   day: Object.freeze({ strength: 0.12, radius: 0.35, threshold: 0.98 }),
@@ -384,7 +387,7 @@ export class Game {
         if (this.scenery.towerReady) await this.scenery.towerReady;
         if (this.map.id === 'hollow') await this.scenery.loadCoupe(this.world);
       }],
-      ['Lighting the sky', () => { this.atmosphere = new Atmosphere({ scene: this.scene, renderer: this.renderer, world: this.world, quality: activeQuality,cityPanorama:this.scenery.panorama, ...(this.map.id === 'paper' ? { timeOfDay: this.settings.timeOfDay } : {}) }); }],
+      ['Lighting the sky', () => { this.atmosphere = new Atmosphere({ scene: this.scene, renderer: this.renderer, world: this.world, quality: activeQuality,cityPanorama:this.scenery.panorama, ...(this.map.id === 'paper' ? { timeOfDay: this.settings.timeOfDay } : {}) }); if (this.map.id === 'paper') this.prewarmPaperLooks(); }],
       // Only the equipped car's model (they are megabytes each); other cars load on demand when selected or seen online.
       ['Warming the engine', async () => {
         const startCarId = this.career.activeCarId?.() || this.career.profile.cosmetics.car;
@@ -723,6 +726,7 @@ export class Game {
       this.homeSpin.dragging = Boolean(dragging);
       this.homeSpin.yaw += dx * 0.012;
     };
+    hud.onCycleTimeOfDay = () => this.cyclePaperTimeOfDay();
     hud.onGaragePreviewTime = (timeOfDay) => {
       this.applyTimeOfDay(timeOfDay);
       this.audio.ui();
@@ -913,6 +917,35 @@ export class Game {
     bloom.threshold = look.threshold;
   }
 
+  /**
+   * PaperRazzi's in-map look switch (HUD sun/moon button, pause menu, L key): Day → Dusk → Night → Day. It writes the
+   * normal Time of day setting, so Settings and the garage follow, and the paper sky and lights crossfade (0.6 s).
+   * A look picked mid-run is the player's own: it stays after the run.
+   */
+  /**
+   * PaperRazzi: bake the terrain's hill shade for all three looks behind the loading screen (each bake is 20-30 ms and
+   * TerrainView caches them), so the first L press or sun-button tap mid-race never hitches. The shade the terrain
+   * shows is put back afterwards.
+   */
+  prewarmPaperLooks() {
+    const terrain = this.terrain;
+    if (!terrain?.bakePaperSunShade) return;
+    const direction = new THREE.Vector3();
+    for (const look of ['day', 'sunset', 'night']) terrain.bakePaperSunShade(paperSunDirection(look, direction));
+    if (terrain.sunDirection.lengthSq() > 0) terrain.bakePaperSunShade(terrain.sunDirection);
+    else terrain.sunShadeData.fill(255);
+    terrain.sunShadeTexture.needsUpdate = true;
+  }
+
+  cyclePaperTimeOfDay() {
+    if (this.map?.id !== 'paper' || !this.atmosphere) return;
+    const next = PAPER_LOOK_NEXT[this.atmosphere.timeOfDay] || 'day';
+    this.ownTimeRestore = null;
+    this.applySettings({ ...this.settings, timeOfDay: next });
+    this.hud.toast(PAPER_LOOK_LABEL[next], 'info', { race: 'show' });
+    this.audio?.ui?.();
+  }
+
   /** Switch time of day and remember it (the daily challenge can ask for night). */
   applyTimeOfDay(name) {
     if (!this.world.apex && this.settings.timeOfDay !== name) this.applySettings({ ...this.settings, timeOfDay: name });
@@ -922,8 +955,11 @@ export class Game {
    * A run's own hour (the track's, or the daily challenge's); null puts the player's own setting back.
    * The player's choice is remembered in ownTimeRestore and comes back in the menu (enterMenu).
    */
-  applyRunTimeOfDay(name) {
-    if (this.world.apex || ['tokyo', 'fujimi', 'hollow', 'sakura', 'paper'].includes(this.map.id)) return;
+  applyRunTimeOfDay(name, { explicit = false } = {}) {
+    if (this.world.apex || ['tokyo', 'fujimi', 'hollow', 'sakura'].includes(this.map.id)) return;
+    // PaperRazzi keeps the player's own look: stage hours never change it, only an explicit run hour (the daily
+    // challenge's dusk or night) does, for that run.
+    if (this.map.id === 'paper' && !explicit) name = null;
     const own = this.ownTimeRestore ?? this.settings.timeOfDay;
     const want = name || own;
     this.ownTimeRestore = want === own ? null : own;
@@ -1015,7 +1051,7 @@ export class Game {
     this.audio.unlock();
     this.mode = mode;
     // Party races keep the shared sky; everything else runs at the track's (or the daily challenge's) hour.
-    if (!meeting && !options.party) this.applyRunTimeOfDay(options.timeOfDay || trackTimeOfDay(mode.id));
+    if (!meeting && !options.party) this.applyRunTimeOfDay(options.timeOfDay || trackTimeOfDay(mode.id), { explicit: Boolean(options.timeOfDay) });
     const soloTimed = !meeting && !options.party && !mode.practice;
     const raceTimeLimit = soloTimed ? raceTimeLimitFor(trackKey(this.map.id, mode.id), this.carRank()) : null;
     this.session = new RaceSession({

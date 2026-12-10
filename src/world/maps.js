@@ -108,7 +108,7 @@ export const MAPS = Object.freeze({
       altitude: Object.freeze({ scale: 1, offset: 860 }) }),
   }),
   paper: Object.freeze({
-    id: 'paper', label: 'Paper Vale',
+    id: 'paper', label: 'PaperRazzi',
     tagline: 'A pop-up storybook countryside folded from printed card',
     highlights: Object.freeze(['Village green', 'Windmill hairpin', 'Sheep pasture']),
     routes: Object.freeze(['loop']),
@@ -160,7 +160,8 @@ export const MAPS = Object.freeze({
   }),
 });
 
-export const DEFAULT_MAP = 'mussoorie';
+// New players start on PaperRazzi (a saved map choice always wins: config.normalizeSettings).
+export const DEFAULT_MAP = 'paper';
 
 export function getMap(id) {
   return MAPS[id] || MAPS[DEFAULT_MAP];

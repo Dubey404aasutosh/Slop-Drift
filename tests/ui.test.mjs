@@ -6,6 +6,7 @@ import path from 'node:path';
 import { Hud, formatTime, formatDelta, formatInt, recordKind, formatTarget, medalFor, validateName, normalizePartyCode, isPartyCode, paintColor, untilUtcMidnight } from '../src/ui/Hud.js';
 import { applyDeadzone, isFormField, KEY_BINDINGS, PAD_BUTTONS } from '../src/input/Input.js';
 import { normalizeTrack } from '../src/ui/Minimap.js';
+import { DEFAULT_MAP, MAPS } from '../src/world/maps.js';
 import * as THREE from 'three';
 import { MODES, MULTIPLAYER_COMING_SOON, NEON_OPTIONS, DEFAULT_SETTINGS, PAINT_OPTIONS, SKIN_OPTIONS, SURFACE, getSkin, normalizeSettings, detectInitialQuality, getQualityPreset, nextAutoQuality, QUALITY_PRESETS } from '../src/config.js';
 import { buildGhostSplitTable, ghostTimeAtProgress } from '../src/game/MetaLayer.js';
@@ -486,6 +487,20 @@ test('quiet driving: career pop-ups wait for the run to end, and the finish tick
   hud.shown = [];
   hud.notify(ach('In the garage'));
   assert.equal(hud.shown.length, 1, 'outside a run pop-ups show straight away');
+});
+
+test('PaperRazzi is the default map; a saved map choice is kept', () => {
+  assert.equal(DEFAULT_MAP, 'paper');
+  assert.equal(MAPS.paper.label, 'PaperRazzi');
+  assert.equal(DEFAULT_SETTINGS.map, 'paper');
+  assert.equal(normalizeSettings({}).map, 'paper');
+  assert.equal(normalizeSettings({ map: 'nowhere' }).map, 'paper');
+  assert.equal(normalizeSettings({ map: 'mussoorie' }).map, 'mussoorie');
+  assert.equal(normalizeSettings({ map: 'alpine' }).map, 'alpine');
+});
+
+test('the PaperRazzi Day/Dusk/Night key (L) is free of every driving binding', () => {
+  for (const [action, keys] of Object.entries(KEY_BINDINGS)) assert.ok(!keys.includes('KeyL'), `${action} uses KeyL`);
 });
 
 console.log(`\n${passed} passed`);
