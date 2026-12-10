@@ -474,6 +474,21 @@ export class TerrainView {
    * low sun. Here every 6 m sample marches the full 3 m grid with bilinear heights, then one box blur.
    */
   bakePaperSunShade(direction) {
+    // Paper Vale has only a few looks (day, dusk, night): bake each sun once and reuse it, so a look switch never hitches.
+    const key = `${direction.x.toFixed(4)},${direction.y.toFixed(4)},${direction.z.toFixed(4)}`;
+    this.paperShadeCache ??= new Map();
+    const cached = this.paperShadeCache.get(key);
+    if (cached) {
+      this.sunShadeData.set(cached);
+      this.sunShadeTexture.needsUpdate = true;
+      return;
+    }
+    this.bakePaperSunShadeNow(direction);
+    if (this.paperShadeCache.size >= 6) this.paperShadeCache.delete(this.paperShadeCache.keys().next().value);
+    this.paperShadeCache.set(key, this.sunShadeData.slice());
+  }
+
+  bakePaperSunShadeNow(direction) {
     const started = performance.now();
     const size = this.shadeSize;
     const data = this.sunShadeData;
@@ -725,6 +740,7 @@ export class TerrainView {
   }
 
   dispose() {
+    this.paperShadeCache = null;
     for (const level of this.levels) {
       level.geometry.dispose();
       level.material.dispose();
