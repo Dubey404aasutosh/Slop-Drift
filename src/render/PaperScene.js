@@ -1,0 +1,1035 @@
+// Paper Vale scenery: a pop-up storybook countryside round the lap (docs/paper-vale.md). Every piece kind is printed
+// ONCE with the vendored papercraft kit (src/vendor/papercraft, recipes in paperPrints.js), flattened into a few rigid
+// parts (a crossed tree: its front plane + its slotted halves; a cottage: front, gables, roof slopes, back, chimney),
+// its prints packed into one atlas per kind, and drawn as one InstancedMesh per part (one draw call each).
+//
+// Pop-up: every standing piece starts folded flat on the page (rotated back about its base fold line, away from the
+// road) and springs up on a FlapSpring (8-15 % overshoot, a quiver, still by ~1 s; 0.05-0.1 s stagger inside a group)
+// the first time the car or the camera comes within POPUP_RADIUS. Only instances that are moving get matrix writes,
+// so the steady state costs nothing. Linked folds (crossed halves, box walls, roofs) follow the same p through pose
+// tables sampled from the kit's own follow(p). Backdrop hills and clouds are always up; windmill sails turn; clouds
+// drift. resetPopups() folds everything again (all but the start area).
+import * as THREE from 'three';
+import { paperTextures, paperMaterial, PAPER_LIGHT, FlapSpring } from '../vendor/papercraft/paperkit-3d.js';
+import { printCard } from '../vendor/papercraft/paperkit-2d.js';
+import { createRandom, Noise2D } from '../world/noise.js';
+import * as PR from './paperPrints.js';
+
+const POPUP_RADIUS = 230;
+const LOOKAHEAD_SECONDS = 2.5; // also unfold around where the car will be, so the road ahead is standing when it is seen
+const TRIGGER_CELL = 64;
+const POSE_SAMPLES = 48;
+const ROAD_STEP = 4;
+const ROAD_CELL = 20;
+const OCC_CELL = 10;
+const ROAD_GAP = 1.2 + 2.5; // shoulder + 2.5 m: nothing stands closer to the asphalt edge
+const ATLAS_PAD = 4;
+const DAY_GLOW = 0.35;
+const NIGHT_GLOW = 1.4;
+
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+/** Every piece kind: its recipe, size (m), plan radius for spacing, solid trunk / body radius, behaviour. */
+const SPECS = {
+  treeSage: { make: (p) => PR.folkTree(p, { colour: 'sage', w: 7, h: 9.5, seed: 11 }), w: 7, h: 9.5, r: 2.9, solid: 0.55, cross: true },
+  treeMoss: { make: (p) => PR.folkTree(p, { colour: 'moss', w: 7.6, h: 10.5, lobes: 8, seed: 13 }), w: 7.6, h: 10.5, r: 3.1, solid: 0.6, cross: true },
+  treeOchre: { make: (p) => PR.folkTree(p, { colour: 'ochre', w: 6.4, h: 8.6, lobes: 6, seed: 17 }), w: 6.4, h: 8.6, r: 2.7, solid: 0.5, cross: true },
+  treePoplar: { make: (p) => PR.folkTree(p, { colour: 'poplar', w: 4.6, h: 11, canopy: 0.78, lobes: 9, seed: 19 }), w: 4.6, h: 11, r: 2.1, solid: 0.45, cross: true },
+  orchardTree: { make: (p) => PR.folkTree(p, { colour: 'orchard', w: 5.6, h: 6.4, canopy: 0.66, lobes: 7, seed: 23, fruit: { color: PR.PAL.brick, count: 10, size: 0.05 } }), w: 5.6, h: 6.4, r: 2.4, solid: 0.4, cross: true },
+  orchardPear: { make: (p) => PR.folkTree(p, { colour: 'pear', w: 5.0, h: 7.0, canopy: 0.7, lobes: 6, seed: 29, fruit: { color: PR.PAL.ochre, count: 9, size: 0.055, fleck: PR.PAL.cream } }), w: 5.0, h: 7.0, r: 2.2, solid: 0.4, cross: true },
+  pineOlive: { make: (p) => PR.tieredPine(p, { leaf: PR.PAL.olive, w: 5.6, h: 11.5, tiers: 4, seed: 21 }), w: 5.6, h: 11.5, r: 2.3, solid: 0.5, cross: true },
+  pineMoss: { make: (p) => PR.tieredPine(p, { leaf: PR.PAL.moss, w: 4.8, h: 9.2, tiers: 3, seed: 27 }), w: 4.8, h: 9.2, r: 2.0, solid: 0.45, cross: true },
+  bushSage: { make: (p) => PR.hedgeBush(p, { leaf: PR.PAL.sage, accents: [PR.PAL.rust, PR.PAL.cream], bands: 1, flowers: true, w: 4.6, h: 2.3, seed: 31 }), w: 4.6, h: 2.3, r: 2.0 },
+  bushMoss: { make: (p) => PR.hedgeBush(p, { leaf: PR.PAL.moss, inner: '#e2c07a', accents: [PR.PAL.cream, PR.PAL.brick], bands: 2, flowers: false, w: 4.0, h: 2.1, seed: 33 }), w: 4.0, h: 2.1, r: 1.8 },
+  bushRust: { make: (p) => PR.hedgeBush(p, { leaf: PR.PAL.rust, inner: '#e8b45c', accents: [PR.PAL.olive, PR.PAL.cream], bands: 1, flowers: false, w: 3.6, h: 1.9, seed: 37 }), w: 3.6, h: 1.9, r: 1.6 },
+  rockA: { make: (p) => PR.facetRock(p, { w: 3.4, h: 2.3, seed: 41 }), w: 3.4, h: 2.3, r: 1.5, solid: 1.25 },
+  rockB: { make: (p) => PR.facetRock(p, { w: 2.4, h: 1.7, seed: 47, moss: false }), w: 2.4, h: 1.7, r: 1.1, solid: 0.9 },
+  haystack: { make: (p) => PR.haystack(p, {}), w: 3.6, h: 3.1, r: 1.7, solid: 1.4, cross: true },
+  sheep: { make: (p) => PR.sheep(p, {}), w: 1.9, h: 1.55, r: 0.9 },
+  mushrooms: { make: (p) => PR.mushrooms(p, {}), w: 2.3, h: 1.6, r: 0.9 },
+  flowers: { make: (p) => PR.flowerClump(p, {}), w: 2.2, h: 1.3, r: 1.0 },
+  tuft: { make: (p) => PR.grassTuft(p, {}), w: 1.6, h: 1.1, r: 0.7 },
+  reeds: { make: (p) => PR.reeds(p, {}), w: 2.6, h: 2.7, r: 1.1 },
+  fence: { make: (p) => PR.picketFence(p, {}), w: 6, h: 1.35, r: 0.6, noOcc: true },
+  cottageBrick: { make: (p) => PR.cottage(p, { variant: 'brick', seed: 101 }), w: 8, h: 7.5, r: 5.1, depth: 6.5, foldLen: 16, glow: true },
+  cottageSlate: { make: (p) => PR.cottage(p, { variant: 'slate', seed: 111 }), w: 8, h: 7.5, r: 5.1, depth: 6.5, foldLen: 16, glow: true },
+  windmill: { make: (p) => PR.windmill(p, {}), w: 5.6, h: 16, r: 6.5, depth: 5.6, foldLen: 24, glow: true, spin: true },
+  hill0: { make: (p) => PR.hillSail(p, { step: 0, w: 620, h: 120, seed: 151 }), w: 620, h: 120, r: 0, always: true, noCast: true },
+  hill1: { make: (p) => PR.hillSail(p, { step: 1, w: 660, h: 165, seed: 153 }), w: 660, h: 165, r: 0, always: true, noCast: true },
+  hill2: { make: (p) => PR.hillSail(p, { step: 2, w: 700, h: 215, seed: 157 }), w: 700, h: 215, r: 0, always: true, noCast: true },
+  hill3: { make: (p) => PR.hillSail(p, { step: 3, w: 760, h: 275, seed: 159 }), w: 760, h: 275, r: 0, always: true, noCast: true },
+  cloud: { make: (p) => PR.cloud(p, {}), w: 130, h: 42, r: 0, always: true, noCast: true },
+};
+
+const LEADS = ['treeSage', 'treeMoss', 'treeOchre', 'treePoplar', 'pineOlive', 'pineMoss', 'treeSage', 'treeMoss'];
+const FILLERS = ['bushSage', 'bushMoss', 'bushRust', 'rockA', 'rockB', 'flowers', 'tuft', 'mushrooms', 'flowers', 'tuft', 'bushSage'];
+const TALL = new Set(['treeSage', 'treeMoss', 'treeOchre', 'treePoplar', 'orchardTree', 'orchardPear', 'pineOlive', 'pineMoss']);
+// Member angles round a group's lead, from the side facing the road (0) outwards.
+const RING = [0.1, -1.05, 1.15, -0.45, 0.6, -1.75, 1.85, 2.6, -2.5];
+
+const scratchA = new THREE.Matrix4();
+const scratchD = new THREE.Matrix4();
+const scratchM = new THREE.Matrix4();
+const scratchS = new THREE.Matrix4();
+const scratchV = new THREE.Vector3();
+const scratchN = new THREE.Matrix3();
+
+/** Shelf-pack canvases into one atlas (rows of the tallest first). Returns { W, H, cells: Map(canvas -> rect) }. */
+function packAtlas(canvases) {
+  const list = [...canvases].sort((a, b) => b.height - a.height);
+  const W = Math.min(4096, Math.max(256, 2 ** Math.ceil(Math.log2(Math.max(...list.map((c) => c.width + ATLAS_PAD * 2), 256)))));
+  const area = list.reduce((s, c) => s + (c.width + ATLAS_PAD * 2) * (c.height + ATLAS_PAD * 2), 0);
+  const width = Math.max(W, Math.min(2048, 2 ** Math.ceil(Math.log2(Math.sqrt(area) * 1.15))));
+  const cells = new Map();
+  let x = 0, y = 0, row = 0;
+  for (const c of list) {
+    const w = c.width + ATLAS_PAD * 2, h = c.height + ATLAS_PAD * 2;
+    if (x + w > width) { x = 0; y += row; row = 0; }
+    cells.set(c, { x: x + ATLAS_PAD, y: y + ATLAS_PAD, w: c.width, h: c.height });
+    x += w; row = Math.max(row, h);
+  }
+  return { W: width, H: Math.max(4, y + row), cells };
+}
+
+/**
+ * Flatten one built piece (a kit group) into rigid parts: meshes whose motion over the fold is the same (same delta
+ * rotation, translation within a few card thicknesses) share a part. Each part: one geometry (position, normal, uv in
+ * metres for the paper's normal map, uv1 into the kind's atlas, a colour per vertex for the print tint and the card
+ * sides) and a pose table D(p) relative to the upright piece.
+ */
+function flattenPiece(root, paper) {
+  const meshes = [];
+  root.traverse((o) => { if (o.isMesh) meshes.push(o); });
+  const follow = root.userData.follow;
+  const sails = root.userData.sails?.group || null;
+  const isSail = (m) => { for (let o = m; o; o = o.parent) if (o === sails) return true; return false; };
+  const at = (p) => { if (follow) follow(p); root.updateMatrixWorld(true); return meshes.map((m) => m.matrixWorld.clone()); };
+  const M1 = at(1);
+  const inv1 = M1.map((m) => m.clone().invert());
+  const probes = [0, 0.2, 0.4, 0.6, 0.8].map((p) => at(p).map((m, i) => m.clone().multiply(inv1[i])));
+  const same = (a, b) => {
+    const ea = a.elements, eb = b.elements;
+    for (const k of [0, 1, 2, 4, 5, 6, 8, 9, 10]) if (Math.abs(ea[k] - eb[k]) > 2e-3) return false;
+    for (const k of [12, 13, 14]) if (Math.abs(ea[k] - eb[k]) > 0.35) return false;
+    return true;
+  };
+  const clusters = [];
+  meshes.forEach((m, i) => {
+    const tag = isSail(m) ? 'sails' : 'body';
+    for (const c of clusters) if (c.tag === tag && probes.every((pr) => same(pr[i], pr[c.rep]))) { c.members.push(i); return; }
+    clusters.push({ rep: i, members: [i], tag });
+  });
+  const poses = clusters.map(() => new Float32Array(POSE_SAMPLES * 16));
+  const statics = clusters.map(() => true);
+  for (let k = 0; k < POSE_SAMPLES; k++) {
+    const Ms = at(k / (POSE_SAMPLES - 1));
+    clusters.forEach((c, j) => {
+      scratchM.multiplyMatrices(Ms[c.rep], inv1[c.rep]);
+      scratchM.toArray(poses[j], k * 16);
+      if (statics[j] && !scratchM.equals(new THREE.Matrix4())) {
+        const e = scratchM.elements;
+        for (let q = 0; q < 16; q++) if (Math.abs(e[q] - (q % 5 === 0 ? 1 : 0)) > 1e-5) { statics[j] = false; break; }
+      }
+    });
+  }
+  at(1);
+
+  // the kind's atlas: every distinct print canvas (fronts, mirrored backs, kraft backs) + one plain cell for sides
+  const plain = document.createElement('canvas');
+  plain.width = plain.height = 8;
+  const pg = plain.getContext('2d');
+  pg.fillStyle = '#ffffff'; pg.fillRect(0, 0, 8, 8);
+  const canvases = new Set([plain]);
+  const glowOf = new Map();
+  const isSide = (mat) => !mat.map || mat.map === paper.map;
+  for (const m of meshes) for (const mat of [].concat(m.material)) {
+    if (isSide(mat)) continue;
+    canvases.add(mat.map.image);
+    if (mat.emissiveMap) glowOf.set(mat.map.image, mat.emissiveMap.image);
+  }
+  const atlas = packAtlas(canvases);
+  const canvas = document.createElement('canvas');
+  canvas.width = atlas.W; canvas.height = atlas.H;
+  const g = canvas.getContext('2d');
+  for (const [c, r] of atlas.cells) {
+    g.drawImage(c, r.x - ATLAS_PAD, r.y - ATLAS_PAD, r.w + ATLAS_PAD * 2, r.h + ATLAS_PAD * 2); // bleed for mipmaps
+    g.drawImage(c, r.x, r.y);
+  }
+  let glowCanvas = null;
+  if (glowOf.size) {
+    glowCanvas = document.createElement('canvas');
+    glowCanvas.width = atlas.W; glowCanvas.height = atlas.H;
+    const gg = glowCanvas.getContext('2d');
+    gg.fillStyle = '#000'; gg.fillRect(0, 0, atlas.W, atlas.H);
+    for (const [c, gc] of glowOf) { const r = atlas.cells.get(c); gg.drawImage(gc, r.x, r.y, r.w, r.h); }
+  }
+  const plainCell = atlas.cells.get(plain);
+  const plainU = (plainCell.x + plainCell.w / 2) / atlas.W, plainV = 1 - (plainCell.y + plainCell.h / 2) / atlas.H;
+
+  const parts = clusters.map((c, j) => {
+    let total = 0;
+    const sources = c.members.map((i) => {
+      let geo = meshes[i].geometry;
+      if (geo.index) geo = geo.toNonIndexed();
+      total += geo.attributes.position.count;
+      return { geo, mesh: meshes[i], M: M1[i] };
+    });
+    const pos = new Float32Array(total * 3), nor = new Float32Array(total * 3), uv = new Float32Array(total * 2), uv1 = new Float32Array(total * 2), col = new Float32Array(total * 3);
+    let o = 0;
+    for (const { geo, mesh, M } of sources) {
+      const mats = [].concat(mesh.material);
+      scratchN.getNormalMatrix(M);
+      const P = geo.attributes.position, N = geo.attributes.normal, U = geo.attributes.uv;
+      const groups = geo.groups.length ? geo.groups : [{ start: 0, count: P.count, materialIndex: 0 }];
+      for (const grp of groups) {
+        const mat = mats[grp.materialIndex] || mats[0];
+        const side = isSide(mat);
+        const cell = side ? null : atlas.cells.get(mat.map.image);
+        const rep = side ? null : mat.map.repeat, off = side ? null : mat.map.offset;
+        const col3 = mat.color;
+        for (let v = grp.start; v < grp.start + grp.count; v++, o++) {
+          scratchV.fromBufferAttribute(P, v).applyMatrix4(M);
+          pos[o * 3] = scratchV.x; pos[o * 3 + 1] = scratchV.y; pos[o * 3 + 2] = scratchV.z;
+          scratchV.fromBufferAttribute(N, v).applyMatrix3(scratchN).normalize();
+          nor[o * 3] = scratchV.x; nor[o * 3 + 1] = scratchV.y; nor[o * 3 + 2] = scratchV.z;
+          const u0 = U ? U.getX(v) : 0, v0 = U ? U.getY(v) : 0;
+          uv[o * 2] = u0; uv[o * 2 + 1] = v0;
+          if (side) { uv1[o * 2] = plainU; uv1[o * 2 + 1] = plainV; }
+          else {
+            const uu = clamp(u0 * rep.x + off.x, 0, 1), vv = clamp(v0 * rep.y + off.y, 0, 1);
+            uv1[o * 2] = (cell.x + uu * cell.w) / atlas.W;
+            uv1[o * 2 + 1] = 1 - (cell.y + (1 - vv) * cell.h) / atlas.H;
+          }
+          col[o * 3] = col3.r; col[o * 3 + 1] = col3.g; col[o * 3 + 2] = col3.b;
+        }
+      }
+      if (geo !== mesh.geometry) geo.dispose();
+    }
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geometry.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+    geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    geometry.setAttribute('uv1', new THREE.BufferAttribute(uv1, 2));
+    geometry.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    geometry.computeBoundingSphere();
+    return { geometry, poses: poses[j], static: statics[j], sails: c.tag === 'sails' };
+  });
+
+  // the template is spent: its geometries, materials and per-card textures (never uploaded) go
+  for (const m of meshes) {
+    m.geometry.dispose();
+    for (const mat of [].concat(m.material)) {
+      if (mat.map && mat.map !== paper.map) mat.map.dispose();
+      if (mat.emissiveMap) mat.emissiveMap.dispose();
+      mat.dispose();
+    }
+  }
+  const center = root.userData.sails?.center?.clone() || null;
+  return { parts, canvas, glowCanvas, spinCenter: center };
+}
+
+export class PaperScene {
+  constructor({ world, quality, renderer } = {}) {
+    this.world = world;
+    this.renderer = renderer;
+    this.group = new THREE.Group();
+    this.group.name = 'Paper Vale';
+    this.density = clamp(quality?.trees ?? 1, 0.2, 1.6);
+    this.shadows = !quality || (quality.shadowMapSize ?? 0) > 0;
+    this.anisotropy = Math.max(1, Math.min(8, quality?.anisotropy ?? 4));
+    this.road = world.roads[0];
+    this.vale = world.paper;
+    this.random = createRandom((this.vale?.seed ?? 41) + 3);
+    this.noise = new Noise2D((this.vale?.seed ?? 41) + 9);
+    this.kinds = new Map();
+    this.kindList = [];
+    this.obstacles = [];
+    this.clusters = [];
+    this.active = [];
+    this.clearings = [];
+    this.disposables = [];
+    this.time = 0;
+    this.night = false;
+    this.built = false;
+    this.stats = {};
+    this.startFrame = this.road.frameAt(0, {});
+    this.ready = this.build().catch((error) => console.error('Paper Vale: scenery build failed', error));
+  }
+
+  track(resource) {
+    this.disposables.push(resource);
+    return resource;
+  }
+
+  // ------------------------------------------------------------------------------------------------ build
+
+  async build() {
+    const t0 = performance.now();
+    const yieldFrame = () => new Promise((resolve) => setTimeout(resolve));
+    PAPER_LIGHT.leak.value.set(PR.PAL.leak);
+    PAPER_LIGHT.transTint.value.set('#ffc890');
+    const renderer = this.renderer || { capabilities: { getMaxAnisotropy: () => 4 } };
+    this.paper = paperTextures(renderer, { color: '#f4ecd8', seed: 7, unitsPerTile: 2.4, normalStrength: 2.2 });
+    this.track(this.paper.map);
+    this.track(this.paper.normalMap);
+
+    this.indexRoad();
+    for (const id of Object.keys(SPECS)) this.kinds.set(id, { id, spec: SPECS[id], placements: [] });
+    this.layout();
+    const tLayout = performance.now();
+    await yieldFrame();
+
+    for (const kind of this.kinds.values()) {
+      if (!kind.placements.length) continue;
+      this.realise(kind);
+      await yieldFrame();
+    }
+    this.buildPond();
+    this.resetPopups();
+    this.world.setObstacles?.(this.obstacles);
+    this.built = true;
+    let instances = 0, calls = 0;
+    for (const k of this.kindList) { instances += k.count; calls += k.parts.length; }
+    this.stats = { buildMs: Math.round(performance.now() - t0), layoutMs: Math.round(tLayout - t0), instances, drawCalls: calls + (this.pond ? 2 : 0), kinds: this.kindList.length, clusters: this.clusters.length };
+    if (typeof window !== 'undefined') window.__paperScene = this;
+    console.info('Paper Vale scenery', this.stats);
+  }
+
+  /** Print one kind, flatten it, and make its instanced parts. */
+  realise(kind) {
+    const spec = kind.spec;
+    const root = spec.make(this.paper);
+    const flat = flattenPiece(root, this.paper);
+    const map = this.track(new THREE.CanvasTexture(flat.canvas));
+    map.colorSpace = THREE.SRGBColorSpace;
+    map.channel = 1;
+    map.anisotropy = this.anisotropy;
+    const material = this.track(paperMaterial({ map, normalMap: this.paper.normalMap, normalScale: 0.6, vertexColors: true }));
+    if (flat.glowCanvas) {
+      const glow = this.track(new THREE.CanvasTexture(flat.glowCanvas));
+      glow.colorSpace = THREE.SRGBColorSpace;
+      glow.channel = 1;
+      material.emissiveMap = glow;
+      material.emissive.set('#ffc45a');
+      material.emissiveIntensity = this.night ? NIGHT_GLOW : DAY_GLOW;
+      kind.glow = material;
+    }
+    if (spec.always) {
+      // the backdrop is lit by the haze as much as by the sun: its own print glows a little, so a hill or a cloud with
+      // the sun behind it stays a paper card instead of a brown silhouette
+      material.emissiveMap = map;
+      material.emissive.set('#ffffff');
+      material.emissiveIntensity = kind.id === 'cloud' ? 0.62 : 0.3;
+      material.color.setScalar(kind.id === 'cloud' ? 0.6 : 0.78);
+    }
+    // instances in chainage order, so a moving group touches a short run of the instance buffer
+    const list = kind.placements.sort((a, b) => a.s - b.s);
+    const n = list.length;
+    kind.count = n;
+    kind.x = new Float32Array(n); kind.y = new Float32Array(n); kind.z = new Float32Array(n);
+    kind.yaw = new Float32Array(n); kind.scale = new Float32Array(n); kind.lean = new Float32Array(n);
+    kind.flat = new Float32Array(n); kind.lift = new Float32Array(n); kind.p = new Float32Array(n);
+    kind.size = clamp(spec.h / 14, 0.15, 0.7);
+    list.forEach((pl, i) => {
+      kind.x[i] = pl.x; kind.y[i] = pl.y; kind.z[i] = pl.z; kind.yaw[i] = pl.yaw; kind.scale[i] = pl.scale;
+      kind.lean[i] = pl.lean; kind.flat[i] = pl.flat; kind.lift[i] = pl.lift; kind.p[i] = 1;
+      pl.index = i;
+    });
+    kind.parts = flat.parts.map((part) => {
+      this.track(part.geometry);
+      const mesh = new THREE.InstancedMesh(part.geometry, material, n);
+      mesh.name = `paper:${kind.id}`;
+      mesh.frustumCulled = false;
+      mesh.castShadow = this.shadows && !spec.noCast;
+      mesh.receiveShadow = this.shadows && !spec.always;
+      mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      this.group.add(mesh);
+      return { mesh, poses: part.poses, static: part.static, sails: part.sails };
+    });
+    kind.spinCenter = flat.spinCenter;
+    kind.spin = 0;
+    kind.dirtyMin = Infinity; kind.dirtyMax = -1;
+    this.kindList.push(kind);
+  }
+
+  // ------------------------------------------------------------------------------------------------ road index
+
+  indexRoad() {
+    const road = this.road, L = road.length;
+    const n = Math.ceil(L / ROAD_STEP);
+    this.roadN = n;
+    this.rsx = new Float32Array(n); this.rsz = new Float32Array(n); this.rsw = new Float32Array(n);
+    this.roadHash = new Map();
+    const f = {};
+    for (let i = 0; i < n; i++) {
+      road.frameAt(i * ROAD_STEP, f);
+      this.rsx[i] = f.x; this.rsz[i] = f.z; this.rsw[i] = f.halfWidth;
+      const key = this.roadKey(Math.floor(f.x / ROAD_CELL), Math.floor(f.z / ROAD_CELL));
+      let bucket = this.roadHash.get(key);
+      if (!bucket) this.roadHash.set(key, bucket = []);
+      bucket.push(i);
+    }
+  }
+
+  roadKey(cx, cz) { return (cx + 4096) * 8192 + (cz + 4096); }
+
+  /** Distance from (x, z) to the nearest asphalt edge, looking `reach` metres round (Infinity if none in reach). */
+  asphaltGap(x, z, reach = 40) {
+    const k = Math.ceil(reach / ROAD_CELL), cx = Math.floor(x / ROAD_CELL), cz = Math.floor(z / ROAD_CELL);
+    let best = Infinity;
+    for (let dz = -k; dz <= k; dz++) for (let dx = -k; dx <= k; dx++) {
+      const bucket = this.roadHash.get(this.roadKey(cx + dx, cz + dz));
+      if (!bucket) continue;
+      for (const i of bucket) {
+        const d = Math.hypot(this.rsx[i] - x, this.rsz[i] - z) - this.rsw[i];
+        if (d < best) best = d;
+      }
+    }
+    return best;
+  }
+
+  /** Nearest road sample (brute force over the ~640 samples): { i, s, d }. */
+  nearestRoad(x, z) {
+    let best = Infinity, bi = 0;
+    for (let i = 0; i < this.roadN; i++) {
+      const d = (this.rsx[i] - x) ** 2 + (this.rsz[i] - z) ** 2;
+      if (d < best) { best = d; bi = i; }
+    }
+    return { i: bi, s: bi * ROAD_STEP, d: Math.sqrt(best) };
+  }
+
+  // ------------------------------------------------------------------------------------------------ placement
+
+  occKey(cx, cz) { return (cx + 4096) * 8192 + (cz + 4096); }
+
+  occFree(x, z, r, tall) {
+    const k = Math.ceil((r + 7) / OCC_CELL), cx = Math.floor(x / OCC_CELL), cz = Math.floor(z / OCC_CELL);
+    for (let dz = -k; dz <= k; dz++) for (let dx = -k; dx <= k; dx++) {
+      const bucket = this.occ.get(this.occKey(cx + dx, cz + dz));
+      if (!bucket) continue;
+      for (const o of bucket) {
+        const f = tall && o.tall ? 0.82 : 0.58;
+        if (Math.hypot(o.x - x, o.z - z) < (o.r + r) * f) return false;
+      }
+    }
+    return true;
+  }
+
+  occAdd(x, z, r, tall) {
+    const key = this.occKey(Math.floor(x / OCC_CELL), Math.floor(z / OCC_CELL));
+    let bucket = this.occ.get(key);
+    if (!bucket) this.occ.set(key, bucket = []);
+    bucket.push({ x, z, r, tall });
+  }
+
+  inClearing(x, z, r) {
+    for (const c of this.clearings) if (Math.hypot(c.x - x, c.z - z) < c.r + r) return true;
+    return false;
+  }
+
+  /** Yaw that turns a card's face (+Z) toward the road and a little toward the traffic coming up behind. */
+  faceYaw(x, z, frame, tilt = 0.62) {
+    let nx = frame.x - x, nz = frame.z - z;
+    const l = Math.hypot(nx, nz) || 1;
+    nx = (nx / l) * 0.78 - frame.tx * tilt; nz = (nz / l) * 0.78 - frame.tz * tilt;
+    return Math.atan2(nx, nz);
+  }
+
+  /**
+   * Place one piece if the spot is clear: off the asphalt (with ROAD_GAP), its folded length clear of every road leg,
+   * out of clearings and not cutting into another piece. Footing on the lowest ground under its base; when folded it
+   * lies along the ground's slope. Returns the placement or null.
+   */
+  tryPlace(id, x, z, { frame, yaw = null, scale = null, ignoreClearing = false, s = null, tilt = 0.62, jitter = 0.35 } = {}) {
+    const kind = this.kinds.get(id), spec = kind.spec, rand = this.random;
+    const sc = scale ?? (TALL.has(id) ? 1.02 + rand() * 0.34 : 0.9 + rand() * 0.3);
+    let a = yaw ?? this.faceYaw(x, z, frame, tilt) + (rand() - 0.5) * 2 * jitter + (spec.cross ? (rand() - 0.5) * 0.8 : 0);
+    const nx = Math.sin(a), nz = Math.cos(a);              // the face direction
+    const depth = (spec.depth || 0) * sc;
+    const cx = x - nx * depth / 2, cz = z - nz * depth / 2; // plan centre (box folds stand behind their front wall)
+    const r = spec.r * sc;
+    if (this.asphaltGap(cx, cz, r + 30) < r + ROAD_GAP) return null;
+    if (!ignoreClearing && this.inClearing(cx, cz, r)) return null;
+    if (!spec.noOcc && !this.occFree(cx, cz, r, TALL.has(id))) return null;
+    const fold = (spec.foldLen || spec.h) * sc;
+    for (const t of [0.35, 0.7, 1]) if (this.asphaltGap(x - nx * fold * t, z - nz * fold * t, 30) < 0.6) return null;
+    // footing: the lowest ground under the base line (and the crossed plane)
+    const ax = Math.cos(a), az = -Math.sin(a), half = spec.w * sc * 0.42;
+    const H = (px, pz) => this.world.grid.heightAt(px, pz);
+    let y = H(x, z);
+    y = Math.min(y, H(x + ax * half, z + az * half), H(x - ax * half, z - az * half));
+    if (spec.cross) y = Math.min(y, H(x + nx * half, z + nz * half), H(x - nx * half, z - nz * half));
+    if (depth) y = Math.min(y, H(x - nx * depth, z - nz * depth), H(x - nx * depth + ax * half, z - nz * depth + az * half), H(x - nx * depth - ax * half, z - nz * depth - az * half));
+    y -= Math.min(0.25, 0.03 * spec.h * sc) + (depth ? 0.15 : 0);
+    const backH = H(x - nx * fold * 0.5, z - nz * fold * 0.5);
+    const slope = clamp(Math.atan2(backH - y, fold * 0.5), -0.3, 0.3);
+    const pl = {
+      x, y, z, yaw: a, scale: sc, lean: (rand() - 0.5) * 0.07, flat: -Math.PI / 2 + 0.014 + slope,
+      lift: 0.04 + Math.max(0.02, spec.h * 0.012) * (1 + rand()), s: s ?? this.nearestRoad(x, z).s, kind: id,
+    };
+    kind.placements.push(pl);
+    if (!spec.noOcc) this.occAdd(cx, cz, r, TALL.has(id));
+    if (spec.solid) this.obstacles.push(x, z, spec.solid * sc);
+    return pl;
+  }
+
+  /** A group (4-8 different pieces): the tallest at the back, the rest round its front and sides. */
+  placeGroup(ids, s, lateral, side, { spread = 1, tilt } = {}) {
+    const frame = this.road.frameAt(s, {});
+    const ox = frame.rx * side, oz = frame.rz * side;
+    const cx = frame.x + frame.rx * lateral, cz = frame.z + frame.rz * lateral;
+    const specs = ids.map((id) => ({ id, spec: SPECS[id] })).sort((a, b) => b.spec.h - a.spec.h);
+    const placed = [];
+    const lead = specs[0];
+    const rl = lead.spec.r;
+    const first = this.tryPlace(lead.id, cx + ox * rl * 0.35, cz + oz * rl * 0.35, { frame, s, tilt });
+    if (first) placed.push(first);
+    specs.slice(1).forEach(({ id, spec }, k) => {
+      const ang = RING[k % RING.length] + (this.random() - 0.5) * 0.5;
+      const dist = (rl * 0.62 + spec.r * 0.9) * spread * (0.85 + this.random() * 0.35);
+      // rotate the toward-road direction (-o) by ang
+      const ca = Math.cos(ang), sa = Math.sin(ang);
+      const dx = -ox * ca - -oz * sa, dz = -ox * sa + -oz * ca;
+      let pl = this.tryPlace(id, cx + dx * dist, cz + dz * dist, { frame, s, tilt });
+      if (!pl) pl = this.tryPlace(id, cx - dx * dist * 0.9 + ox * 2, cz - dz * dist * 0.9 + oz * 2, { frame, s, tilt });
+      if (pl) placed.push(pl);
+    });
+    if (placed.length) this.addCluster(placed, cx, cz);
+    return placed;
+  }
+
+  /** A trigger group: its members rise nearest-to-the-road first, 0.05-0.1 s apart. */
+  addCluster(placed) {
+    let x = 0, z = 0;
+    for (const pl of placed) { x += pl.x / placed.length; z += pl.z / placed.length; }
+    const order = placed.map((pl) => ({ pl, d: this.asphaltGap(pl.x, pl.z, 120) })).sort((a, b) => a.d - b.d);
+    const members = order.map(({ pl }, k) => ({ pl, delay: k * (0.055 + this.random() * 0.04) }));
+    this.clusters.push({ x, z, members, up: false });
+  }
+
+  pick(list, used) {
+    for (let guard = 0; guard < 20; guard++) {
+      const id = list[Math.floor(this.random() * list.length)];
+      if (!used.has(id)) { used.add(id); return id; }
+    }
+    return list[Math.floor(this.random() * list.length)];
+  }
+
+  /** Group recipes: kinds for a group by zone and distance band. */
+  composition(zone, band) {
+    const used = new Set(), out = [];
+    const r = this.random;
+    if (zone === 'pasture') {
+      const n = 2 + Math.floor(r() * 3);
+      for (let i = 0; i < n; i++) out.push('sheep');
+      if (r() < 0.45) out.push('haystack');
+      out.push(this.pick(['tuft', 'flowers', 'rockB', 'bushSage', 'mushrooms'], used));
+      if (r() < 0.6) out.push(this.pick(['tuft', 'flowers', 'rockA', 'bushRust'], used));
+      if (band > 0 && r() < 0.5) out.push(this.pick(LEADS, used));
+      return out;
+    }
+    if (zone === 'village') {
+      for (let i = 0, n = 2 + Math.floor(r() * 3); i < n; i++) out.push(this.pick(['flowers', 'tuft', 'bushSage', 'bushMoss', 'mushrooms', 'rockB'], used));
+      return out;
+    }
+    if (band === 0) {
+      if (r() < 0.78) out.push(this.pick(LEADS, used));
+      if (r() < 0.35) out.push(this.pick(LEADS, used));
+      for (let i = 0, n = 3 + Math.floor(r() * 3); i < n; i++) out.push(this.pick(FILLERS, used));
+    } else if (band === 1) {
+      out.push(this.pick(LEADS, used));
+      if (r() < 0.6) out.push(this.pick(LEADS, used));
+      for (let i = 0, n = 2 + Math.floor(r() * 3); i < n; i++) out.push(this.pick(FILLERS, used));
+    } else {
+      for (let i = 0, n = 2 + Math.floor(r() * 2); i < n; i++) out.push(this.pick(LEADS, used));
+      for (let i = 0, n = 1 + Math.floor(r() * 2); i < n; i++) out.push(this.pick(['bushSage', 'bushMoss', 'bushRust', 'rockA'], used));
+    }
+    return out;
+  }
+
+  zoneAt(s) {
+    const v = this.vale;
+    if (s >= v.village.from - 10 && s <= v.village.to + 10) return 'village';
+    if (s >= v.pasture.from && s <= v.pasture.to) return 'pasture';
+    if (s >= v.orchard.from && s <= v.orchard.to) return 'orchard';
+    return 'meadow';
+  }
+
+  layout() {
+    this.occ = new Map();
+    const L = this.road.length;
+    const hw = 5 + 1.2;
+    this.placeWindmill();
+    this.placePondRim();
+    this.placeVillage();
+    this.placeOrchard();
+    this.placePasture();
+
+    // roadside groups on both sides, thinning out with distance
+    const bands = [
+      { band: 0, from: 3.4, to: 11, spacing: 10 },
+      { band: 1, from: 15, to: 30, spacing: 15 },
+      { band: 2, from: 33, to: 50, spacing: 21 },
+      { band: 2, from: 52, to: 70, spacing: 26 },
+    ];
+    for (const side of [-1, 1]) {
+      for (const b of bands) {
+        let s = this.random() * b.spacing;
+        while (s < L) {
+          const zone = this.zoneAt(s);
+          const lateral = side * (hw + b.from + this.random() * (b.to - b.from));
+          const skip = zone === 'orchard' && side > 0 && b.band < 2;
+          if (!skip) this.placeGroup(this.composition(zone, b.band), s, lateral, side, { spread: 1 + b.band * 0.25 });
+          s += (b.spacing / this.density) * (0.75 + this.random() * 0.5);
+        }
+      }
+    }
+    this.placeGroves();
+    this.placeBackdrop();
+  }
+
+  placeWindmill() {
+    const w = this.vale.windmill;
+    const near = this.nearestRoad(w.x, w.z);
+    const frame = this.road.frameAt(near.s, {});
+    const yaw = this.faceYaw(w.x, w.z, frame, 0.3);
+    const pl = this.tryPlace('windmill', w.x, w.z, { frame, yaw, scale: 1, ignoreClearing: true, s: near.s });
+    if (!pl) return;
+    const nx = Math.sin(yaw), nz = Math.cos(yaw);
+    const cx = w.x - nx * 2.8, cz = w.z - nz * 2.8;
+    this.obstacles.push(cx, cz, 4.2);
+    this.clearings.push({ x: cx, z: cz, r: 8 });
+    const placed = [pl];
+    const ring = ['haystack', 'bushSage', 'rockA', 'flowers', 'sheep', 'sheep', 'tuft', 'bushRust', 'sheep', 'mushrooms', 'rockB', 'flowers'];
+    ring.forEach((id, k) => {
+      const a = yaw + Math.PI * (0.35 + (k / ring.length) * 1.3) * (k % 2 ? 1 : -1) + (this.random() - 0.5) * 0.3;
+      const d = 9 + this.random() * 9 + (SPECS[id].r || 1);
+      const q = this.tryPlace(id, cx + Math.sin(a) * d, cz + Math.cos(a) * d, { frame, s: near.s, ignoreClearing: true });
+      if (q) placed.push(q);
+    });
+    this.addCluster(placed, w.x, w.z);
+  }
+
+  placePondRim() {
+    const p = this.vale.pond;
+    const near = this.nearestRoad(p.x, p.z);
+    const frame = this.road.frameAt(near.s, {});
+    this.pondSpec = { x: p.x, z: p.z, rx: 22, rz: 15, angle: Math.atan2(frame.tz, frame.tx) };
+    this.clearings.push({ x: p.x, z: p.z, r: 23 });
+    const ca = Math.cos(this.pondSpec.angle), sa = Math.sin(this.pondSpec.angle);
+    let placed = [];
+    const n = Math.round(34 * Math.min(1.2, this.density + 0.3));
+    for (let k = 0; k < n; k++) {
+      const t = (k / n) * Math.PI * 2 + this.random() * 0.1;
+      const lx = Math.cos(t) * (this.pondSpec.rx + 1.2 + this.random() * 3), lz = Math.sin(t) * (this.pondSpec.rz + 1.2 + this.random() * 3);
+      const x = p.x + lx * ca - lz * sa, z = p.z + lx * sa + lz * ca;
+      const id = k % 5 === 4 ? (k % 2 ? 'rockA' : 'rockB') : k % 7 === 3 ? 'flowers' : 'reeds';
+      const q = this.tryPlace(id, x, z, { frame, s: near.s, ignoreClearing: true });
+      if (q) placed.push(q);
+      if (placed.length >= 6) { this.addCluster(placed, x, z); placed = []; }
+    }
+    if (placed.length) this.addCluster(placed, p.x, p.z);
+    // a couple of trees leaning over the far bank
+    for (const [t, id] of [[0.35, 'treeMoss'], [0.6, 'treePoplar'], [0.95, 'treeSage']]) {
+      const ang = Math.PI * (1 + t);
+      const lx = Math.cos(ang) * (this.pondSpec.rx + 6), lz = Math.sin(ang) * (this.pondSpec.rz + 6);
+      const q = this.tryPlace(id, p.x + lx * ca - lz * sa, p.z + lx * sa + lz * ca, { frame, s: near.s, ignoreClearing: true });
+      if (q) this.addCluster([q], q.x, q.z);
+    }
+  }
+
+  placeVillage() {
+    const v = this.vale.village;
+    const count = 10;
+    const variants = ['cottageBrick', 'cottageSlate', 'cottageBrick', 'cottageBrick', 'cottageSlate', 'cottageBrick', 'cottageSlate', 'cottageSlate', 'cottageBrick', 'cottageSlate'];
+    for (let k = 0; k < count; k++) {
+      const side = k % 2 ? 1 : -1;
+      const s = v.from + 12 + (k * (v.to - v.from - 24)) / (count - 1) + (this.random() - 0.5) * 6;
+      const frame = this.road.frameAt(s, {});
+      const lat = frame.halfWidth + 1.2 + 7.2 + this.random() * 1.5;
+      const x = frame.x + frame.rx * side * lat, z = frame.z + frame.rz * side * lat;
+      const yaw = this.faceYaw(x, z, frame, 0) + (this.random() - 0.5) * 0.12;
+      const placed = [];
+      const house = this.tryPlace(variants[k], x, z, { frame, yaw, scale: 0.95 + this.random() * 0.12, s });
+      if (!house) continue;
+      const nx = Math.sin(yaw), nz = Math.cos(yaw);
+      this.obstacles.push(x - nx * 3.2 + Math.cos(yaw) * 2, z - nz * 3.2 - Math.sin(yaw) * 2, 3.3, x - nx * 3.2 - Math.cos(yaw) * 2, z - nz * 3.2 + Math.sin(yaw) * 2, 3.3);
+      // picket fence along the front garden, a gap at the gate
+      const fl = frame.halfWidth + 1.2 + 3.0;
+      for (const off of [-6.6, 6.6]) {
+        const fs = s + off, ff = this.road.frameAt(fs, {});
+        const fx = ff.x + ff.rx * side * fl, fz = ff.z + ff.rz * side * fl;
+        const q = this.tryPlace('fence', fx, fz, { frame: ff, yaw: this.faceYaw(fx, fz, ff, 0), scale: 1, s: fs });
+        if (q) placed.push(q);
+      }
+      // front garden and a tree or two beside the house
+      for (const off of [-4.2, 4.6]) {
+        const gx = frame.x + frame.rx * side * (lat - 2.2) + frame.tx * off, gz = frame.z + frame.rz * side * (lat - 2.2) + frame.tz * off;
+        const q = this.tryPlace(this.random() < 0.6 ? 'flowers' : 'tuft', gx, gz, { frame, s });
+        if (q) placed.push(q);
+      }
+      for (const off of [-9, 9.5]) {
+        if (this.random() < 0.25) continue;
+        const tx = frame.x + frame.rx * side * (lat + 2 + this.random() * 4) + frame.tx * off, tz = frame.z + frame.rz * side * (lat + 2 + this.random() * 4) + frame.tz * off;
+        const q = this.tryPlace(this.pick(['treeSage', 'treeOchre', 'treeMoss', 'treePoplar'], new Set()), tx, tz, { frame, s });
+        if (q) placed.push(q);
+      }
+      placed.push(house);
+      this.addCluster(placed, x, z);
+    }
+  }
+
+  placeOrchard() {
+    const o = this.vale.orchard;
+    for (const [side, rows] of [[1, 4], [-1, 2]]) {
+      let chunk = [];
+      for (let s = o.from + 18; s < o.to - 15; s += 9.5) {
+        const frame = this.road.frameAt(s, {});
+        for (let r = 0; r < rows; r++) {
+          if (this.random() > Math.min(1, 0.55 + this.density * 0.45)) continue;
+          const ss = s + (r % 2) * 4.75;
+          const f2 = this.road.frameAt(ss, {});
+          const lat = f2.halfWidth + 1.2 + 6.5 + r * 9;
+          const x = f2.x + f2.rx * side * lat, z = f2.z + f2.rz * side * lat;
+          const q = this.tryPlace(r % 2 === (side > 0 ? 1 : 0) ? 'orchardPear' : 'orchardTree', x, z, { frame: f2, s: ss, jitter: 0.25, scale: 0.95 + this.random() * 0.2 });
+          if (q) chunk.push(q);
+          if (r < rows - 1 && this.random() < 0.35) {
+            const x2 = f2.x + f2.rx * side * (lat + 4.5), z2 = f2.z + f2.rz * side * (lat + 4.5);
+            const q2 = this.tryPlace(this.random() < 0.5 ? 'tuft' : this.random() < 0.5 ? 'flowers' : 'mushrooms', x2, z2, { frame: f2, s: ss });
+            if (q2) chunk.push(q2);
+          }
+        }
+        if (chunk.length >= 7) { this.addCluster(chunk, frame.x, frame.z); chunk = []; }
+        void frame;
+      }
+      if (chunk.length) this.addCluster(chunk, chunk[0].x, chunk[0].z);
+    }
+  }
+
+  placePasture() {
+    const p = this.vale.pasture;
+    for (const side of [-1, 1]) {
+      let chunk = [];
+      let k = 0;
+      for (let s = p.from + 10; s < p.to - 6; s += 6.3, k++) {
+        if (k % 6 === 5) continue; // a gap now and then
+        const f = this.road.frameAt(s, {});
+        const lat = f.halfWidth + 1.2 + 3.4;
+        const x = f.x + f.rx * side * lat, z = f.z + f.rz * side * lat;
+        const q = this.tryPlace('fence', x, z, { frame: f, yaw: this.faceYaw(x, z, f, 0), scale: 1, s });
+        if (q) chunk.push(q);
+        if (chunk.length >= 5) { this.addCluster(chunk, x, z); chunk = []; }
+      }
+      if (chunk.length) this.addCluster(chunk, chunk[0].x, chunk[0].z);
+      // flocks with a haystack, beyond the fence
+      for (let s = p.from + 8 + this.random() * 10; s < p.to; s += (24 / this.density) * (0.8 + this.random() * 0.4)) {
+        const f = this.road.frameAt(s, {});
+        const lat = side * (f.halfWidth + 1.2 + 9 + this.random() * 30);
+        this.placeGroup(this.composition('pasture', Math.abs(lat) > 25 ? 1 : 0), s, lat, side, { spread: 1.3 });
+      }
+    }
+  }
+
+  /** Woods and copses beyond the roadside groups, clumped by noise, out to ~330 m. */
+  placeGroves() {
+    let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+    for (let i = 0; i < this.roadN; i++) { minX = Math.min(minX, this.rsx[i]); maxX = Math.max(maxX, this.rsx[i]); minZ = Math.min(minZ, this.rsz[i]); maxZ = Math.max(maxZ, this.rsz[i]); }
+    const pad = 330, cell = 30, half = this.world.grid.half - 20;
+    for (let gx = minX - pad; gx < maxX + pad; gx += cell) {
+      for (let gz = minZ - pad; gz < maxZ + pad; gz += cell) {
+        const x = gx + this.random() * cell, z = gz + this.random() * cell;
+        if (Math.abs(x) > half || Math.abs(z) > half) continue;
+        const near = this.nearestRoad(x, z);
+        if (near.d < 76 || near.d > 330) continue;
+        const clump = this.noise.fbm(x / 190, z / 190, 3);
+        const prob = clamp((clump + 0.05) * 1.6, 0, 1) * (1 - (near.d - 76) / 320) * 0.85 * this.density;
+        if (this.random() > prob) continue;
+        const frame = this.road.frameAt(near.s, {});
+        const ids = [];
+        const used = new Set();
+        for (let i = 0, n = 2 + Math.floor(this.random() * 3); i < n; i++) ids.push(this.pick(LEADS, used));
+        if (this.random() < 0.6) ids.push(this.pick(['bushSage', 'bushMoss', 'bushRust', 'rockA', 'haystack'], used));
+        const placed = [];
+        ids.forEach((id, k) => {
+          const a = this.random() * Math.PI * 2, d = k ? 5 + this.random() * 6 : 0;
+          const q = this.tryPlace(id, x + Math.cos(a) * d, z + Math.sin(a) * d, { frame, s: near.s, scale: 1 + this.random() * 0.3, tilt: 0.3 });
+          if (q) placed.push(q);
+        });
+        if (placed.length) this.addCluster(placed, x, z);
+      }
+    }
+  }
+
+  /** Four rings of hill sails stepping in value, 900-1400 m out, and drifting card clouds above them. */
+  placeBackdrop() {
+    let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+    for (let i = 0; i < this.roadN; i++) { minX = Math.min(minX, this.rsx[i]); maxX = Math.max(maxX, this.rsx[i]); minZ = Math.min(minZ, this.rsz[i]); maxZ = Math.max(maxZ, this.rsz[i]); }
+    const cx = (minX + maxX) / 2, cz = (minZ + maxZ) / 2;
+    this.backdropCenter = { x: cx, z: cz };
+    const base = -25;
+    const rings = [[900, 'hill0', 620], [1040, 'hill1', 660], [1190, 'hill2', 700], [1360, 'hill3', 760]];
+    for (const [R, id, w] of rings) {
+      const kind = this.kinds.get(id);
+      const n = Math.ceil((Math.PI * 2 * R) / (w * 0.55));
+      const phase = this.random() * Math.PI * 2;
+      for (let k = 0; k < n; k++) {
+        const a = phase + (k / n) * Math.PI * 2;
+        const rr = R + (this.random() - 0.5) * 50;
+        const x = cx + Math.cos(a) * rr, z = cz + Math.sin(a) * rr;
+        kind.placements.push({ x, y: base - this.random() * 15, z, yaw: Math.atan2(cx - x, cz - z), scale: 0.85 + this.random() * 0.3, lean: 0, flat: 0, lift: 0, s: a, kind: id });
+      }
+    }
+    const clouds = this.kinds.get('cloud');
+    this.cloudState = [];
+    const nc = 16;
+    for (let k = 0; k < nc; k++) {
+      const a = (k / nc) * Math.PI * 2 + this.random() * 0.3, R = 620 + this.random() * 520;
+      clouds.placements.push({ x: cx + Math.cos(a) * R, y: 170 + this.random() * 170, z: cz + Math.sin(a) * R, yaw: Math.atan2(-Math.cos(a), -Math.sin(a)), scale: 0.7 + this.random() * 0.7, lean: 0, flat: 0, lift: 0, s: k, kind: 'cloud', a, R, speed: (1.2 + this.random() * 1.6) / R });
+    }
+  }
+
+  // ------------------------------------------------------------------------------------------------ pond
+
+  /** The pond: a printed card draped on the meadow (water is printed into the page), with a thin cut-edge skirt. */
+  buildPond() {
+    if (!this.pondSpec) return;
+    const { x: px, z: pz, rx, rz, angle } = this.pondSpec;
+    const { pts, paint } = PR.pondPrint({ rx, rz, seed: 171 });
+    const print = printCard(pts, { pxPerUnit: 9, sheet: this.paper.sheet, seed: 171, paint, bleed: PR.PAL.water });
+    const tex = this.track(new THREE.CanvasTexture(print.canvas));
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = this.anisotropy;
+    const box = print.box;
+    const rings = 10, n = pts.length;
+    const ca = Math.cos(angle), sa = Math.sin(angle);
+    const H = (x, z) => this.world.grid.heightAt(x, z);
+    const positions = [], uvs = [], index = [];
+    const toWorld = (lx, ly) => [px + lx * ca - ly * sa, pz + lx * sa + ly * ca];
+    positions.push(px, H(px, pz) + 0.14, pz); uvs.push((0 - box.x0) / box.w, (0 - box.y0) / box.h);
+    for (let k = 1; k <= rings; k++) {
+      const f = k / rings;
+      for (let i = 0; i < n; i++) {
+        const lx = pts[i][0] * f, ly = pts[i][1] * f;
+        const [wx, wz] = toWorld(lx, ly);
+        positions.push(wx, H(wx, wz) + 0.14, wz);
+        uvs.push((lx - box.x0) / box.w, (ly - box.y0) / box.h);
+      }
+    }
+    for (let i = 0; i < n; i++) index.push(0, 1 + ((i + 1) % n), 1 + i);
+    for (let k = 1; k < rings; k++) {
+      const a0 = 1 + (k - 1) * n, b0 = 1 + k * n;
+      for (let i = 0; i < n; i++) {
+        const i1 = (i + 1) % n;
+        index.push(a0 + i, a0 + i1, b0 + i, a0 + i1, b0 + i1, b0 + i);
+      }
+    }
+    const geo = this.track(new THREE.BufferGeometry());
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+    geo.setIndex(index);
+    geo.computeVertexNormals();
+    // the print's y runs along local +ly, which maps to world -z-ish: winding chosen so the face points up
+    const up = geo.attributes.normal.getY(0);
+    if (up < 0) { for (let i = 0; i < index.length; i += 3) { const t = index[i + 1]; index[i + 1] = index[i + 2]; index[i + 2] = t; } geo.setIndex(index); geo.computeVertexNormals(); }
+    const mat = this.track(paperMaterial({ map: tex }));
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.receiveShadow = this.shadows;
+    mesh.name = 'paper:pond';
+    this.group.add(mesh);
+    // the skirt: the card's thickness round the rim
+    const sp = [], si = [], outer = 1 + (rings - 1) * n;
+    for (let i = 0; i < n; i++) {
+      const x = positions[(outer + i) * 3], y = positions[(outer + i) * 3 + 1], z = positions[(outer + i) * 3 + 2];
+      sp.push(x, y, z, x, y - 0.3, z);
+    }
+    for (let i = 0; i < n; i++) { const a = i * 2, b = ((i + 1) % n) * 2; si.push(a, b, a + 1, b, b + 1, a + 1); }
+    const sg = this.track(new THREE.BufferGeometry());
+    sg.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3));
+    sg.setIndex(si);
+    sg.computeVertexNormals();
+    const sm = this.track(paperMaterial({ color: '#4c5a44', side: THREE.DoubleSide }));
+    const skirt = new THREE.Mesh(sg, sm);
+    skirt.name = 'paper:pond-edge';
+    this.group.add(skirt);
+    this.pond = mesh;
+  }
+
+  // ------------------------------------------------------------------------------------------------ motion
+
+  /** Write instance i of a kind at fold progress p into every part's instance buffer. */
+  writeInstance(kind, i, p) {
+    const pc = p < 0 ? 0 : p > 1 ? 1 : p;
+    const th = kind.flat[i] + (kind.lean[i] - kind.flat[i]) * p;
+    const yaw = kind.yaw[i], s = kind.scale[i];
+    const cy = Math.cos(yaw), sy = Math.sin(yaw), c = Math.cos(th), sn = Math.sin(th);
+    scratchA.set(
+      cy * s, sy * sn * s, sy * c * s, kind.x[i],
+      0, c * s, -sn * s, kind.y[i] + kind.lift[i] * (1 - pc),
+      -sy * s, cy * sn * s, cy * c * s, kind.z[i],
+      0, 0, 0, 1,
+    );
+    const k = Math.round(pc * (POSE_SAMPLES - 1)) * 16;
+    for (const part of kind.parts) {
+      let M = scratchA;
+      if (!part.static && k !== (POSE_SAMPLES - 1) * 16) { scratchD.fromArray(part.poses, k); M = scratchM.multiplyMatrices(scratchA, scratchD); }
+      if (part.sails && kind.spinCenter) {
+        const cc = kind.spinCenter;
+        scratchS.makeRotationZ(kind.spin * Math.min(1, pc));
+        scratchS.setPosition(cc.x - (scratchS.elements[0] * cc.x + scratchS.elements[4] * cc.y), cc.y - (scratchS.elements[1] * cc.x + scratchS.elements[5] * cc.y), 0);
+        M = scratchM.multiplyMatrices(M === scratchM ? scratchD.copy(scratchM) : M, scratchS);
+      }
+      M.toArray(part.mesh.instanceMatrix.array, i * 16);
+    }
+    kind.p[i] = p;
+    if (i < kind.dirtyMin) kind.dirtyMin = i;
+    if (i > kind.dirtyMax) kind.dirtyMax = i;
+  }
+
+  flush() {
+    for (const kind of this.kindList) {
+      if (kind.dirtyMax < 0) continue;
+      for (const part of kind.parts) {
+        const attr = part.mesh.instanceMatrix;
+        attr.clearUpdateRanges();
+        attr.addUpdateRange(kind.dirtyMin * 16, (kind.dirtyMax - kind.dirtyMin + 1) * 16);
+        attr.needsUpdate = true;
+      }
+      kind.dirtyMin = Infinity; kind.dirtyMax = -1;
+    }
+  }
+
+  /** Fold every standing piece flat again, except the groups within POPUP_RADIUS of the start line (up at once). */
+  resetPopups() {
+    this.active.length = 0;
+    this.triggerHash = new Map();
+    const sx = this.startFrame.x, sz = this.startFrame.z;
+    for (const kind of this.kindList) for (let i = 0; i < kind.count; i++) kind.p[i] = kind.spec.always ? 1 : 0;
+    this.clusters.forEach((c, ci) => {
+      c.up = Math.hypot(c.x - sx, c.z - sz) < POPUP_RADIUS;
+      for (const m of c.members) { const kind = this.kinds.get(m.pl.kind); if (kind.p) kind.p[m.pl.index] = c.up ? 1 : 0; }
+      if (c.up) return;
+      const key = this.occKey(Math.floor(c.x / TRIGGER_CELL), Math.floor(c.z / TRIGGER_CELL));
+      let bucket = this.triggerHash.get(key);
+      if (!bucket) this.triggerHash.set(key, bucket = []);
+      bucket.push(ci);
+    });
+    for (const kind of this.kindList) {
+      for (let i = 0; i < kind.count; i++) this.writeInstance(kind, i, kind.p[i]);
+      for (const part of kind.parts) { part.mesh.instanceMatrix.clearUpdateRanges(); part.mesh.instanceMatrix.needsUpdate = true; }
+      kind.dirtyMin = Infinity; kind.dirtyMax = -1;
+    }
+  }
+
+  /** Stand every piece up at once (stills, the Diorama Cam, tests). */
+  raiseAll() {
+    this.active.length = 0;
+    this.triggerHash = new Map();
+    for (const c of this.clusters) c.up = true;
+    for (const kind of this.kindList) {
+      for (let i = 0; i < kind.count; i++) this.writeInstance(kind, i, 1);
+      for (const part of kind.parts) { part.mesh.instanceMatrix.clearUpdateRanges(); part.mesh.instanceMatrix.needsUpdate = true; }
+      kind.dirtyMin = Infinity; kind.dirtyMax = -1;
+    }
+  }
+
+  /** Start the groups whose centre is within POPUP_RADIUS of (x, z). */
+  triggerNear(x, z) {
+    const k = Math.ceil(POPUP_RADIUS / TRIGGER_CELL), cx = Math.floor(x / TRIGGER_CELL), cz = Math.floor(z / TRIGGER_CELL);
+    const r2 = POPUP_RADIUS * POPUP_RADIUS;
+    for (let dz = -k; dz <= k; dz++) for (let dx = -k; dx <= k; dx++) {
+      const bucket = this.triggerHash.get(this.occKey(cx + dx, cz + dz));
+      if (!bucket) continue;
+      for (let b = bucket.length - 1; b >= 0; b--) {
+        const c = this.clusters[bucket[b]];
+        if ((c.x - x) ** 2 + (c.z - z) ** 2 > r2) continue;
+        bucket[b] = bucket[bucket.length - 1]; bucket.pop();
+        c.up = true;
+        for (const m of c.members) {
+          const kind = this.kinds.get(m.pl.kind);
+          if (!kind.parts) continue;
+          this.active.push({ kind, i: m.pl.index, wait: m.delay, spring: new FlapSpring({ p: 0, size: kind.size, jitter: (this.random() - 0.5) * 2 }), started: false });
+        }
+      }
+    }
+  }
+
+  setNight(night) {
+    if (night === this.night) return;
+    this.night = night;
+    PAPER_LIGHT.leak.value.set(night ? '#27335e' : PR.PAL.leak);
+    for (const kind of this.kindList) if (kind.glow) kind.glow.emissiveIntensity = night ? NIGHT_GLOW : DAY_GLOW;
+  }
+
+  update(cameraPosition, dt = 0, night = false, carPosition = null) {
+    if (!this.built) return;
+    this.setNight(Boolean(night));
+    const step = clamp(Number(dt) || 0, 0, 0.05);
+    this.time += step;
+    if (carPosition) {
+      this.triggerNear(carPosition.x, carPosition.z);
+      const last = this.lastCar;
+      if (last && step > 0) {
+        const k = LOOKAHEAD_SECONDS / step;
+        const ax = carPosition.x + (carPosition.x - last.x) * k, az = carPosition.z + (carPosition.z - last.z) * k;
+        // ignore teleports (respawn, map reset): a real car does not cover 120 m in one frame
+        if (Math.hypot(ax - carPosition.x, az - carPosition.z) < 160) this.triggerNear(ax, az);
+      }
+      this.lastCar = { x: carPosition.x, z: carPosition.z };
+    }
+    if (cameraPosition) this.triggerNear(cameraPosition.x, cameraPosition.z);
+    const active = this.active;
+    for (let a = active.length - 1; a >= 0; a--) {
+      const e = active[a];
+      if (!e.started) {
+        e.wait -= step;
+        if (e.wait > 0) continue;
+        e.started = true;
+        e.spring.set(1);
+      }
+      const p = e.spring.step(step);
+      const done = e.spring.atRest && p >= 1;
+      this.writeInstance(e.kind, e.i, done ? 1 : p);
+      if (done) { active[a] = active[active.length - 1]; active.pop(); }
+    }
+    // windmill sails turn slowly once it stands
+    const mill = this.kinds.get('windmill');
+    if (mill?.parts && mill.count) {
+      mill.spin = (mill.spin + step * 0.42) % (Math.PI * 2);
+      if (mill.p[0] >= 0.999) this.writeInstance(mill, 0, 1);
+    }
+    // clouds drift round the vale
+    const clouds = this.kinds.get('cloud');
+    if (clouds?.parts && step > 0) {
+      const c0 = this.backdropCenter;
+      clouds.placements.forEach((pl, i) => {
+        pl.a += pl.speed * step;
+        clouds.x[i] = c0.x + Math.cos(pl.a) * pl.R; clouds.z[i] = c0.z + Math.sin(pl.a) * pl.R;
+        clouds.yaw[i] = Math.atan2(-Math.cos(pl.a), -Math.sin(pl.a));
+        this.writeInstance(clouds, i, 1);
+      });
+    }
+    this.flush();
+  }
+
+  setQuality(quality) {
+    const shadows = !quality || (quality.shadowMapSize ?? 0) > 0;
+    if (shadows === this.shadows) return;
+    this.shadows = shadows;
+    for (const kind of this.kindList) for (const part of kind.parts) {
+      part.mesh.castShadow = shadows && !kind.spec.noCast;
+      part.mesh.receiveShadow = shadows && !kind.spec.always;
+    }
+    if (this.pond) this.pond.receiveShadow = shadows;
+  }
+
+  dispose() {
+    this.built = false;
+    this.active.length = 0;
+    for (const kind of this.kindList) for (const part of kind.parts || []) part.mesh.dispose();
+    for (const item of this.disposables) item.dispose?.();
+    this.disposables.length = 0;
+    this.kindList.length = 0;
+    this.group.removeFromParent();
+    if (typeof window !== 'undefined' && window.__paperScene === this) window.__paperScene = null;
+  }
+}
