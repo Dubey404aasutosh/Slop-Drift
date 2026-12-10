@@ -625,5 +625,19 @@ check('clearing 5 speed traps awards Radar Breaker and persists', Boolean(st.pro
   check('weekend flash event activates Fri-Sun UTC', satCareer.isWeekendEvent() === true && extCareer.isWeekendEvent() === false);
 }
 
+{
+  // PaperRazzi dailies: some run at dusk or night (its three looks), never at dawn; the wording says dusk.
+  const seen = new Set();
+  let wordsOk = true;
+  for (let day = 0; day < 120; day += 1) {
+    const at = new Date(Date.UTC(2026, 10, 1 + day, 9));
+    const daily = new Career({ storage: memoryStorage(), now: () => at, mapId: 'paper' }).daily();
+    seen.add(daily.timeOfDay || 'day');
+    if (daily.timeOfDay === 'sunset' && !daily.text.endsWith('at dusk')) wordsOk = false;
+  }
+  check('paper dailies use day, dusk and night but never dawn', seen.has('day') && seen.has('sunset') && seen.has('night') && !seen.has('dawn'), [...seen].join(','));
+  check('a paper dusk daily says "at dusk"', wordsOk);
+}
+
 console.log(`\n${passes} passed, ${failures} failed`);
 process.exit(failures ? 1 : 0);

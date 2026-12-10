@@ -30,11 +30,11 @@ Every corner is a chance to get sideways. Every lap is a chance to beat your gho
 
 ![Select your region](docs/screenshots/select-region.png)
 
-Start in three open regions and earn your way into the rest. Level up, stack credits and unlock new worlds.
+Start in three open regions (new drivers begin in **PaperRazzi**) and earn your way into the rest. Level up, stack credits and unlock new worlds.
 
 | | Region | The Vibe |
 | --- | --- | --- |
-| 📖 | **Paper Vale** | A pop-up storybook countryside folded from printed card. Cottages, trees and windmills **spring up on their hinges** as you blast past. |
+| 📖 | **PaperRazzi** | A pop-up storybook countryside folded from printed card. Cottages, trees and windmills **spring up on their hinges** as you blast past. Flip between **Day, Dusk and Night** mid-race. |
 | 🏔️ | **Mussoorie** | Hill-town hairpins past Mall Road, Gun Hill and Landour, plus the twisty Nag Tibba switchbacks. |
 | 🌸 | **Sakura Touge** | A cherry-blossom mountain pass at golden hour. Torii gates, banked hairpins under a crimson pagoda and Mount Fuji watching you drift. |
 | ❄️ | **Alpine Peak** | A towering snow-capped mountain with a lakeside loop and a climb all the way to the summit. |
@@ -108,11 +108,12 @@ Spin your ride 360° and check it at **dawn, day, dusk, night** or under the **l
 | Back on track | `R` | X |
 | Shift gears | `Q` / `E` | Bumpers |
 | Headlights | `H` | D-pad up |
+| Day / Dusk / Night (PaperRazzi) | `L` | |
 | Pause | `P` / `Esc` | Start |
 
 📱 On a phone or tablet? Touch controls show up on their own.
 
-> 💡 **Pro tip:** In Paper Vale, press `C` for the **Diorama Cam** and watch the whole storybook world fold up around you.
+> 💡 **Pro tip:** In PaperRazzi, press `C` for the **Diorama Cam** and watch the whole storybook world fold up around you.
 
 ---
 

@@ -214,6 +214,12 @@ function lerpNumber(a, b, k) {
   return a + (b - a) * k;
 }
 
+/** PaperRazzi: the key light's direction in a look ('day' | 'sunset' | 'night'; dawn reads as dusk), into target. */
+export function paperSunDirection(name, target) {
+  const preset = resolveAtmospherePreset(name, 'paper');
+  return directionFrom(preset.azimuth, preset.lightElevation, target);
+}
+
 function directionFrom(azimuth, elevation, target) {
   const a = azimuth * DEG2RAD;
   const e = elevation * DEG2RAD;

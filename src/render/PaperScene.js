@@ -19,6 +19,8 @@ import { GlowDecals, Fireflies, Birds } from './paper/nightFx.js';
 import { buildRibbons } from './paper/ribbons.js';
 import { LOOKS, lookFor } from './paper/looks.js';
 import * as SET from './paper/setPieces.js';
+import { WIND_KINDS, WIND_LOOKS, WakeTrail, windUniforms, windify, windDir } from './paper/wind.js';
+import { Petals } from './paper/petals.js';
 
 const POPUP_RADIUS = 230;
 const LOOKAHEAD_SECONDS = 2.5; // also unfold around where the car will be, so the road ahead is standing when it is seen
@@ -331,6 +333,13 @@ export class PaperScene {
     this.decorKeep = clamp(quality?.trees ?? 1, 0.2, 1);
     this.shadows = !quality || (quality.shadowMapSize ?? 0) > 0;
     this.anisotropy = Math.max(1, Math.min(8, quality?.anisotropy ?? 4));
+    // wind and wake (vertex shader) and the petals: Low does less (no card flutter, a short wake trail, fewer petals)
+    this.effects = clamp(quality?.effects ?? 1, 0.3, 1);
+    this.windLow = this.effects < 0.6;
+    this.trail = new WakeTrail(this.windLow ? 3 : 8);
+    this.wind = windUniforms(this.trail);
+    this.windAt = { x: 1, z: 0 };
+    this.carSpeed = 0;
     this.road = world.roads[0];
     this.vale = world.paper;
     this.random = createRandom((this.vale?.seed ?? 41) + 3);
@@ -411,7 +420,7 @@ export class PaperScene {
     let instances = 0, calls = 0;
     // camera draws with every piece standing and in range: a merged kind draws its standing pieces in one call
     for (const k of this.kindList) { instances += k.count; calls += k.merged ? 1 : k.parts.length; }
-    const extras = (this.pond ? 2 : 0) + (this.ribbons ? 1 : 0);
+    const extras = (this.pond ? 2 : 0) + (this.ribbons ? 1 : 0) + (this.petals ? 1 : 0);
     const nightCalls = (this.decals?.count ? 1 : 0) + (this.fireflies?.count ? 1 : 0);
     this.stats = {
       buildMs: Math.round(performance.now() - t0), layoutMs: Math.round(tLayout - t0), instances,
@@ -516,6 +525,15 @@ export class PaperScene {
         kind.merged ? makeSet([one(mergeParts(kind.parts, 0))], [kind.base], false) : null,
         makeSet(kind.parts.map((part) => part.mesh), kind.parts.map((part) => part.master), !spec.noCast),
       ];
+    }
+    // the breeze and the car's wake bend the soft pieces (trees, bushes, flowers, bunting...) in the vertex shader;
+    // their shadows follow (a depth material with the same displacement)
+    const wind = WIND_KINDS[kind.id];
+    if (wind) {
+      const { depth } = windify(material, this.wind, wind, spec.h, { trail: this.trail.n, low: this.windLow });
+      this.track(depth);
+      for (const part of kind.parts) part.mesh.customDepthMaterial = depth;
+      for (const set of kind.sets || []) if (set) for (const mesh of set.meshes) mesh.customDepthMaterial = depth;
     }
     kind.spinCenter = flat.spinCenter;
     kind.spin = 0;
@@ -1237,7 +1255,12 @@ export class PaperScene {
       this.birds = new Birds(this.flocks);
       this.group.add(this.birds.mesh);
     }
+    this.petals = new Petals(400, this.wind);
+    this.petals.setCount(this.petalCount());
+    this.group.add(this.petals.points);
   }
+
+  petalCount() { return this.effects < 0.6 ? 150 : Math.round(400 * this.effects); }
 
   // ------------------------------------------------------------------------------------------------ motion
 
@@ -1451,6 +1474,10 @@ export class PaperScene {
     this.decals?.setLevel(L.decals, L.halo);
     this.fireflies?.setLevel(L.fireflies);
     this.birds?.setVisible(L.birds);
+    const W = WIND_LOOKS[look];
+    this.wind.uWind.value.z = W.strength;
+    this.wind.uWind.value.w = W.gust;
+    this.petals?.setLook(look);
   }
 
   update(cameraPosition, dt = 0, night = false, carPosition = null, camera = null) {
@@ -1471,9 +1498,22 @@ export class PaperScene {
         if (Math.hypot(dx, dz) < 25) {
           const k = Math.min(LOOKAHEAD_SECONDS / frameDt, 600);
           this.triggerNear(carPosition.x + dx * k, carPosition.z + dz * k);
+          this.carSpeed += (Math.hypot(dx, dz) / frameDt - this.carSpeed) * Math.min(1, frameDt * 8);
+        } else {
+          this.trail.clear();
+          this.carSpeed = 0;
         }
       }
       last.x = carPosition.x; last.z = carPosition.z; last.set = true;
+      this.trail.update(step, carPosition.x, carPosition.z, this.carSpeed);
+    }
+    // the breeze: one clock and a slowly veering direction for every wind material
+    const W = this.wind, dir = windDir(this.time, this.windAt);
+    W.uWTime.value = this.time;
+    W.uWind.value.x = dir.x; W.uWind.value.y = dir.z;
+    if (this.petals?.points.visible && cameraPosition) {
+      const scale = camera?.isPerspectiveCamera ? (this.renderer?.domElement?.height || 720) / (2 * Math.tan((camera.fov * Math.PI) / 360)) : 0;
+      this.petals.update(cameraPosition, carPosition, this.carSpeed, scale);
     }
     if (cameraPosition) {
       this.triggerNear(cameraPosition.x, cameraPosition.z);
@@ -1522,6 +1562,13 @@ export class PaperScene {
   }
 
   setQuality(quality) {
+    const effects = clamp(quality?.effects ?? 1, 0.3, 1);
+    if (effects !== this.effects) {
+      // the shader variant (flutter, trail length) stays as built: no new programs at runtime; feed fewer trail points
+      this.effects = effects;
+      this.trail.setActive(effects < 0.6 ? 3 : this.trail.n);
+      this.petals?.setCount(this.petalCount());
+    }
     const shadows = !quality || (quality.shadowMapSize ?? 0) > 0;
     if (shadows === this.shadows) return;
     this.shadows = shadows;
@@ -1548,7 +1595,7 @@ export class PaperScene {
     }
     for (const item of this.disposables) item.dispose?.();
     this.disposables.length = 0;
-    this.decals?.dispose(); this.fireflies?.dispose(); this.birds?.dispose(); this.ribbons?.dispose();
+    this.decals?.dispose(); this.fireflies?.dispose(); this.birds?.dispose(); this.ribbons?.dispose(); this.petals?.dispose();
     this.kindList.length = 0;
     this.group.removeFromParent();
     if (typeof window !== 'undefined' && window.__paperScene === this) window.__paperScene = null;

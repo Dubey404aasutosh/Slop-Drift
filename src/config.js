@@ -102,7 +102,7 @@ export function modesForWorld(world) {
     return overrides[mode.id]?{...mode,label:overrides[mode.id][0],tagline:overrides[mode.id][1]}:mode;
   });
   if(world?.config?.map==='paper')return modes.map(mode=>{
-    const overrides={sprint:['Storybook Sprint','2.5 km · one lap of the paper vale'],circuit:['Two-Page Circuit','Two laps · village, windmill and pasture'],
+    const overrides={sprint:['Storybook Sprint','2.5 km · one lap of PaperRazzi'],circuit:['Two-Page Circuit','Two laps · village, windmill and pasture'],
       drift:['Pop-up Drift Attack','120 s · orchard esses and the windmill hairpin'],roam:['Free Unfold','Drive anywhere in the paper countryside']};
     return overrides[mode.id]?{...mode,label:overrides[mode.id][0],tagline:overrides[mode.id][1]}:mode;
   });

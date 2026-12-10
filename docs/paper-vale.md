@@ -1,4 +1,8 @@
-# Paper Vale: brief
+# PaperRazzi: brief
+
+This map was called Paper Vale until v3; it is now **PaperRazzi**, the map new players start on. The internal
+map id stays `paper` (saves, track keys such as `paper.sprint`, medal records and server route gates use it), and
+code comments may still say Paper Vale.
 
 A ninth map. The road, physics, cars, modes, HUD and progression are exactly the game's own; only the world around the
 road is new. It is a storybook countryside made the way a pop-up book is made: printed card pieces with thin cut edges,
@@ -19,11 +23,11 @@ palette and layout below are this map's own.
 | | |
 | --- | --- |
 | Map id | `paper` |
-| Label | Paper Vale |
+| Label | PaperRazzi (was Paper Vale) |
 | Lap | About 2.5 km, closed, rolling: a village straight, a mill bend, orchard esses, a climb to a windmill hairpin, a sheep-pasture crest and a long descent past a pond back into the village |
 | Grades | Gentle (under 7 %); about 35 m from the pond up to the windmill. The ground stays mostly flat, as the style asks: height reads from layered card hills, not sculpted terrain |
 | Unlock | Level 1, free (like Sakura Touge) |
-| Time of day | Fixed to a warm late-afternoon light |
+| Time of day | The player's pick: Day, Dusk or Night (v2), switchable while driving (v3) |
 
 ## Paper spec
 
@@ -70,3 +74,31 @@ LENS       normal chase cameras unchanged; an extra Diorama Cam looks down from 
 - **Budget.** At High with every piece standing: about 1.0M triangles and under 220 draw calls per frame (v2 before
   the pass: 3.6M). Small decor is drawn only within a per-kind distance (scaled by quality), shadows only near the
   camera, and standing multi-part pieces draw as one merged shape. Obstacles are identical at every quality.
+
+## v3: PaperRazzi
+
+- **Name and default.** The map is PaperRazzi in every menu, loading screen, toast and the README. `DEFAULT_MAP` in
+  src/world/maps.js is `paper`, so a fresh profile (no saved settings) starts here and the map picker lists it first;
+  a player who saved another map keeps it.
+- **Day / Dusk / Night while driving.** A sun / dusk / moon button sits beside the camera, pause and fullscreen
+  buttons (and in the pause menu); `L` does the same. It cycles Day → Dusk → Night → Day, writes the normal Time of
+  day setting (Settings and the garage stay in sync), toasts the look and uses the 0.6 s crossfade. PaperRazzi only.
+- **Daily challenge.** The daily can ask for Dusk or Night on PaperRazzi; that run starts in the asked look and the
+  player's own look comes back in the menu. Stage defaults still never change the player's look.
+- **Sky motion.** PaperSky stays one draw: thin printed cloud wisps drift (slower toward the horizon), the card
+  strata breathe very slightly, the stars wheel slowly and twinkle, the sun and moon halos shimmer, and at dusk soft
+  warm light bands slide along the horizon. Everything runs on one time uniform.
+
+
+### Motion
+
+- **Wind** (src/render/paper/wind.js): a vertex-shader breeze on the paper cards. Pieces lean downwind, more at the
+  top, with gust waves rolling across the vale and the wind direction slowly veering. Trees, bushes, flowers,
+  grass, reeds, crop rows, hedgerows, bunting, washing and lanterns move; buildings, walls, rocks and sheep do
+  not. Folded pieces stay still, and shadows follow the sway. Calmer at dusk, calmest at night.
+- **Car wake:** the car's last 1.2 s of path is one uniform array; cards within a few metres of it bend away and
+  spring back, scaled by speed.
+- **Petals** (src/render/paper/petals.js): one Points draw of up to 400 paper leaves and petals around the camera,
+  thickening with speed and tinted per look.
+- **Cost:** one extra draw (the petals) and a few uniform writes per frame; no per-instance CPU work. Low quality
+  drops the card flutter, shortens the wake trail and shows 150 petals.

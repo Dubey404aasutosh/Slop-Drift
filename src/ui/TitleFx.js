@@ -24,6 +24,12 @@ const TRACK_HALF_WIDTH = 5.6;
 const UP = new THREE.Vector3(0, 1, 0);
 
 const MAP_PALETTES = {
+  // PaperRazzi (the default map): the storybook dusk, a peach haze and a rose-lilac sky.
+  paper: {
+    turbidity: 6, rayleigh: 2.4, mie: 0.005, mieG: 0.82, elevation: 6, azimuth: 258,
+    exposure: 0.64, clouds: 0.3, cloudDensity: 0.32, fog: 0x3a2a2c, fogDensity: 0.0052,
+    sun: 0xffa066, hemiSky: 0xf0b8b4, hemiGround: 0x3a2a22, neon: 0xf2b01e, paint: 0xf0f2f5, snowLevel: 99,
+  },
   tokyo: {
     turbidity:3, rayleigh:.18, mie:.005, mieG:.78, elevation:-4, azimuth:217,
     exposure:.68, clouds:.18, cloudDensity:.4, fog:0x192237, fogDensity:.003,
@@ -415,7 +421,7 @@ function buildBeamCone() {
 
 export class TitleFx {
   /** @param {{ canvas?: HTMLCanvasElement | null, timerEl?: HTMLElement | null, mapId?: string, carId?: string }} [opts] */
-  constructor({ canvas = null, timerEl = null, mapId = 'mussoorie', carId = 'hatch' } = {}) {
+  constructor({ canvas = null, timerEl = null, mapId = 'paper', carId = 'hatch' } = {}) {
     this.canvas = canvas;
     this.timerEl = timerEl;
     this.mapId = mapId;
@@ -453,7 +459,7 @@ export class TitleFx {
   }
 
   setMap(mapId) {
-    this.mapId = mapId || 'mussoorie';
+    this.mapId = mapId || 'paper';
     if (!this.built) return;
     this.applyMapAtmosphere();
   }
@@ -481,7 +487,7 @@ export class TitleFx {
   }
 
   applyMapAtmosphere() {
-    const p = MAP_PALETTES[this.mapId] || MAP_PALETTES.mussoorie;
+    const p = MAP_PALETTES[this.mapId] || MAP_PALETTES.paper;
     if (this.scene?.fog) {
       this.scene.fog.color.setHex(p.fog);
       this.scene.fog.density = p.fogDensity;
@@ -541,7 +547,7 @@ export class TitleFx {
 
   applyCosmetics() {
     if (!this.car) return;
-    const p = MAP_PALETTES[this.mapId] || MAP_PALETTES.mussoorie;
+    const p = MAP_PALETTES[this.mapId] || MAP_PALETTES.paper;
     const paint = this.cosmetics?.paint || PAINT_OPTIONS.find((o) => o.id === 'ember') || { color: p.paint, metalness: 0.44, roughness: 0.14, clearcoat: 0.96 };
     this.car.setPaint(paint);
     this.car.setRimColor(this.cosmetics?.rim ?? this.cosmetics?.rimColor ?? 0xf2b01e);
@@ -562,7 +568,7 @@ export class TitleFx {
     this.headlights = [];
     this.brakeDiscs = [];
 
-    const p = MAP_PALETTES[this.mapId] || MAP_PALETTES.mussoorie;
+    const p = MAP_PALETTES[this.mapId] || MAP_PALETTES.paper;
     const car = createCarModel(this.carId, { color: p.paint, number: this.cosmetics?.number || '27' });
     this.activeModelId = car.carDef ? this.carId : 'hatch';
     car.castShadow = true;
@@ -610,7 +616,7 @@ export class TitleFx {
     if (this.built) return true;
     if (this.webglFailed || typeof document === 'undefined' || !this.canvas) return false;
     this.disposed = false;
-    const p = MAP_PALETTES[this.mapId] || MAP_PALETTES.mussoorie;
+    const p = MAP_PALETTES[this.mapId] || MAP_PALETTES.paper;
     this._sunDir = sunVec(p.azimuth, p.elevation + 2.5, new THREE.Vector3());
 
     let renderer;

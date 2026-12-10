@@ -103,9 +103,9 @@ function beside(road, s, lateral) {
   return { x: f.x + f.rx * lateral, z: f.z + f.rz * lateral };
 }
 
-/** Build the Paper Vale world: the lap, its meadow and the named places the scene dresses. */
+/** Build the PaperRazzi world (formerly Paper Vale): the lap, its meadow and the named places the scene dresses. */
 export async function buildPaper(world, stage) {
-  await stage(0.05, 'Unfolding the vale');
+  await stage(0.05, 'Unfolding PaperRazzi');
   const loop = paperLoop();
   world.buildMapRoads({ roads: [loop] });
   const road = world.roads[0];

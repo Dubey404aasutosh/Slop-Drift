@@ -3,7 +3,7 @@
 
 import { MULTIPLAYER_COMING_SOON } from '../config.js';
 import { CARS } from '../vehicle/cars.js';
-import { MAPS } from '../world/maps.js';
+import { DEFAULT_MAP, MAPS } from '../world/maps.js';
 import { ICON } from './icons.js';
 
 // CrazyGames provides fullscreen itself and forbids in-game fullscreen buttons.
@@ -36,6 +36,7 @@ const HAS_URL = typeof import.meta.url === 'string';
 export const TITLE_BACKDROP_URL = HAS_URL ? new URL('../assets/ui/title-backdrop.webp', import.meta.url).href : '';
 
 export const MAP_SUBTITLES = {
+  paper: 'PaperRazzi · A Pop-up Storybook Countryside',
   tokyo: '<span lang="ja">東京・深夜</span> · Tokyo After Hours',
   hollow: 'Hollow Creek · The Forgotten Town',
   mussoorie: '<span lang="hi">मसूरी</span> · Mussoorie · Landour',
@@ -46,7 +47,7 @@ export const MAP_SUBTITLES = {
 
 export function mapSubtitleMarkup(mapId, map = null) {
   if (MAP_SUBTITLES[mapId]) return MAP_SUBTITLES[mapId];
-  return escHtml(map?.label || mapId || 'Mussoorie');
+  return escHtml(map?.label || mapId || MAPS[DEFAULT_MAP].label);
 }
 
 /** Sort vehicles cleanly according to the active Wreckfest-style garage sort mode. */
@@ -624,7 +625,9 @@ export function garageHubMarkup() {
 
 /** Forza Horizon-inspired Mountain Map & Event Route Chooser. */
 export function forzaMapHubMarkup() {
-  const regions = Object.values(MAPS).map((map) => `
+  // PaperRazzi (the default map) leads the list; Hud.renderForzaMap still puts the loaded map first.
+  const ordered = [MAPS[DEFAULT_MAP], ...Object.values(MAPS).filter((map) => map.id !== DEFAULT_MAP)];
+  const regions = ordered.map((map) => `
     <button type="button" class="sdh-forza-region" data-act="map-preview" data-map="${escHtml(map.id)}" aria-pressed="false">
       ${map.preview ? `<img class="sdh-forza-region-img" src="${escHtml(map.preview)}" alt="" decoding="async">` : ''}
       <span class="sdh-forza-region-body">
@@ -656,7 +659,7 @@ export function forzaMapHubMarkup() {
         <div class="sdh-forza-info">
           <header class="sdh-forza-title">
             <span class="sdh-map-stage-status">Driving now</span>
-            <h2 class="sdh-map-stage-name">Mussoorie</h2>
+            <h2 class="sdh-map-stage-name">${escHtml(MAPS[DEFAULT_MAP].label)}</h2>
             <p class="sdh-map-stage-tag"></p>
           </header>
           <div class="sdh-stage-pick" role="group" aria-label="Choose stage">

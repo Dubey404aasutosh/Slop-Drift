@@ -14,26 +14,26 @@ const LOOKS = Object.freeze({
     zenith: 0x7f9dbb, mid: 0xaabdcc, high: 0x90abc6, glow: 0xfff0d6, glowAmount: 0.35,
     strata: 0xf7ecd8, strataAmount: 0.4, shadow: 0.07, grain: 0.13,
     sun: 0xfff3d2, sunRim: 0xf2c97c, sunAmount: 1, sunSize: 0.052, sunHalo: 0.32,
-    moonAmount: 0, starAmount: 0,
+    moonAmount: 0, starAmount: 0, wisp: 0xfffaf0, wispAmount: 0.4, bands: 0,
   }),
   // Dusk: slate overhead, lilac through the middle, peach at the horizon, a low amber-rose sun among the strata.
   sunset: Object.freeze({
     zenith: 0x4c5680, mid: 0xdc9c9c, high: 0x9a86ac, glow: 0xffb070, glowAmount: 0.8,
     strata: 0xf6ae8c, strataAmount: 0.5, shadow: 0.12, grain: 0.14,
     sun: 0xffd29a, sunRim: 0xf07a4e, sunAmount: 1, sunSize: 0.06, sunHalo: 0.55,
-    moonAmount: 0, starAmount: 0.22,
+    moonAmount: 0, starAmount: 0.22, wisp: 0xffd6ae, wispAmount: 0.45, bands: 1,
   }),
   // Night: deep indigo card, near-black overhead, a faint warm glow left on the horizon, the moon and the stars.
   night: Object.freeze({
     zenith: 0x070a1a, mid: 0x1c2550, high: 0x111735, glow: 0x8a5a4a, glowAmount: 0.4,
     strata: 0x2a3263, strataAmount: 0.5, shadow: 0.22, grain: 0.18,
     sun: 0xfff3d2, sunRim: 0xf2c97c, sunAmount: 0, sunSize: 0.05, sunHalo: 0,
-    moonAmount: 1, starAmount: 1,
+    moonAmount: 1, starAmount: 1, wisp: 0x39436e, wispAmount: 0.32, bands: 0,
   }),
 });
 
-const COLOR_KEYS = ['zenith', 'mid', 'high', 'glow', 'strata', 'sun', 'sunRim', 'horizon', 'below'];
-const SCALAR_KEYS = ['glowAmount', 'strataAmount', 'shadow', 'grain', 'sunAmount', 'sunSize', 'sunHalo', 'moonAmount', 'starAmount'];
+const COLOR_KEYS = ['zenith', 'mid', 'high', 'glow', 'strata', 'sun', 'sunRim', 'horizon', 'below', 'wisp'];
+const SCALAR_KEYS = ['glowAmount', 'strataAmount', 'shadow', 'grain', 'sunAmount', 'sunSize', 'sunHalo', 'moonAmount', 'starAmount', 'wispAmount', 'bands'];
 
 /** The look the sky and the lights use for a time of day on this map (dawn renders the dusk look). */
 export function paperLookKey(name) {
@@ -148,8 +148,12 @@ const VERTEX = /* glsl */`
 `;
 
 const FRAGMENT = /* glsl */`
-  uniform vec3 uZenith, uMid, uHigh, uHorizon, uBelow, uGlow, uStrata, uSun, uSunRim;
+  uniform vec3 uZenith, uMid, uHigh, uHorizon, uBelow, uGlow, uStrata, uSun, uSunRim, uWisp;
   uniform float uGlowAmount, uStrataAmount, uShadow, uGrain, uSunAmount, uSunSize, uSunHalo, uMoonAmount, uStarAmount;
+  uniform float uWispAmount, uBands;
+  // Sky motion runs on uTime (seconds, wrapping every hour): every drift, wheel and sway below turns a whole number of
+  // times per hour (TURN = one turn per hour), so the wrap is seamless.
+  const float TURN = 6.2831853 / 3600.0;
   uniform vec3 uSunDir, uMoonDir;
   uniform float uTime;
   uniform sampler2D uGrainMap;
@@ -209,14 +213,25 @@ const FRAGMENT = /* glsl */`
     float glowShape = exp(-max(h, 0.0) * 6.5) * smoothstep(-0.04, 0.02, h);
     sky = mix(sky, uGlow, uGlowAmount * glowShape * (0.35 + 0.65 * toward * toward));
 
+    // Dusk: soft warm light bands sliding slowly along the horizon.
+    if (uBands > 0.001) {
+      float sweep = sin(az * 4.0 - uTime * TURN * 20.0 + 1.6 * sin(az * 1.3 + uTime * TURN * 9.0));
+      float band = smoothstep(0.2, 1.0, sweep) * exp(-max(h, 0.0) * 4.5) * smoothstep(0.0, 0.06, h);
+      sky = mix(sky, uGlow * 1.08, uBands * 0.24 * band * (0.4 + 0.6 * toward));
+    }
+
     // Pin-prick stars on a cube grid; each pricked hole lets warm white light through and twinkles.
     if (uStarAmount > 0.001 && h > 0.0) {
-      vec3 a = abs(d);
+      // The sky wheels slowly about a pole 50 degrees up in the north (-Z): one turn an hour, about 6 degrees a minute.
+      const vec3 pole = vec3(0.0, 0.766, -0.643);
+      float wheel = uTime * TURN;
+      vec3 sd = d * cos(wheel) + cross(pole, d) * sin(wheel) + pole * dot(pole, d) * (1.0 - cos(wheel));
+      vec3 a = abs(sd);
       vec2 uv;
       float face;
-      if (a.x > a.y && a.x > a.z) { uv = d.zy / a.x; face = d.x > 0.0 ? 1.0 : 2.0; }
-      else if (a.y > a.z) { uv = d.xz / a.y; face = 3.0; }
-      else { uv = d.xy / a.z; face = d.z > 0.0 ? 4.0 : 5.0; }
+      if (a.x > a.y && a.x > a.z) { uv = sd.zy / a.x; face = sd.x > 0.0 ? 1.0 : 2.0; }
+      else if (a.y > a.z) { uv = sd.xz / a.y; face = sd.y > 0.0 ? 3.0 : 6.0; }
+      else { uv = sd.xy / a.z; face = sd.z > 0.0 ? 4.0 : 5.0; }
       vec2 g = uv * 46.0;
       vec2 cell = floor(g);
       vec2 f = g - cell;
@@ -243,7 +258,8 @@ const FRAGMENT = /* glsl */`
       float r = length(p);
       float edge = rimWobble(p, 1.3);
       float aa = fwidth(r) * 1.2;
-      float halo = exp(-max(r - 1.0, 0.0) * 1.1);
+      float shimmer = 1.0 + 0.1 * sin(atan(p.y, p.x) * 6.0 + uTime * TURN * 140.0) * sin(uTime * TURN * 53.0 + r * 2.0);
+      float halo = exp(-max(r - 1.0, 0.0) * 1.1) * shimmer;
       sky += uSun * uSunHalo * halo * 0.35 * uSunAmount;
       sky = mix(sky, uSun, uSunHalo * 0.25 * exp(-max(r - 1.0, 0.0) * 3.0) * uSunAmount);
       float rs = length(p - vec2(0.05, -0.09));
@@ -264,7 +280,8 @@ const FRAGMENT = /* glsl */`
       float r = length(p);
       float edge = rimWobble(p, 4.2);
       float aa = fwidth(r) * 1.2;
-      sky += vec3(0.4, 0.5, 0.78) * 0.16 * exp(-max(r - 1.0, 0.0) * 1.2) * uMoonAmount;
+      float shimmer = 1.0 + 0.12 * sin(atan(p.y, p.x) * 5.0 - uTime * TURN * 90.0) * sin(uTime * TURN * 37.0 + r * 1.5);
+      sky += vec3(0.4, 0.5, 0.78) * 0.16 * exp(-max(r - 1.0, 0.0) * 1.2) * shimmer * uMoonAmount;
       float rs = length(p - vec2(0.06, -0.08));
       float drop = 1.0 - smoothstep(edge - 0.02, edge + 0.25, rs);
       float disc = 1.0 - smoothstep(edge - aa, edge + aa, r);
@@ -285,6 +302,24 @@ const FRAGMENT = /* glsl */`
       sky = mix(sky, face, disc * uMoonAmount);
     }
 
+    // Thin printed cloud wisps on a sheet overhead, drifting with the wind: the same drift on that sheet reads slower
+    // toward the horizon (parallax). Two layers, the higher one finer and quicker; cut edges get a faint ink line.
+    if (uWispAmount > 0.001 && h > 0.02) {
+      vec2 q = d.xz / (h + 0.12);
+      vec2 drift = vec2(1.0, 0.0) * (uTime / 3600.0);
+      float n1 = texture2D(uGrainMap, vec2(q.x * 0.06, q.y * 0.55) - drift).g;
+      float n2 = texture2D(uGrainMap, vec2(q.x * 0.11, q.y * 0.9) + vec2(0.37, 0.61) - 2.0 * drift).g;
+      float v = n1 * 0.62 + n2 * 0.38 + (fine.b - 0.5) * 0.06;
+      float aa = max(fwidth(v), 1e-4);
+      float body = smoothstep(0.605 - aa, 0.605 + aa, v);
+      float ink = body * (1.0 - smoothstep(0.605 + aa, 0.62 + 2.0 * aa, v));
+      float reach = smoothstep(0.04, 0.14, h) * (1.0 - smoothstep(0.5, 0.85, h));
+      float core = smoothstep(0.605, 0.69, v);
+      vec3 wisp = mix(uWisp * 0.93, uWisp, core);
+      sky = mix(sky, wisp, body * reach * uWispAmount * (0.55 + 0.45 * core));
+      sky *= 1.0 - ink * reach * uWispAmount * 0.12;
+    }
+
     // Stacked card strata along the horizon: each a flat card cut along its top, nearer ones lower and in front,
     // each casting a soft shadow onto the layer behind and catching a thin light rim on its cut edge.
     const float E0 = 0.165;
@@ -295,7 +330,10 @@ const FRAGMENT = /* glsl */`
       float fi = float(i);
       float base = i == 0 ? E0 : i == 1 ? E1 : i == 2 ? E2 : E3;
       float amp = 0.024 - fi * 0.004;
-      float e = base + amp * cutWave(az + fi * 1.7, fi * 2.9 + 0.6);
+      // ...breathing very slightly: a rise and fall of a few metres-worth and a little sway, each layer in its own time.
+      float breathe = 0.0022 * sin(uTime * TURN * (31.0 + 7.0 * fi) + fi * 1.9);
+      float sway = 0.012 * sin(uTime * TURN * (11.0 + 3.0 * fi) + fi * 2.3);
+      float e = base + breathe + amp * cutWave(az + fi * 1.7 + sway, fi * 2.9 + 0.6);
       float dist = h - e;
       float aa = fwidth(h) * 1.0;
       sky *= 1.0 - uShadow * exp(-max(dist, 0.0) / 0.012) * step(0.0, dist);

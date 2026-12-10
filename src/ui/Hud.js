@@ -2,7 +2,7 @@
 // DOM is built once in the constructor. update(frame) runs every animation frame and only writes to the
 // DOM when a displayed (quantised) value actually changed; it never reads layout.
 
-import { MAPS } from '../world/maps.js';
+import { DEFAULT_MAP, MAPS } from '../world/maps.js';
 import {
   DEFAULT_SETTINGS, HANDLING_ASSISTS, MODES, MULTIPLAYER_COMING_SOON, QUALITY_PRESETS, TIME_OF_DAY, UI_ACCENTS, getMode, modesForWorld, normalizeSettings,
 } from '../config.js';
@@ -21,7 +21,7 @@ import { OFF_TRACK_RESET } from '../game/RaceSession.js';
 import { COACH_SCENES, COACH_TITLES } from './coachScenes.js';
 import { isNameAllowed, NAME_PATTERN } from '../meta/nameFilter.js';
 import {
-  CAR_SORT_MODES, HUB_TABS, MAP_SUBTITLES, carRatingRows,
+  CAR_SORT_MODES, HUB_TABS, carRatingRows,
   driveUnitSvg, eventCategoryBadge, forzaMapHubMarkup, garageHubMarkup,
   homeHubMarkup, hubHeaderMarkup, mapSubtitleMarkup, rimShowcaseSvg, sortCars, tuningPartSvg,
 } from './GarageUi.js';
@@ -499,6 +499,7 @@ export class Hud {
     this.noopRef = noop;
     this.onStart = noop;
     this.onPause = noop;
+    this.onCycleTimeOfDay = noop;
     this.onResume = noop;
     this.onExtendTime = noop;
     this.onCheckInClaim = noop;
@@ -671,6 +672,7 @@ export class Hud {
         </div>
         <div class="sdh-tr">
           <div class="sdh-iconbar">
+            <button type="button" class="sdh-icon" data-act="cycle-tod" data-tod-btn aria-label="Time of day: Day. Switch to Dusk (L)" title="Day · Dusk · Night (L)" hidden>${todIcon('day')}</button>
             <button type="button" class="sdh-icon" data-act="camera" aria-label="Change camera" title="Camera (C)">${ICON.camera}</button>
             <button type="button" class="sdh-icon" data-act="pause" aria-label="Pause" title="Pause (P)">${ICON.pause}</button>
             ${IS_CRAZY_BUILD ? '' : `<button type="button" class="sdh-icon sdh-fs" data-act="fullscreen" aria-label="Fullscreen" title="Fullscreen (F)">${ICON.expand}${ICON.shrink}</button>`}
@@ -793,7 +795,7 @@ export class Hud {
             <button type="button" class="sdh-title-chip is-goals" data-act="title-events" data-title="goals" hidden></button>
           </div>
           <div class="sdh-brand sdh-brand-xl"><span>SLOP DRIFT</span>${CHAI_GLASS}</div>
-          <div class="sdh-loading-sub" data-title="mapSub">${MAP_SUBTITLES.mussoorie}</div>
+          <div class="sdh-loading-sub" data-title="mapSub">${mapSubtitleMarkup(this.mapId || DEFAULT_MAP, MAPS[this.mapId])}</div>
           <div class="sdh-slogan-board sdh-loading-slogan"><span></span></div>
           <div class="sdh-loading-progress">
             <div class="sdh-loading-bar"><i></i></div>
@@ -1026,6 +1028,7 @@ export class Hud {
           <button type="button" class="sdh-btn sdh-btn-primary" data-act="resume">${ICON.play}<span>Resume</span><kbd>P</kbd></button>
           <button type="button" class="sdh-btn" data-act="restart">${ICON.restart}<span>Restart event</span></button>
           <button type="button" class="sdh-btn" data-act="respawn">${ICON.respawn}<span>Reset to road</span><kbd>R</kbd></button>
+          <button type="button" class="sdh-btn" data-act="cycle-tod" data-tod-pause hidden>${todIcon('day')}<span data-p="pauseTod">Time of day: Day</span><kbd>L</kbd></button>
           <button type="button" class="sdh-btn sdh-touch-only" data-act="pause-steer">${ICON.wheel}<span data-p="pauseSteer">Steering: Arrows</span></button>
           <button type="button" class="sdh-btn" data-act="settings">${ICON.sliders}<span>Settings</span></button>
           <button type="button" class="sdh-btn" data-act="menu">${ICON.home}<span>Main menu</span></button>
@@ -1144,6 +1147,7 @@ export class Hud {
             <span><kbd>C</kbd> Camera · <kbd>B</kbd> Look back</span>
             <span><kbd>Left Alt</kbd> Toggle mouse look · Right-drag for a quick look</span>
             <span><kbd>H</kbd> Lights · <kbd>G</kbd> Neon</span>
+            <span><kbd>L</kbd> Day · Dusk · Night (PaperRazzi)</span>
             <span><kbd>R</kbd> Respawn · <kbd>M</kbd> Mute</span>
             <span><kbd>P</kbd> Pause</span>
           </div>
@@ -1335,6 +1339,7 @@ export class Hud {
         case 'cg-login': this.onPlatformLogin?.(); break;
         case 'name-skip': this.skipName(); break;
         case 'camera': this.onCamera(); break;
+        case 'cycle-tod': this.onCycleTimeOfDay(); break;
         case 'pause': this.onPause(); break;
         case 'fullscreen': this.onFullscreen(); break;
         case 'respawn': this.onRespawn(); break;
@@ -1601,6 +1606,12 @@ export class Hud {
           else this.onStart(this.forzaModeId || 'sprint');
           return;
         }
+      }
+      // PaperRazzi: L cycles Day → Dusk → Night while driving or paused (Input leaves L unbound).
+      if (this.mapId === 'paper' && (this.screen === 'race' || this.screen === 'pause') && !this.sub && !this.settingsOpen && !this.dialogOpen && !inField && !event.repeat && !event.metaKey && !event.ctrlKey && !event.altKey && event.code === 'KeyL') {
+        event.preventDefault();
+        this.onCycleTimeOfDay();
+        return;
       }
       if ((this.screen === 'race' || this.screen === 'pause') && !this.sub && !this.dialogOpen && !inField && !event.repeat && event.key === 'Backspace') {
         event.preventDefault();
@@ -1944,8 +1955,9 @@ export class Hud {
     this.sub = null;
     if (!['home', 'garage', 'map', 'events'].includes(this.hubTab)) this.hubTab = this.lastMainTab || 'home';
     // Coming back from a run, the picker shows the map you are actually driving.
-    if (this.previewMapId !== this.mapId) {
+    if (this.previewMapId !== this.mapId || this.mapStageStale) {
       this.previewMapId = this.mapId;
+      this.mapStageStale = false;
       this.renderMapStage();
     }
     this.applyScreen();
@@ -2114,7 +2126,7 @@ export class Hud {
     this.timeoutOpen = false;
     const title = this.q('.sdh-pause-title');
     if (title) title.textContent = 'Paused';
-    const calm = this.mapId === 'tokyo' ? 'The city stays lit. Your line is waiting.' : 'Take a breath. The mountain will wait.';
+    const calm = this.mapId === 'tokyo' ? 'The city stays lit. Your line is waiting.' : this.mapId === 'paper' ? 'Take a breath. The pages will wait.' : 'Take a breath. The mountain will wait.';
     this.q('.sdh-pause-copy').textContent = copyText || calm;
     this.q('.sdh-pause-mode').textContent = this.v.modeLabel.raw || '';
     this.applyScreen();
@@ -2218,7 +2230,7 @@ export class Hud {
         <header class="sdh-panel-head sdh-finish-head">
           <div class="sdh-eyebrow">EVENT RESULT</div>
           <h2 class="sdh-title sdh-finish-title">${kind === 'score' ? 'Time’s up!' : 'Finish!'}<span class="sdh-checker" aria-hidden="true"></span></h2>
-          <div class="sdh-finish-where">${esc(MAPS[this.mapId]?.label || 'Mussoorie')} <i>–</i> ${esc(label)}</div>
+          <div class="sdh-finish-where">${esc(MAPS[this.mapId]?.label || MAPS[DEFAULT_MAP].label)} <i>–</i> ${esc(label)}</div>
           <div class="sdh-finish-kind">${esc(eventCategoryBadge(mode).tag)} EVENT</div>
           ${result.isRecord ? '<div class="sdh-record-badge">NEW PERSONAL BEST!</div>' : ''}
         </header>
@@ -2319,7 +2331,7 @@ export class Hud {
     if (!info) return;
     const { result, rewards, kind, label, top, mph } = info;
     const mapId = this.mapId;
-    const mapLabel = MAPS[mapId]?.label || 'Mussoorie';
+    const mapLabel = MAPS[mapId]?.label || MAPS[DEFAULT_MAP].label;
     const isScore = kind === 'score';
     const value = isScore ? formatInt(result.score) : formatTime(result.time);
     if (!value || value.startsWith('--')) return;
@@ -2707,8 +2719,12 @@ export class Hud {
     this.el?.style.setProperty('--marigold', UI_ACCENTS[s.uiAccent]);
     this.syncStartGateUi();
     this.syncLightingPills();
-    // Paper Vale's stage card shows the player's own look: redraw it when that changes.
-    if (previousTimeOfDay !== undefined && previousTimeOfDay !== s.timeOfDay && (this.previewMapId || this.mapId) === 'paper') this.renderMapStage();
+    // PaperRazzi's stage card shows the player's own look: redraw it when that changes (mid-race, on the way back to
+    // the menu instead, so the in-race Day/Dusk/Night switch does no menu work).
+    if (previousTimeOfDay !== undefined && previousTimeOfDay !== s.timeOfDay && (this.previewMapId || this.mapId) === 'paper') {
+      if (this.screen === 'menu') this.renderMapStage();
+      else this.mapStageStale = true;
+    }
     this.renderSliderOutputs();
     // Units change the HUD readouts: force them to re-render on the next update.
     if (this.v) {
@@ -3513,6 +3529,7 @@ export class Hud {
   /** The map being driven: leaderboard medals and headings are for its tracks. */
   setMap(mapId) {
     this.mapId = mapId;
+    if (this.el) this.syncLightingPills();
     this.previewMapId = mapId;
     const hubMap = this.q('[data-hub="mapName"]');
     if (hubMap && MAPS[mapId]) hubMap.textContent = MAPS[mapId].label.toUpperCase();
@@ -4219,7 +4236,31 @@ export class Hud {
       btn.classList.toggle('is-on', btn.dataset.time === tod);
       btn.setAttribute('aria-pressed', String(btn.dataset.time === tod));
     }
+    this.syncTimeOfDayButtons(paper, tod);
     this.syncGarageLightsButton();
+  }
+
+  /** PaperRazzi's in-race and pause-menu look switch: shown on that map only, showing the look it is in now. */
+  syncTimeOfDayButtons(paper = this.mapId === 'paper', tod = 'day') {
+    if (!this.el) return;
+    const look = tod === 'night' ? 'night' : tod === 'sunset' ? 'sunset' : 'day';
+    const name = { day: 'Day', sunset: 'Dusk', night: 'Night' };
+    const next = { day: 'sunset', sunset: 'night', night: 'day' }[look];
+    if (this.todButtonsLook === `${paper}:${look}`) return;
+    this.todButtonsLook = `${paper}:${look}`;
+    const icon = this.q('[data-tod-btn]');
+    if (icon) {
+      icon.hidden = !paper;
+      icon.innerHTML = todIcon(look);
+      icon.setAttribute('aria-label', `Time of day: ${name[look]}. Switch to ${name[next]} (L)`);
+    }
+    const row = this.q('[data-tod-pause]');
+    if (row) {
+      row.hidden = !paper;
+      row.querySelector('svg')?.replaceWith(document.createRange().createContextualFragment(todIcon(look)));
+      const label = row.querySelector('[data-p="pauseTod"]');
+      if (label) label.textContent = `Time of day: ${name[look]}`;
+    }
   }
 
   syncGarageLightsButton() {
