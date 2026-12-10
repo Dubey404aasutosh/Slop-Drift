@@ -1,7 +1,7 @@
 // Headless camera-rig tests: node tests/camera.test.mjs
 import * as THREE from 'three';
 import { cockpitEye } from '../src/render/Cockpit.js';
-import { CameraRig } from '../src/render/CameraRig.js';
+import { CAMERA_MODES, CameraRig, cameraModesFor } from '../src/render/CameraRig.js';
 
 let passes = 0;
 let failures = 0;
@@ -282,6 +282,30 @@ function flatDistance(rig, state) {
   const wall = new CameraRig({ world: { heightAt: () => 0, collideObstacle: (x, y, z, r, out) => { out.hit = z > 3; return out; } } });
   settle(wall, state);
   check('chase camera is pulled in front of a static obstacle', wall.camera.position.z < 3.2, wall.camera.position.z.toFixed(2));
+}
+
+{
+  // Diorama Cam: offered only on Paper Vale, high above and well behind the car through a long lens.
+  const flat = { heightAt: () => 0 };
+  check('other maps keep the four camera modes', cameraModesFor({ config: { map: 'sakura' } }).join() === CAMERA_MODES.join());
+  check('Paper Vale adds the Diorama Cam to the cycle', cameraModesFor({ config: { map: 'paper' } }).at(-1) === 'diorama');
+  const elsewhere = new CameraRig({ world: { ...flat, config: { map: 'alpine' } } });
+  elsewhere.setMode('diorama');
+  check('the Diorama Cam cannot be picked on other maps', elsewhere.mode === 'chase', elsewhere.mode);
+  const rig = new CameraRig({ world: { ...flat, config: { map: 'paper' } } });
+  for (let i = 0; i < 4; i += 1) rig.cycle();
+  check('cycling reaches the Diorama Cam after cockpit', rig.mode === 'diorama' && rig.label === 'DIORAMA', rig.mode);
+  rig.cycle();
+  check('and wraps back to chase', rig.mode === 'chase', rig.mode);
+  rig.setMode('diorama');
+  rig.snap();
+  const state = makeState({ speed: 20 });
+  settle(rig, state);
+  const p = rig.camera.position;
+  const back = Math.hypot(p.x - state.position.x, p.z - state.position.z);
+  const down = Math.atan2(p.y - state.position.y, back) * 180 / Math.PI;
+  check('diorama camera looks down at 30-55 degrees', down > 30 && down < 55, `${down.toFixed(1)} deg`);
+  check('diorama camera uses a long lens', rig.camera.fov < 35, rig.camera.fov.toFixed(1));
 }
 
 console.log(`\n${passes} passed, ${failures} failed`);

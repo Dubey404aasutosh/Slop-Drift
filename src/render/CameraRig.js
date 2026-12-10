@@ -4,8 +4,15 @@ import { CONFIG } from '../config.js';
 import { clamp, damp, dampFactor, smoothstep, wrapAngle } from '../core/math.js';
 
 export const CAMERA_MODES = Object.freeze(['chase', 'far', 'hood', 'cockpit']);
+/** Maps that also offer the Diorama Cam: a high long-lens view that makes the world read as a model on a table. */
+const DIORAMA_MAPS = Object.freeze(['paper']);
 
-const MODE_LABELS = Object.freeze({ chase: 'CHASE', far: 'FAR', hood: 'HOOD', cockpit: 'COCKPIT' });
+/** The camera modes the C key cycles through on this world. */
+export function cameraModesFor(world) {
+  return DIORAMA_MAPS.includes(world?.config?.map) ? [...CAMERA_MODES, 'diorama'] : CAMERA_MODES;
+}
+
+const MODE_LABELS = Object.freeze({ chase: 'CHASE', far: 'FAR', hood: 'HOOD', cockpit: 'COCKPIT', diorama: 'DIORAMA' });
 const UP = new THREE.Vector3(0, 1, 0);
 const ROLL_AXIS = new THREE.Vector3(0, 0, 1);
 const PITCH_AXIS = new THREE.Vector3(1, 0, 0);
@@ -57,6 +64,12 @@ const TUNING = Object.freeze({
   farDistanceGain: 1.8,
   farHeight: 4.55,
   farHeightGain: 0.4,
+  // Diorama Cam: about 40 degrees down from far back, through a long lens, like photographing a paper model.
+  dioramaDistance: 30,
+  dioramaDistanceGain: 6,
+  dioramaHeight: 25,
+  dioramaHeightGain: 3,
+  dioramaFov: 27,
   driftPull: 0.55,
   driftLift: 0.1,
   boostPull: 0.35,
@@ -121,13 +134,14 @@ export class CameraRig {
   }
 
   setMode(mode) {
-    if (!CAMERA_MODES.includes(mode) || mode === this.mode) return;
+    if (!cameraModesFor(this.world).includes(mode) || mode === this.mode) return;
     this.mode = mode;
     this.startBlend();
   }
 
   cycle() {
-    this.setMode(CAMERA_MODES[(CAMERA_MODES.indexOf(this.mode) + 1) % CAMERA_MODES.length]);
+    const modes = cameraModesFor(this.world);
+    this.setMode(modes[(modes.indexOf(this.mode) + 1) % modes.length]);
   }
 
   /** Ease from wherever the camera is now into whatever it is asked to show next. */
@@ -244,12 +258,17 @@ export class CameraRig {
 
     // ---- framing
     const far = this.mode === 'far';
-    const distanceTarget = (far ? TUNING.farDistance : TUNING.chaseDistance)
-      + (far ? TUNING.farDistanceGain : TUNING.chaseDistanceGain) * speedT
-      + TUNING.driftPull * this.drift + TUNING.boostPull * this.boost;
-    const heightTarget = (far ? TUNING.farHeight : TUNING.chaseHeight)
-      + (far ? TUNING.farHeightGain : TUNING.chaseHeightGain) * speedT
-      + TUNING.driftLift * this.drift;
+    const diorama = this.mode === 'diorama';
+    const distanceTarget = diorama
+      ? TUNING.dioramaDistance + TUNING.dioramaDistanceGain * speedT
+      : (far ? TUNING.farDistance : TUNING.chaseDistance)
+        + (far ? TUNING.farDistanceGain : TUNING.chaseDistanceGain) * speedT
+        + TUNING.driftPull * this.drift + TUNING.boostPull * this.boost;
+    const heightTarget = diorama
+      ? TUNING.dioramaHeight + TUNING.dioramaHeightGain * speedT
+      : (far ? TUNING.farHeight : TUNING.chaseHeight)
+        + (far ? TUNING.farHeightGain : TUNING.chaseHeightGain) * speedT
+        + TUNING.driftLift * this.drift;
     const lateralTarget = lookBack ? 0 : clamp(
       -this.gLat * TUNING.lateralG - this.latSpeed * TUNING.lateralSlip,
       -TUNING.lateralMax,
@@ -333,7 +352,7 @@ export class CameraRig {
         if (roof !== null && position.y > roof) position.y = roof;
       }
 
-      const lead = 4.2 + Math.min(8, planarSpeed * 0.12) + this.drift * 1.2;
+      const lead = diorama ? 6 + Math.min(10, planarSpeed * 0.2) : 4.2 + Math.min(8, planarSpeed * 0.12) + this.drift * 1.2;
       target.set(
         state.position.x + dirX * lead,
         this.anchorY + 1.02 + this.slope * lead * (lookBack ? -1 : 1) + this.drift * 0.12,
@@ -351,8 +370,9 @@ export class CameraRig {
         desiredQuaternion.multiply(lookQuaternion.setFromAxisAngle(PITCH_AXIS, this.kick * 0.9));
         desiredQuaternion.multiply(lookQuaternion.setFromAxisAngle(ROLL_AXIS, this.kick * 0.5));
       }
-      fovTarget = CONFIG.camera.fovBase + speedFov
-        + TUNING.driftFov * this.drift + TUNING.boostFov * this.boost;
+      fovTarget = diorama
+        ? TUNING.dioramaFov + 0.25 * speedFov
+        : CONFIG.camera.fovBase + speedFov + TUNING.driftFov * this.drift + TUNING.boostFov * this.boost;
     }
 
     // Looking back from the seat: the headrest, seat and cage would fill the view, so drop their layer.

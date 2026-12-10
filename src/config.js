@@ -101,6 +101,11 @@ export function modesForWorld(world) {
       drift:['Petal Drift Attack','120 s · banked hairpins and the gravel cut'],roam:['Free Run','Explore the mountain at your own pace']};
     return overrides[mode.id]?{...mode,label:overrides[mode.id][0],tagline:overrides[mode.id][1]}:mode;
   });
+  if(world?.config?.map==='paper')return modes.map(mode=>{
+    const overrides={sprint:['Storybook Sprint','2.5 km · one lap of the paper vale'],circuit:['Two-Page Circuit','Two laps · village, windmill and pasture'],
+      drift:['Pop-up Drift Attack','120 s · orchard esses and the windmill hairpin'],roam:['Free Unfold','Drive anywhere in the paper countryside']};
+    return overrides[mode.id]?{...mode,label:overrides[mode.id][0],tagline:overrides[mode.id][1]}:mode;
+  });
   if(world?.config?.map!=='hollow')return modes;
   return modes.map(mode=>mode.id==='sprint'?{...mode,label:'Hollow Creek Circuit',tagline:'5 km · main circuit'}:
     mode.id==='circuit'?{...mode,label:'Creek Endurance',tagline:'Two laps of the main circuit'}:
