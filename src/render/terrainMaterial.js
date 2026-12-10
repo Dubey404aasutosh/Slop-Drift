@@ -13,6 +13,28 @@ uniform float uCell;
 uniform float uHalf;
 uniform float uSkirtDepth;
 varying vec3 vTerrainPos;
+#ifdef PAPER_GROUND
+varying vec3 vPaperNormal;
+#endif
+`;
+
+// Paper Vale: the true surface normal from the node's neighbours (float heights), so the shadow map's normal bias
+// follows the slope (no acne on banks at grazing light) and shading has no 8-bit normal banding. Other maps keep
+// the flat up normal (their normals come from the control texture in the fragment shader).
+const VERTEX_NORMAL = /* glsl */ `
+#ifdef PAPER_GROUND
+ivec2 paperTexel = ivec2(floor(aChunk / uLodStep + position.xz + 0.5));
+ivec2 paperLast = textureSize(uHeightMap, 0) - 1;
+float paperL = texelFetch(uHeightMap, clamp(paperTexel - ivec2(1, 0), ivec2(0), paperLast), 0).r;
+float paperR = texelFetch(uHeightMap, clamp(paperTexel + ivec2(1, 0), ivec2(0), paperLast), 0).r;
+float paperU = texelFetch(uHeightMap, clamp(paperTexel - ivec2(0, 1), ivec2(0), paperLast), 0).r;
+float paperD = texelFetch(uHeightMap, clamp(paperTexel + ivec2(0, 1), ivec2(0), paperLast), 0).r;
+float paperSpan = 2.0 * uCell * uLodStep;
+vec3 objectNormal = normalize(vec3((paperL - paperR) / paperSpan, 1.0, (paperU - paperD) / paperSpan));
+vPaperNormal = objectNormal;
+#else
+vec3 objectNormal = vec3(0.0, 1.0, 0.0);
+#endif
 `;
 
 const VERTEX_BEGIN = /* glsl */ `
@@ -56,6 +78,43 @@ float paperSegment(vec2 p, vec2 a, vec2 b) {
 }
 // The palette is authored as sRGB hexes (docs/paper-vale.md); shading happens in linear light.
 vec3 paperInk(float r, float g, float b) { return pow(vec3(r, g, b) / 255.0, vec3(2.2)); }
+// The patchwork (src/world/paperFields.js), baked by TerrainView as one texel per lattice cell: the cell's field
+// site x, z, cropId + tone * 0.98, furrow angle. The fragment runs the same Voronoi as paperFields.sample.
+uniform highp sampler2D uFieldSites;
+uniform vec3 uFieldOrigin;      // first lattice cell (i, j), cell size (m)
+uniform vec3 uCropBase[9];      // CROPS base / row inks (linear), row spacing (m)
+uniform vec3 uCropRow[9];
+uniform float uCropRows[9];
+uniform vec4 uVillageGreen;     // the green's spine, (x, z) to (x, z)
+uniform vec2 uVillageRadius;    // half width of the green, its mower-stripe width
+uniform vec4 uPondBank;         // pond centre x, z, its long axis angle, bank width (in pond radii)
+uniform vec2 uPondRadii;
+uniform vec4 uPaperGrade;       // time of day: x saturation, y print contrast, z night
+uniform vec3 uPaperTint;
+varying vec3 vPaperNormal;
+vec4 paperSiteAt(ivec2 cell) {
+  ivec2 last = textureSize(uFieldSites, 0) - 1;
+  return texelFetch(uFieldSites, clamp(cell - ivec2(uFieldOrigin.xy), ivec2(0), last), 0);
+}
+// Box-filtered stripes: the share of [x - w/2, x + w/2] covered by bands [k, k + duty). Rows filter themselves to
+// their mean tone once a row is under a pixel or two, so they never shimmer or moire at distance or grazing angles.
+float paperStripeSum(float x, float duty) { return floor(x) * duty + min(fract(x), duty); }
+float paperStripes(float x, float duty, float w) {
+  w = max(w, 1e-3);
+  float box = (paperStripeSum(x + 0.5 * w, duty) - paperStripeSum(x - 0.5 * w, duty)) / w;
+  // a box filter still beats at one to two periods a pixel: settle to the mean through that range
+  return mix(box, duty, smoothstep(0.45, 1.3, w));
+}
+// Printed dots of radius r on a jittered unit grid (q in cells), present in a share of cells; w is the pixel size in
+// cells. Fades to its mean coverage as the cells shrink to a few pixels.
+float paperDots(vec2 q, float r, float presence, float w, float salt) {
+  vec2 id = floor(q);
+  r *= 0.65 + 0.7 * paperHash(id + salt + 1.9); // hand-stamped: no two dots quite the same size
+  vec2 centre = vec2(paperHash(id + salt + 7.1), paperHash(id + salt + 3.3)) * (1.0 - 2.0 * r) + r;
+  float d = length(fract(q) - centre);
+  float cover = (1.0 - smoothstep(r - w, r + w, d)) * step(paperHash(id + salt), presence);
+  return mix(cover, 3.14159 * r * r * presence, smoothstep(0.12, 0.4, w));
+}
 #endif
 #ifdef HOLLOW_PORTALS
 uniform vec4 uCavePortalA;
@@ -226,46 +285,194 @@ const FRAGMENT_COLOR = /* glsl */ `
   #endif
   #ifdef PAPER_GROUND
   {
-    // Paper Vale: the ground is one printed sheet (papercraft laws 2 and 7). The noise is quantised into four flat
-    // ink steps (printed field patches with a short warm layer shadow and a pale cut lip at each step), over a
-    // two-scale paper fibre fixed to the surface, with a few printed grass ticks and seed dots near the car and a
-    // darker printed band beside the road bed. No snow, rock, strata, specular or bump.
-    vec4 nField = texture2D(uNoise, wp.xz / 230.0 + vec2(0.31, 0.77));
-    float field = nField.g * 0.42 + nMid.r * 0.46 + nBroad.b * 0.12 + (nFine.b - 0.5) * 0.07 * midFade;
-    float fieldX = clamp((field - 0.5) * 2.6 + 0.5, 0.0, 1.0) * 3.999;
-    float fieldStep = floor(fieldX);
-    float fieldFrac = fract(fieldX);
-    float fieldAa = max(fwidth(fieldX), 1e-4);
-    float fieldLevel = (fieldStep + smoothstep(1.0 - fieldAa, 1.0, fieldFrac)) / 3.0;
-    // Four inks from ground light #d9d3a4 to ground dark #b9b682, the middle two leaning straw and sage. They are
-    // authored a step greener and greyer than the brief's hexes: the warm key and the tone curve warm them back.
-    vec3 inkA = paperInk(228.0, 230.0, 194.0);
-    vec3 inkB = paperInk(222.0, 218.0, 170.0);
-    vec3 inkC = paperInk(200.0, 210.0, 162.0);
-    vec3 inkD = paperInk(182.0, 193.0, 145.0);
-    vec3 paper = mix(inkA, inkB, clamp(fieldLevel * 3.0, 0.0, 1.0));
-    paper = mix(paper, inkC, clamp(fieldLevel * 3.0 - 1.0, 0.0, 1.0));
-    paper = mix(paper, inkD, clamp(fieldLevel * 3.0 - 2.0, 0.0, 1.0));
-    // Each darker patch is a cut layer lying on the lighter one: a short soft warm shadow on the lower side of
-    // every step and a one-pixel pale lip on the upper side. Both are a few pixels wide and fade with distance.
-    float edgeFade = 1.0 - smoothstep(70.0, 260.0, viewDistance);
-    float layerShadow = smoothstep(1.0 - min(0.45, fieldAa * 3.5), 1.0, fieldFrac) * step(fieldX, 3.0);
-    float layerLip = 1.0 - smoothstep(0.0, min(0.3, fieldAa * 1.4), fieldFrac);
-    layerLip *= step(1.0, fieldStep);
-    paper *= mix(vec3(1.0), vec3(0.86, 0.8, 0.7), layerShadow * edgeFade);
-    paper = mix(paper, paper * vec3(1.07, 1.06, 1.03), layerLip * edgeFade * 0.8);
+    // Paper Vale: the ground is one printed sheet (papercraft laws 2 and 7), cut into a patchwork of printed
+    // fields (src/world/paperFields.js): each field a paper patch in its crop's ink with its own tone, crop rows
+    // printed along its furrow angle, a dark cut line and a soft warm layer shadow at every border (the hedgerows
+    // stand there), a mown verge beside the road, the village green and the pond's damp bank. Everything is
+    // filtered by its pixel footprint so rows and dots melt into their mean tone with distance. No snow, rock,
+    // strata, specular or bump.
+    vec2 p = wp.xz;
+    vec2 dpx = dFdx(p);
+    vec2 dpy = dFdy(p);
+    float px = max(max(length(dpx), length(dpy)), 1e-4); // metres per pixel (the longer axis: grazing views blur)
+    float detail = (1.0 - smoothstep(320.0, 1100.0, viewDistance)) * uPaperGrade.y;
 
-    // Beside the road bed the sheet is printed a little darker. The crisp border band itself is the road's verge
-    // (RoadView, exact geometry); the coarse 3 m proximity mask (control.a) would step if cut sharply, so here it
-    // only shades softly.
-    float roadBand = smoothstep(0.35, 0.95, control.a);
-    paper = mix(paper, paperInk(202.0, 208.0, 160.0), roadBand * 0.6);
+    vec4 fibreA = texture2D(uPaperFibre, p / 16.0);
+    vec4 fibreB = texture2D(uPaperFibre, p / (16.0 / 3.73) + vec2(0.37, 0.61));
+    vec4 fibreCloud = texture2D(uPaperFibre, p / 47.0 + vec2(0.13, 0.71));
+    float fibreNear = 1.0 - smoothstep(30.0, 140.0, viewDistance);
+    // Ink printed on rough stock skips the low tooth: a coverage factor for every printed mark.
+    float inkTooth = mix(0.9, clamp(0.86 + (fibreB.r - 0.5) * 0.7 + (fibreA.b - 0.5) * 0.9, 0.35, 1.0), fibreNear);
 
-    // Printed motifs: small grass ticks and seed-dot triplets in a darker sage ink, only near the car.
+    // ---- the field under this point: the 3x3 lattice cells around it hold every site that can own it
+    float fieldCell = uFieldOrigin.z;
+    ivec2 home = ivec2(floor(p / fieldCell));
+    vec4 sites[9];
+    vec4 site = vec4(0.0);
+    float nearest = 1e12;
+    int owner = 4;
+    for (int k = 0; k < 9; k++) {
+      vec4 candidate = paperSiteAt(home + ivec2(k % 3 - 1, k / 3 - 1));
+      sites[k] = candidate;
+      vec2 d = candidate.xy - p;
+      float dd = dot(d, d);
+      if (dd < nearest) { nearest = dd; owner = k; site = candidate; }
+    }
+    float edge = 1e6;      // metres to the nearest field border
+    float otherTone = 0.0;
+    for (int k = 0; k < 9; k++) {
+      if (k == owner) continue;
+      vec2 d = sites[k].xy - p;
+      float e = (dot(d, d) - nearest) / (2.0 * max(distance(sites[k].xy, site.xy), 1e-3));
+      if (e < edge) { edge = e; otherTone = fract(sites[k].z); }
+    }
+    int crop = int(site.z);
+    float tone = fract(site.z) / 0.98;
+    vec3 base = uCropBase[crop] * (0.9 + 0.2 * tone);
+    base *= mix(vec3(0.97, 1.0, 1.04), vec3(1.04, 1.0, 0.93), tone); // some fields lean warm, some cool
+    vec3 rowInk = uCropRow[crop] * (0.9 + 0.2 * tone);
+    float spacing = uCropRows[crop];
+    vec2 furrow = vec2(cos(site.w), sin(site.w));
+    vec2 across2 = vec2(-furrow.y, furrow.x);
+    vec2 rel = p - site.xy;
+    float along = dot(rel, furrow);
+    // hand-ruled rows: a slow wobble across the field
+    float across = dot(rel, across2) + (nMid.x - 0.5) * 0.9 + (nFine.y - 0.5) * 0.18 * midFade;
+    float wAcross = abs(dot(dpx, across2)) + abs(dot(dpy, across2)); // metres per pixel across the rows
+    float wAlong = abs(dot(dpx, furrow)) + abs(dot(dpy, furrow));
+
+    // a soft printed wash across each patch, so big fields are never one flat ink
+    base *= 0.94 + 0.12 * nMid.g + (fibreCloud.g - 0.5) * 0.05;
+    vec3 paper = base;
+    if (crop == 0 || crop == 1) {
+      // wheat and barley: a thin ruled row line, and between the rows printed ears, little chevrons pointing along
+      float u = across / spacing;
+      float wU = wAcross / spacing;
+      float rows = paperStripes(u, crop == 0 ? 0.16 : 0.12, wU);
+      float pitch = crop == 0 ? 0.62 : 0.5;
+      float band = fract(u) - 0.58;
+      float chevron = (along + abs(band) * spacing * (crop == 0 ? 0.75 : 1.1)) / pitch + paperHash(vec2(floor(u), 5.0));
+      float wChevron = (wAlong + wAcross * (crop == 0 ? 0.75 : 1.1)) / pitch;
+      float ears = paperStripes(chevron, 0.3, wChevron) * smoothstep(0.36, 0.26, abs(band));
+      rows = mix(crop == 0 ? 0.16 : 0.12, rows, detail);
+      ears = mix(0.3 * 0.62, ears, detail);
+      paper = mix(paper, mix(base, rowInk, 0.55) * vec3(1.02, 0.98, 0.92), ears * inkTooth * 0.8);
+      paper = mix(paper, rowInk * 0.9, rows * inkTooth * 0.9);
+    } else if (crop == 5) {
+      // ploughed: dark furrows and a pale ridge between them
+      float rows = mix(0.46, paperStripes(across / spacing, 0.46, wAcross / spacing), detail);
+      float ridge = mix(0.12, paperStripes(across / spacing + 0.6, 0.12, wAcross / spacing), detail);
+      paper = mix(paper, rowInk, rows * inkTooth);
+      paper = mix(paper, base * vec3(1.16, 1.12, 1.06), ridge * 0.7);
+    } else if (crop == 6 || crop == 7) {
+      // lavender bushes and cabbages: round heads in rows over olive soil
+      vec3 soil = mix(base, paperInk(150.0, 140.0, 96.0), crop == 6 ? 0.62 : 0.5);
+      float pitch = crop == 6 ? 1.0 : 1.3;
+      vec2 q = vec2(across / spacing, along / pitch + paperHash(vec2(floor(across / spacing), 9.0)));
+      vec2 cellW = vec2(wAcross / spacing, wAlong / pitch);
+      float w = max(cellW.x, cellW.y);
+      vec2 f = fract(q) - 0.5;
+      float r = crop == 6 ? 0.42 : 0.36;
+      float d = length(f * vec2(1.0, crop == 6 ? 0.8 : 1.0));
+      float head = 1.0 - smoothstep(r - w, r + w, d);
+      float mean = 3.14159 * r * r * (crop == 6 ? 1.25 : 1.0);
+      head = mix(mean, head, detail * (1.0 - smoothstep(0.12, 0.4, w)));
+      float core = mix(0.25, 1.0 - smoothstep(r * 0.35 - w, r * 0.35 + w, length(f - vec2(-0.06, 0.05))), detail * (1.0 - smoothstep(0.08, 0.3, w)));
+      paper = mix(soil, base, head * inkTooth);
+      paper = mix(paper, rowInk, head * core * 0.55);
+    } else if (crop == 2) {
+      // rapeseed: flat bright print with a faint speckle
+      paper *= 1.06;
+      paper = mix(paper, rowInk, paperDots(p / 0.8, 0.16, 0.55, px / 0.8, 2.0) * 0.4 * detail);
+    } else if (crop == 3) {
+      // pasture: dark tufts and pale clover dots
+      paper = mix(paper, rowInk * 0.9, paperDots(p / 1.1, 0.1, 0.5, px / 1.1, 5.0) * 0.45 * inkTooth * detail);
+      paper = mix(paper, base * vec3(1.12, 1.13, 1.04), paperDots(p / 0.8 + 3.7, 0.09, 0.45, px / 0.8, 11.0) * 0.55 * detail);
+    } else if (crop == 4) {
+      // meadow: grass speckle and wildflowers (cream, buttercup, lilac)
+      paper = mix(paper, rowInk, paperDots(p / 1.1, 0.14, 0.6, px / 1.1, 13.0) * 0.7 * inkTooth * detail);
+      vec2 fq = p / 1.35 + 7.3;
+      float pickFlower = paperHash(floor(fq) + 2.9);
+      vec3 flower = pickFlower < 0.45 ? paperInk(241.0, 228.0, 196.0) : pickFlower < 0.75 ? paperInk(227.0, 198.0, 74.0) : paperInk(180.0, 154.0, 200.0);
+      float bloom = paperDots(fq, 0.1, 0.5, px / 1.35, 17.0);
+      paper = mix(paper, flower, bloom * inkTooth * detail * (1.0 - smoothstep(0.1, 0.35, px / 1.35)));
+      paper = mix(paper, paper * vec3(1.05, 1.03, 1.0), bloom * smoothstep(0.1, 0.35, px / 1.35) * 0.5 * detail);
+    } else {
+      // copse floor: leaf-litter blotches and dark leaf dots under the trees
+      float litter = smoothstep(0.48, 0.6, nFine.r * 0.55 + nMid.g * 0.45);
+      paper = mix(paper, rowInk, mix(0.4, litter, detail) * 0.7);
+      paper = mix(paper, rowInk * 0.8, paperDots(p / 1.0, 0.15, 0.6, px, 23.0) * 0.6 * detail);
+    }
+
+    // ---- field borders: a dark cut line, a soft warm shadow on the lower patch, a pale lip on the upper one
+    float lineHalf = 0.17;
+    float lineCover = min(1.0, 2.0 * lineHalf / px);
+    float cutLine = (1.0 - smoothstep(lineHalf - 0.5 * px, lineHalf + 0.5 * px, edge)) * lineCover;
+    float under = step(fract(site.z), otherTone);
+    float layerShadow = under * (1.0 - smoothstep(lineHalf, lineHalf + 2.2, edge)) * (1.0 - smoothstep(0.6, 2.5, px));
+    float lip = (1.0 - under) * (1.0 - smoothstep(lineHalf + 0.12, lineHalf + 0.12 + px, edge)) * min(1.0, 0.2 / px);
+    float hedgeShade = 1.0 - smoothstep(0.0, 3.2, edge);
+    paper *= mix(vec3(1.0), vec3(0.8, 0.73, 0.62), layerShadow * 0.75 + hedgeShade * 0.18);
+    paper = mix(paper, paper * vec3(1.12, 1.1, 1.05), lip * 0.6);
+    vec3 cutInk = paperInk(78.0, 70.0, 44.0);
+    paper = mix(paper, cutInk, cutLine * 0.85);
+
+    // ---- the village green: a mown lawn with mower stripes along the street
+    vec2 greenAxis = uVillageGreen.zw - uVillageGreen.xy;
+    float greenT = clamp(dot(p - uVillageGreen.xy, greenAxis) / max(dot(greenAxis, greenAxis), 1e-3), 0.0, 1.0);
+    vec2 greenFoot = uVillageGreen.xy + greenAxis * greenT;
+    float greenDist = distance(p, greenFoot) - uVillageRadius.x + (nMid.b - 0.5) * 10.0 + (nFine.r - 0.5) * 1.2 * midFade;
+    float greenCover = 1.0 - smoothstep(-0.5 * px, 0.5 * px, greenDist);
+    if (greenDist < 3.0) {
+      vec2 greenSide = normalize(vec2(-greenAxis.y, greenAxis.x));
+      float stripe = mix(0.5, paperStripes(dot(p - uVillageGreen.xy, greenSide) / uVillageRadius.y, 0.5, (abs(dot(dpx, greenSide)) + abs(dot(dpy, greenSide))) / uVillageRadius.y), detail);
+      vec3 lawn = paperInk(172.0, 194.0, 112.0) * mix(0.93, 1.06, stripe);
+      lawn = mix(lawn, paperInk(150.0, 172.0, 96.0), paperDots(p / 1.2 + 1.3, 0.12, 0.5, px / 1.2, 31.0) * 0.6 * detail);
+      vec2 dq = p / 1.6 + 4.1;
+      float daisy = paperDots(dq, 0.08, 0.22, px / 1.6, 37.0) * (1.0 - smoothstep(0.08, 0.3, px / 1.6));
+      lawn = mix(lawn, paperInk(246.0, 238.0, 214.0), daisy * detail * inkTooth);
+      // the field outside the green sits a layer lower: it takes the green's shadow
+      paper *= mix(vec3(1.0), vec3(0.8, 0.73, 0.62), (1.0 - smoothstep(0.0, 2.0, greenDist)) * (1.0 - greenCover) * 0.7);
+      paper = mix(paper, lawn, greenCover);
+      paper = mix(paper, cutInk, (1.0 - smoothstep(lineHalf - 0.5 * px, lineHalf + 0.5 * px, abs(greenDist))) * lineCover * 0.8);
+    }
+
+    // ---- the pond's bank: damp dark meadow with reed ticks, inside a cut ring (the pond card lies on top)
+    vec2 pondRel = p - uPondBank.xy;
+    vec2 pondAxis = vec2(cos(uPondBank.z), sin(uPondBank.z));
+    vec2 pondLocal = vec2(dot(pondRel, pondAxis), dot(pondRel, vec2(-pondAxis.y, pondAxis.x))) / uPondRadii;
+    float pondR = length(pondLocal);
+    float pondMetres = (pondR - 1.0 - uPondBank.w) * min(uPondRadii.x, uPondRadii.y) + (nFine.g - 0.5) * 2.0 + (nMid.a - 0.5) * 3.0;
+    if (pondMetres < 3.0) {
+      float bankCover = 1.0 - smoothstep(-0.5 * px, 0.5 * px, pondMetres);
+      vec3 bank = mix(paperInk(118.0, 134.0, 84.0), paperInk(96.0, 112.0, 72.0), smoothstep(1.2, 0.95, pondR));
+      vec2 rq = p / 0.7;
+      float reed = paperDots(rq, 0.09, 0.4, px / 0.7, 41.0) * (1.0 - smoothstep(0.08, 0.3, px / 0.7));
+      bank = mix(bank, paperInk(70.0, 84.0, 50.0), reed * detail * inkTooth);
+      paper *= mix(vec3(1.0), vec3(0.8, 0.73, 0.62), (1.0 - smoothstep(0.0, 2.0, pondMetres)) * (1.0 - bankCover) * 0.7);
+      paper = mix(paper, bank, bankCover);
+      paper = mix(paper, cutInk, (1.0 - smoothstep(lineHalf - 0.5 * px, lineHalf + 0.5 * px, abs(pondMetres))) * lineCover * 0.8);
+    }
+
+    // ---- the mown verge beside the road: a pale strip laid over the fields (the road's own verge band carries it
+    // on to the card). control.a falls from 1 to 0 over ~8 m: a ~0.18 / m slope at its middle.
+    float vergeLevel = 0.6 + (nFine.r - 0.5) * 0.05 * midFade + (nMid.b - 0.5) * 0.07;
+    float vergeMetres = (control.a - vergeLevel) / 0.18; // > 0 on the verge
+    if (vergeMetres > -3.0) {
+      float vergeCover = smoothstep(-0.5 * px, 0.5 * px, vergeMetres);
+      // (pale grass reads as frost under the moon: it sinks a little at night)
+      vec3 mown = paperInk(198.0, 206.0, 150.0) * mix(1.0, 0.8, uPaperGrade.z);
+      mown = mix(mown, paperInk(176.0, 188.0, 128.0), paperDots(p / 0.95 + 0.7, 0.12, 0.55, px / 0.95, 43.0) * 0.55 * detail * inkTooth);
+      paper *= mix(vec3(1.0), vec3(0.8, 0.73, 0.62), (1.0 - smoothstep(0.0, 1.8, -vergeMetres)) * (1.0 - vergeCover) * 0.7);
+      paper = mix(paper, mown, vergeCover);
+      paper = mix(paper, paperInk(130.0, 140.0, 88.0), (1.0 - smoothstep(0.14 - 0.5 * px, 0.14 + 0.5 * px, abs(vergeMetres))) * min(1.0, 0.28 / px) * 0.8);
+    }
+
+    // Printed grass ticks and seed-dot triplets near the car on grass (pasture, meadow, green, verge).
     float motifFade = 1.0 - smoothstep(45.0, 110.0, viewDistance);
-    if (motifFade > 0.0) {
-      float pxMetres = max(length(fwidth(wp.xz)), 1e-4);
-      vec2 cellP = wp.xz / 3.4;
+    float grassy = max(float(crop == 3 || crop == 4 || crop == 8), max(greenCover, smoothstep(-0.2, 0.2, vergeMetres)));
+    if (motifFade * grassy > 0.0) {
+      vec2 cellP = p / 3.4;
       vec2 cellId = floor(cellP);
       float pick = paperHash(cellId);
       vec2 jitter = vec2(paperHash(cellId + 17.3), paperHash(cellId + 41.9)) - 0.5;
@@ -283,29 +490,29 @@ const FRAGMENT_COLOR = /* glsl */ `
         motif = min(motif, length(local - vec2(0.16, -0.14)) - 0.09);
         motif = min(motif, length(local - vec2(0.0, 0.18)) - 0.11);
       }
-      float motifInk = 1.0 - smoothstep(-pxMetres * 0.75, pxMetres * 0.75, motif);
+      float motifInk = 1.0 - smoothstep(-px * 0.75, px * 0.75, motif);
       // Below about a pixel and a half wide they would only shimmer: let them go.
-      motifInk *= motifFade * smoothstep(0.11, 0.05, pxMetres) * (1.0 - roadBand * 0.6);
-      vec3 motifColor = pick < 0.34 ? paperInk(146.0, 152.0, 96.0) : paperInk(170.0, 150.0, 98.0);
+      motifInk *= motifFade * grassy * smoothstep(0.11, 0.05, px);
+      vec3 motifColor = pick < 0.34 ? paper * vec3(0.66, 0.7, 0.6) : paper * vec3(0.78, 0.7, 0.58);
       paper = mix(paper, motifColor, motifInk * 0.85);
     }
 
-    // Two-scale paper fibre fixed to the surface (x1 and x3.73 with an offset so the repeat never lines up),
-    // a soft cloud, and a slow per-sheet mottle. Quiet: a few percent each.
-    vec4 fibreA = texture2D(uPaperFibre, wp.xz / 16.0);
-    vec4 fibreB = texture2D(uPaperFibre, wp.xz / (16.0 / 3.73) + vec2(0.37, 0.61));
-    vec4 fibreCloud = texture2D(uPaperFibre, wp.xz / 47.0 + vec2(0.13, 0.71));
-    float fibreNear = 1.0 - smoothstep(30.0, 140.0, viewDistance);
+    // Two-scale paper fibre fixed to the surface (x1 and x3.73 with an offset so the repeat never lines up), a soft
+    // cloud, and a slow per-sheet mottle. Quiet: a few percent each.
     float tooth = (fibreA.r - 0.5) * 0.06 + (fibreB.r - 0.5) * 0.05 * fibreNear + (fibreA.b - 0.5) * 0.12 + (fibreB.b - 0.5) * 0.06 * fibreNear;
-    float cloud = (fibreA.g - 0.5) * 0.05 + (fibreCloud.a - 0.5) * 0.07;
+    float cloud = (fibreA.g - 0.5) * 0.05 + (fibreCloud.a - 0.5) * 0.07 + (nBroad.b - 0.5) * 0.06;
     paper *= 1.0 + tooth + cloud;
     // Light falls a touch warmer on the fibre's raised strands.
     paper *= mix(vec3(1.0), vec3(1.02, 1.0, 0.97), clamp((fibreA.b - 0.5) * 3.0, 0.0, 1.0));
 
+    // Time of day: dusk prints richer and warmer, night cooler and greyer under the moon.
+    float luma = dot(paper, vec3(0.2126, 0.7152, 0.0722));
+    paper = max(mix(vec3(luma), paper, uPaperGrade.x), 0.0) * uPaperTint;
+
     albedo = paper;
     terrainRoughness = 1.0;
-    // Bump near zero: only a broad, very low crease in the normal, nothing that sparkles.
-    terrainWorldNormal = normalize(nW + vec3(nMid.x - 0.5, 0.0, nMid.y - 0.5) * 0.035 + vec3(fibreA.g - 0.5, 0.0, fibreA.a - 0.5) * 0.02 * fibreNear);
+    // The true slope from the height field (see VERTEX_NORMAL), with only a whisper of fibre relief near the car.
+    terrainWorldNormal = normalize(normalize(vPaperNormal) + vec3(fibreA.g - 0.5, 0.0, fibreA.a - 0.5) * 0.02 * fibreNear);
     terrainOcclusion = mix(1.0, terrainOcclusion, 0.6);
   }
   #endif
@@ -391,7 +598,7 @@ export function createTerrainMaterial(shared, { heightMap, lodStep, skirtDepth }
     Object.assign(shader.uniforms, shared, own);
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', `#include <common>\n${VERTEX_PARS}`)
-      .replace('#include <beginnormal_vertex>', 'vec3 objectNormal = vec3(0.0, 1.0, 0.0);')
+      .replace('#include <beginnormal_vertex>', VERTEX_NORMAL)
       .replace('#include <begin_vertex>', VERTEX_BEGIN);
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>\n${FRAGMENT_PARS}`)

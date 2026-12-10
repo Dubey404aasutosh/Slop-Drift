@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { clamp, smoothstep } from '../core/math.js';
 import { createNoiseTexture, createPaperFibreTexture, createTerrainMaterial, createTerrainUniforms } from './terrainMaterial.js';
+import { CROP_LIST, createPaperFields } from '../world/paperFields.js';
 
 const CHUNK_CELLS = 64; // grid cells per chunk side (128 m at 2 m cells)
 const LOD_STEPS = [1, 2, 4, 8]; // grid cells between vertices at each level
@@ -8,6 +9,18 @@ const LOD_DISTANCES = [230, 510, 980]; // metres; beyond the last one the coarse
 const BLOCK = 16; // nodes per side of the "contains road bed" lookup blocks
 const COARSE = 4; // nodes per sample of the coarse occlusion and sun-shadow fields
 const OPEN_GROUND = 0.86; // occlusion value stored for flat open ground
+const PAPER_SHADE_STEP = 2; // Paper Vale: grid cells per sun-shade sample (6 m), against COARSE elsewhere
+
+// Paper Vale print grading per time of day (dawn reads as dusk): saturation, print contrast, night, and a tint.
+const PAPER_GRADES = {
+  day: { saturation: 1, contrast: 1, night: 0, tint: [1, 1, 1] },
+  sunset: { saturation: 1.08, contrast: 1, night: 0, tint: [1.03, 0.99, 0.94] },
+  night: { saturation: 0.62, contrast: 0.8, night: 1, tint: [0.74, 0.8, 0.88] },
+};
+const srgbToLinear = (hex) => {
+  const color = new THREE.Color(hex);
+  return new THREE.Vector3(color.r, color.g, color.b); // THREE.Color converts sRGB hex to linear (ColorManagement)
+};
 
 /**
  * Draws the baked terrain grid as chunked levels of detail.
@@ -33,6 +46,8 @@ export class TerrainView {
     this.viewProjection = new THREE.Matrix4();
     this.sunDirection = new THREE.Vector3(0, 0, 0);
     this.stats = { triangles: 0, chunks: [0, 0, 0, 0], bakeMs: 0 };
+    this.paperMap = world.config.map === 'paper';
+    this.timeOfDay = 'day';
 
     // With `pause`, the bakes (~70-200 ms) are spread over several tasks: await `ready` before use.
     // Without it the whole bake still finishes inside the constructor (debug viewers rely on that).
@@ -48,8 +63,9 @@ export class TerrainView {
     if (pause) await pause();
     this.bakeControlTexture();
     if (pause) await pause();
-    this.sunShadeData = new Uint8Array(this.coarseSize * this.coarseSize).fill(255);
-    this.sunShadeTexture = byteTexture(this.sunShadeData, this.coarseSize, THREE.RedFormat, false);
+    this.shadeSize = this.paperMap ? (this.grid.size - 1) / PAPER_SHADE_STEP + 1 : this.coarseSize;
+    this.sunShadeData = new Uint8Array(this.shadeSize * this.shadeSize).fill(255);
+    this.sunShadeTexture = byteTexture(this.sunShadeData, this.shadeSize, THREE.RedFormat, false);
     this.noiseTexture = createNoiseTexture(world.config.seed);
 
     const bankSpec = world.config.mountain.grassBank;
@@ -86,6 +102,8 @@ export class TerrainView {
       // Paper Vale: the ground is one printed paper sheet (PAPER_GROUND in terrainMaterial.js).
       this.paperFibre = createPaperFibreTexture(world.config.seed);
       this.uniforms.uPaperFibre = { value: this.paperFibre };
+      this.bakePaperFields(world);
+      this.setTimeOfDay(this.timeOfDay);
     }
     if (pause) await pause();
     this.levels = LOD_STEPS.map((lod, index) => this.createLevel(lod, index));
@@ -312,6 +330,10 @@ export class TerrainView {
 
   /** Soft shadow that the terrain casts on itself for a given sun direction, on the coarse field. */
   bakeSunShade(direction) {
+    if (this.paperMap) {
+      this.bakePaperSunShade(direction);
+      return;
+    }
     const size = this.coarseSize;
     const heights = this.coarseHeights;
     const data = this.sunShadeData;
@@ -370,6 +392,176 @@ export class TerrainView {
       }
     }
     this.sunShadeTexture.needsUpdate = true;
+  }
+
+  /**
+   * Paper Vale patchwork (src/world/paperFields.js): one RGBA float texel per field-lattice cell over the terrain
+   * (site x, z, cropId + tone * 0.98, furrow angle), about 24 x 24 texels. The ground shader runs the same Voronoi
+   * as paperFields.sample on it, so borders are exact and crisp at any distance and match the scenery's hedgerows.
+   * Plus the crop inks, the village green and the pond's bank as uniforms.
+   */
+  bakePaperFields(world) {
+    const started = performance.now();
+    const vale = world.paper;
+    const fields = createPaperFields(vale?.seed ?? world.config.seed);
+    const { cell } = fields;
+    const half = this.grid.half;
+    const first = Math.floor(-half / cell) - 2;
+    const last = Math.floor(half / cell) + 2;
+    const n = last - first + 1;
+    const data = new Float32Array(n * n * 4);
+    for (let j = 0; j < n; j += 1) {
+      for (let i = 0; i < n; i += 1) {
+        const site = fields.siteAt(first + i, first + j);
+        const o = (j * n + i) * 4;
+        data[o] = site.x;
+        data[o + 1] = site.z;
+        data[o + 2] = site.cropId + Math.min(site.tone, 0.999) * 0.98;
+        data[o + 3] = site.angle;
+      }
+    }
+    const sites = new THREE.DataTexture(data, n, n, THREE.RGBAFormat, THREE.FloatType);
+    sites.magFilter = THREE.NearestFilter;
+    sites.minFilter = THREE.NearestFilter;
+    sites.generateMipmaps = false;
+    sites.needsUpdate = true;
+    this.paperFieldTexture = sites;
+
+    const crops = [...CROP_LIST].sort((a, b) => a.id - b.id);
+    const road = world.roads[0];
+    const frame = (s) => road.frameAt(s, {});
+    const villageFrom = vale ? frame(vale.village.from + 10) : frame(0);
+    const villageTo = vale ? frame(vale.village.to - 10) : frame(0);
+    const pond = vale?.pond ?? { x: 1e5, z: 1e5 };
+    let nearest = 0;
+    let best = Infinity;
+    for (let i = 0; i < road.count; i += 1) {
+      const d = (road.px[i] - pond.x) ** 2 + (road.pz[i] - pond.z) ** 2;
+      if (d < best) { best = d; nearest = i; }
+    }
+    // The pond card's own outline (PaperScene.placePondRim): 22 x 15 m, long axis along the road.
+    const pondAngle = Math.atan2(road.tz[nearest], road.tx[nearest]);
+    Object.assign(this.uniforms, {
+      uFieldSites: { value: sites },
+      uFieldOrigin: { value: new THREE.Vector3(first, first, cell) },
+      uCropBase: { value: crops.map((c) => srgbToLinear(c.base)) },
+      uCropRow: { value: crops.map((c) => srgbToLinear(c.row)) },
+      uCropRows: { value: crops.map((c) => c.rows) },
+      uVillageGreen: { value: new THREE.Vector4(villageFrom.x, villageFrom.z, villageTo.x, villageTo.z) },
+      uVillageRadius: { value: new THREE.Vector2(40, 4.5) },
+      uPondBank: { value: new THREE.Vector4(pond.x, pond.z, pondAngle, 0.3) },
+      uPondRadii: { value: new THREE.Vector2(pond.rx ?? 22, pond.rz ?? 15) },
+      uPaperGrade: { value: new THREE.Vector4(1, 1, 0, 0) },
+      uPaperTint: { value: new THREE.Vector3(1, 1, 1) },
+    });
+    this.stats.paperFieldsMs = performance.now() - started;
+  }
+
+  /**
+   * Paper Vale look for a time of day ('day' | 'sunset' | 'night' | 'dawn', dawn reads as dusk): uniform changes
+   * only. Safe before the bake finishes (the name is kept and applied when the uniforms exist). Other maps ignore it.
+   */
+  setTimeOfDay(name) {
+    this.timeOfDay = name;
+    const grade = PAPER_GRADES[name === 'dawn' ? 'sunset' : name] ?? PAPER_GRADES.day;
+    if (!this.uniforms?.uPaperGrade) return;
+    this.uniforms.uPaperGrade.value.set(grade.saturation, grade.contrast, grade.night, 0);
+    this.uniforms.uPaperTint.value.set(...grade.tint);
+  }
+
+  /**
+   * Paper Vale's hill shadow: the coarse 12 m march (nearest heights) printed stair steps on the gentle banks at a
+   * low sun. Here every 6 m sample marches the full 3 m grid with bilinear heights, then one box blur.
+   */
+  bakePaperSunShade(direction) {
+    // Paper Vale has only a few looks (day, dusk, night): bake each sun once and reuse it, so a look switch never hitches.
+    const key = `${direction.x.toFixed(4)},${direction.y.toFixed(4)},${direction.z.toFixed(4)}`;
+    this.paperShadeCache ??= new Map();
+    const cached = this.paperShadeCache.get(key);
+    if (cached) {
+      this.sunShadeData.set(cached);
+      this.sunShadeTexture.needsUpdate = true;
+      return;
+    }
+    this.bakePaperSunShadeNow(direction);
+    if (this.paperShadeCache.size >= 6) this.paperShadeCache.delete(this.paperShadeCache.keys().next().value);
+    this.paperShadeCache.set(key, this.sunShadeData.slice());
+  }
+
+  bakePaperSunShadeNow(direction) {
+    const started = performance.now();
+    const size = this.shadeSize;
+    const data = this.sunShadeData;
+    const horizontal = Math.hypot(direction.x, direction.z);
+    if (direction.y <= 0.01 || horizontal < 1e-4) {
+      data.fill(direction.y <= 0.01 ? 0 : 255);
+      this.sunShadeTexture.needsUpdate = true;
+      return;
+    }
+    const { heights, cell, maxHeight } = this.grid;
+    const gridSize = this.grid.size;
+    const lastNode = gridSize - 1;
+    const height = (x, z) => {
+      const x0 = Math.min(lastNode - 1, Math.floor(x));
+      const z0 = Math.min(lastNode - 1, Math.floor(z));
+      const fx = x - x0;
+      const fz = z - z0;
+      const row = z0 * gridSize + x0;
+      const a = heights[row] + (heights[row + 1] - heights[row]) * fx;
+      const b = heights[row + gridSize] + (heights[row + gridSize + 1] - heights[row + gridSize]) * fx;
+      return a + (b - a) * fz;
+    };
+    // March steps start at 2 grid cells (6 m) and lengthen by 6 % a step: near hills shade sharply, far ones softly,
+    // and a low dusk sun's long rays still leave the grid in a few dozen steps.
+    const dirX = direction.x / horizontal;
+    const dirZ = direction.z / horizontal;
+    const rise = (direction.y / horizontal) * cell; // metres of climb per grid cell
+    const softness = 7;
+    const raw = new Float32Array(size * size);
+    for (let j = 0; j < size; j += 1) {
+      for (let i = 0; i < size; i += 1) {
+        let x = i * PAPER_SHADE_STEP;
+        let z = j * PAPER_SHADE_STEP;
+        let y = heights[z * gridSize + x] + 0.8;
+        let travelled = 0;
+        let light = 1;
+        for (let step = 0; step < 120; step += 1) {
+          const length = PAPER_SHADE_STEP * (1 + step * 0.06);
+          x += dirX * length;
+          z += dirZ * length;
+          y += rise * length;
+          travelled += length;
+          if (y > maxHeight || x < 0 || z < 0 || x > lastNode || z > lastNode) break;
+          const clearance = y - height(x, z);
+          if (clearance <= 0) {
+            light = 0;
+            break;
+          }
+          const partial = (softness * clearance) / (travelled * cell);
+          if (partial < light) light = partial;
+        }
+        raw[j * size + i] = light;
+      }
+    }
+    for (let j = 0; j < size; j += 1) {
+      for (let i = 0; i < size; i += 1) {
+        let sum = 0;
+        let count = 0;
+        for (let dz = -1; dz <= 1; dz += 1) {
+          const z = j + dz;
+          if (z < 0 || z >= size) continue;
+          for (let dx = -1; dx <= 1; dx += 1) {
+            const x = i + dx;
+            if (x < 0 || x >= size) continue;
+            sum += raw[z * size + x];
+            count += 1;
+          }
+        }
+        data[j * size + i] = Math.round((sum / count) * 255);
+      }
+    }
+    this.sunShadeTexture.needsUpdate = true;
+    this.stats.sunShadeMs = performance.now() - started;
   }
 
   // ------------------------------------------------------------------ meshes
@@ -548,6 +740,7 @@ export class TerrainView {
   }
 
   dispose() {
+    this.paperShadeCache = null;
     for (const level of this.levels) {
       level.geometry.dispose();
       level.material.dispose();
@@ -560,6 +753,7 @@ export class TerrainView {
     this.cutRock?.dispose();
     this.yardGravel?.dispose();
     this.paperFibre?.dispose();
+    this.paperFieldTexture?.dispose();
     this.group.parent?.remove(this.group);
   }
 }

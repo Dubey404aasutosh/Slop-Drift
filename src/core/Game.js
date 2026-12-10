@@ -67,6 +67,12 @@ function gearRank(gear) {
 }
 
 const HOLLOW_TOD_KEY = 'slop-drift-hollow-tod';
+// Paper Vale's bloom per look (Game.tuneBloomForMap); LiveBloom's shared looks are 0.16/0.35/0.97 and 0.4/0.45/0.8.
+const PAPER_BLOOM = Object.freeze({
+  day: Object.freeze({ strength: 0.12, radius: 0.35, threshold: 0.98 }),
+  sunset: Object.freeze({ strength: 0.2, radius: 0.4, threshold: 0.94 }),
+  night: Object.freeze({ strength: 0.5, radius: 0.5, threshold: 0.74 }),
+});
 /** Career save key (src/meta/Career.js STORAGE_KEY). */
 const CAREER_KEY = 'slop-drift-profile-v1';
 function readHollowTodOverride() {
@@ -378,7 +384,7 @@ export class Game {
         if (this.scenery.towerReady) await this.scenery.towerReady;
         if (this.map.id === 'hollow') await this.scenery.loadCoupe(this.world);
       }],
-      ['Lighting the sky', () => { this.atmosphere = new Atmosphere({ scene: this.scene, renderer: this.renderer, world: this.world, quality: activeQuality,cityPanorama:this.scenery.panorama }); }],
+      ['Lighting the sky', () => { this.atmosphere = new Atmosphere({ scene: this.scene, renderer: this.renderer, world: this.world, quality: activeQuality,cityPanorama:this.scenery.panorama, ...(this.map.id === 'paper' ? { timeOfDay: this.settings.timeOfDay } : {}) }); }],
       // Only the equipped car's model (they are megabytes each); other cars load on demand when selected or seen online.
       ['Warming the engine', async () => {
         const startCarId = this.career.activeCarId?.() || this.career.profile.cosmetics.car;
@@ -786,13 +792,15 @@ export class Game {
     }
     this.applyQuality();
     if (this.atmosphere) {
-      this.atmosphere.setTimeOfDay(this.map?.id === 'tokyo' ? 'night' : this.map?.id === 'sakura' ? 'sunset' : (this.map?.id === 'fujimi' || this.map?.id === 'paper' || this.world?.apex) ? 'day' : this.settings.timeOfDay);
+      // Paper Vale follows the player's choice (its Atmosphere shows dawn as dusk); stages never override it.
+      this.atmosphere.setTimeOfDay(this.map?.id === 'tokyo' ? 'night' : this.map?.id === 'sakura' ? 'sunset' : (this.map?.id === 'fujimi' || this.world?.apex) ? 'day' : this.settings.timeOfDay);
       if (this.world?.apex && this.atmosphere.sky?.material?.uniforms?.cloudCoverage) {
         this.atmosphere.sky.material.uniforms.cloudCoverage.value = 0;
       }
     }
     const isNight = Boolean(this.atmosphere?.isNight);
     const timeOfDay = this.atmosphere?.timeOfDay;
+    if (this.map?.id === 'paper') this.syncPaperTimeOfDay?.();
     this.roads?.setNight?.(isNight);
     this.landmarks?.setNight?.(isNight, timeOfDay === 'sunset' || timeOfDay === 'dawn');
     if (this.atmosphere) {
@@ -811,6 +819,7 @@ export class Game {
       this.car.setNeon({ level: neonLevel(this.settings.timeOfDay) });
     }
     this.liveBloom?.setNight?.(isNight);
+    this.tuneBloomForMap?.();
     if (this.hud) {
       this.hud.headlightsOn = Boolean(this.car?.headlightsOn);
       this.hud.syncGarageLightsButton?.();
@@ -864,11 +873,44 @@ export class Game {
     const finishSwitch = () => {
       if (map.id === 'hollow') writeHollowTodOverride(null);
       track('map_select', { from: this.map?.id, map: map.id });
-      this.applySettings({ ...this.settings, map: map.id, ...(map.id === 'hollow' ? { timeOfDay: 'night' } : map.id === 'sakura' ? { timeOfDay: 'sunset' } : map.id === 'paper' ? { timeOfDay: 'day' } : {}) });
+      this.applySettings({ ...this.settings, map: map.id, ...(map.id === 'hollow' ? { timeOfDay: 'night' } : map.id === 'sakura' ? { timeOfDay: 'sunset' } : {}) });
     };
     if (skipAd) finishSwitch();
     else this.maybeShowMidgameAd(finishSwitch, { allowFromMenu: true });
     return true;
+  }
+
+  /**
+   * Paper Vale: tell the paper pieces, the printed ground and the road which look to wear ('day' | 'sunset' |
+   * 'night'; dawn arrives as 'sunset'). Each is a cheap uniform change on their side; sent whenever the look changes
+   * and once for every freshly built world (the views are compared, so a rebuilt map is told again).
+   */
+  syncPaperTimeOfDay() {
+    const name = this.atmosphere?.timeOfDay;
+    if (!name) return;
+    const sent = this.paperTimeSent || (this.paperTimeSent = { name: '', scenery: null, terrain: null, roads: null });
+    if (sent.name === name && sent.scenery === this.scenery && sent.terrain === this.terrain && sent.roads === this.roads) return;
+    this.scenery?.setTimeOfDay?.(name);
+    this.terrain?.setTimeOfDay?.(name);
+    this.roads?.setTimeOfDay?.(name);
+    sent.name = name;
+    sent.scenery = this.scenery;
+    sent.terrain = this.terrain;
+    sent.roads = this.roads;
+  }
+
+  /**
+   * Paper Vale's cream card sits close to white, so the shared bloom would halo the paper itself: by day and dusk it
+   * keys a little higher, and at night it stays soft enough that only lanterns, windows, lamps and the moon glow.
+   * Other maps keep LiveBloom's own day/night looks.
+   */
+  tuneBloomForMap() {
+    const bloom = this.liveBloom?.bloom;
+    if (!bloom || this.map?.id !== 'paper') return;
+    const look = this.atmosphere?.isNight ? PAPER_BLOOM.night : this.atmosphere?.timeOfDay === 'sunset' ? PAPER_BLOOM.sunset : PAPER_BLOOM.day;
+    bloom.strength = look.strength;
+    bloom.radius = look.radius;
+    bloom.threshold = look.threshold;
   }
 
   /** Switch time of day and remember it (the daily challenge can ask for night). */
@@ -2242,7 +2284,7 @@ export class Game {
     }
     this.effects.setLight(this.atmosphere.ambientColor);
     this.effects.setViewport(this.renderer.domElement.height, camera.fov);
-    this.atmosphere.update(paused ? 0 : dt, camera, state.position);
+    this.atmosphere.update(paused ? 0 : dt, camera, state.position, dt); // the paper sky fades and twinkles while paused too
     this.terrain?.update(camera);
     this.scenery.update(camera.position, paused ? 0 : dt, this.atmosphere.isNight, state.position, camera);
     const propDt = paused ? 0 : dt;
@@ -2362,6 +2404,7 @@ export class Game {
       if (!this.bloomWanted || this.liveBloom || this.disposed) return;
       this.liveBloom = new LiveBloom(this.renderer);
       this.liveBloom.setNight(Boolean(this.atmosphere?.isNight));
+      this.tuneBloomForMap?.();
       this.onResize();
     }).catch((error) => {
       this.bloomWanted = false;

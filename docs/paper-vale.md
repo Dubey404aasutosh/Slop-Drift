@@ -54,3 +54,19 @@ LENS       normal chase cameras unchanged; an extra Diorama Cam looks down from 
 - `src/vendor/papercraft/`: the vendored kit (MIT, licence kept).
 - Small hooks in `maps.js`, `World.js`, `Game.js`, `config.js`, `catalog.js`, `Atmosphere.js`, `RoadView.js`,
   `terrainMaterial.js`, `TerrainView.js`, `CameraRig.js`.
+
+## v2: three looks, a richer vale, and a performance budget
+
+- **Time of day.** Paper Vale follows the player's Time of day setting: Day, Dusk (`sunset`; `dawn` shows Dusk too)
+  and Night. Each look has its own light, fog and bloom (`PAPER_OVERRIDES` in Atmosphere.js) and a paper sky dome
+  (src/render/PaperSky.js: card strata, cut-paper sun, printed moon, twinkling stars). Switching crossfades in 0.6 s
+  with no rebuild; Game calls `setTimeOfDay(name)` on the scenery, terrain and road.
+- **Patchwork.** src/world/paperFields.js lays out the fields once; the ground shader prints them (crop rows, cut
+  borders, verges, village green, pond bank) and the scenery runs hedgerows and drystone walls along the same borders.
+- **Set pieces.** Village square (church, stalls, lantern bunting), farmstead, windmill path, pond jetty, brook with
+  a stone footbridge, crop-dressed fields, hilltop castles, balloons and birds (src/render/paper/).
+- **Night.** Lantern posts, warm light pools on the road, lit windows and fireflies: emissive and additive draws, no
+  real-time lights.
+- **Budget.** At High with every piece standing: about 1.0M triangles and under 220 draw calls per frame (v2 before
+  the pass: 3.6M). Small decor is drawn only within a per-kind distance (scaled by quality), shadows only near the
+  camera, and standing multi-part pieces draw as one merged shape. Obstacles are identical at every quality.

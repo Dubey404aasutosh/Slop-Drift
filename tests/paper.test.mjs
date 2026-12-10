@@ -12,6 +12,12 @@ import { RaceSession } from '../src/game/RaceSession.js';
 import { TRACK_MEDAL_TARGETS, MEDAL_TARGETS, MEDAL_TIERS, MAP_UNLOCKS, RIVALS, RIVAL_TIERS } from '../src/meta/catalog.js';
 import { trackKey } from '../src/meta/trackKey.js';
 import { ROUTE_GATES } from '../server/src/routeGates.js';
+import { createPaperFields } from '../src/world/paperFields.js';
+import { PaperScene } from '../src/render/PaperScene.js';
+import { fieldBorders } from '../src/render/paper/fieldBorders.js';
+import { lookFor, LOOKS } from '../src/render/paper/looks.js';
+import { resolveAtmospherePreset } from '../src/render/Atmosphere.js';
+import { paperLookKey, displayFogColor } from '../src/render/PaperSky.js';
 
 let failures = 0;
 let passes = 0;
@@ -34,6 +40,107 @@ const world = await buildPaperWorld();
 const road = world.roads[0];
 check('the world builds with one road, a loop route and world.paper', world.built === true && world.roads.length === 1
   && Boolean(world.routes.loop) && Boolean(world.paper), `${world.roads.length} road(s)`);
+
+// ------------------------------------------------------------------ the patchwork fields (ground shader vs scenery)
+{
+  // The ground shader (TerrainView / terrainMaterial) finds a point's field with a 3x3 lattice search; paperFields
+  // .sample (which the scenery's hedgerows, walls and crops use) searches 5x5. They must agree everywhere.
+  const fields = createPaperFields(world.paper.seed);
+  let n = 0, owner = 0, edgeBad = 0, maxEdgeErr = 0;
+  for (let x = -768; x <= 768; x += 3.7) for (let z = -768; z <= 768; z += 4.1) {
+    n++;
+    const ref = fields.sample(x, z);
+    const ci = Math.floor(x / fields.cell), cj = Math.floor(z / fields.cell);
+    const sites = [];
+    let best = null, bd = Infinity;
+    for (let k = 0; k < 9; k++) {
+      const site = fields.siteAt(ci + (k % 3) - 1, cj + Math.floor(k / 3) - 1);
+      sites.push(site);
+      const d = (site.x - x) ** 2 + (site.z - z) ** 2;
+      if (d < bd) { bd = d; best = site; }
+    }
+    if (best !== ref.site) { owner++; continue; }
+    if (ref.edge < 4) {
+      let edge = Infinity;
+      for (const site of sites) {
+        if (site === best) continue;
+        edge = Math.min(edge, ((site.x - x) ** 2 + (site.z - z) ** 2 - bd) / (2 * Math.hypot(site.x - best.x, site.z - best.z)));
+      }
+      const err = Math.abs(edge - ref.edge);
+      maxEdgeErr = Math.max(maxEdgeErr, err);
+      if (err > 1e-6) edgeBad++;
+    }
+  }
+  check('the ground shader\'s 3x3 field search finds the same field (and border distance) as paperFields.sample\'s 5x5',
+    owner === 0 && edgeBad === 0, `${n} samples, ${owner} owner mismatches, ${edgeBad} border mismatches, max err ${maxEdgeErr.toExponential(1)}`);
+
+  // the scenery's field borders (hedgerows, drystone walls) lie on the borders the ground draws
+  const borders = fieldBorders(fields, -500, -400, 600, 700);
+  let off = 0, tested = 0;
+  for (const b of borders) for (const t of [0.25, 0.5, 0.75]) {
+    tested++;
+    const smp = fields.sample(b.ax + (b.bx - b.ax) * t, b.az + (b.bz - b.az) * t);
+    if (smp.edge > 0.05) off++;
+  }
+  check('field borders (hedgerows and walls) lie on the patchwork\'s borders', borders.length > 100 && off === 0, `${borders.length} borders, ${off}/${tested} samples off`);
+}
+
+// ------------------------------------------------------------------ the scenery layout (no WebGL: build: false plans only)
+{
+  const full = new PaperScene({ world, quality: { trees: 1, shadowMapSize: 0 }, build: false });
+  const thin = new PaperScene({ world, quality: { trees: 0.3, shadowMapSize: 0 }, build: false });
+  const same = full.obstacles.length === thin.obstacles.length && full.obstacles.every((v, i) => v === thin.obstacles[i]);
+  check('collision obstacles are identical at every quality (only thinnable decor thins)', same && full.obstacles.length > 3000,
+    `${full.obstacles.length / 3} obstacles at trees 1, ${thin.obstacles.length / 3} at 0.3`);
+
+  let instances = 0, thinInstances = 0;
+  for (const k of full.kinds.values()) instances += k.placements.length;
+  for (const k of thin.kinds.values()) thinInstances += k.placements.length;
+  check('scenery stays inside its instance budget (<= 12k at trees 1) and thins at low quality', instances <= 12000 && thinInstances < instances,
+    `${instances} at trees 1, ${thinInstances} at 0.3`);
+  check('scenery kinds stay inside the draw-call budget (<= 70 kinds, ~1-2 draws each)', full.kinds.size <= 70, `${full.kinds.size} kinds`);
+
+  // nothing stands on the asphalt (the bunting spans the street on poles: its poles are what stand)
+  const SPANS = new Set(['bunting', 'cloud', 'balloon', 'castle']);
+  let onRoad = [];
+  for (const k of full.kinds.values()) {
+    if (SPANS.has(k.id) || k.spec.always) continue;
+    for (const pl of k.placements) if (full.asphaltGap(pl.x, pl.z, 12) < 0.5) onRoad.push(`${k.id}@${Math.round(pl.s)}`);
+  }
+  check('no scenery piece stands on the asphalt', onRoad.length === 0, onRoad.slice(0, 6).join(', '));
+  let obsOnRoad = 0;
+  for (let i = 0; i < full.obstacles.length; i += 3) if (full.asphaltGap(full.obstacles[i], full.obstacles[i + 1], 12) < full.obstacles[i + 2]) obsOnRoad++;
+  check('no collision obstacle reaches onto the asphalt', obsOnRoad === 0, `${obsOnRoad} obstacles`);
+  const glow = full.glowSpots.length, flies = full.fireflySpots.length / 3;
+  check('night dressing is planned: lantern glows and fireflies', glow > 50 && flies > 300 && flies < 4000, `${glow} glow spots, ${flies} fireflies`);
+
+  // the time-of-day contract: callable before build, stored and applied later; dawn wears the dusk look
+  let threw = null;
+  try { full.setTimeOfDay('night'); full.setTimeOfDay('dawn'); full.setNight(true); } catch (e) { threw = e; }
+  check('setTimeOfDay is safe before build and remembers the look', !threw && full.lookWanted === 'sunset', threw ? threw.message : full.lookWanted);
+  check('every time of day maps to a look (dawn -> sunset)', lookFor('day') === 'day' && lookFor('sunset') === 'sunset' && lookFor('dawn') === 'sunset'
+    && lookFor('night') === 'night' && ['day', 'sunset', 'night'].every((k) => LOOKS[k]));
+  const again = new PaperScene({ world, quality: { trees: 1, shadowMapSize: 0 }, build: false });
+  check('the scenery layout is deterministic', again.obstacles.length === full.obstacles.length && again.obstacles.every((v, i) => v === full.obstacles[i]));
+}
+
+// ------------------------------------------------------------------ the paper sky and light looks
+{
+  const dawn = resolveAtmospherePreset('dawn', 'paper'), dusk = resolveAtmospherePreset('sunset', 'paper');
+  check('paper dawn wears the dusk light preset', JSON.stringify(dawn) === JSON.stringify(dusk));
+  check('paperLookKey maps day, sunset, dawn and night', paperLookKey('day') === 'day' && paperLookKey('sunset') === 'sunset'
+    && paperLookKey('dawn') === 'sunset' && paperLookKey('night') === 'night' && paperLookKey('bogus') === 'day');
+  let outOfRange = 0, tried = 0;
+  for (const name of ['day', 'sunset', 'night']) {
+    const preset = resolveAtmospherePreset(name, 'paper');
+    for (const exposure of [preset.exposure, 0.2, 1, 2.5]) for (const hex of [preset.fogColor, 0xffffff, 0x000000, 0xff0000, 0x00ffff]) {
+      tried++;
+      const c = displayFogColor({ r: ((hex >> 16) & 255) / 255, g: ((hex >> 8) & 255) / 255, b: (hex & 255) / 255 }, exposure);
+      if (![c.r, c.g, c.b].every((v) => Number.isFinite(v) && v >= 0 && v <= 1)) outOfRange++;
+    }
+  }
+  check('displayFogColor keeps every channel within 0..1', outOfRange === 0, `${outOfRange}/${tried} out of range`);
+}
 
 // ------------------------------------------------------------------ the lap
 check('one closed lap of about 2.5 km (2.4-2.6 km)', road.closed && road.length > 2400 && road.length < 2600, `${Math.round(road.length)} m`);

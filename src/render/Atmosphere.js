@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { Sky } from 'three/addons/objects/Sky.js';
 import { DEG2RAD } from '../core/math.js';
+import { PaperSky, displayFogColor, paperLookKey } from './PaperSky.js';
 
 // Sky, sun or moon, ambient light, haze and image-based lighting for each time of day.
 // Azimuth is a compass bearing in degrees (0 = north = -Z, 90 = east = +X); elevation is above the horizon.
@@ -133,26 +134,52 @@ const SAKURA_OVERRIDES = Object.freeze({
   }),
 });
 
-// Paper Vale is a pop-up book lit by one low warm late-afternoon key from the west-south-west (papercraft law 3):
-// a soft warm sky fill, an amber ground bounce so shadows leak the world's colour instead of going grey, little
-// blue sky in the reflections, a warm far haze (#f3e2c2) that softens the paper hills at ~900-1400 m without
-// eating the foreground, and almost no sky clouds (the paper clouds are cards in the scene). The preset is forced
-// to day for this map (Game.applySettings).
+// Paper Vale is a pop-up book lit by one key light, in three looks the player picks with the Time of day setting
+// (dawn shows the dusk look; Game passes the player's own choice, stages never override it). Shadows leak the
+// world's colour instead of going grey (a warm ground bounce by day, indigo at night), the reflections carry little
+// sky, and the haze (fogColor, art-directed, not measured from a sky) softens the paper hills at ~900-1400 m without
+// eating the foreground. The sky is PaperSky (render/PaperSky.js): skyElevation places its sun or moon disc, which
+// sits lower than the light itself so it shows in the chase view. `fill` is the map's one extra light, a soft frontal
+// fill from the camera side so camera-facing cards never go grey. No Preetham clouds: the clouds are cards.
 const PAPER_OVERRIDES = Object.freeze({
+  // Warm late morning: a high warm key from the west-south-west and a cream haze.
   day: Object.freeze({
-    skyElevation: 35, lightElevation: 35, azimuth: 247,
+    skyElevation: 27, lightElevation: 35, azimuth: 247,
     turbidity: 12, rayleigh: 3, mie: 0.007, mieG: 0.84,
     exposure: 0.54, sun: 0xffd9a8, sunIntensity: 5,
     hemiSky: 0xffe6c4, hemiGround: 0x9c7444, hemiIntensity: 1.0, envIntensity: 0.1,
     fogDensity: 0.00055, fogTint: 0xf3e2c2, fogColor: 0xf3e2c2, fogGain: 1,
     fill: 0xf2dcc2, fillIntensity: 1.1, sunDisc: false,
-    clouds: 0, cloudDensity: 0.2,
+    clouds: 0, cloudDensity: 0.2, stars: 0, moon: false,
+  }),
+  // Dusk: a low amber-rose sun in the west raking long shadows across the page, a rose-lilac sky fill, peach haze.
+  sunset: Object.freeze({
+    skyElevation: 13, lightElevation: 10, azimuth: 258,
+    turbidity: 12, rayleigh: 3, mie: 0.007, mieG: 0.84,
+    exposure: 0.62, sun: 0xffa066, sunIntensity: 4.8,
+    hemiSky: 0xf0b8b4, hemiGround: 0x9a5c3e, hemiIntensity: 1.05, envIntensity: 0.16,
+    fogDensity: 0.0006, fogTint: 0xffb486, fogColor: 0xffb486, fogGain: 1,
+    fill: 0xf2b0b8, fillIntensity: 1.25, sunDisc: false,
+    clouds: 0, cloudDensity: 0.2, stars: 0, moon: false,
+  }),
+  // Night: a cool blue moon key from high in the south-south-west so the cards still cast shadows, an indigo sky
+  // fill strong enough that the road and the pieces stay readable, indigo haze.
+  night: Object.freeze({
+    skyElevation: 24, lightElevation: 42, azimuth: 205,
+    turbidity: 2, rayleigh: 0.9, mie: 0.003, mieG: 0.8,
+    exposure: 0.66, sun: 0x9eaaee, sunIntensity: 1.6,
+    hemiSky: 0x5462a0, hemiGround: 0x2c2448, hemiIntensity: 0.95, envIntensity: 0.25,
+    fogDensity: 0.00052, fogTint: 0x1e2350, fogColor: 0x1e2350, fogGain: 1, fogFloor: 0x000000,
+    fill: 0x7480c8, fillIntensity: 0.5, sunDisc: false,
+    clouds: 0, cloudDensity: 0.2, stars: 0, moon: true,
   }),
 });
+// The paper sun sets in the west before night; the moon waits where the night look puts it.
+const PAPER_SET_SUN = Object.freeze({ azimuth: 262, elevation: -12 });
 
 /** Resolve sky and lighting preset for a time of day and map id (Mussoorie gets Himalayan Winterline lighting). */
 export function resolveAtmospherePreset(name, mapId = null) {
-  const key = PRESETS[name] ? name : 'day';
+  const key = mapId === 'paper' ? paperLookKey(name) : PRESETS[name] ? name : 'day';
   const base = PRESETS[key];
   const overrides = mapId === 'mussoorie' ? MUSSOORIE_OVERRIDES
     : mapId === 'jungle' ? JUNGLE_OVERRIDES
@@ -182,6 +209,10 @@ const worldUp = new THREE.Vector3(0, 1, 0);
 const scratchSunBlend = new THREE.Color(0xffe2a8);
 const scratchFloorColor = new THREE.Color();
 const scratchTintColor = new THREE.Color();
+
+function lerpNumber(a, b, k) {
+  return a + (b - a) * k;
+}
 
 function directionFrom(azimuth, elevation, target) {
   const a = azimuth * DEG2RAD;
@@ -253,6 +284,21 @@ export class Atmosphere {
       this.fill.name = 'AtmosphereFill';
       this.fill.castShadow = false;
       scene.add(this.fill, this.fill.target);
+    }
+    // Paper Vale only: the paper sky replaces the Preetham dome, its stars and its moon (render/PaperSky.js), and the
+    // lights crossfade with it when the look changes (paperFade*).
+    this.paperSky = null;
+    if (world?.config?.map === 'paper') {
+      this.paperSky = new PaperSky();
+      scene.add(this.paperSky.mesh);
+      this.paperEnvironments = new Map();
+      this.paperProbeScene = new THREE.Scene();
+      this.paperFadeFrom = { sun: new THREE.Color(), hemiSky: new THREE.Color(), hemiGround: new THREE.Color(), fill: new THREE.Color(), fog: new THREE.Color() };
+      this.paperFadeTo = { sun: new THREE.Color(), hemiSky: new THREE.Color(), hemiGround: new THREE.Color(), fill: new THREE.Color(), fog: new THREE.Color() };
+      this.paperFading = false;
+      this.paperSunDir = new THREE.Vector3();
+      this.paperMoonDir = new THREE.Vector3();
+      this.paperFogDisplay = new THREE.Color();
     }
 
     this.fog = new THREE.FogExp2(0xffffff, 0.0003);
@@ -377,10 +423,11 @@ export class Atmosphere {
   }
 
   setTimeOfDay(name, force = false) {
-    const key = PRESETS[name] ? name : 'day';
+    const key = this.paperSky ? paperLookKey(name) : PRESETS[name] ? name : 'day';
     // Same preset again (boot, every settings apply): skip the rebuild and its horizon read-backs (GPU stalls).
     if (!force && key === this.timeOfDay) return;
     const preset = resolveAtmospherePreset(key, this.world?.config?.map);
+    if (this.paperSky) this.snapshotPaperLights();
     this.timeOfDay = key;
     this.preset = preset;
     this.isNight = preset.moon;
@@ -413,7 +460,7 @@ export class Atmosphere {
     this.stars.visible = preset.stars > 0.01;
     this.moon.visible = preset.moon;
 
-    this.measureHorizon();
+    if (!this.paperSky) this.measureHorizon(); // Paper's haze is art-directed: no read-back, no GPU stall
     if (preset.fogColor !== undefined) this.fogColor.setHex(preset.fogColor); // an art-directed haze, not the sky's
     this.fog.color.copy(this.fogColor);
     this.fog.density = preset.fogDensity;
@@ -450,7 +497,69 @@ export class Atmosphere {
       this.hemisphere.groundColor.setHex(0x3c4327);
       this.hemisphere.intensity *= 0.86;
     }
+    if (this.paperSky) this.applyPaperLook(key, preset);
     this.buildEnvironment();
+  }
+
+  /** Paper Vale: remember where the lights are now, so a new look can fade in from there. */
+  snapshotPaperLights() {
+    const from = this.paperFadeFrom;
+    from.exposure = this.renderer.toneMappingExposure;
+    from.sun.copy(this.sun.color);
+    from.sunIntensity = this.sun.intensity;
+    from.hemiSky.copy(this.hemisphere.color);
+    from.hemiGround.copy(this.hemisphere.groundColor);
+    from.hemiIntensity = this.hemisphere.intensity;
+    from.fill.copy(this.fill.color);
+    from.fillIntensity = this.fill.intensity;
+    from.fog.copy(this.fog.color);
+    from.fogDensity = this.fog.density;
+    from.env = this.scene.environmentIntensity ?? 1;
+  }
+
+  /** Paper Vale: hide the shared sky, point the paper sky at the new look and start the ~0.6 s crossfade. */
+  applyPaperLook(key, preset) {
+    this.sky.visible = false;
+    this.stars.visible = false;
+    this.moon.visible = false;
+    const night = PAPER_OVERRIDES.night;
+    if (preset.moon) directionFrom(PAPER_SET_SUN.azimuth, PAPER_SET_SUN.elevation, this.paperSunDir);
+    else directionFrom(preset.azimuth, preset.skyElevation, this.paperSunDir);
+    directionFrom(night.azimuth, night.skyElevation, this.paperMoonDir);
+    displayFogColor(this.fogColor, preset.exposure, this.paperFogDisplay);
+    const instant = !this.paperSky.shown;
+    this.paperSky.setLook(key, { fogDisplay: this.paperFogDisplay, sunDir: this.paperSunDir, moonDir: this.paperMoonDir, instant });
+    const to = this.paperFadeTo;
+    to.exposure = preset.exposure;
+    to.sun.copy(this.sun.color);
+    to.sunIntensity = this.sun.intensity;
+    to.hemiSky.copy(this.hemisphere.color);
+    to.hemiGround.copy(this.hemisphere.groundColor);
+    to.hemiIntensity = this.hemisphere.intensity;
+    to.fill.copy(this.fill.color);
+    to.fillIntensity = this.fill.intensity;
+    to.fog.copy(this.fog.color);
+    to.fogDensity = this.fog.density;
+    to.env = preset.envIntensity;
+    this.paperFading = !instant;
+    if (this.paperFading) this.blendPaperLights(0);
+  }
+
+  /** Paper Vale: lights, haze and exposure at crossfade weight k (0 = the old look, 1 = the new one). */
+  blendPaperLights(k) {
+    const from = this.paperFadeFrom;
+    const to = this.paperFadeTo;
+    this.renderer.toneMappingExposure = lerpNumber(from.exposure, to.exposure, k);
+    this.sun.color.copy(from.sun).lerp(to.sun, k);
+    this.sun.intensity = lerpNumber(from.sunIntensity, to.sunIntensity, k);
+    this.hemisphere.color.copy(from.hemiSky).lerp(to.hemiSky, k);
+    this.hemisphere.groundColor.copy(from.hemiGround).lerp(to.hemiGround, k);
+    this.hemisphere.intensity = lerpNumber(from.hemiIntensity, to.hemiIntensity, k);
+    this.fill.color.copy(from.fill).lerp(to.fill, k);
+    this.fill.intensity = lerpNumber(from.fillIntensity, to.fillIntensity, k);
+    this.fog.color.copy(from.fog).lerp(to.fog, k);
+    this.fog.density = lerpNumber(from.fogDensity, to.fogDensity, k);
+    if (this.scene.environment) this.scene.environmentIntensity = lerpNumber(from.env, to.env, k);
   }
 
   /** Average sky colour just above the horizon, ignoring the glare around the sun. */
@@ -510,6 +619,10 @@ export class Atmosphere {
 
   /** Prefiltered sky for reflections and ambient light on physically based materials. */
   buildEnvironment() {
+    if (this.paperSky) {
+      this.buildPaperEnvironment();
+      return;
+    }
     const previous = this.environmentTarget;
     try {
       this.environmentTarget = this.cityPanorama?.image ? this.pmrem.fromEquirectangular(this.cityPanorama) : this.pmrem.fromScene(this.probeScene, 0, 1, 2000);
@@ -521,6 +634,29 @@ export class Atmosphere {
       this.scene.environment = null;
     }
     previous?.dispose();
+  }
+
+  /**
+   * Paper Vale: the reflections and ambient image come from the paper sky itself, one prefiltered map per look,
+   * made the first time a look is shown and kept, so switching back and forth costs nothing.
+   */
+  buildPaperEnvironment() {
+    const key = this.timeOfDay;
+    let target = this.paperEnvironments.get(key);
+    if (!target) {
+      try {
+        const probe = this.paperSky.probeFor(key, { fogDisplay: this.paperFogDisplay, sunDir: this.paperSunDir, moonDir: this.paperMoonDir });
+        this.paperProbeScene.add(probe);
+        target = this.pmrem.fromScene(this.paperProbeScene, 0, 1, 2000);
+        this.paperEnvironments.set(key, target);
+      } catch {
+        target = null;
+      }
+    }
+    this.environmentTarget = target;
+    this.scene.environment = target ? target.texture : null;
+    this.baseEnvIntensity = this.preset.envIntensity;
+    if (!this.paperFading) this.scene.environmentIntensity = this.baseEnvIntensity;
   }
 
   /** Smoothly attenuates sky/moonlight inside deep enclosed caves (0 = open sky, 1 = pitch-dark bore). */
@@ -544,8 +680,15 @@ export class Atmosphere {
    * @param {THREE.Camera} camera
    * @param {THREE.Vector3} [focusPosition]  Where shadows should be sharpest (the car). Defaults to the camera.
    */
-  update(dt, camera, focusPosition = null) {
+  update(dt, camera, focusPosition = null, realDt = dt) {
     this.time += dt;
+    if (this.paperSky) {
+      this.paperSky.update(camera, realDt);
+      if (this.paperFading) {
+        this.blendPaperLights(this.paperSky.blend);
+        if (this.paperSky.settled) this.paperFading = false;
+      }
+    }
     this.sky.material.uniforms.time.value = this.time;
 
     const far = camera.far || 6000;
@@ -601,7 +744,12 @@ export class Atmosphere {
     if (scene.fog === this.fog) scene.fog = null;
     if (this.environmentTarget && scene.environment === this.environmentTarget.texture) scene.environment = null;
     scene.background = this.previousBackground;
-    this.environmentTarget?.dispose();
+    if (this.paperSky) {
+      for (const target of this.paperEnvironments.values()) target.dispose();
+      this.paperEnvironments.clear();
+      this.paperSky.dispose();
+      this.paperSky = null;
+    } else this.environmentTarget?.dispose();
     this.environmentTarget = null;
     this.pmrem.dispose();
     this.probeTarget.dispose();
