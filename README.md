@@ -33,7 +33,7 @@ Laps only count when every checkpoint is passed in order. Best times, splits and
 
 ## Maps
 
-Eight maps ship with the game. Mussoorie is open from the start; the others open as your driver level rises (`MAP_UNLOCKS` in `src/meta/catalog.js`). Joining a friend's party opens its map for that session. Switching maps saves the choice and reloads into the new world.
+Nine maps ship with the game. Mussoorie is open from the start; the others open as your driver level rises (`MAP_UNLOCKS` in `src/meta/catalog.js`). Joining a friend's party opens its map for that session. Switching maps saves the choice and reloads into the new world.
 
 | Map | Opens at | Events | What is there |
 | --- | --- | --- | --- |
@@ -45,6 +45,7 @@ Eight maps ship with the game. Mussoorie is open from the start; the others open
 | Monsoon Run | Level 6 | 4 | A rainforest rally with a rope bridge and the Flood Cut jump. |
 | Hollow Creek | Level 8 | 6 | A fog-bound night town with dispatch missions over the garage radio, encounters and a photo mode. |
 | APEX Grand Prix | Level 10 | 6 | An international motorsport park: forest, ridge and stadium layouts with pit lane and flags. |
+| Paper Vale | Level 1 | 4 | A pop-up storybook countryside made of printed card: cottages, crossed-card trees and a windmill spring up on their hinges as you drive past (`src/render/PaperScene.js`, built with the vendored [papercraft](https://github.com/xikhar/papercraft) kit). Press `C` for the Diorama Cam. |
 
 The previews in `src/assets/maps/previews/` are captured from the live worlds, not painted art.
 

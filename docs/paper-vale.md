@@ -20,8 +20,8 @@ palette and layout below are this map's own.
 | --- | --- |
 | Map id | `paper` |
 | Label | Paper Vale |
-| Lap | About 3.6 km, closed, rolling: a village straight, a mill bend, orchard esses, a climb to a windmill hairpin, a sheep-pasture crest and a long descent past a pond back into the village |
-| Grades | Gentle (under 8 %); total climb about 30 m. The ground stays mostly flat, as the style asks: height reads from layered card hills, not sculpted terrain |
+| Lap | About 2.5 km, closed, rolling: a village straight, a mill bend, orchard esses, a climb to a windmill hairpin, a sheep-pasture crest and a long descent past a pond back into the village |
+| Grades | Gentle (under 7 %); about 35 m from the pond up to the windmill. The ground stays mostly flat, as the style asks: height reads from layered card hills, not sculpted terrain |
 | Unlock | Level 1, free (like Sakura Touge) |
 | Time of day | Fixed to a warm late-afternoon light |
 
