@@ -88,7 +88,7 @@ const SPECS = {
   wall: { make: (p) => PP.drystoneWall(p), w: 6.2, h: 1.1, r: 1.0, noOcc: true, pop: 'rise' },
   cabbages: { make: (p) => PP.cabbageRow(p), w: 4.2, h: 0.75, r: 0.5, noOcc: true, noCast: true },
   lavender: { make: (p) => PP.lavenderRow(p), w: 4.2, h: 0.95, r: 0.5, noOcc: true, noCast: true },
-  flowersRed: { make: (p) => PR.flowerClump(p, { seed: 93, petals: [PR.PAL.brick, '#d8503a', PR.PAL.cream] }), w: 2.2, h: 1.3, r: 1.0 },
+  flowersRed: { make: (p) => PR.flowerClump(p, { seed: 93, petals: [PR.PAL.brick, '#d8503a', PR.PAL.cream] }), w: 2.2, h: 1.3, r: 1.0, noCast: true },
   footbridge: { make: (p) => PP.footbridge(p), w: 8, h: 2.1, r: 3, pop: 'rise', noOcc: true },
   castle: { make: (p) => PP.castle(p), w: 150, h: 92, r: 0, always: true, noCast: true, glow: 'window', far: true },
   balloon: { make: (p) => PP.balloon(p), w: 13, h: 19.8, r: 0, always: true, noCast: true, glow: 'burner', drift: true },
@@ -103,6 +103,24 @@ const TALL = new Set(['treeSage', 'treeMoss', 'treeOchre', 'treePoplar', 'orchar
 // Pieces that would hide the road ahead from the inside of a bend: never stood there near the road.
 const BLOCKS_VIEW = new Set([...TALL, 'church', 'barn', 'silo', 'cottageBrick', 'cottageSlate', 'windmill', 'haystack', 'hedgerow']);
 const GLOW_COLOR = { window: '#ffc45a', lantern: '#ffae55', burner: '#ff9a40' };
+// Every grounded kind keeps all its instances in master buffers and draws a compacted copy of the ones in range,
+// re-picked every LOCAL_STEP metres the camera moves (relocal). The ones within SHADOW_NEAR come first and only they
+// cast (the shadow camera covers ~70 m round the car), so far pieces cost no shadow draws or shadow triangles. Small
+// decor also has a draw distance (metres at full quality, scaled down on lower quality, never under ~150 m at High so
+// the view from the road is unchanged): past it a piece is a few pixels and the patchwork ground already reads as
+// fields. Kinds not listed (trees, buildings, props) draw at any distance.
+const LOCAL_DIST = {
+  tuft: 170, flowers: 170, flowersRed: 180, mushrooms: 170, duck: 180, crates: 180, ladder: 180, postBox: 180, bench: 180,
+  signpost: 190, tractor: 300, bushSage: 250, bushMoss: 250, bushRust: 250, rockA: 240, rockB: 240, reeds: 240, sheep: 250,
+  cabbages: 230, lavender: 230, fence: 250, bale: 280, washing: 240, hedgerow: 330, wall: 330, haystack: 380, scarecrow: 300,
+};
+const LOCAL_STEP = 16;
+const SHADOW_NEAR = 125;
+// a piece still folded flat (not yet popped up) further than this is a hairline on the ground: not drawn
+const FOLD_NEAR = 260;
+// shadow pass draws only the near (front) part of a local kind's compacted instances
+function shadowNearOnly() { this.countAll = this.count; this.count = this.countNear; }
+function shadowRestore() { this.count = this.countAll; }
 // Member angles round a group's lead, from the side facing the road (0) outwards.
 const RING = [0.1, -1.05, 1.15, -0.45, 0.6, -1.75, 1.85, 2.6, -2.5];
 
@@ -267,6 +285,39 @@ function flattenPiece(root, paper) {
   return { parts, canvas, glowCanvas, spinCenter: center };
 }
 
+/** One geometry from all of a kind's parts in one pose: the standing pose (poseIndex null: every part's pose is the
+ *  identity) or a sampled one (0 = folded flat). Lets a piece at rest draw in one call instead of one per part. */
+function mergeParts(parts, poseIndex = null) {
+  let total = 0;
+  for (const part of parts) total += part.geometry.attributes.position.count;
+  const names = ['position', 'normal', 'uv', 'uv1', 'color'];
+  const out = {};
+  for (const name of names) out[name] = new Float32Array(total * parts[0].geometry.attributes[name].itemSize);
+  let o = 0;
+  for (const part of parts) {
+    const g = part.geometry, count = g.attributes.position.count;
+    const M = poseIndex === null || part.static ? null : scratchD.fromArray(part.poses, poseIndex * 16);
+    if (M) scratchN.getNormalMatrix(M);
+    for (const name of names) {
+      const a = g.attributes[name], size = a.itemSize;
+      if (M && (name === 'position' || name === 'normal')) {
+        for (let v = 0; v < count; v++) {
+          scratchV.fromBufferAttribute(a, v);
+          if (name === 'position') scratchV.applyMatrix4(M); else scratchV.applyMatrix3(scratchN).normalize();
+          out[name][(o + v) * 3] = scratchV.x; out[name][(o + v) * 3 + 1] = scratchV.y; out[name][(o + v) * 3 + 2] = scratchV.z;
+        }
+      } else out[name].set(a.array, o * size);
+    }
+    o += count;
+  }
+  const geometry = new THREE.BufferGeometry();
+  for (const name of names) geometry.setAttribute(name, new THREE.BufferAttribute(out[name], parts[0].geometry.attributes[name].itemSize));
+  geometry.computeBoundingSphere();
+  return geometry;
+}
+
+const G_REST = 0, G_FOLD = 1, G_MOVE = 2;
+
 export class PaperScene {
   /** build: false lays the vale out (placements, obstacles, clusters) without printing anything: Node tests. */
   constructor({ world, quality, renderer, build = true } = {}) {
@@ -301,6 +352,8 @@ export class PaperScene {
     this.fireflySpots = [];   // flat [x, y, z, ...]
     this.ribbonList = [];     // brook and footpaths: [{ pts, width, kind }]
     this.drifting = [];       // kinds that move every frame (clouds, balloons)
+    this.localKinds = [];     // small decor drawn only round the camera (relocal)
+    this.localAt = { x: 0, z: 0, set: false };
     this.lastCar = { x: 0, z: 0, set: false };
     this.startFrame = this.road.frameAt(0, {});
     this.ready = build ? this.build().catch((error) => console.error('Paper Vale: scenery build failed', error)) : Promise.resolve();
@@ -351,11 +404,13 @@ export class PaperScene {
     this.buildExtras();
     this.computeCullBounds();
     this.resetPopups();
+    this.relocal(this.startFrame.x, this.startFrame.z);
     this.world.setObstacles?.(this.obstacles);
     this.built = true;
     this.applyLook(this.lookWanted || (this.night ? 'night' : 'day'), true);
     let instances = 0, calls = 0;
-    for (const k of this.kindList) { instances += k.count; calls += k.parts.length; }
+    // camera draws with every piece standing and in range: a merged kind draws its standing pieces in one call
+    for (const k of this.kindList) { instances += k.count; calls += k.merged ? 1 : k.parts.length; }
     const extras = (this.pond ? 2 : 0) + (this.ribbons ? 1 : 0);
     const nightCalls = (this.decals?.count ? 1 : 0) + (this.fireflies?.count ? 1 : 0);
     this.stats = {
@@ -412,6 +467,15 @@ export class PaperScene {
       kind.lean[i] = pl.lean; kind.flat[i] = pl.flat; kind.lift[i] = pl.lift; kind.p[i] = 1;
       pl.index = i;
     });
+    // every grounded kind is compacted round the camera (shadows from the near ones only); small decor also has a draw
+    // distance, the rest (trees, buildings, props) draw everywhere
+    kind.local = !spec.always && !spec.drift && n > 0;
+    if (kind.local) {
+      kind.drawDist = (LOCAL_DIST[kind.id] ?? Infinity) * (0.6 + 0.4 * this.decorKeep);
+      kind.slot = new Int32Array(n).fill(-1);
+      kind.grp = new Int8Array(n).fill(-1);
+      kind.maxScale = list.reduce((m, pl) => Math.max(m, pl.scale), 0);
+    }
     kind.parts = flat.parts.map((part) => {
       this.track(part.geometry);
       const mesh = new THREE.InstancedMesh(part.geometry, material, n);
@@ -421,13 +485,148 @@ export class PaperScene {
       mesh.receiveShadow = this.shadows && !spec.always;
       mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       this.group.add(mesh);
-      return { mesh, poses: part.poses, static: part.static, sails: part.sails };
+      // `master` holds every instance's matrix; a local kind draws a compacted copy (relocal), others draw it directly
+      const master = kind.local ? new Float32Array(n * 16) : mesh.instanceMatrix.array;
+      return { mesh, master, geometry: part.geometry, poses: part.poses, static: part.static, sails: part.sails };
     });
+    if (kind.local) {
+      // the drawn sets: every piece of a one-part kind is in MOVE; a many-part kind (no sails) draws its standing pieces
+      // from one merged geometry (REST), its folded ones from another (FOLD), only the ones moving part by part (MOVE)
+      const sphere = kind.sphere = new THREE.Sphere();
+      const makeSet = (meshes, srcs, cast) => {
+        for (const mesh of meshes) {
+          mesh.count = 0; mesh.visible = false; mesh.countNear = 0; mesh.countAll = 0;
+          mesh.boundingSphere = sphere;
+          mesh.onBeforeShadow = shadowNearOnly; mesh.onAfterShadow = shadowRestore;
+        }
+        return { meshes, srcs, cast, owner: new Int32Array(n), count: 0, countNear: 0, dirtyMin: Infinity, dirtyMax: -1 };
+      };
+      const one = (geometry) => {
+        const mesh = new THREE.InstancedMesh(this.track(geometry), material, n);
+        mesh.name = `paper:${kind.id}`;
+        mesh.receiveShadow = this.shadows;
+        mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+        this.group.add(mesh);
+        return mesh;
+      };
+      kind.merged = kind.parts.length > 1 && !kind.parts.some((part) => part.sails);
+      kind.base = kind.merged ? new Float32Array(n * 16) : null;
+      kind.sets = [
+        kind.merged ? makeSet([one(mergeParts(kind.parts))], [kind.base], !spec.noCast) : null,
+        kind.merged ? makeSet([one(mergeParts(kind.parts, 0))], [kind.base], false) : null,
+        makeSet(kind.parts.map((part) => part.mesh), kind.parts.map((part) => part.master), !spec.noCast),
+      ];
+    }
     kind.spinCenter = flat.spinCenter;
     kind.spin = 0;
     kind.dirtyMin = Infinity; kind.dirtyMax = -1;
     this.kindList.push(kind);
     if (spec.drift) this.drifting.push(kind);
+    if (kind.local) this.localKinds.push(kind);
+  }
+
+  /** Which drawn set instance i belongs in now: standing (REST), folded (FOLD) or part by part (MOVE). */
+  wantSet(kind, i) {
+    if (!kind.merged) return G_MOVE;
+    const p = kind.p[i];
+    return p >= 1 ? G_REST : p <= 0 ? G_FOLD : G_MOVE;
+  }
+
+  /** Re-pick which instances of the grounded kinds are drawn: those within their draw distance of (cx, cz), the ones
+   *  within SHADOW_NEAR first in each set (only they cast shadows). Copies matrices from the master buffers. */
+  relocal(cx, cz) {
+    this.localAt.x = cx; this.localAt.z = cz; this.localAt.set = true;
+    const N2 = SHADOW_NEAR * SHADOW_NEAR, F2 = FOLD_NEAR * FOLD_NEAR;
+    for (const kind of this.localKinds) {
+      const R2 = kind.drawDist * kind.drawDist, slot = kind.slot, grp = kind.grp, X = kind.x, Z = kind.z, Y = kind.y;
+      for (const set of kind.sets) if (set) { set.count = 0; set.countNear = 0; }
+      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+      grp.fill(-1);
+      for (let pass = 0; pass < 2; pass++) {
+        for (let i = 0; i < kind.count; i++) {
+          if (grp[i] >= 0) continue;
+          const d2 = (X[i] - cx) ** 2 + (Z[i] - cz) ** 2;
+          if (pass === 0 ? d2 >= N2 : d2 >= R2) continue;
+          const g = this.wantSet(kind, i), set = kind.sets[g];
+          if (g === G_FOLD && d2 >= F2) continue;
+          grp[i] = g; slot[i] = set.count; set.owner[set.count++] = i;
+          if (X[i] < x0) x0 = X[i]; if (X[i] > x1) x1 = X[i];
+          if (Y[i] < y0) y0 = Y[i]; if (Y[i] > y1) y1 = Y[i];
+          if (Z[i] < z0) z0 = Z[i]; if (Z[i] > z1) z1 = Z[i];
+        }
+        if (pass === 0) for (const set of kind.sets) if (set) set.countNear = set.count;
+      }
+      if (x1 >= x0) {
+        kind.sphere.center.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+        kind.sphere.radius = Math.hypot(x1 - x0, y1 - y0, z1 - z0) / 2 + kind.spec.h * kind.maxScale + 2;
+      }
+      for (const set of kind.sets) {
+        if (!set) continue;
+        set.meshes.forEach((mesh, m) => {
+          const out = mesh.instanceMatrix.array, src = set.srcs[m];
+          for (let j = 0; j < set.count; j++) {
+            const a = set.owner[j] * 16, b = j * 16;
+            for (let q = 0; q < 16; q++) out[b + q] = src[a + q];
+          }
+          mesh.instanceMatrix.clearUpdateRanges();
+          if (set.count) { mesh.instanceMatrix.addUpdateRange(0, set.count * 16); mesh.instanceMatrix.needsUpdate = true; }
+        });
+        set.dirtyMin = Infinity; set.dirtyMax = -1;
+        this.setCounts(kind, set);
+      }
+    }
+  }
+
+  setCounts(kind, set) {
+    const cast = this.shadows && set.cast && set.countNear > 0;
+    for (const mesh of set.meshes) {
+      mesh.count = set.count; mesh.countAll = set.count; mesh.countNear = set.countNear;
+      mesh.visible = set.count > 0;
+      mesh.castShadow = cast;
+    }
+  }
+
+  /** Copy instance i's matrices (from the set's sources) into drawn slot j of the set. */
+  copySlot(set, i, j) {
+    const a = i * 16, b = j * 16;
+    for (let m = 0; m < set.meshes.length; m++) {
+      const out = set.meshes[m].instanceMatrix.array, src = set.srcs[m];
+      for (let q = 0; q < 16; q++) out[b + q] = src[a + q];
+    }
+    if (j < set.dirtyMin) set.dirtyMin = j;
+    if (j > set.dirtyMax) set.dirtyMax = j;
+  }
+
+  /** Move whatever is drawn in slot `from` to slot `to` of a set. */
+  moveSlot(kind, set, from, to) {
+    const inst = set.owner[from];
+    set.owner[to] = inst; kind.slot[inst] = to;
+    this.copySlot(set, inst, to);
+  }
+
+  /** Take instance i out of its set (keeping the near ones first). */
+  dropFromSet(kind, set, i) {
+    let j = kind.slot[i];
+    if (j < set.countNear) {
+      const k = set.countNear - 1;
+      if (j !== k) this.moveSlot(kind, set, k, j);
+      j = k; set.countNear--;
+    }
+    const last = set.count - 1;
+    if (j !== last) this.moveSlot(kind, set, last, j);
+    set.count--;
+  }
+
+  /** Put instance i into a set: among the near ones if it is within SHADOW_NEAR of where the sets were picked. */
+  addToSet(kind, set, i) {
+    let j = set.count++;
+    const at = this.localAt;
+    if ((kind.x[i] - at.x) ** 2 + (kind.z[i] - at.z) ** 2 < SHADOW_NEAR * SHADOW_NEAR) {
+      if (j !== set.countNear) this.moveSlot(kind, set, set.countNear, j);
+      j = set.countNear++;
+    }
+    set.owner[j] = i; kind.slot[i] = j;
+    this.copySlot(set, i, j);
   }
 
   // ------------------------------------------------------------------------------------------------ road index
@@ -1050,10 +1249,10 @@ export class PaperScene {
       const yaw = kind.yaw[i], s = kind.scale[i], py = s * Math.max(0.015, p);
       const cy = Math.cos(yaw), sy = Math.sin(yaw);
       scratchA.set(cy * s, 0, sy * s, kind.x[i], 0, py, 0, kind.y[i], -sy * s, 0, cy * s, kind.z[i], 0, 0, 0, 1);
-      for (const part of kind.parts) scratchA.toArray(part.mesh.instanceMatrix.array, i * 16);
+      for (const part of kind.parts) scratchA.toArray(part.master, i * 16);
+      if (kind.base) scratchA.toArray(kind.base, i * 16);
       kind.p[i] = p;
-      if (i < kind.dirtyMin) kind.dirtyMin = i;
-      if (i > kind.dirtyMax) kind.dirtyMax = i;
+      this.mark(kind, i);
       return;
     }
     const th = kind.flat[i] + (kind.lean[i] - kind.flat[i]) * p;
@@ -1065,6 +1264,7 @@ export class PaperScene {
       -sy * s, cy * sn * s, cy * c * s, kind.z[i],
       0, 0, 0, 1,
     );
+    if (kind.base) scratchA.toArray(kind.base, i * 16);
     const k = Math.round(pc * (POSE_SAMPLES - 1)) * 16;
     for (const part of kind.parts) {
       let M = scratchA;
@@ -1075,15 +1275,58 @@ export class PaperScene {
         scratchS.setPosition(cc.x - (scratchS.elements[0] * cc.x + scratchS.elements[4] * cc.y), cc.y - (scratchS.elements[1] * cc.x + scratchS.elements[5] * cc.y), 0);
         M = scratchM.multiplyMatrices(M === scratchM ? scratchD.copy(scratchM) : M, scratchS);
       }
-      M.toArray(part.mesh.instanceMatrix.array, i * 16);
+      M.toArray(part.master, i * 16);
     }
     kind.p[i] = p;
-    if (i < kind.dirtyMin) kind.dirtyMin = i;
-    if (i > kind.dirtyMax) kind.dirtyMax = i;
+    this.mark(kind, i);
   }
+
+  /** Instance i changed: a grounded kind copies it into its drawn slot (moving it between REST, FOLD and MOVE when its
+   *  pose class changed); others mark their dirty range. */
+  mark(kind, i) {
+    if (!kind.local) {
+      if (i < kind.dirtyMin) kind.dirtyMin = i;
+      if (i > kind.dirtyMax) kind.dirtyMax = i;
+      return;
+    }
+    const g = kind.grp[i];
+    if (this.bulk) return; // a bulk rewrite: relocal follows
+    const want = this.wantSet(kind, i);
+    if (g < 0) {
+      // not drawn: a hidden folded piece that starts to rise within draw distance joins in at once
+      const at = this.localAt;
+      if (want === G_FOLD || (kind.x[i] - at.x) ** 2 + (kind.z[i] - at.z) ** 2 >= kind.drawDist * kind.drawDist) return;
+      kind.grp[i] = want;
+      this.addToSet(kind, kind.sets[want], i);
+      this.setCounts(kind, kind.sets[want]);
+      return;
+    }
+    if (want === g) { this.copySlot(kind.sets[g], i, kind.slot[i]); return; }
+    const from = kind.sets[g], to = kind.sets[want];
+    this.dropFromSet(kind, from, i);
+    kind.grp[i] = want;
+    this.addToSet(kind, to, i);
+    this.setCounts(kind, from);
+    this.setCounts(kind, to);
+  }
+
 
   flush() {
     for (const kind of this.kindList) {
+      if (kind.local) {
+        for (const set of kind.sets) {
+          if (!set || set.dirtyMax < 0) continue;
+          const lo = set.dirtyMin, hi = Math.min(set.dirtyMax, set.count - 1);
+          if (hi >= lo) for (const mesh of set.meshes) {
+            const attr = mesh.instanceMatrix;
+            attr.clearUpdateRanges();
+            attr.addUpdateRange(lo * 16, (hi - lo + 1) * 16);
+            attr.needsUpdate = true;
+          }
+          set.dirtyMin = Infinity; set.dirtyMax = -1;
+        }
+        continue;
+      }
       if (kind.dirtyMax < 0) continue;
       for (const part of kind.parts) {
         const attr = part.mesh.instanceMatrix;
@@ -1110,18 +1353,21 @@ export class PaperScene {
       if (!bucket) this.triggerHash.set(key, bucket = []);
       bucket.push(ci);
     });
+    this.bulk = true;
     for (const kind of this.kindList) {
       for (let i = 0; i < kind.count; i++) this.writeInstance(kind, i, kind.p[i]);
       for (const part of kind.parts) { part.mesh.instanceMatrix.clearUpdateRanges(); part.mesh.instanceMatrix.needsUpdate = true; }
       kind.dirtyMin = Infinity; kind.dirtyMax = -1;
     }
+    this.bulk = false;
+    if (this.localAt.set) this.relocal(this.localAt.x, this.localAt.z);
   }
 
   /** Culling bounds from every piece standing (its tallest pose), padded by its height to cover the folded pose. */
   computeCullBounds() {
     this.raiseAll();
     for (const kind of this.kindList) {
-      if (kind.spec.drift) continue;
+      if (kind.spec.drift || kind.local) continue; // local kinds get their bounds in relocal
       let maxScale = 0;
       for (let i = 0; i < kind.count; i++) maxScale = Math.max(maxScale, kind.scale[i]);
       for (const part of kind.parts) {
@@ -1136,11 +1382,14 @@ export class PaperScene {
     this.active.length = 0;
     this.triggerHash = new Map();
     for (const c of this.clusters) c.up = true;
+    this.bulk = true;
     for (const kind of this.kindList) {
       for (let i = 0; i < kind.count; i++) this.writeInstance(kind, i, 1);
       for (const part of kind.parts) { part.mesh.instanceMatrix.clearUpdateRanges(); part.mesh.instanceMatrix.needsUpdate = true; }
       kind.dirtyMin = Infinity; kind.dirtyMax = -1;
     }
+    this.bulk = false;
+    if (this.localAt.set) this.relocal(this.localAt.x, this.localAt.z);
   }
 
   /** Start the groups whose centre is within POPUP_RADIUS of (x, z). */
@@ -1226,7 +1475,11 @@ export class PaperScene {
       }
       last.x = carPosition.x; last.z = carPosition.z; last.set = true;
     }
-    if (cameraPosition) this.triggerNear(cameraPosition.x, cameraPosition.z);
+    if (cameraPosition) {
+      this.triggerNear(cameraPosition.x, cameraPosition.z);
+      const at = this.localAt;
+      if (!at.set || (cameraPosition.x - at.x) ** 2 + (cameraPosition.z - at.z) ** 2 > LOCAL_STEP * LOCAL_STEP) this.relocal(cameraPosition.x, cameraPosition.z);
+    }
     const active = this.active;
     for (let a = active.length - 1; a >= 0; a--) {
       const e = active[a];
@@ -1272,9 +1525,15 @@ export class PaperScene {
     const shadows = !quality || (quality.shadowMapSize ?? 0) > 0;
     if (shadows === this.shadows) return;
     this.shadows = shadows;
-    for (const kind of this.kindList) for (const part of kind.parts) {
-      part.mesh.castShadow = shadows && !kind.spec.noCast;
-      part.mesh.receiveShadow = shadows && !kind.spec.always;
+    for (const kind of this.kindList) {
+      if (kind.local) {
+        for (const set of kind.sets) if (set) { this.setCounts(kind, set); for (const mesh of set.meshes) mesh.receiveShadow = shadows; }
+        continue;
+      }
+      for (const part of kind.parts) {
+        part.mesh.castShadow = shadows && !kind.spec.noCast;
+        part.mesh.receiveShadow = shadows && !kind.spec.always;
+      }
     }
     if (this.pond) this.pond.receiveShadow = shadows;
     if (this.ribbons) this.ribbons.mesh.receiveShadow = shadows;
@@ -1283,7 +1542,10 @@ export class PaperScene {
   dispose() {
     this.built = false;
     this.active.length = 0;
-    for (const kind of this.kindList) for (const part of kind.parts || []) part.mesh.dispose();
+    for (const kind of this.kindList) {
+      for (const part of kind.parts || []) part.mesh.dispose();
+      for (const set of kind.sets || []) if (set) for (const mesh of set.meshes) mesh.dispose();
+    }
     for (const item of this.disposables) item.dispose?.();
     this.disposables.length = 0;
     this.decals?.dispose(); this.fireflies?.dispose(); this.birds?.dispose(); this.ribbons?.dispose();
