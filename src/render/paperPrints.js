@@ -386,6 +386,10 @@ export function windmill(paper, { w = 5.6, d = 5.6, wallH = 12, roofH = 4.2, see
 // landmarks, backdrop, sky
 // ---------------------------------------------------------------------------------------------------------------
 
+/** Backdrop hill tones, nearest (darkest, most saturated) to farthest (palest, closest to the haze): four value steps
+ *  ~12 % apart, so the rings read as layered card rather than fog. */
+const HILL_TONES = Object.freeze(['#76894a', '#93a263', '#b6b883', '#d6cfa8']);
+
 /** A backdrop hill sail (one of four value steps, 0 = nearest and darkest). Huge, coarse print, no back. */
 export function hillSail(paper, { step = 0, w = 460, h = 150, seed = 151 } = {}) {
   const pts = P2.hill(rng(seed), { w, h, bumps: 1 + (step % 2), n: 56 });
