@@ -63,6 +63,8 @@ const SPECS = {
 
 const LEADS = ['treeSage', 'treeMoss', 'treeOchre', 'treePoplar', 'pineOlive', 'pineMoss', 'treeSage', 'treeMoss'];
 const FILLERS = ['bushSage', 'bushMoss', 'bushRust', 'rockA', 'rockB', 'flowers', 'tuft', 'mushrooms', 'flowers', 'tuft', 'bushSage'];
+// Small non-solid pieces with no collision obstacle: the only ones lower quality may leave out.
+const THINNABLE = new Set(['bushSage', 'bushMoss', 'bushRust', 'sheep', 'mushrooms', 'flowers', 'tuft', 'reeds']);
 const TALL = new Set(['treeSage', 'treeMoss', 'treeOchre', 'treePoplar', 'orchardTree', 'orchardPear', 'pineOlive', 'pineMoss']);
 // Member angles round a group's lead, from the side facing the road (0) outwards.
 const RING = [0.1, -1.05, 1.15, -0.45, 0.6, -1.75, 1.85, 2.6, -2.5];
@@ -234,7 +236,10 @@ export class PaperScene {
     this.renderer = renderer;
     this.group = new THREE.Group();
     this.group.name = 'Paper Vale';
-    this.density = clamp(quality?.trees ?? 1, 0.2, 1.6);
+    // Layout runs at one fixed density so solid pieces (and their collision obstacles) are identical at every quality;
+    // lower quality only hides some small decorative pieces afterwards (thinDecor).
+    this.density = 1;
+    this.decorKeep = clamp(quality?.trees ?? 1, 0.2, 1);
     this.shadows = !quality || (quality.shadowMapSize ?? 0) > 0;
     this.anisotropy = Math.max(1, Math.min(8, quality?.anisotropy ?? 4));
     this.road = world.roads[0];
@@ -276,6 +281,7 @@ export class PaperScene {
     this.indexRoad();
     for (const id of Object.keys(SPECS)) this.kinds.set(id, { id, spec: SPECS[id], placements: [] });
     this.layout();
+    this.thinDecor();
     const tLayout = performance.now();
     await yieldFrame();
 
@@ -285,6 +291,7 @@ export class PaperScene {
       await yieldFrame();
     }
     this.buildPond();
+    this.computeCullBounds();
     this.resetPopups();
     this.world.setObstacles?.(this.obstacles);
     this.built = true;
@@ -339,7 +346,7 @@ export class PaperScene {
       this.track(part.geometry);
       const mesh = new THREE.InstancedMesh(part.geometry, material, n);
       mesh.name = `paper:${kind.id}`;
-      mesh.frustumCulled = false;
+      mesh.frustumCulled = kind.id !== 'cloud'; // clouds drift on their orbit; everything else gets bounds in computeCullBounds
       mesh.castShadow = this.shadows && !spec.noCast;
       mesh.receiveShadow = this.shadows && !spec.always;
       mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -496,6 +503,20 @@ export class PaperScene {
     });
     if (placed.length) this.addCluster(placed, cx, cz);
     return placed;
+  }
+
+  /** Hide a share of the small non-solid pieces on lower quality, from their own random stream so nothing else moves. */
+  thinDecor() {
+    if (this.decorKeep >= 1) return;
+    const rand = createRandom((this.vale?.seed ?? 41) + 17);
+    const dropped = new Set();
+    for (const kind of this.kinds.values()) {
+      if (!THINNABLE.has(kind.id)) continue;
+      kind.placements = kind.placements.filter((pl) => (rand() < this.decorKeep ? true : (dropped.add(pl), false)));
+    }
+    if (!dropped.size) return;
+    for (const c of this.clusters) c.members = c.members.filter((m) => !dropped.has(m.pl));
+    this.clusters = this.clusters.filter((c) => c.members.length);
   }
 
   /** A trigger group: its members rise nearest-to-the-road first, 0.05-0.1 s apart. */
@@ -917,6 +938,20 @@ export class PaperScene {
       for (let i = 0; i < kind.count; i++) this.writeInstance(kind, i, kind.p[i]);
       for (const part of kind.parts) { part.mesh.instanceMatrix.clearUpdateRanges(); part.mesh.instanceMatrix.needsUpdate = true; }
       kind.dirtyMin = Infinity; kind.dirtyMax = -1;
+    }
+  }
+
+  /** Culling bounds from every piece standing (its tallest pose), padded by its height to cover the folded pose. */
+  computeCullBounds() {
+    this.raiseAll();
+    for (const kind of this.kindList) {
+      if (kind.id === 'cloud') continue;
+      let maxScale = 0;
+      for (let i = 0; i < kind.count; i++) maxScale = Math.max(maxScale, kind.scale[i]);
+      for (const part of kind.parts) {
+        part.mesh.computeBoundingSphere();
+        part.mesh.boundingSphere.radius += kind.spec.h * maxScale;
+      }
     }
   }
 

@@ -31,7 +31,7 @@ import { ClipZones } from '../render/ClipZones.js';
 import { SpeedTraps } from '../render/SpeedTraps.js';
 import { Atmosphere } from '../render/Atmosphere.js';
 import { CarVisual } from '../render/CarVisual.js';
-import { CameraRig } from '../render/CameraRig.js';
+import { CameraRig, cameraModesFor } from '../render/CameraRig.js';
 import { Effects } from '../render/Effects.js';
 import { SpeedBlur } from '../render/SpeedBlur.js';
 import { CarDamage } from '../render/CarDamage.js';
@@ -1025,7 +1025,9 @@ export class Game {
     this.startHowTo();
     // Free roam is the calm, explore-the-mountain HUD; timed events get full telemetry.
     this.hud.setHudMode?.(this.mode.id === 'roam' ? 'calm' : 'race');
-    this.cameraRig.setMode('chase');
+    // Diorama is a deliberate per-map choice: keep it across runs while this map offers it; other views reset to chase.
+    const keepDiorama = this.cameraRig.mode === 'diorama' && cameraModesFor(this.world).includes('diorama');
+    if (!keepDiorama) this.cameraRig.setMode('chase');
     this.cameraRig.snap();
     this.countdownShown = '';
     // CrazyGames save: from here until the run ends the data module is written at most every 30 s.
